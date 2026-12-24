@@ -124,14 +124,17 @@ FEEL = {  # emotion strength and guidance of the takes, and how far the melody m
 
 
 def stretch(w, sr, want, text, wrong, was):
-    """The melody of a take made larger, as far as every word stays clear."""
+    """The melody of a take made larger. Tries several strengths and keeps the liveliest one in which every word stays clear: the strongest is not always it."""
     from feeling import lift, melody, move
-    f, p = melody(w, sr); q = move(f, p) if p else want
-    for goal in (want, (want + q) / 2, q + (want - q) / 4):
-        if goal <= q + .1: break
-        y, _ = lift(w, sr, goal); g = heard(y.astype(np.float32), sr)
-        if misses(text, g) <= wrong: return y, g
-    return w, was
+    f, p = melody(w, sr); q = move(f, p) if p else want; best = (q, w, was)
+    if q >= want: return w, was
+    for goal, most in ((want, 2.6), (want, 2.2), ((want + q) / 2, 2.2), (q + (want - q) / 4, 2.2)):
+        y, _ = lift(w, sr, goal, most); a, b = melody(y, sr); n = move(a, b) if b else 0.
+        if n > best[0] + .1 and n < want * 1.35:
+            g = heard(y.astype(np.float32), sr)
+            if misses(text, g) <= wrong: best = (n, y, g)
+        if best[0] >= want * .85: break
+    return best[1], best[2]
 
 
 def make(lines, out, takes=4, m=None):

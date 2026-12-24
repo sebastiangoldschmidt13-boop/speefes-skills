@@ -4,6 +4,24 @@
 
 22 skills for [Claude Code](https://code.claude.com) that plan, make and check videos and thumbnails on your own computer. You say what you want, Claude writes a plan file, a tool checks it, renders it and measures the result.
 
+## Set it up with one message
+
+Copy this, paste it into Claude Code, done:
+
+```
+Set up Speefe's Skills for me from https://github.com/sebastiangoldschmidt13-boop/speefes-skills
+
+1. Run: claude plugin marketplace add sebastiangoldschmidt13-boop/speefes-skills
+2. Run: claude plugin install speefes-skills@speefes-skills
+3. Check if Python 3.11 or newer and ffmpeg are installed. Tell me what is missing and ask me before you install anything.
+4. Read the README of the repository. Install the Python packages from its requirements.txt after I say yes.
+5. Show me the list of skills with one line each and ask me which video I want to make first.
+
+Use the skills as they are. Their licence does not allow changed copies.
+```
+
+Or type it yourself in Claude Code:
+
 ```
 /plugin marketplace add sebastiangoldschmidt13-boop/speefes-skills
 /plugin install speefes-skills@speefes-skills
