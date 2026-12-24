@@ -1,0 +1,9 @@
+{
+ "fps": 30,
+ "seconds": 6,
+ "sets": [{"name": "empty"}, {"name": "file", "schem": "missing.schem"}, {"name": "huge", "world": {"path": "no-such-world", "box": [0, 0, 0, 400, 300, 400]}}],
+ "players": [{"name": "hero", "skin": "missing.png", "keys": [{"t": 0, "at": [0, 1, 0], "pose": "dance"}]}, {"name": "friend", "keys": [{"t": 0, "at": [2, 1, 0]}]}],
+ "words": [{"text": "one two three four", "start": 1, "end": 1.5, "at": [0, 5, 0], "color": "#ffffff"}, {"text": "schön", "start": 2, "end": 4, "at": [0, 5, 0], "color": "#ffffff"}],
+ "camera": [{"t": 0, "pos": [0, 5, 30], "look": [0, 5, 0]}, {"t": 4, "pos": [40, 5, 0], "look": [0, 5, 0], "move": "teleport"}, {"t": 3, "pos": [40, 5, 0], "look": [0, 5, 0]}],
+ "sky": [{"t": 0, "look": "green"}]
+}

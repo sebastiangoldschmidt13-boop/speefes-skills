@@ -1,0 +1,9 @@
+numpy
+scipy
+pillow
+opencv-python
+soundfile
+pyloudnorm
+pedalboard
+# only for topic_search.py of video-style-studio:
+yt-dlp

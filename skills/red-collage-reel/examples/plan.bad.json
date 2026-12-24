@@ -1,0 +1,4 @@
+{"fps": 30, "shots": [
+ {"start": 0, "end": 0.6, "bg": "blue", "small": "far too many words for this", "big": "extraordinarily long", "subject": "missing.png", "details": ["barcode", "grid", "orbit", "sparkles"]},
+ {"start": 1, "end": 3, "bg": "red"}, {"start": 3, "end": 9, "bg": "red", "transition": "star"}
+]}

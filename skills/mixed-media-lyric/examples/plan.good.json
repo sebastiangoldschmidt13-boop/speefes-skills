@@ -1,0 +1,21 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "bpm": 120,
+ "key": "#c4161c",
+ "shots": [
+  {"start": 0, "end": 3, "kind": "eye", "text": "I kept your late replies"},
+  {"start": 3, "end": 4.5, "kind": "torn", "words": ["FOLDED", "SMALL"], "enter": "flash"},
+  {"start": 4.5, "end": 6.5, "kind": "stamps", "text": "POSTCARDS"},
+  {"start": 6.5, "end": 8, "kind": "blocks", "words": ["IN", "MY", "COAT"]},
+  {"start": 8, "end": 11, "kind": "chat", "text": "you typed for an hour then nothing", "round": "round and round and round", "enter": "shrink"},
+  {"start": 11, "end": 13.5, "kind": "lamp", "text": "talk to the wall", "enter": "fade"},
+  {"start": 13.5, "end": 16, "kind": "shout", "words": ["Say", "it", "loud", "before", "I", "go"]},
+  {"start": 16, "end": 18, "kind": "dust", "words": ["or", "keep", "it", "quiet"], "enter": "fade"},
+  {"start": 18, "end": 19.5, "kind": "page", "text": "Friday", "small": "NEXT"},
+  {"start": 19.5, "end": 22, "kind": "heart", "words": ["my", "heart", "keeps", "office", "hours"]},
+  {"start": 22, "end": 25.5, "kind": "relief", "words": ["you", "were", "never", "really"], "big": "LATE"},
+  {"start": 25.5, "end": 28, "kind": "trail", "text": "just slow", "enter": "fade"},
+  {"start": 28, "end": 30, "kind": "sign", "text": "Postcards", "enter": "fade"}
+ ]
+}

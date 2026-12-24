@@ -1,0 +1,18 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "bpm": 120,
+ "shots": [
+  {"start": 0, "end": 2.5, "kind": "hook", "top": "loud", "italic": "whisper", "more": [["front", "behind"], ["front", ""]]},
+  {"start": 2.5, "end": 4.5, "kind": "talk", "behind": "none", "captions": [[0.1, "two words"], [0.9, "one gap"]]},
+  {"start": 4.5, "end": 7, "kind": "talk", "behind": "fan", "big": "SAME", "italic_big": "posters", "captions": [[1.2, "every day"]]},
+  {"start": 7, "end": 8.5, "kind": "talk", "behind": "app", "app": "Ed", "captions": [[0.1, "open your editor"]]},
+  {"start": 8.5, "end": 10.5, "kind": "talk", "behind": "canvas", "stage": "sans", "top": "LOUD", "italic": "whisper", "captions": [[0.1, "first a"], [0.8, "heavy sans"]]},
+  {"start": 10.5, "end": 12.5, "kind": "talk", "behind": "canvas", "stage": "serif", "top": "LOUD", "italic": "whisper", "captions": [[0.1, "then a"], [0.8, "serif italic"]]},
+  {"start": 12.5, "end": 14.5, "kind": "talk", "behind": "canvas", "stage": "overlap", "top": "LOUD", "italic": "whisper", "captions": [[0.1, "push them"], [0.8, "together"]]},
+  {"start": 14.5, "end": 17, "kind": "talk", "behind": "timeline", "clips": ["whisper", "whisper", "LOUD"], "captions": [[0.1, "copy the italic"], [1.3, "put it below"]]},
+  {"start": 17, "end": 19.5, "kind": "talk", "behind": "panel", "title": "Effect controls", "rows": ["Matte | Video 3", "Use | Alpha", "Reverse | off", "Stroke | 24 px"], "pick": 2, "loop": true, "captions": [[0.1, "track matte"], [1.1, "tick reverse"]]},
+  {"start": 19.5, "end": 22, "kind": "talk", "behind": "canvas", "stage": "matte", "top": "LOUD", "italic": "whisper", "captions": [[0.6, "clean gap"]]},
+  {"start": 22, "end": 24, "kind": "talk", "behind": "none", "big": "SAVE", "italic_big": "this one"}
+ ]
+}

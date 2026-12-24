@@ -1,0 +1,6 @@
+{"size": [1080, 1920], "fps": 30, "bpm": 120, "shots": [
+ {"start": 0, "end": 1, "kind": "torn", "words": ["ONE", "TWO", "THREE", "FOUR", "FIVE"]},
+ {"start": 1, "end": 2.2, "kind": "torn", "words": ["AGAIN"]},
+ {"start": 2.2, "end": 4, "kind": "stamps", "text": "FAR TOO MANY LETTERS HERE"},
+ {"start": 4, "end": 5, "kind": "heart"}
+]}

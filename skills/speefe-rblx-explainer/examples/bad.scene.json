@@ -1,0 +1,227 @@
+{
+ "name": "race",
+ "map": "baseplate",
+ "at": "open",
+ "length": 4.6,
+ "time": "14:00",
+ "people": [
+  {
+   "id": "run",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "yaw": -90,
+   "look": {
+    "skin": "yellow",
+    "shirt": "blue",
+    "pants": "lime"
+   }
+  },
+  {
+   "id": "hop",
+   "at": [
+    0,
+    0,
+    7
+   ],
+   "yaw": -90,
+   "look": {
+    "skin": "yellow",
+    "shirt": "red",
+    "pants": "lime"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "who": "run",
+   "t": 0.4,
+   "do": "walk",
+   "to": [
+    48,
+    0,
+    0
+   ],
+   "id": "go"
+  },
+  {
+   "who": "hop",
+   "t": 0.4,
+   "do": "walk",
+   "to": [
+    48,
+    0,
+    7
+   ],
+   "id": "hopgo"
+  },
+  {
+   "who": "hop",
+   "t": 0.5,
+   "do": "jump",
+   "id": "j0"
+  },
+  {
+   "who": "hop",
+   "t": 1.08,
+   "do": "jump",
+   "id": "j1"
+  },
+  {
+   "who": "hop",
+   "t": 1.66,
+   "do": "jump",
+   "id": "j2"
+  },
+  {
+   "who": "hop",
+   "t": 2.24,
+   "do": "jump",
+   "id": "j3"
+  },
+  {
+   "who": "hop",
+   "t": 2.82,
+   "do": "jump",
+   "id": "j4"
+  },
+  {
+   "who": "run",
+   "after": "go.arrive",
+   "do": "cheer",
+   "delay": 0.15
+  },
+  {
+   "who": "hop",
+   "after": "hopgo.arrive",
+   "do": "think",
+   "delay": 0.15
+  },
+  {
+   "who": "nobody",
+   "t": 1,
+   "do": "walk",
+   "to": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "visuals": [
+  {
+   "type": "measure",
+   "id": "tape",
+   "at": [
+    0,
+    0,
+    -4
+   ],
+   "to": [
+    48,
+    0,
+    -4
+   ],
+   "t": 0
+  },
+  {
+   "type": "area",
+   "id": "fin",
+   "at": [
+    48,
+    0,
+    3.5
+   ],
+   "size": [
+    4,
+    16
+   ],
+   "t": 0,
+   "color": "lime"
+  },
+  {
+   "type": "label",
+   "id": "nr",
+   "text": "WALK",
+   "at": [
+    0,
+    6.6,
+    0
+   ],
+   "follow": "run",
+   "size": 1.5,
+   "t": 0
+  },
+  {
+   "type": "label",
+   "id": "nh",
+   "text": "JUMP",
+   "at": [
+    0,
+    6.6,
+    0
+   ],
+   "follow": "hop",
+   "size": 1.5,
+   "t": 0,
+   "color": "red"
+  }
+ ],
+ "cameras": [
+  {
+   "name": "side",
+   "from": 0.3,
+   "to": 3.3,
+   "frame": {
+    "who": [
+     "run",
+     "hop"
+    ],
+    "angle": -68,
+    "height": 16
+   }
+  },
+  {
+   "name": "front",
+   "from": 1.2,
+   "to": 3.4,
+   "frame": {
+    "who": [
+     "run",
+     "hop"
+    ],
+    "angle": -16,
+    "height": 12
+   }
+  },
+  {
+   "name": "hop",
+   "from": 0.4,
+   "to": 2.6,
+   "frame": {
+    "who": "hop",
+    "size": "full",
+    "angle": 40,
+    "height": 4
+   }
+  },
+  {
+   "name": "finish",
+   "from": 2.6,
+   "to": 4.6,
+   "frame": {
+    "who": [
+     "run",
+     "hop"
+    ],
+    "angle": -14,
+    "height": 10
+   }
+  },
+  {
+   "name": "x"
+  }
+ ]
+}

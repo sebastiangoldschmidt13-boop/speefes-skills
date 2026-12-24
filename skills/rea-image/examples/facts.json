@@ -1,0 +1,203 @@
+{
+ "source": "picture.png",
+ "file": "picture.png",
+ "kind": "thumbnail",
+ "file_size": [
+  640,
+  360
+ ],
+ "format": "PNG",
+ "crop": [
+  0,
+  0,
+  640,
+  360
+ ],
+ "crop_how": "whole file",
+ "crop_pixels": [
+  640,
+  360
+ ],
+ "metadata": {
+  "exif": false,
+  "xmp": false,
+  "c2pa": false,
+  "text_chunks": {},
+  "generator_names": [],
+  "ai_mark": false
+ },
+ "weak_evidence": [
+  "noise",
+  "sharpen_ratio",
+  "jpeg_blockiness",
+  "fine_detail",
+  "axis_edge_share"
+ ],
+ "size": [
+  640,
+  360
+ ],
+ "palette": [
+  {
+   "hex": "#4e8b3c",
+   "share": 0.324
+  },
+  {
+   "hex": "#73b2f2",
+   "share": 0.28
+  },
+  {
+   "hex": "#3e90ec",
+   "share": 0.23
+  },
+  {
+   "hex": "#78adb2",
+   "share": 0.088
+  },
+  {
+   "hex": "#2e6884",
+   "share": 0.062
+  },
+  {
+   "hex": "#e3dfd4",
+   "share": 0.017
+  }
+ ],
+ "hue_scheme": "two hues apart",
+ "hue_peaks_deg": [
+  205,
+  115
+ ],
+ "brightness": 0.533,
+ "contrast": 0.14,
+ "saturation": 0.585,
+ "dark_share": 0.027,
+ "clipped_white": 0.017,
+ "warm_cool": {
+  "subject_warm": 0.235,
+  "subject_cool": 0.695,
+  "back_warm": 0.041,
+  "back_cool": 0.634
+ },
+ "subject": {
+  "box": [
+   0.66,
+   0.31,
+   0.18,
+   0.52
+  ],
+  "box_by": "reviewer",
+  "mask": "cut-out",
+  "area": 0.057,
+  "height": 0.483,
+  "anchor": [
+   0.75,
+   0.568
+  ],
+  "off_centre": 0.25,
+  "thirds_distance": 0.129
+ },
+ "subject_vs_back_brightness": -0.055,
+ "vignette": 0.186,
+ "sharpness": {
+  "grid": [
+   [
+    0.03,
+    0.28,
+    0.44,
+    0.51,
+    0.44,
+    0.46,
+    0.03,
+    0.03
+   ],
+   [
+    0.03,
+    0.14,
+    0.21,
+    0.28,
+    0.23,
+    0.24,
+    0.07,
+    0.03
+   ],
+   [
+    0.09,
+    0.1,
+    0.12,
+    0.11,
+    0.1,
+    0.13,
+    0.17,
+    0.08
+   ],
+   [
+    0.13,
+    0.13,
+    0.12,
+    0.12,
+    0.14,
+    0.16,
+    0.17,
+    0.11
+   ],
+   [
+    0.04,
+    0.06,
+    0.04,
+    0.02,
+    0.07,
+    0.21,
+    0.19,
+    0.09
+   ]
+  ],
+  "subject_over_back": 1.03,
+  "top_over_bottom": 3.04
+ },
+ "edge_light": {
+  "rim": 6.0,
+  "halo": 8.9,
+  "rim_share": 0.085,
+  "rim_colour": "#ffdc64"
+ },
+ "glow": 21.2,
+ "noise": 0.0,
+ "sharpen_ratio": 0.28,
+ "jpeg_blockiness": 1.13,
+ "fine_detail": 0.0191,
+ "axis_edge_share": 0.694,
+ "lines": {
+  "lines": 5,
+  "slanted": 0,
+  "support": 0,
+  "vanishing_point": null
+ },
+ "free_space": {
+  "top third": 0.0,
+  "bottom third": 0.37,
+  "left third": 0.17,
+  "right third": 0.06
+ },
+ "text_boxes": [
+  {
+   "box": [
+    0.22,
+    0.094,
+    0.502,
+    0.128
+   ],
+   "colour": "white",
+   "outline": "dark outline or shadow",
+   "blobs": 8
+  }
+ ],
+ "text_area": 0.064,
+ "readability_168": 58,
+ "badge_zone": {
+  "subject_covered": 0.0,
+  "text_covered": false,
+  "note": ""
+ },
+ "player_labels": []
+}

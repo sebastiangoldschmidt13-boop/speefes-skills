@@ -1,0 +1,145 @@
+{
+ "mode": "thumbnail",
+ "size": [
+  1280,
+  720
+ ],
+ "seed": 3,
+ "camera": {
+  "at": [
+   0,
+   -16.0,
+   2.6
+  ],
+  "look": [
+   0,
+   0,
+   0.9
+  ],
+  "fov": 55
+ },
+ "sky": {
+  "colours": [
+   "#dff1ff",
+   "#7cc7ff",
+   "#2f86f0"
+  ]
+ },
+ "lights": [],
+ "back": {
+  "floor": {
+   "block": "smooth_stone",
+   "z": 0
+  },
+  "lights": [
+   {
+    "kind": "SUN",
+    "at": [
+     -5,
+     -6,
+     9
+    ],
+    "to": [
+     0,
+     0,
+     0
+    ],
+    "power": 3.2,
+    "colour": "#fff1d6",
+    "size": 2
+   }
+  ]
+ },
+ "front": {
+  "figures": [],
+  "models": [
+   {
+    "block": "grass_block",
+    "at": [
+     -6.8,
+     -0.5,
+     0
+    ]
+   },
+   {
+    "block": "oak_stairs",
+    "at": [
+     -5.0,
+     -0.5,
+     0
+    ]
+   },
+   {
+    "block": "lantern",
+    "at": [
+     -3.2,
+     -0.5,
+     0
+    ]
+   },
+   {
+    "item": "diamond_sword",
+    "at": [
+     -0.9,
+     0,
+     0.7
+    ]
+   },
+   {
+    "mob": "zombie",
+    "at": [
+     0.9,
+     0,
+     0
+    ]
+   },
+   {
+    "mob": "creeper",
+    "at": [
+     2.7,
+     0,
+     0
+    ]
+   },
+   {
+    "mob": "skeleton",
+    "at": [
+     4.5,
+     0,
+     0
+    ]
+   },
+   {
+    "mob": "enderman",
+    "at": [
+     6.3,
+     0,
+     0
+    ]
+   }
+  ],
+  "lights": [
+   {
+    "kind": "SUN",
+    "at": [
+     -5,
+     -6,
+     9
+    ],
+    "to": [
+     0,
+     0,
+     0
+    ],
+    "power": 3.2,
+    "colour": "#fff1d6",
+    "size": 2
+   }
+  ]
+ },
+ "grade": {
+  "saturation": 1.1,
+  "contrast": 1.05
+ },
+ "samples": 64
+}

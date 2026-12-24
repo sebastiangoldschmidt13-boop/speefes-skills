@@ -1,0 +1,542 @@
+{
+ "title": "Five chains",
+ "seconds": 30.0,
+ "style": "pixel-lyric-video",
+ "idea": {
+  "one_line": "Five chains hold a small figure to a moon; the last one is held by their own hand.",
+  "feeling": "release",
+  "twist": "the last chain is self-held",
+  "send_reason": "everyone knows somebody who needs to let go"
+ },
+ "hook": {
+  "question": "Will all five break, and what is the fifth?"
+ },
+ "colour": {
+  "arc": "cold navy with one orange accent, warmer at every snap, full warm at the drop, cold and warm meet, back to navy",
+  "palette": [
+   "#08122f",
+   "#ff9a3c",
+   "#fff3d6",
+   "#7fe3ff"
+  ]
+ },
+ "audio": {
+  "bpm": 122,
+  "pickup": 1,
+  "music": {
+   "track": "chosen in the app",
+   "source": "platform_library"
+  },
+  "words_from": "original",
+  "commercial": false
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 0.492,
+   "picture": "Tiny figure chained to a moon by five chains",
+   "text": [
+    {
+     "words": "5 CHAINS",
+     "start": 0,
+     "end": 0.692,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": []
+  },
+  {
+   "id": "S02",
+   "start": 0.492,
+   "end": 2.459,
+   "picture": "Close-up: the figure strains, chains shake",
+   "text": [
+    {
+     "words": "HOLD ME.",
+     "start": 0.492,
+     "end": 2.459,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 0.492,
+     "sound": "chain hit"
+    }
+   ],
+   "transition": {
+    "kind": "scale-break",
+    "why": "same figure, five times larger",
+    "colour": "orange chest"
+   }
+  },
+  {
+   "id": "S03",
+   "start": 2.459,
+   "end": 4.426,
+   "picture": "The spark is a comet and it passes close",
+   "text": [
+    {
+     "words": "ONE SPARK",
+     "start": 2.459,
+     "end": 4.426,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 2.459,
+     "sound": "whoosh"
+    }
+   ],
+   "transition": {
+    "kind": "whip",
+    "why": "camera follows the pull of the chain",
+    "colour": "orange comet"
+   }
+  },
+  {
+   "id": "S04",
+   "start": 4.426,
+   "end": 6.393,
+   "picture": "One chain snaps on beat 3, the sky warms a step",
+   "text": [
+    {
+     "words": "FEAR",
+     "start": 4.426,
+     "end": 5.41,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    },
+    {
+     "words": "GONE.",
+     "start": 5.41,
+     "end": 6.393,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 5.41,
+     "sound": "chain snap"
+    }
+   ],
+   "transition": {
+    "kind": "zoom-through",
+    "why": "comet leads back to the moon",
+    "colour": "orange spark"
+   }
+  },
+  {
+   "id": "S05",
+   "start": 6.393,
+   "end": 8.361,
+   "picture": "One chain snaps on beat 3, the sky warms a step",
+   "text": [
+    {
+     "words": "DOUBT",
+     "start": 6.393,
+     "end": 7.377,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    },
+    {
+     "words": "BROKEN.",
+     "start": 7.377,
+     "end": 8.361,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 7.377,
+     "sound": "chain snap"
+    }
+   ],
+   "transition": {
+    "kind": "zoom-through",
+    "why": "dive into the chain that is next",
+    "colour": "orange spark"
+   }
+  },
+  {
+   "id": "S06",
+   "start": 8.361,
+   "end": 10.328,
+   "picture": "One chain snaps on beat 3, the sky warms a step",
+   "text": [
+    {
+     "words": "SHAME",
+     "start": 8.361,
+     "end": 9.344,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    },
+    {
+     "words": "BYE.",
+     "start": 9.344,
+     "end": 10.328,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 9.344,
+     "sound": "chain snap"
+    }
+   ],
+   "transition": {
+    "kind": "zoom-through",
+    "why": "pull out of the broken link",
+    "colour": "orange spark"
+   }
+  },
+  {
+   "id": "S07",
+   "start": 10.328,
+   "end": 12.295,
+   "picture": "One chain snaps on beat 3, the sky warms a step",
+   "text": [
+    {
+     "words": "GRAVITY",
+     "start": 10.328,
+     "end": 11.311,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    },
+    {
+     "words": "WHO?",
+     "start": 11.311,
+     "end": 12.295,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 11.311,
+     "sound": "chain snap"
+    }
+   ],
+   "transition": {
+    "kind": "zoom-through",
+    "why": "pull back until the moon is small",
+    "colour": "orange spark"
+   }
+  },
+  {
+   "id": "S08",
+   "start": 12.295,
+   "end": 14.262,
+   "picture": "Darkness, one fist, one chain",
+   "text": [
+    {
+     "words": "ONE LEFT",
+     "start": 12.295,
+     "end": 14.262,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 12.295,
+     "sound": "low whoosh"
+    }
+   ],
+   "transition": {
+    "kind": "iris",
+    "why": "the last chain stays in the centre",
+    "colour": "navy"
+   }
+  },
+  {
+   "id": "S09",
+   "start": 14.262,
+   "end": 16.23,
+   "picture": "Light shows the hand is ours",
+   "text": [
+    {
+     "words": "WHO'S HOLDING IT?",
+     "start": 14.262,
+     "end": 15.346,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    },
+    {
+     "words": "ME.",
+     "start": 15.346,
+     "end": 16.23,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 15.246,
+     "sound": "riser"
+    }
+   ],
+   "transition": {
+    "kind": "hold",
+    "why": "colour returns to the skin",
+    "colour": "orange"
+   }
+  },
+  {
+   "id": "S10",
+   "start": 16.23,
+   "end": 20.164,
+   "picture": "The hand opens, burst, flight through sunset cloud",
+   "text": [
+    {
+     "words": "LET GO",
+     "start": 16.23,
+     "end": 18.197,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    },
+    {
+     "words": "HIGHER",
+     "start": 18.197,
+     "end": 20.164,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 16.23,
+     "sound": "drop"
+    }
+   ],
+   "transition": {
+    "kind": "match",
+    "why": "the snap we have learned to expect, now the big one",
+    "colour": "cream burst"
+   },
+   "payoff": true
+  },
+  {
+   "id": "S11",
+   "start": 20.164,
+   "end": 22.131,
+   "picture": "Night city, figure and comet race",
+   "text": [
+    {
+     "words": "LOUDER",
+     "start": 20.164,
+     "end": 22.131,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 20.164,
+     "sound": "whoosh"
+    }
+   ],
+   "transition": {
+    "kind": "wipe",
+    "why": "cloud covers and clears",
+    "colour": "orange cloud to orange windows"
+   }
+  },
+  {
+   "id": "S12",
+   "start": 22.131,
+   "end": 24.098,
+   "picture": "Teal ocean, reflection",
+   "text": [
+    {
+     "words": "BRIGHTER",
+     "start": 22.131,
+     "end": 24.098,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 22.131,
+     "sound": "whoosh"
+    }
+   ],
+   "transition": {
+    "kind": "whip",
+    "why": "same flight direction",
+    "colour": "orange and blue trails"
+   }
+  },
+  {
+   "id": "S13",
+   "start": 24.098,
+   "end": 26.066,
+   "picture": "Blue and orange circle each other",
+   "text": [
+    {
+     "words": "TOO CLOSE?",
+     "start": 24.098,
+     "end": 26.066,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 24.098,
+     "sound": "riser"
+    }
+   ],
+   "transition": {
+    "kind": "match",
+    "why": "trails curve into orbit",
+    "colour": "blue and orange"
+   }
+  },
+  {
+   "id": "S14",
+   "start": 26.066,
+   "end": 28.033,
+   "picture": "They meet: a sun is born",
+   "text": [
+    {
+     "words": "GOOD.",
+     "start": 27.049,
+     "end": 28.033,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [
+    {
+     "at": 26.066,
+     "sound": "boom"
+    }
+   ],
+   "transition": {
+    "kind": "flash",
+    "why": "both colours become cream",
+    "colour": "cream"
+   }
+  },
+  {
+   "id": "S15",
+   "start": 28.033,
+   "end": 30.0,
+   "picture": "The sun shrinks to the spark over the same moon",
+   "text": [
+    {
+     "words": "WHICH CHAIN IS YOURS?",
+     "start": 28.033,
+     "end": 30.0,
+     "box": [
+      135,
+      340,
+      865,
+      760
+     ]
+    }
+   ],
+   "hits": [],
+   "transition": {
+    "kind": "morph",
+    "why": "sun becomes the comet of frame 1",
+    "colour": "orange to navy"
+   }
+  }
+ ],
+ "ending": {
+  "ask": "Which chain is yours?",
+  "loop": "the sun becomes the comet of frame 1 over the same moon"
+ },
+ "flashes_per_second": 1
+}

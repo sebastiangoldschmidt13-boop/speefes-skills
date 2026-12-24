@@ -1,0 +1,4 @@
+{"fps": 30, "shots": [
+ {"start": 0, "end": 1, "ground": "marble", "words": [{"t": 0.5, "text": "All"}, {"t": 0.5, "text": "of"}, {"t": 0.5, "text": "these", "accent": true}, {"t": 0.9, "text": "together", "accent": true}], "cards": [{"kind": "hologram", "at": [540, 400], "tilt": [60, 0, 0]}]},
+ {"start": 2, "end": 9, "move": "spin", "transition": "star", "cards": [{"kind": "image", "image": "missing.png"}, {}, {}, {}]}
+]}

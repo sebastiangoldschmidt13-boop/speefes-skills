@@ -1,0 +1,209 @@
+{
+ "mode": "thumbnail",
+ "size": [
+  1280,
+  720
+ ],
+ "seed": 3,
+ "camera": {
+  "at": [
+   0,
+   -9,
+   0
+  ],
+  "look": [
+   0,
+   0,
+   0
+  ],
+  "fov": 50
+ },
+ "sky": {
+  "colours": [
+   "#0a2c40",
+   "#04121d"
+  ]
+ },
+ "lights": [
+  {
+   "kind": "AREA",
+   "at": [
+    -6,
+    -5,
+    4
+   ],
+   "power": 220,
+   "colour": "#8fe0ff",
+   "size": 3,
+   "to": [
+    -2.7,
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "AREA",
+   "at": [
+    0.3,
+    -0.5,
+    -0.2
+   ],
+   "power": 210,
+   "colour": "#ff9a2a",
+   "size": 1.5,
+   "to": [
+    -2.7,
+    -0.3,
+    0
+   ]
+  }
+ ],
+ "back": {
+  "water": {
+   "colour": "#2f8ca0",
+   "depth": 0.1
+  },
+  "backdrops": [
+   {
+    "kind": "eye3d",
+    "at": [
+     1.35,
+     5,
+     -0.15
+    ],
+    "radius": 2.6,
+    "tilt": -10
+   }
+  ],
+  "lights": [
+   {
+    "kind": "SUN",
+    "at": [
+     -6,
+     -8,
+     9
+    ],
+    "to": [
+     0,
+     3,
+     0
+    ],
+    "power": 1.6,
+    "colour": "#8fe6ff",
+    "size": 3
+   },
+   {
+    "kind": "AREA",
+    "at": [
+     1.3,
+     1.6,
+     0
+    ],
+    "power": 130,
+    "colour": "#ff9a20",
+    "size": 2.5,
+    "to": [
+     1.3,
+     6,
+     0
+    ]
+   },
+   {
+    "kind": "AREA",
+    "at": [
+     -7,
+     0,
+     5
+    ],
+    "power": 500,
+    "colour": "#3fd0e0",
+    "size": 3,
+    "to": [
+     0,
+     6,
+     0
+    ]
+   }
+  ],
+  "fog": {
+   "from": 11.5,
+   "to": 21,
+   "colour": "#0d4257",
+   "most": 0.8
+  }
+ },
+ "front": {
+  "figures": [
+   {
+    "skin": "@me",
+    "at": [
+     -2.6,
+     -0.35,
+     -0.95
+    ],
+    "turn": 62,
+    "lean": -8,
+    "tip": 26,
+    "pose": "swim",
+    "scale": 1.36
+   }
+  ]
+ },
+ "rim": {
+  "colour": "#ffcf6a",
+  "width": 0.007,
+  "power": 1.2,
+  "side": "right"
+ },
+ "backlight": {
+  "colour": "#ffae30",
+  "power": 120
+ },
+ "wrap": 0.8,
+ "flare": [
+  {
+   "at": [
+    0.64,
+    0.5
+   ],
+   "size": 0.2,
+   "colour": "#ff8a20",
+   "power": 0.28,
+   "stretch": 1.3
+  }
+ ],
+ "mist": [
+  {
+   "y": 0.02,
+   "h": 0.16,
+   "colour": "#2f8ca0",
+   "power": 0.5,
+   "front": true
+  },
+  {
+   "y": 0.99,
+   "h": 0.12,
+   "colour": "#03131c",
+   "power": 0.8,
+   "front": true
+  }
+ ],
+ "dust": {
+  "count": 130,
+  "colour": "#bfefff",
+  "size": 0.006,
+  "kind": "bubble",
+  "power": 0.75
+ },
+ "outline": null,
+ "glow": null,
+ "words": null,
+ "grade": {
+  "saturation": 1.18,
+  "contrast": 1.14,
+  "vignette": 0.5,
+  "bloom": 0.5,
+  "sharpen": 0.6
+ },
+ "samples": 128
+}

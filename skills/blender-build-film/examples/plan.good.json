@@ -1,0 +1,551 @@
+{
+ "model": "C:/models/car.blend",
+ "title": "437 parts|one car",
+ "bpm": 128,
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "seed": 3,
+ "hook": {
+  "beats": 4
+ },
+ "wire": 2,
+ "steps": [
+  {
+   "label": "floor pan",
+   "parts": [
+    "SPR_int_floor"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_int_rear_floor",
+    "SPR_bay_undertray",
+    "SPR_int_tunnel"
+   ],
+   "beats": 2,
+   "cam": {
+    "az": 28,
+    "el": 30,
+    "zoom": 0.35
+   }
+  },
+  {
+   "label": "firewall",
+   "parts": [
+    "SPR_int_firewall"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_int_bulkhead",
+    "SPR_bay_booster",
+    "SPR_bay_master_cyl"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 34,
+    "el": 33,
+    "zoom": 0.45
+   }
+  },
+  {
+   "label": "inner fenders",
+   "parts": [
+    "SPR_bay_fender_L",
+    "SPR_bay_fender_R"
+   ],
+   "move": "run",
+   "with": [
+    "SPR_bay_tower_*",
+    "SPR_bay_strut_brace"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 40,
+    "el": 34,
+    "zoom": 0.5
+   }
+  },
+  {
+   "label": "engine block",
+   "parts": [
+    "SPR_bay_block"
+   ],
+   "move": "drop",
+   "with": [
+    "SPR_bay_pan",
+    "SPR_bay_pulley",
+    "SPR_bay_alternator"
+   ],
+   "beats": 1.5,
+   "cam": {
+    "az": 50,
+    "el": 32,
+    "zoom": 0.8
+   }
+  },
+  {
+   "label": "head",
+   "parts": [
+    "SPR_bay_head"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_bay_runner_*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 56,
+    "el": 34,
+    "zoom": 0.92
+   }
+  },
+  {
+   "label": "cam covers",
+   "parts": [
+    "SPR_bay_camcover_0",
+    "SPR_bay_camcover_1",
+    "SPR_bay_coilcover"
+   ],
+   "move": "run",
+   "with": [
+    "SPR_bay_plenum",
+    "SPR_bay_throttle*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 62,
+    "el": 36,
+    "zoom": 0.92
+   }
+  },
+  {
+   "label": "headers",
+   "parts": [
+    "SPR_bay_header_0",
+    "SPR_bay_header_1",
+    "SPR_bay_header_2",
+    "SPR_bay_header_3",
+    "SPR_bay_header_4",
+    "SPR_bay_header_5"
+   ],
+   "move": "run",
+   "with": [
+    "SPR_bay_downpipe"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 48,
+    "el": 34,
+    "zoom": 0.92
+   }
+  },
+  {
+   "label": "turbo",
+   "parts": [
+    "SPR_bay_turbo_comp"
+   ],
+   "move": "screw",
+   "with": [
+    "SPR_bay_turbo_*",
+    "SPR_bay_filter"
+   ],
+   "beats": 1.5,
+   "cam": {
+    "az": 36,
+    "el": 30,
+    "zoom": 0.92
+   }
+  },
+  {
+   "label": "cooling",
+   "parts": [
+    "SPR_bay_radiator",
+    "SPR_bay_intercooler"
+   ],
+   "move": "run",
+   "with": [
+    "SPR_bay_*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 56,
+    "el": 28,
+    "zoom": 0.55
+   }
+  },
+  {
+   "label": "roll cage",
+   "parts": [
+    "SPR_int_cage_main",
+    "SPR_int_cage_stay_L",
+    "SPR_int_cage_stay_R",
+    "SPR_int_cage_roof_L",
+    "SPR_int_cage_roof_R"
+   ],
+   "move": "run",
+   "with": [
+    "SPR_int_cage_*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 40,
+    "el": 26,
+    "zoom": 0.4
+   }
+  },
+  {
+   "label": "seats",
+   "parts": [
+    "SPR_int_seat_L_shell",
+    "SPR_int_seat_R_shell"
+   ],
+   "move": "run",
+   "with": [
+    "SPR_int_seat_*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 30,
+    "el": 28,
+    "zoom": 0.6
+   }
+  },
+  {
+   "label": "dash",
+   "parts": [
+    "SPR_int_dash"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_int_console",
+    "SPR_int_screen",
+    "SPR_int_cluster",
+    "SPR_int_gauge*",
+    "SPR_int_wheel*",
+    "SPR_int_column",
+    "SPR_int_pedal*",
+    "SPR_int_shift*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 22,
+    "el": 28,
+    "zoom": 0.6
+   }
+  },
+  {
+   "label": "wheels",
+   "parts": [
+    "SPR_tyre_FR",
+    "SPR_tyre_RR",
+    "SPR_tyre_RL",
+    "SPR_tyre_FL"
+   ],
+   "move": "run",
+   "with": [
+    "SPR_rim_*",
+    "SPR_disc_*",
+    "SPR_caliper_*",
+    "SPR_hub_*",
+    "SPR_spoke_*",
+    "SPR_nut_*",
+    "SPR_tyre_letters_*"
+   ],
+   "beats": 1.5,
+   "cam": {
+    "az": 18,
+    "el": 16,
+    "zoom": 0.2
+   }
+  },
+  {
+   "label": "body shell",
+   "parts": [
+    "SPR_shell"
+   ],
+   "move": "drop",
+   "with": [
+    "SPR_liner_*",
+    "SPR_int_*"
+   ],
+   "beats": 2,
+   "cam": {
+    "az": 12,
+    "el": 16,
+    "zoom": 0.15
+   }
+  },
+  {
+   "label": "doors",
+   "parts": [
+    "SPR_door_R",
+    "SPR_door_L"
+   ],
+   "move": "run",
+   "with": [
+    "SPR_door_handle*",
+    "SPR_mirror*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": -16,
+    "el": 16,
+    "zoom": 0.25
+   }
+  },
+  {
+   "label": "rear bumper",
+   "parts": [
+    "SPR_bumper_rear"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_rear_fascia",
+    "SPR_tail_*",
+    "SPR_plate_*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": -54,
+    "el": 16,
+    "zoom": 0.5
+   }
+  },
+  {
+   "label": "diffuser",
+   "parts": [
+    "SPR_diffuser_ramp"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_diffuser_*",
+    "SPR_fog_*",
+    "SPR_exhaust",
+    "SPR_corner_strut*",
+    "SPR_corner_foot*",
+    "SPR_corner_blade*",
+    "SPR_corner_ledge*",
+    "SPR_vent_box*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": -62,
+    "el": 13,
+    "zoom": 0.55
+   }
+  },
+  {
+   "label": "hatch",
+   "parts": [
+    "SPR_hatch"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_glass_rear",
+    "SPR_hatch_*",
+    "SPR_fuel_door",
+    "SPR_led_brake3"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": -60,
+    "el": 24,
+    "zoom": 0.45
+   }
+  },
+  {
+   "label": "wing",
+   "parts": [
+    "SPR_wing_main"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_wing_*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": -46,
+    "el": 20,
+    "zoom": 0.4
+   }
+  },
+  {
+   "label": "skirts",
+   "parts": [
+    "SPR_skirt_R",
+    "SPR_skirt_L"
+   ],
+   "move": "run",
+   "with": [
+    "SPR_skirt_slot*",
+    "SPR_gill*",
+    "SPR_fender_vent*",
+    "SPR_arch_duct*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": -4,
+    "el": 14,
+    "zoom": 0.2
+   }
+  },
+  {
+   "label": "front bumper",
+   "parts": [
+    "SPR_bumper_front"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_head_*",
+    "SPR_projector*",
+    "SPR_low_slit*",
+    "SPR_mouth_mesh*",
+    "SPR_nose_slot*",
+    "SPR_mesh_under*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 48,
+    "el": 16,
+    "zoom": 0.5
+   }
+  },
+  {
+   "label": "splitter",
+   "parts": [
+    "SPR_splitter"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_front_airdam",
+    "SPR_fang*",
+    "SPR_canard*",
+    "SPR_corner_*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 62,
+    "el": 13,
+    "zoom": 0.5
+   }
+  },
+  {
+   "label": "windshield",
+   "parts": [
+    "SPR_glass_windshield"
+   ],
+   "move": "drag",
+   "with": [
+    "SPR_glass_*",
+    "SPR_wiper*"
+   ],
+   "beats": 1,
+   "cam": {
+    "az": 58,
+    "el": 22,
+    "zoom": 0.3
+   }
+  },
+  {
+   "label": "hood",
+   "parts": [
+    "SPR_hood"
+   ],
+   "move": "drop",
+   "with": [
+    "SPR_hood_*"
+   ],
+   "beats": 2,
+   "cam": {
+    "az": 60,
+    "el": 24,
+    "zoom": 0.25
+   }
+  }
+ ],
+ "settle": 1.5,
+ "paint": [
+  {
+   "label": "paint",
+   "materials": [
+    "SPR_paint",
+    "SPR_kit_*",
+    "SPR_inner"
+   ],
+   "color": "#1a1b1f",
+   "at": "SPR_hood",
+   "beats": 1.5
+  },
+  {
+   "label": "metal",
+   "materials": [
+    "SPR_metal",
+    "SPR_disc",
+    "SPR_exhaust*",
+    "SPR_bay_*",
+    "SPR_lamp_housing*",
+    "SPR_det_*",
+    "SPR_caliper"
+   ],
+   "color": "#c9ccd2",
+   "at": "SPR_door_R",
+   "beats": 1
+  },
+  {
+   "label": "glass",
+   "materials": [
+    "*"
+   ],
+   "color": "#4a6a8c",
+   "at": "SPR_glass_windshield",
+   "beats": 1
+  }
+ ],
+ "lights": [
+  {
+   "label": "rim",
+   "lamps": [
+    "rim"
+   ],
+   "beats": 0.5
+  },
+  {
+   "label": "key",
+   "lamps": [
+    "key"
+   ],
+   "beats": 0.5
+  },
+  {
+   "label": "car",
+   "lamps": [
+    "own",
+    "top"
+   ],
+   "beats": 1
+  }
+ ],
+ "hero": {
+  "beats": 9,
+  "turn": 360
+ },
+ "camera": {
+  "az": 58,
+  "el": 20,
+  "orbit": 70,
+  "lens": 30,
+  "wide": 1.0
+ },
+ "look": {
+  "clay": "#cfc8bd",
+  "wire": "#59c8ff",
+  "accent": "#ff9a2e",
+  "back": "#2c3954",
+  "view": "auto",
+  "floor": true,
+  "env": 0.62,
+  "hero_gain": 0.85
+ }
+}

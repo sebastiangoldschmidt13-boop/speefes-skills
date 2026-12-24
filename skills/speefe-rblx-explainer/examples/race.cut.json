@@ -1,0 +1,120 @@
+{
+ "game": "roblox",
+ "fps": 30,
+ "scenes": "scenes",
+ "voice": "voice",
+ "pace": 0.84,
+ "facts": {
+  "speed": {
+   "claim": "default WalkSpeed is 16 studs a second and stays the same in the air",
+   "source": "create.roblox.com, Humanoid.WalkSpeed; to be measured in play mode",
+   "proof": "docs"
+  }
+ },
+ "lines": [
+  {
+   "say": "Stop jumping to run faster in Roblox.",
+   "opinion": true
+  },
+  {
+   "say": "Two noobs race over forty eight studs.",
+   "fact": "speed"
+  },
+  {
+   "say": "Red jumps the whole way.",
+   "opinion": true
+  },
+  {
+   "say": "Blue just walks.",
+   "opinion": true
+  },
+  {
+   "say": "They hit the line on the same frame.",
+   "fact": "speed"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "clip": "race/hop",
+   "from": 0.15
+  },
+  {
+   "at": "run faster",
+   "clip": "race/front",
+   "from": 0.0
+  },
+  {
+   "at": "two noobs",
+   "clip": "race/side",
+   "from": 0.0
+  },
+  {
+   "at": "red jumps",
+   "clip": "race/hop",
+   "from": 0.75,
+   "zoom": true
+  },
+  {
+   "at": "blue just",
+   "clip": "race/front",
+   "from": 0.6
+  },
+  {
+   "at": "they hit",
+   "clip": "race/finish",
+   "from": "go.arrive-0.75"
+  }
+ ],
+ "captions": {
+  "keys": {
+   "jumping": "r",
+   "red": "r",
+   "blue": "a",
+   "forty eight": "y",
+   "same frame": "g"
+  }
+ },
+ "graphics": [
+  {
+   "kind": "key",
+   "text": "SPACE",
+   "at": "jumping",
+   "dur": 0.9,
+   "y": 0.72
+  },
+  {
+   "kind": "timer",
+   "at": "two noobs",
+   "start": 0,
+   "end": 1.5,
+   "digits": 1,
+   "dur": 1.5,
+   "y": 0.08,
+   "hot": false
+  },
+  {
+   "kind": "board",
+   "at": "same frame",
+   "title": "Finish",
+   "rows": [
+    [
+     "Walk",
+     "3.0 s"
+    ],
+    [
+     "Jump",
+     "3.0 s"
+    ]
+   ],
+   "dur": 1.6,
+   "y": 0.17
+  }
+ ],
+ "sounds": [
+  {
+   "at": "red jumps",
+   "sound": "pop"
+  }
+ ]
+}

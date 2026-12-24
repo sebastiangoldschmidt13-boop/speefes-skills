@@ -1,0 +1,18 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "bpm": 120,
+ "brand": "Harbor",
+ "shots": [
+  {"start": 0, "end": 2.5, "kind": "dots", "picture": "peak", "text": "How do teams move", "text2": "without meetings?"},
+  {"start": 2.5, "end": 4, "kind": "band", "text": "with one board", "apps": ["Hb", "Pl", "Nt", "Qx"]},
+  {"start": 4, "end": 6, "kind": "flow", "labels": ["Notes", "Plans", "Files", "Dates", "Costs"], "text": "All in one place"},
+  {"start": 6, "end": 7.5, "kind": "logo"},
+  {"start": 7.5, "end": 9.5, "kind": "mark", "text": "does the sorting"},
+  {"start": 9.5, "end": 12, "kind": "panels", "picture": "tower", "text": "Here is how it works"},
+  {"start": 12, "end": 14, "kind": "count", "number": "+3", "text": "quiet hours"},
+  {"start": 14, "end": 16, "kind": "globe", "text": "for teams", "key": "anywhere"},
+  {"start": 16, "end": 19, "kind": "cards", "cards": ["Mara Lind | done", "Theo Brandt | done", "Ines Kovar | today"], "text": "everyone sees", "key": "the same list"},
+  {"start": 19, "end": 23, "kind": "hold", "left": "Try it", "right": "this week"}
+ ]
+}

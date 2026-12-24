@@ -1,0 +1,17 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "bpm": 120,
+ "shots": [
+  {"start": 0, "end": 3, "kind": "paper", "text": "Your old chair creaks."},
+  {"start": 3, "end": 5, "kind": "tunnel", "text": "so they say buy new"},
+  {"start": 5, "end": 8, "kind": "room", "text": "Bring it to our bench"},
+  {"start": 8, "end": 9.5, "kind": "glass"},
+  {"start": 9.5, "end": 11, "kind": "stack", "text": "One screw."},
+  {"start": 11, "end": 12.5, "kind": "bands", "text": "Keep it.", "big": "keep it"},
+  {"start": 12.5, "end": 13, "kind": "letter", "letter": "R"},
+  {"start": 13, "end": 15, "kind": "scatter", "words": ["Old", "is", "fine"], "text": "Useful."},
+  {"start": 15, "end": 17.5, "kind": "hills", "text": "Old things know your house."},
+  {"start": 17.5, "end": 23, "kind": "eyes", "name": "Mosso", "tagline": "repair club"}
+ ]
+}

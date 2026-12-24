@@ -1,0 +1,106 @@
+{
+ "model": "C:/models/robot.glb",
+ "title": "The complete construction of my robot|one build",
+ "bpm": 240,
+ "steps": [
+  {
+   "label": "main body and also the arms",
+   "parts": [
+    "body"
+   ],
+   "move": "fly",
+   "beats": 1
+  },
+  {
+   "label": "arm",
+   "parts": [],
+   "move": "drag",
+   "beats": 0.1
+  },
+  {
+   "label": "head",
+   "parts": [
+    "head"
+   ],
+   "move": "drop",
+   "beats": 14
+  }
+ ],
+ "paint": [
+  {
+   "label": "0",
+   "materials": [
+    "*"
+   ],
+   "color": "#ff0000",
+   "at": "body"
+  },
+  {
+   "label": "1",
+   "materials": [
+    "*"
+   ],
+   "color": "#ff0000",
+   "at": "body"
+  },
+  {
+   "label": "2",
+   "materials": [
+    "*"
+   ],
+   "color": "#ff0000",
+   "at": "body"
+  },
+  {
+   "label": "3",
+   "materials": [
+    "*"
+   ],
+   "color": "#ff0000",
+   "at": "body"
+  },
+  {
+   "label": "4",
+   "materials": [
+    "*"
+   ],
+   "color": "#ff0000",
+   "at": "body"
+  },
+  {
+   "label": "5",
+   "materials": [
+    "*"
+   ],
+   "color": "#ff0000",
+   "at": "body"
+  },
+  {
+   "label": "6",
+   "materials": [
+    "*"
+   ],
+   "color": "#ff0000",
+   "at": "body"
+  },
+  {
+   "label": "7",
+   "materials": [
+    "*"
+   ],
+   "color": "#ff0000",
+   "at": "body"
+  }
+ ],
+ "lights": [
+  {
+   "label": "sun",
+   "lamps": [
+    "sun"
+   ]
+  }
+ ],
+ "look": {
+  "clay": "grey"
+ }
+}

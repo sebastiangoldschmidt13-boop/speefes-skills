@@ -1,0 +1,10 @@
+{"size": [1080, 1920], "fps": 30, "bpm": 120, "stars": 4, "shots": [
+ {"start": 0, "end": 2.5, "kind": "deck", "text": "SIDE\nNIGHT", "covers": 5},
+ {"start": 2.5, "end": 4.5, "kind": "sunset", "text": "COAST", "line": "leave the lights on", "enter": "push"},
+ {"start": 4.5, "end": 6.5, "kind": "drive", "text": "the road hums our name"},
+ {"start": 6.5, "end": 8, "kind": "phone", "text": "one last picture"},
+ {"start": 8, "end": 9.5, "kind": "glass", "words": ["and", "then"]},
+ {"start": 9.5, "end": 11, "kind": "shape", "text": "you stay"},
+ {"start": 11, "end": 13, "kind": "ring", "words": ["ALL", "NIGHT"]},
+ {"start": 13, "end": 15.5, "kind": "comic", "bubble": "Now what?"}
+]}

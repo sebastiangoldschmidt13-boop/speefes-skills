@@ -1,0 +1,47 @@
+{
+ "title": "Bad on purpose",
+ "seconds": 30,
+ "idea": {
+  "one_line": "A day in my life"
+ },
+ "hook": {},
+ "audio": {
+  "bpm": 120,
+  "music": {
+   "source": "found online"
+  },
+  "words_from": "the song lyrics"
+ },
+ "flashes_per_second": 5,
+ "shots": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 7.3,
+   "picture": "logo",
+   "text": [
+    {
+     "words": "welcome back to my channel today we are going to talk about something",
+     "start": 1,
+     "end": 2,
+     "box": [
+      0,
+      40,
+      1080,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "start": 8.3,
+   "end": 29,
+   "picture": "",
+   "transition": {
+    "kind": "star wipe"
+   }
+  }
+ ],
+ "ending": {}
+}

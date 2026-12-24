@@ -1,0 +1,20 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "bpm": 120,
+ "accent": "#f03a17",
+ "shots": [
+  {"start": 0, "end": 1.5, "kind": "word", "words": ["what", "makes", "you"]},
+  {"start": 1.5, "end": 4, "kind": "line", "text": "what makes you stop at a good idea?", "mark": "stop", "film": true, "icons": ["camera", "heart", "reel", "phones", "clap", "wheel"], "enter": "whip"},
+  {"start": 4, "end": 6, "kind": "say", "text": "it is not luck", "icon": "talk", "enter": "light"},
+  {"start": 6, "end": 8, "kind": "rebuild", "icon": "talk", "to": "bulb", "text": "you build it", "mark": "build", "out": ["heart", "star", "coin"], "enter": "light"},
+  {"start": 8, "end": 9, "kind": "beat", "text": "shape.", "icon": "camera", "extra": "dots", "enter": "flash"},
+  {"start": 9, "end": 10, "kind": "beat", "text": "sound.", "icon": "phones", "extra": "wave"},
+  {"start": 10, "end": 11, "kind": "beat", "text": "heart.", "icon": "heart", "extra": "row", "star": "#1fb6c9"},
+  {"start": 11, "end": 13, "kind": "ring", "text": "all of it turns", "mark": "turns", "icons": ["disk", "tape", "keys", "camera", "wheel", "phones", "coin", "heart", "reel"], "enter": "whip"},
+  {"start": 13, "end": 15.5, "kind": "strip", "text": "then you make", "text2": "one clean cut.", "mark": "cut", "icons": ["camera", "heart", "reel", "wheel", "clap", "coin"]},
+  {"start": 15.5, "end": 17, "kind": "heat", "text": "so it feels alive", "mark": "alive", "enter": "light"},
+  {"start": 17, "end": 18.5, "kind": "spell", "text": "IDEA", "icons": ["heart", "camera", "clap", "reel"]},
+  {"start": 18.5, "end": 20, "kind": "name", "text": "your name", "sub": "one line about you", "icon": "star", "enter": "light"}
+ ]
+}

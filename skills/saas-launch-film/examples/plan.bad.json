@@ -1,0 +1,5 @@
+{"size": [1080, 1920], "fps": 30, "shots": [
+ {"start": 0, "end": 2, "kind": "branch", "items": [["mail", "one"]]},
+ {"start": 2, "end": 3, "kind": "code", "lines": ["this_line_is_far_too_long_to_fit_inside_the_window = 1"], "bad": 0},
+ {"start": 3, "end": 5, "kind": "promise", "lead": "One place"}
+]}

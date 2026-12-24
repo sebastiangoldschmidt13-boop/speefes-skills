@@ -1,0 +1,86 @@
+{
+ "camera": {
+  "fov": "none (flat drawing)",
+  "height": "the figure's head",
+  "side": "behind",
+  "tilt": "level"
+ },
+ "subject": {
+  "view": "back",
+  "scale": 0.057,
+  "anchor": [
+   0.75,
+   0.568
+  ],
+  "pose": "standing"
+ },
+ "light": {
+  "key": "none, flat colours",
+  "rim": "light strip on the right side, warm on the head",
+  "fill": "none",
+  "colours": [
+   "blue",
+   "green",
+   "orange"
+  ]
+ },
+ "background": {
+  "type": "block hills under a sky",
+  "depth": "two paler rows",
+  "haze": "none"
+ },
+ "palette": [
+  {
+   "hex": "#4e8b3c",
+   "share": 0.324
+  },
+  {
+   "hex": "#73b2f2",
+   "share": 0.28
+  },
+  {
+   "hex": "#3e90ec",
+   "share": 0.23
+  },
+  {
+   "hex": "#78adb2",
+   "share": 0.088
+  },
+  {
+   "hex": "#2e6884",
+   "share": 0.062
+  },
+  {
+   "hex": "#e3dfd4",
+   "share": 0.017
+  }
+ ],
+ "grade": {
+  "look": "clean, bright, flat",
+  "steps": [],
+  "saturation": 0.585,
+  "contrast": 0.14,
+  "brightness": 0.533,
+  "vignette": 0.186
+ },
+ "text": {
+  "words": "MY ISLAND",
+  "font_feel": "plain bold sans",
+  "colour": "white",
+  "outline": "dark",
+  "basis": "seen",
+  "area": 0.064
+ },
+ "tricks": [
+  "figure seen from behind, so the viewer looks with it"
+ ],
+ "minecraft": {
+  "type": "overlook",
+  "figure_box": [
+   0.67,
+   0.32,
+   0.17,
+   0.49
+  ]
+ }
+}

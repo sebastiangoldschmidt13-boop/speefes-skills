@@ -1,0 +1,6 @@
+{"size": [1080, 1921], "fps": 30, "bpm": 120, "shots": [
+ {"start": 0, "end": 1, "kind": "dots", "picture": "nothere.png", "text": "This opening line has far too many words for one second"},
+ {"start": 1, "end": 2.2, "kind": "flow", "labels": ["one"], "text": "alone"},
+ {"start": 2.5, "end": 4, "kind": "cards", "cards": ["a|1", "b|2", "c|3", "d|4", "e|5"], "text": "many"},
+ {"start": 4, "end": 5, "kind": "hold", "left": "now"}
+]}

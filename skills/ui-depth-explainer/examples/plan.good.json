@@ -1,0 +1,8 @@
+{
+ "fps": 30,
+ "shots": [
+  {"start": 0, "end": 2.4, "ground": "paper", "move": "in", "words": [{"t": 0, "text": "Your"}, {"t": 0.22, "text": "video"}, {"t": 0.5, "text": "needs"}, {"t": 0.8, "text": "a"}, {"t": 1, "text": "script", "accent": true}], "cards": [{"kind": "note", "title": "Idea", "lines": ["Five chains", "One spark", "Who holds the last one?"], "at": [560, 1010], "size": [780, 660], "tilt": [18, -20, 6], "from": 0.3, "value": 0.4}, {"kind": "browser", "address": "views / first 3 seconds", "widget": "chart", "at": [430, 1500], "size": [640, 400], "tilt": [16, 16, -4], "from": 0.95}]},
+  {"start": 2.4, "end": 5.2, "ground": "board", "move": "left", "transition": "whip", "words": [{"t": 0.2, "text": "Pick"}, {"t": 0.45, "text": "one"}, {"t": 0.75, "text": "hook", "accent": true}], "cards": [{"kind": "grid", "title": "Openings", "lines": ["Question", "Countdown", "Scale break", "Mistake"], "pick": 1, "at": [540, 1060], "size": [860, 800], "tilt": [14, 18, -4], "from": 0.1}], "cursor": {"at": [800, 1000], "t": 1.5}},
+  {"start": 5.2, "end": 7.8, "ground": "meadow", "move": "up", "transition": "focus", "words": [{"t": 0.2, "text": "Cut"}, {"t": 0.42, "text": "on"}, {"t": 0.62, "text": "the"}, {"t": 0.9, "text": "beat", "accent": true}], "cards": [{"kind": "glass", "title": "122 BPM", "lines": ["Bar 9: the drop", "Bar 14: the payoff"], "at": [540, 1040], "size": [780, 620], "tilt": [10, -12, -3], "from": 0.2, "bpm": 122}]}
+ ]
+}

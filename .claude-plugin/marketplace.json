@@ -1,0 +1,14 @@
+{
+  "name": "speefes-skills",
+  "description": "Speefe's Skills for video makers",
+  "owner": {
+    "name": "Speefe"
+  },
+  "plugins": [
+    {
+      "name": "speefes-skills",
+      "source": "./",
+      "description": "22 skills that plan, make and check videos and thumbnails: Minecraft and Roblox Shorts, 3D films, lyric edits, explainers, promos."
+    }
+  ]
+}

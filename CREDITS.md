@@ -1,0 +1,19 @@
+# Credits
+
+## Pictures in `results/`
+
+| Picture | From | Licence |
+|---|---|---|
+| `game-beat-edit.webp`, parts of `hero.webp` | Minecraft clips by Xbox MENA, XboxBR and XBOX México, from Wikimedia Commons. Cut, coloured and edited. The page of each clip is named in `skills/game-beat-edit/examples/plan.good.json` | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `synthwave-lyric-edit.webp`, parts of `hero.webp` | SuperTuxKart gameplay by kimden STK. Restyled | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| all others | own renders or recordings | see [LICENSE](LICENSE) |
+
+## Games
+
+Minecraft belongs to Mojang and Microsoft. Roblox belongs to Roblox Corporation. This pack is not made, approved or supported by them.
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+
+## Software the skills can work with
+
+Filming in the real Minecraft needs the [Scene Engine by Tenax](https://github.com/tenaxtime/claude-mc-shorts). It is not part of this pack. Install it from its author and keep to its terms. The other mods, their makers and licences: `skills/speefe-mc/references/mods.md`. What each skill uses is written in point 10 of its own `LICENSE`.

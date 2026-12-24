@@ -1,0 +1,7 @@
+{"fps": 30, "shots": [
+ {"start": 0, "end": 1.4, "bg": "grey", "shape": "circle", "subject": "pawn", "small": "you start", "big": "small", "giant": "START", "label": "move 01", "details": ["barcode", "frame"], "move": "in"},
+ {"start": 1.4, "end": 2.8, "bg": "black", "shape": "square", "subject": "column", "small": "they say", "big": "wait", "giant": "WAIT", "label": "move 02", "details": ["grid", "lines"], "move": "left", "transition": "cut"},
+ {"start": 2.8, "end": 4.2, "bg": "grey", "shape": "circle", "subject": "sphere", "size": 520, "y": 790, "small": "keep it", "big": "moving", "details": ["orbit"], "label": "move 03", "move": "right", "transition": "slide"},
+ {"start": 4.2, "end": 5.9, "bg": "red", "shape": "circle", "subject": "king", "size": 980, "small": "then take", "big": "the board", "label": "move 04", "details": ["frame"], "move": "in", "transition": "fill"},
+ {"start": 5.9, "end": 7.2, "bg": "black", "shape": "none", "small": "your", "big": "move", "text_y": 760, "details": ["lines"], "transition": "cut"}
+]}

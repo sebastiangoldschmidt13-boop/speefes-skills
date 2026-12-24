@@ -1,0 +1,6 @@
+{"size": [1080, 1920], "fps": 30, "bpm": 120, "stars": 9, "figure": "nobody.png", "shots": [
+ {"start": 0, "end": 5, "kind": "deck", "frames": "not-rendered"},
+ {"start": 5, "end": 6, "kind": "drive"},
+ {"start": 6, "end": 7, "kind": "glass", "words": ["one", "two", "three", "four", "five"]},
+ {"start": 7, "end": 8.3, "kind": "glass", "words": ["again"]}
+]}

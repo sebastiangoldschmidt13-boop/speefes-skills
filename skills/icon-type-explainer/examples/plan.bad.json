@@ -1,0 +1,5 @@
+{"size": [1080, 1920], "fps": 30, "bpm": 120, "shots": [
+ {"start": 0, "end": 1, "kind": "beat", "text": "too soon", "icon": "banana"},
+ {"start": 1.2, "end": 1.4, "kind": "swirl", "text": "one two three four five six seven"},
+ {"start": 1.4, "end": 3, "kind": "rebuild", "icon": "heart"}
+]}

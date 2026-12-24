@@ -1,0 +1,33 @@
+{
+ "song": "song.json",
+ "song_name": "",
+ "clips": {
+  "a": "clips/a.webm"
+ },
+ "credits": {},
+ "shots": [
+  {
+   "len": 20,
+   "clip": "a",
+   "from": 3,
+   "to": 2
+  },
+  {
+   "len": 16,
+   "clip": "b",
+   "from": 0,
+   "to": 1,
+   "zoom": [
+    0.8,
+    1
+   ]
+  },
+  {
+   "len": 4,
+   "clip": "a",
+   "from": 0,
+   "to": 9,
+   "in": "star"
+  }
+ ]
+}

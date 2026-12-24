@@ -1,0 +1,127 @@
+{
+ "filled": true,
+ "type": "back-view hero over landscape",
+ "mc_type": "overlook",
+ "verdict": "Flat 2D drawing made by code: a blocky figure from behind on a ledge, block hills, big white words.",
+ "subject_box": [
+  0.66,
+  0.31,
+  0.18,
+  0.52
+ ],
+ "figure_box": [
+  0.67,
+  0.32,
+  0.17,
+  0.49
+ ],
+ "contents": "A blocky figure stands on a dirt block and looks over block hills under a blue sky.",
+ "story": "A builder looks over an own island.",
+ "hook": "Two big words and one figure.",
+ "layers_back_to_front": [
+  {
+   "name": "sky",
+   "what": "blue gradient",
+   "made": {
+    "painting/2D": 1.0
+   },
+   "basis": "seen"
+  },
+  {
+   "name": "hills",
+   "what": "two rows of block columns and a front row",
+   "made": {
+    "painting/2D": 1.0
+   },
+   "basis": "seen"
+  },
+  {
+   "name": "figure and ledge",
+   "what": "rectangles",
+   "made": {
+    "painting/2D": 1.0
+   },
+   "basis": "seen"
+  },
+  {
+   "name": "words",
+   "what": "white letters with a dark outline",
+   "made": {
+    "painting/2D": 1.0
+   },
+   "basis": "seen"
+  }
+ ],
+ "how": {
+  "probs": {
+   "game screenshot": 0,
+   "game + shader": 0,
+   "3D render": 0,
+   "photo": 0,
+   "painting/2D": 1.0,
+   "AI generated": 0,
+   "composite": 0
+  },
+  "claims": [
+   {
+    "claim": "Flat fills with no perspective or shading: a drawing, not a render.",
+    "basis": "seen",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "camera": {
+  "fov": "none (flat drawing)",
+  "height": "the figure's head",
+  "side": "behind",
+  "tilt": "level",
+  "basis": "seen"
+ },
+ "subject": {
+  "view": "back",
+  "scale": "half the height",
+  "anchor": "right third",
+  "pose": "standing"
+ },
+ "light": {
+  "key": "none, flat colours",
+  "rim": "light strip on the right side, warm on the head",
+  "fill": "none",
+  "colours": [
+   "blue",
+   "green",
+   "orange"
+  ],
+  "basis": "seen"
+ },
+ "background": {
+  "type": "block hills under a sky",
+  "depth": "two paler rows",
+  "haze": "none"
+ },
+ "grade": {
+  "look": "clean, bright, flat",
+  "steps": []
+ },
+ "composition": "Words top, figure in the right third, calm sky.",
+ "text": {
+  "words": "MY ISLAND",
+  "font_feel": "plain bold sans",
+  "colour": "white",
+  "outline": "dark",
+  "basis": "seen"
+ },
+ "props": [],
+ "tools": [
+  {
+   "tool": "a drawing program or code",
+   "evidence": "perfectly flat rectangles",
+   "confidence": 0.9
+  }
+ ],
+ "tricks": [
+  "figure seen from behind, so the viewer looks with it"
+ ],
+ "not_copy": [],
+ "extra_steps": []
+}

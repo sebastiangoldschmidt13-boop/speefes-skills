@@ -1,0 +1,9 @@
+{
+  "scenes": [
+    {"name": "start", "background": "#ff3010", "subject": "#20c020", "text": [{"fill": "#ffb0a0"}]},
+    {"name": "dark", "background": "#05060a", "subject": "#0a0c12", "text": [{"fill": "#ffffff"}]},
+    {"name": "end", "background": "#8a9098", "payoff": true}
+  ],
+  "transitions": [{"from": "start", "to": "dark", "kind": "cut"}, {"from": "dark", "to": "nowhere", "kind": "cut"}],
+  "flashes_per_second": 6
+}

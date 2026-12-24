@@ -1,0 +1,7 @@
+{
+ "title": "Everything wrong", "fps": 30,
+ "shots": [
+  {"start": 0, "end": 8.0, "place": "hollow", "characters": [{"name": "nori", "at": [0, 0, 0], "beats": [{"t": 0, "act": "moonwalk", "mood": "calm", "look": "glim"}]}], "camera": {"preset": "hero_push", "look": "nori"}},
+  {"start": 8.5, "end": 10.0, "place": "castle", "camera": {"move": "push", "from": [0, -4, 1], "look": "nori"}, "words": [{"text": "OLÁ", "at": [0, 0, 3]}]}
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "count": 12,
+ "width": 474,
+ "numbers": {
+  "brightness": {
+   "min": 0.195,
+   "median": 0.376,
+   "max": 0.652,
+   "spread": 0.137
+  },
+  "contrast": {
+   "min": 0.173,
+   "median": 0.214,
+   "max": 0.283,
+   "spread": 0.032
+  },
+  "saturation": {
+   "min": 0.317,
+   "median": 0.583,
+   "max": 0.76,
+   "spread": 0.095
+  },
+  "subject_area": {
+   "min": 0.082,
+   "median": 0.164,
+   "max": 0.346,
+   "spread": 0.092
+  },
+  "off_centre": {
+   "min": 0.011,
+   "median": 0.239,
+   "max": 0.321,
+   "spread": 0.086
+  },
+  "anchor_y": {
+   "min": 0.4,
+   "median": 0.538,
+   "max": 0.591,
+   "spread": 0.08
+  },
+  "subject_pop": {
+   "min": -0.33,
+   "median": -0.062,
+   "max": 0.382,
+   "spread": 0.328
+  },
+  "vignette": {
+   "min": -0.295,
+   "median": 0.222,
+   "max": 0.657,
+   "spread": 0.269
+  },
+  "rim": {
+   "min": 0.0,
+   "median": 0.174,
+   "max": 0.443,
+   "spread": 0.169
+  },
+  "sharp_ratio": {
+   "min": 0.44,
+   "median": 0.69,
+   "max": 1.48,
+   "spread": 0.304
+  },
+  "text_area": {
+   "min": 0.0,
+   "median": 0.0,
+   "max": 0.144,
+   "spread": 0.03
+  },
+  "readability_168": {
+   "min": 53.0,
+   "median": 77.5,
+   "max": 86.0,
+   "spread": 8.154
+  }
+ },
+ "shared": [
+  "11 of 12: saturation at least 45%",
+  "7 of 12: subject centre left of the middle",
+  "2 of 12: subject centre right of the middle",
+  "10 of 12: edge or rim light noted by the reviewer",
+  "6 of 12: subject seen from behind",
+  "2 of 12: has large text",
+  "9 of 12: judged mostly composite"
+ ],
+ "types": {
+  "overlook": [
+   "reference",
+   "reference"
+  ],
+  "item": [
+   "reference",
+   "reference"
+  ],
+  "arena": [
+   "reference"
+  ],
+  "chase": [
+   "reference",
+   "reference"
+  ],
+  "army": [
+   "reference"
+  ],
+  "cave": [
+   "reference"
+  ],
+  "deep": [
+   "reference"
+  ],
+  "duo": [
+   "reference"
+  ],
+  "space": [
+   "reference"
+  ]
+ },
+ "type_numbers": {
+  "overlook": {
+   "subject_area": {
+    "min": 0.087,
+    "median": 0.111,
+    "max": 0.135
+   },
+   "saturation": {
+    "min": 0.476,
+    "median": 0.528,
+    "max": 0.58
+   },
+   "brightness": {
+    "min": 0.529,
+    "median": 0.591,
+    "max": 0.652
+   },
+   "readability_168": {
+    "min": 79.0,
+    "median": 82.0,
+    "max": 85.0
+   }
+  },
+  "item": {
+   "subject_area": {
+    "min": 0.151,
+    "median": 0.228,
+    "max": 0.305
+   },
+   "saturation": {
+    "min": 0.522,
+    "median": 0.566,
+    "max": 0.61
+   },
+   "brightness": {
+    "min": 0.246,
+    "median": 0.34,
+    "max": 0.434
+   },
+   "readability_168": {
+    "min": 62.0,
+    "median": 70.5,
+    "max": 79.0
+   }
+  },
+  "arena": {
+   "subject_area": {
+    "min": 0.118,
+    "median": 0.118,
+    "max": 0.118
+   },
+   "saturation": {
+    "min": 0.517,
+    "median": 0.517,
+    "max": 0.517
+   },
+   "brightness": {
+    "min": 0.438,
+    "median": 0.438,
+    "max": 0.438
+   },
+   "readability_168": {
+    "min": 65.0,
+    "median": 65.0,
+    "max": 65.0
+   }
+  },
+  "chase": {
+   "subject_area": {
+    "min": 0.207,
+    "median": 0.242,
+    "max": 0.277
+   },
+   "saturation": {
+    "min": 0.317,
+    "median": 0.447,
+    "max": 0.576
+   },
+   "brightness": {
+    "min": 0.223,
+    "median": 0.274,
+    "max": 0.325
+   },
+   "readability_168": {
+    "min": 53.0,
+    "median": 69.5,
+    "max": 86.0
+   }
+  },
+  "army": {
+   "subject_area": {
+    "min": 0.156,
+    "median": 0.156,
+    "max": 0.156
+   },
+   "saturation": {
+    "min": 0.638,
+    "median": 0.638,
+    "max": 0.638
+   },
+   "brightness": {
+    "min": 0.5,
+    "median": 0.5,
+    "max": 0.5
+   },
+   "readability_168": {
+    "min": 81.0,
+    "median": 81.0,
+    "max": 81.0
+   }
+  },
+  "cave": {
+   "subject_area": {
+    "min": 0.173,
+    "median": 0.173,
+    "max": 0.173
+   },
+   "saturation": {
+    "min": 0.76,
+    "median": 0.76,
+    "max": 0.76
+   },
+   "brightness": {
+    "min": 0.195,
+    "median": 0.195,
+    "max": 0.195
+   },
+   "readability_168": {
+    "min": 69.0,
+    "median": 69.0,
+    "max": 69.0
+   }
+  },
+  "deep": {
+   "subject_area": {
+    "min": 0.279,
+    "median": 0.279,
+    "max": 0.279
+   },
+   "saturation": {
+    "min": 0.656,
+    "median": 0.656,
+    "max": 0.656
+   },
+   "brightness": {
+    "min": 0.344,
+    "median": 0.344,
+    "max": 0.344
+   },
+   "readability_168": {
+    "min": 77.0,
+    "median": 77.0,
+    "max": 77.0
+   }
+  },
+  "duo": {
+   "subject_area": {
+    "min": 0.346,
+    "median": 0.346,
+    "max": 0.346
+   },
+   "saturation": {
+    "min": 0.587,
+    "median": 0.587,
+    "max": 0.587
+   },
+   "brightness": {
+    "min": 0.409,
+    "median": 0.409,
+    "max": 0.409
+   },
+   "readability_168": {
+    "min": 76.0,
+    "median": 76.0,
+    "max": 76.0
+   }
+  },
+  "space": {
+   "subject_area": {
+    "min": 0.082,
+    "median": 0.082,
+    "max": 0.082
+   },
+   "saturation": {
+    "min": 0.715,
+    "median": 0.715,
+    "max": 0.715
+   },
+   "brightness": {
+    "min": 0.319,
+    "median": 0.319,
+    "max": 0.319
+   },
+   "readability_168": {
+    "min": 78.0,
+    "median": 78.0,
+    "max": 78.0
+   }
+  }
+ },
+ "rules": [
+  "Keep colour saturation in 32% to 76% (middle 58%).",
+  "Keep brightness in 20% to 65% (middle 38%).",
+  "Keep contrast in 17% to 28% (middle 21%).",
+  "Keep subject size in the frame in 8% to 35% (middle 16%).",
+  "Keep subject distance from the middle, left or right in 1% to 32% (middle 24%).",
+  "Keep readability at 168 px in 53 to 86 (middle 77.5).",
+  "One big subject, one clear background idea, at most one short line of text.",
+  "Keep the bottom right corner free of anything important.",
+  "Use own characters, skins, world and words: copy the style, never the picture."
+ ]
+}

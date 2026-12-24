@@ -1,0 +1,589 @@
+{
+ "mode": "thumbnail",
+ "size": [
+  1280,
+  720
+ ],
+ "seed": 3,
+ "camera": {
+  "at": [
+   -2.4,
+   -5.0,
+   3.0
+  ],
+  "look": [
+   1.5,
+   12,
+   0.35
+  ],
+  "fov": 58
+ },
+ "sky": {
+  "colours": [
+   "#ffc2f0",
+   "#8a3cf0",
+   "#22106e"
+  ],
+  "clouds": 0.45,
+  "cloud": "#ffc6f4",
+  "stars": 0.5
+ },
+ "lights": [
+  {
+   "kind": "SUN",
+   "at": [
+    5,
+    -5,
+    8
+   ],
+   "to": [
+    0,
+    8,
+    0
+   ],
+   "power": 3.2,
+   "colour": "#ffe9ff",
+   "size": 2
+  },
+  {
+   "kind": "AREA",
+   "at": [
+    -7,
+    -2,
+    5
+   ],
+   "power": 420,
+   "colour": "#ffffff",
+   "size": 3,
+   "to": [
+    -2.8,
+    -0.6,
+    1.4
+   ]
+  }
+ ],
+ "back": {
+  "floor": {
+   "block": "sand",
+   "z": -3
+  },
+  "crowds": [
+   {
+    "grid": [
+     60,
+     56
+    ],
+    "group": [
+     10,
+     6
+    ],
+    "gap": [
+     3.0,
+     4.2
+    ],
+    "step": [
+     0.95,
+     1.15
+    ],
+    "at": [
+     8,
+     7,
+     -3
+    ],
+    "turn": 180,
+    "figure": {
+     "skin": "@steve",
+     "armour": "diamond",
+     "hold": "diamond_sword"
+    }
+   }
+  ],
+  "blocks": [
+   {
+    "block": "stone_bricks",
+    "at": [
+     0,
+     92,
+     -3
+    ],
+    "size": [
+     18,
+     3,
+     8
+    ]
+   },
+   {
+    "block": "stone_bricks",
+    "at": [
+     -3,
+     91,
+     -3
+    ],
+    "size": [
+     3,
+     3,
+     16
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     -4,
+     90,
+     13
+    ],
+    "size": [
+     5,
+     5,
+     2
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     -3,
+     91,
+     15
+    ],
+    "size": [
+     3,
+     3,
+     2
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     -2,
+     92,
+     17
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "stone_bricks",
+    "at": [
+     4,
+     91,
+     -3
+    ],
+    "size": [
+     3,
+     3,
+     22
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     3,
+     90,
+     19
+    ],
+    "size": [
+     5,
+     5,
+     2
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     4,
+     91,
+     21
+    ],
+    "size": [
+     3,
+     3,
+     2
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     5,
+     92,
+     23
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "stone_bricks",
+    "at": [
+     9,
+     91,
+     -3
+    ],
+    "size": [
+     3,
+     3,
+     30
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     8,
+     90,
+     27
+    ],
+    "size": [
+     5,
+     5,
+     2
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     9,
+     91,
+     29
+    ],
+    "size": [
+     3,
+     3,
+     2
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     10,
+     92,
+     31
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "stone_bricks",
+    "at": [
+     14,
+     91,
+     -3
+    ],
+    "size": [
+     3,
+     3,
+     20
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     13,
+     90,
+     17
+    ],
+    "size": [
+     5,
+     5,
+     2
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     14,
+     91,
+     19
+    ],
+    "size": [
+     3,
+     3,
+     2
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     15,
+     92,
+     21
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "stone_bricks",
+    "at": [
+     19,
+     91,
+     -3
+    ],
+    "size": [
+     3,
+     3,
+     13
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     18,
+     90,
+     10
+    ],
+    "size": [
+     5,
+     5,
+     2
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     19,
+     91,
+     12
+    ],
+    "size": [
+     3,
+     3,
+     2
+    ]
+   },
+   {
+    "block": "gold_block",
+    "at": [
+     20,
+     92,
+     14
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "glowstone",
+    "at": [
+     -2,
+     89,
+     6
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "glowstone",
+    "at": [
+     5,
+     89,
+     10
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "glowstone",
+    "at": [
+     10,
+     89,
+     17
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "glowstone",
+    "at": [
+     15,
+     89,
+     9
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "glowstone",
+    "at": [
+     20,
+     89,
+     4
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "glowstone",
+    "at": [
+     2,
+     89,
+     2
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "glowstone",
+    "at": [
+     12,
+     89,
+     2
+    ],
+    "size": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "block": "purpur_block",
+    "at": [
+     -2,
+     89,
+     -3
+    ],
+    "size": [
+     23,
+     2,
+     5
+    ]
+   },
+   {
+    "block": "obsidian",
+    "at": [
+     -8,
+     97,
+     -4
+    ],
+    "size": [
+     34,
+     6,
+     4
+    ],
+    "rough": 0.5
+   }
+  ],
+  "fog": {
+   "from": 30,
+   "to": 150,
+   "colour": "#e39cff",
+   "most": 0.24
+  }
+ },
+ "front": {
+  "figures": [
+   {
+    "skin": "@me",
+    "at": [
+     -2.6,
+     -0.6,
+     0.05
+    ],
+    "turn": 194,
+    "pose": "hero",
+    "scale": 1.2,
+    "joints": {
+     "armR": [
+      -18,
+      62,
+      0,
+      -24
+     ]
+    },
+    "hold": {
+     "item": "netherite_axe",
+     "tilt": 42,
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "scale": 1.75,
+     "dye": "#c04cff",
+     "glow": 0.5
+    },
+    "hold_glint": "#d05cff"
+   }
+  ],
+  "blocks": [
+   {
+    "block": "grass_block",
+    "at": [
+     -6,
+     -3,
+     -2
+    ],
+    "size": [
+     5,
+     4,
+     2
+    ]
+   }
+  ]
+ },
+ "rim": {
+  "colour": "#ffb0f8",
+  "width": 0.01,
+  "power": 1.2,
+  "side": "both"
+ },
+ "backlight": {
+  "colour": "#ff5ce6",
+  "second": "#7fe9ff",
+  "power": 260
+ },
+ "wrap": 0.5,
+ "flare": [
+  {
+   "at": [
+    0.64,
+    0.16
+   ],
+   "size": 0.15,
+   "colour": "#fff0ff",
+   "power": 0.4,
+   "stretch": 1.9
+  }
+ ],
+ "mist": [],
+ "dust": null,
+ "outline": null,
+ "glow": null,
+ "words": null,
+ "grade": {
+  "saturation": 1.35,
+  "contrast": 1.14,
+  "vignette": 0.22,
+  "bloom": 0.4,
+  "sharpen": 0.6
+ },
+ "samples": 128
+}

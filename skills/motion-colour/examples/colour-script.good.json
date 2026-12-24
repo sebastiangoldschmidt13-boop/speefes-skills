@@ -1,0 +1,12 @@
+{
+  "scenes": [
+    {"name": "held", "background": ["#08122f", "#123055"], "subject": "#a9c4ff", "text": [{"fill": "#fff3d6", "outline": "#050a1c", "large": true}]},
+    {"name": "crack", "background": ["#1a0a33", "#45204f"], "subject": "#ff9a3c", "text": [{"fill": "#ff9a3c", "outline": "#050a1c", "large": true}]},
+    {"name": "release", "background": ["#b8452a", "#f5793b"], "subject": "#0b1a3c", "payoff": true, "text": [{"fill": "#fff3d6", "outline": "#050a1c", "large": true}]}
+  ],
+  "transitions": [
+    {"from": "held", "to": "crack", "kind": "zoom-through", "bridge": "#ff9a3c"},
+    {"from": "crack", "to": "release", "kind": "cloud wipe", "intent": "hit", "bridge": "#ff9a3c"}
+  ],
+  "flashes_per_second": 1
+}

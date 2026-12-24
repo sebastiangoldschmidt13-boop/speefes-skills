@@ -1,0 +1,1131 @@
+{
+ "mode": "thumbnail",
+ "size": [
+  1280,
+  720
+ ],
+ "seed": 3,
+ "camera": {
+  "at": [
+   0,
+   -4.3,
+   2.35
+  ],
+  "look": [
+   0,
+   4,
+   1.6
+  ],
+  "fov": 50
+ },
+ "sky": {
+  "colours": [
+   "#c2eef2",
+   "#3f8ca6",
+   "#0d2c42"
+  ],
+  "clouds": 0.55,
+  "cloud": "#163f52",
+  "swirl": 0.1,
+  "cloud_scale": 1.6
+ },
+ "lights": [
+  {
+   "kind": "AREA",
+   "at": [
+    -3,
+    -5,
+    5
+   ],
+   "power": 260,
+   "colour": "#f3e4ff",
+   "size": 4,
+   "to": [
+    0,
+    0,
+    1.2
+   ]
+  },
+  {
+   "kind": "SUN",
+   "at": [
+    3,
+    -8,
+    14
+   ],
+   "to": [
+    0,
+    14,
+    0
+   ],
+   "power": 1.4,
+   "colour": "#dffaff",
+   "size": 4
+  }
+ ],
+ "back": {
+  "floor": {
+   "block": "snow",
+   "z": -2.5
+  },
+  "crowds": [
+   {
+    "grid": [
+     52,
+     26
+    ],
+    "group": [
+     8,
+     5
+    ],
+    "gap": [
+     1.2,
+     1.6
+    ],
+    "step": [
+     0.9,
+     1.05
+    ],
+    "at": [
+     0,
+     11,
+     -2.5
+    ],
+    "rise": 0.1,
+    "bowl": 1.5,
+    "turn": 0,
+    "loose": 0.1,
+    "wobble": 9,
+    "figure": {
+     "skin": "@steve",
+     "armour": "diamond",
+     "hold": "diamond_sword"
+    }
+   }
+  ],
+  "blocks": [
+   {
+    "block": "stone",
+    "at": [
+     -45,
+     57,
+     -3
+    ],
+    "size": [
+     23,
+     12,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -34
+   },
+   {
+    "block": "stone",
+    "at": [
+     -44,
+     57,
+     -1
+    ],
+    "size": [
+     21,
+     11,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -33
+   },
+   {
+    "block": "stone",
+    "at": [
+     -43,
+     58,
+     1
+    ],
+    "size": [
+     19,
+     10,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -32
+   },
+   {
+    "block": "stone",
+    "at": [
+     -42,
+     58,
+     3
+    ],
+    "size": [
+     17,
+     9,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -31
+   },
+   {
+    "block": "stone",
+    "at": [
+     -41,
+     59,
+     5
+    ],
+    "size": [
+     15,
+     8,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -30
+   },
+   {
+    "block": "stone",
+    "at": [
+     -40,
+     59,
+     7
+    ],
+    "size": [
+     13,
+     7,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -29
+   },
+   {
+    "block": "stone",
+    "at": [
+     -39,
+     60,
+     9
+    ],
+    "size": [
+     11,
+     6,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -28
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     -38,
+     60,
+     11
+    ],
+    "size": [
+     9,
+     5,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -27
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     -37,
+     61,
+     13
+    ],
+    "size": [
+     7,
+     4,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -26
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     -36,
+     61,
+     15
+    ],
+    "size": [
+     5,
+     3,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -25
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     -35,
+     62,
+     17
+    ],
+    "size": [
+     3,
+     2,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -24
+   },
+   {
+    "block": "stone",
+    "at": [
+     20,
+     60,
+     -3
+    ],
+    "size": [
+     27,
+     14,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 33
+   },
+   {
+    "block": "stone",
+    "at": [
+     21,
+     60,
+     -1
+    ],
+    "size": [
+     25,
+     13,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 34
+   },
+   {
+    "block": "stone",
+    "at": [
+     22,
+     61,
+     1
+    ],
+    "size": [
+     23,
+     12,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 35
+   },
+   {
+    "block": "stone",
+    "at": [
+     23,
+     61,
+     3
+    ],
+    "size": [
+     21,
+     11,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 36
+   },
+   {
+    "block": "stone",
+    "at": [
+     24,
+     62,
+     5
+    ],
+    "size": [
+     19,
+     10,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 37
+   },
+   {
+    "block": "stone",
+    "at": [
+     25,
+     62,
+     7
+    ],
+    "size": [
+     17,
+     9,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 38
+   },
+   {
+    "block": "stone",
+    "at": [
+     26,
+     63,
+     9
+    ],
+    "size": [
+     15,
+     8,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 39
+   },
+   {
+    "block": "stone",
+    "at": [
+     27,
+     63,
+     11
+    ],
+    "size": [
+     13,
+     7,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 40
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     28,
+     64,
+     13
+    ],
+    "size": [
+     11,
+     6,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 41
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     29,
+     64,
+     15
+    ],
+    "size": [
+     9,
+     5,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 42
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     30,
+     65,
+     17
+    ],
+    "size": [
+     7,
+     4,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 43
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     31,
+     65,
+     19
+    ],
+    "size": [
+     5,
+     3,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 44
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     32,
+     66,
+     21
+    ],
+    "size": [
+     3,
+     2,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 45
+   },
+   {
+    "block": "stone",
+    "at": [
+     -5,
+     86,
+     -3
+    ],
+    "size": [
+     19,
+     10,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 4
+   },
+   {
+    "block": "stone",
+    "at": [
+     -4,
+     86,
+     -1
+    ],
+    "size": [
+     17,
+     9,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 5
+   },
+   {
+    "block": "stone",
+    "at": [
+     -3,
+     87,
+     1
+    ],
+    "size": [
+     15,
+     8,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 6
+   },
+   {
+    "block": "stone",
+    "at": [
+     -2,
+     87,
+     3
+    ],
+    "size": [
+     13,
+     7,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 7
+   },
+   {
+    "block": "stone",
+    "at": [
+     -1,
+     88,
+     5
+    ],
+    "size": [
+     11,
+     6,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 8
+   },
+   {
+    "block": "stone",
+    "at": [
+     0,
+     88,
+     7
+    ],
+    "size": [
+     9,
+     5,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 9
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     1,
+     89,
+     9
+    ],
+    "size": [
+     7,
+     4,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 10
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     2,
+     89,
+     11
+    ],
+    "size": [
+     5,
+     3,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 11
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     3,
+     90,
+     13
+    ],
+    "size": [
+     3,
+     2,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 12
+   },
+   {
+    "block": "stone",
+    "at": [
+     -78,
+     63,
+     -3
+    ],
+    "size": [
+     29,
+     15,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -64
+   },
+   {
+    "block": "stone",
+    "at": [
+     -77,
+     64,
+     -1
+    ],
+    "size": [
+     27,
+     14,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -63
+   },
+   {
+    "block": "stone",
+    "at": [
+     -76,
+     64,
+     1
+    ],
+    "size": [
+     25,
+     13,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -62
+   },
+   {
+    "block": "stone",
+    "at": [
+     -75,
+     65,
+     3
+    ],
+    "size": [
+     23,
+     12,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -61
+   },
+   {
+    "block": "stone",
+    "at": [
+     -74,
+     65,
+     5
+    ],
+    "size": [
+     21,
+     11,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -60
+   },
+   {
+    "block": "stone",
+    "at": [
+     -73,
+     66,
+     7
+    ],
+    "size": [
+     19,
+     10,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -59
+   },
+   {
+    "block": "stone",
+    "at": [
+     -72,
+     66,
+     9
+    ],
+    "size": [
+     17,
+     9,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -58
+   },
+   {
+    "block": "stone",
+    "at": [
+     -71,
+     67,
+     11
+    ],
+    "size": [
+     15,
+     8,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -57
+   },
+   {
+    "block": "stone",
+    "at": [
+     -70,
+     67,
+     13
+    ],
+    "size": [
+     13,
+     7,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -56
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     -69,
+     68,
+     15
+    ],
+    "size": [
+     11,
+     6,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -55
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     -68,
+     68,
+     17
+    ],
+    "size": [
+     9,
+     5,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -54
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     -67,
+     69,
+     19
+    ],
+    "size": [
+     7,
+     4,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -53
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     -66,
+     69,
+     21
+    ],
+    "size": [
+     5,
+     3,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -52
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     -65,
+     70,
+     23
+    ],
+    "size": [
+     3,
+     2,
+     2
+    ],
+    "rough": 0.45,
+    "seed": -51
+   },
+   {
+    "block": "stone",
+    "at": [
+     52,
+     68,
+     -3
+    ],
+    "size": [
+     25,
+     13,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 64
+   },
+   {
+    "block": "stone",
+    "at": [
+     53,
+     69,
+     -1
+    ],
+    "size": [
+     23,
+     12,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 65
+   },
+   {
+    "block": "stone",
+    "at": [
+     54,
+     69,
+     1
+    ],
+    "size": [
+     21,
+     11,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 66
+   },
+   {
+    "block": "stone",
+    "at": [
+     55,
+     70,
+     3
+    ],
+    "size": [
+     19,
+     10,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 67
+   },
+   {
+    "block": "stone",
+    "at": [
+     56,
+     70,
+     5
+    ],
+    "size": [
+     17,
+     9,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 68
+   },
+   {
+    "block": "stone",
+    "at": [
+     57,
+     71,
+     7
+    ],
+    "size": [
+     15,
+     8,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 69
+   },
+   {
+    "block": "stone",
+    "at": [
+     58,
+     71,
+     9
+    ],
+    "size": [
+     13,
+     7,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 70
+   },
+   {
+    "block": "stone",
+    "at": [
+     59,
+     72,
+     11
+    ],
+    "size": [
+     11,
+     6,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 71
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     60,
+     72,
+     13
+    ],
+    "size": [
+     9,
+     5,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 72
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     61,
+     73,
+     15
+    ],
+    "size": [
+     7,
+     4,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 73
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     62,
+     73,
+     17
+    ],
+    "size": [
+     5,
+     3,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 74
+   },
+   {
+    "block": "snow_block",
+    "at": [
+     63,
+     74,
+     19
+    ],
+    "size": [
+     3,
+     2,
+     2
+    ],
+    "rough": 0.45,
+    "seed": 75
+   }
+  ],
+  "fog": {
+   "from": 14,
+   "to": 100,
+   "colour": "#7fc3d2",
+   "most": 0.55
+  }
+ },
+ "front": {
+  "figures": [
+   {
+    "skin": "@me",
+    "at": [
+     -0.78,
+     0,
+     0
+    ],
+    "turn": 166,
+    "armour": {
+     "head": "diamond",
+     "chest": "diamond",
+     "legs": "diamond",
+     "feet": "diamond"
+    },
+    "armour_dye": "#6c2cc4",
+    "glint": null,
+    "left": {
+     "item": "netherite_sword",
+     "tilt": 34,
+     "turn": [
+      0,
+      0,
+      -90
+     ],
+     "dye": "#d566ff",
+     "glow": 0.9,
+     "scale": 1.5
+    },
+    "joints": {
+     "armL": [
+      -58,
+      48,
+      0,
+      -40
+     ],
+     "armR": [
+      -6,
+      8,
+      0,
+      -16
+     ]
+    }
+   },
+   {
+    "skin": "@alex",
+    "at": [
+     0.78,
+     0,
+     0
+    ],
+    "turn": 194,
+    "slim": true,
+    "armour": "diamond",
+    "armour_dye": "#6c2cc4",
+    "glint": null,
+    "hold": {
+     "item": "netherite_sword",
+     "tilt": 34,
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "dye": "#d566ff",
+     "glow": 0.9,
+     "scale": 1.5
+    },
+    "joints": {
+     "armR": [
+      -58,
+      48,
+      0,
+      -40
+     ],
+     "armL": [
+      -6,
+      8,
+      0,
+      -16
+     ]
+    }
+   }
+  ]
+ },
+ "rim": {
+  "colour": "#e2c4ff",
+  "width": 0.008,
+  "power": 1.1,
+  "side": "both"
+ },
+ "backlight": {
+  "colour": "#7ff0ff",
+  "second": "#d38bff",
+  "power": 330
+ },
+ "wrap": 0.5,
+ "flare": [
+  {
+   "at": [
+    0.5,
+    0.42
+   ],
+   "size": 0.2,
+   "colour": "#e8ffff",
+   "power": 0.75,
+   "stretch": 1.7
+  }
+ ],
+ "mist": [
+  {
+   "y": 0.56,
+   "h": 0.05,
+   "colour": "#bfeef2",
+   "power": 0.5
+  }
+ ],
+ "dust": null,
+ "outline": null,
+ "glow": null,
+ "words": null,
+ "grade": {
+  "saturation": 1.22,
+  "contrast": 1.16,
+  "vignette": 0.3,
+  "bloom": 0.35,
+  "sharpen": 0.6
+ },
+ "samples": 128,
+ "rain": 0.3
+}

@@ -1,0 +1,457 @@
+{
+ "mode": "thumbnail",
+ "size": [
+  1280,
+  720
+ ],
+ "seed": 3,
+ "camera": {
+  "at": [
+   -0.4,
+   -3.8,
+   1.55
+  ],
+  "look": [
+   0.25,
+   4,
+   2.15
+  ],
+  "fov": 62,
+  "roll": -4
+ },
+ "sky": {
+  "colours": [
+   "#3f7d80",
+   "#123a46",
+   "#03101a"
+  ]
+ },
+ "lights": [
+  {
+   "kind": "AREA",
+   "at": [
+    -3.5,
+    -0.5,
+    3.2
+   ],
+   "power": 300,
+   "colour": "#8ff5e6",
+   "size": 1.6,
+   "to": [
+    1.2,
+    2.2,
+    2.4
+   ]
+  },
+  {
+   "kind": "AREA",
+   "at": [
+    3.6,
+    0.4,
+    2.0
+   ],
+   "power": 170,
+   "colour": "#ff3a1e",
+   "size": 1,
+   "to": [
+    1.3,
+    2.2,
+    2.4
+   ]
+  },
+  {
+   "kind": "AREA",
+   "at": [
+    4,
+    6,
+    6
+   ],
+   "power": 900,
+   "colour": "#d8fff6",
+   "size": 2,
+   "to": [
+    1.2,
+    2.2,
+    2.4
+   ]
+  },
+  {
+   "kind": "AREA",
+   "at": [
+    -4,
+    -4,
+    4
+   ],
+   "power": 210,
+   "colour": "#ffe2c0",
+   "size": 2.5,
+   "to": [
+    -1,
+    -0.6,
+    1.4
+   ]
+  },
+  {
+   "kind": "AREA",
+   "at": [
+    3,
+    -2,
+    3
+   ],
+   "power": 190,
+   "colour": "#ff4a2a",
+   "size": 1.6,
+   "to": [
+    -1,
+    -0.6,
+    1.4
+   ]
+  }
+ ],
+ "back": {
+  "floor": {
+   "block": "grass_block",
+   "z": 0,
+   "tint": "#1f4a3c"
+  },
+  "blocks": [
+   [
+    {
+     "block": "dark_oak_log",
+     "at": [
+      -6,
+      5,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "at": [
+      -9,
+      12,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "at": [
+      -4,
+      17,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "at": [
+      7,
+      9,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "at": [
+      5,
+      18,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "at": [
+      10,
+      6,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "at": [
+      -13,
+      24,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "at": [
+      1,
+      26,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "at": [
+      14,
+      22,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "at": [
+      -2,
+      30,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "at": [
+      9,
+      30,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      14
+     ]
+    }
+   ],
+   [
+    {
+     "block": "dark_oak_leaves",
+     "at": [
+      -9,
+      2,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      4
+     ],
+     "rough": 0.4,
+     "hollow": true
+    },
+    {
+     "block": "dark_oak_leaves",
+     "at": [
+      -12,
+      9,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      4
+     ],
+     "rough": 0.4,
+     "hollow": true
+    },
+    {
+     "block": "dark_oak_leaves",
+     "at": [
+      4,
+      6,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      4
+     ],
+     "rough": 0.4,
+     "hollow": true
+    },
+    {
+     "block": "dark_oak_leaves",
+     "at": [
+      7,
+      3,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      4
+     ],
+     "rough": 0.4,
+     "hollow": true
+    },
+    {
+     "block": "dark_oak_leaves",
+     "at": [
+      -7,
+      14,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      4
+     ],
+     "rough": 0.4,
+     "hollow": true
+    },
+    {
+     "block": "dark_oak_leaves",
+     "at": [
+      2,
+      15,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      4
+     ],
+     "rough": 0.4,
+     "hollow": true
+    }
+   ]
+  ],
+  "fog": {
+   "from": 7,
+   "to": 26,
+   "colour": "#1f5458",
+   "most": 0.96
+  }
+ },
+ "front": {
+  "creatures": [
+   {
+    "style": "blocks",
+    "pose": "reach",
+    "at": [
+     1.3,
+     2.4,
+     0
+    ],
+    "turn": -24,
+    "lean": 6,
+    "scale": 0.9,
+    "colour": "#d6d0c0",
+    "deep": "#6d645a",
+    "eyes": "#ff3b20",
+    "mouth": "#3a0306"
+   }
+  ],
+  "figures": [
+   {
+    "skin": "@me",
+    "at": [
+     -1.02,
+     -0.65,
+     0
+    ],
+    "turn": 28,
+    "pose": "scared",
+    "joints": {
+     "head": [
+      2,
+      4,
+      -10
+     ]
+    }
+   }
+  ]
+ },
+ "rim": {
+  "colour": "#d8fff2",
+  "width": 0.008,
+  "power": 1.0,
+  "side": "both"
+ },
+ "backlight": {
+  "colour": "#7ff5dc",
+  "second": "#ff6a4a",
+  "power": 200
+ },
+ "wrap": 0.5,
+ "flare": [
+  {
+   "at": [
+    0.66,
+    0.36
+   ],
+   "size": 0.19,
+   "colour": "#e4fff6",
+   "power": 0.8,
+   "stretch": 0.9
+  }
+ ],
+ "mist": [
+  {
+   "y": 0.66,
+   "h": 0.09,
+   "colour": "#7fc8bc",
+   "power": 0.45
+  },
+  {
+   "y": 0.9,
+   "h": 0.09,
+   "colour": "#5fa89e",
+   "power": 0.5,
+   "front": true
+  }
+ ],
+ "dust": {
+  "count": 70,
+  "colour": "#d6fff4",
+  "size": 0.003
+ },
+ "outline": null,
+ "glow": null,
+ "words": null,
+ "grade": {
+  "saturation": 1.24,
+  "contrast": 1.24,
+  "vignette": 0.42,
+  "bloom": 0.32,
+  "sharpen": 0.7
+ },
+ "samples": 128
+}

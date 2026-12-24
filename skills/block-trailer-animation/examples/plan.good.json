@@ -1,0 +1,1150 @@
+{
+ "title": "Glimwake",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "seed": 1,
+ "sound": {
+  "voice": "block",
+  "bpm": 80,
+  "end_hit": 10.8
+ },
+ "shots": [
+  {
+   "start": 0,
+   "end": 2.0,
+   "place": "hollow",
+   "time": "night",
+   "crystal_light": 0.12,
+   "light": {
+    "beam": 0.8,
+    "key": 2.1,
+    "key_color": "#9db0ff",
+    "rim": 1.6,
+    "lamps": []
+   },
+   "characters": [
+    {
+     "name": "nori",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 12,
+     "hold": "lantern",
+     "flame": [
+      {
+       "t": 0,
+       "power": 1.1
+      },
+      {
+       "t": 0.3,
+       "power": 0.9
+      },
+      {
+       "t": 0.36,
+       "power": 0.25
+      },
+      {
+       "t": 0.5,
+       "power": 0.8
+      },
+      {
+       "t": 0.62,
+       "power": 0.0
+      }
+     ],
+     "beats": [
+      {
+       "t": 0,
+       "act": "lantern",
+       "mood": "worried",
+       "look": [
+        -0.6,
+        -2.4,
+        0.9
+       ]
+      },
+      {
+       "t": 0.62,
+       "act": "startle",
+       "mood": "scared",
+       "look": [
+        0.4,
+        -4,
+        1.3
+       ]
+      },
+      {
+       "t": 1.35,
+       "act": "cower",
+       "mood": "worried",
+       "look": [
+        2.2,
+        -3,
+        1.2
+       ]
+      }
+     ]
+    }
+   ],
+   "creatures": [
+    {
+     "name": "glim",
+     "at": [
+      0.98,
+      0.8,
+      1.95
+     ],
+     "yaw": -20,
+     "beats": [
+      {
+       "t": 0,
+       "eyes": 0,
+       "light": 0
+      },
+      {
+       "t": 0.13,
+       "eyes": 1,
+       "light": 1.15,
+       "fade": 0.07
+      }
+     ],
+     "power": 60
+    }
+   ],
+   "camera": {
+    "preset": "hero_push",
+    "look": "nori",
+    "from": [
+     -0.75,
+     -4.1,
+     0.6
+    ],
+    "to": [
+     -0.6,
+     -3.4,
+     0.85
+    ],
+    "offset": [
+     0.32,
+     0,
+     0
+    ],
+    "hand": 0.006
+   },
+   "particles": [
+    {
+     "kind": "motes",
+     "count": 40
+    },
+    {
+     "kind": "burst",
+     "t": 0.62,
+     "at": [
+      -0.35,
+      -0.6,
+      0.75
+     ],
+     "count": 14,
+     "color": "#ff9a3c",
+     "speed": 1.4,
+     "size": 0.03
+    }
+   ],
+   "sounds": [
+    {
+     "t": 0.13,
+     "sound": "chime",
+     "gain": 0.5
+    },
+    {
+     "t": 0.3,
+     "sound": "needle",
+     "gain": 0.4
+    },
+    {
+     "t": 0.62,
+     "sound": "boom",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "start": 2.0,
+   "end": 4.2,
+   "place": "hollow",
+   "time": "night",
+   "crystal_light": 0.12,
+   "light": {
+    "beam": 0.6,
+    "key": 1.9,
+    "key_color": "#a9b4ff",
+    "rim": 1.4
+   },
+   "characters": [
+    {
+     "name": "nori",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "beats": [
+      {
+       "t": 0,
+       "act": "cower",
+       "mood": "scared",
+       "look": [
+        0.3,
+        -3,
+        1.0
+       ]
+      },
+      {
+       "t": 0.35,
+       "act": "idle",
+       "mood": "worried",
+       "look": "glim",
+       "tilt": 4
+      },
+      {
+       "t": 0.95,
+       "act": "wonder",
+       "mood": "awe",
+       "look": "glim"
+      },
+      {
+       "t": 1.55,
+       "act": "cup",
+       "mood": "happy",
+       "look": "glim",
+       "tilt": -5
+      }
+     ]
+    }
+   ],
+   "creatures": [
+    {
+     "name": "glim",
+     "scale": 0.8,
+     "yaw": -35,
+     "path": [
+      {
+       "t": 0,
+       "at": [
+        0.8,
+        -0.7,
+        0.75
+       ]
+      },
+      {
+       "t": 0.95,
+       "at": [
+        0.66,
+        -0.65,
+        1.4
+       ],
+       "yaw": -45,
+       "ease": "soft"
+      },
+      {
+       "t": 2.2,
+       "at": [
+        0.62,
+        -0.65,
+        1.5
+       ],
+       "yaw": -55
+      }
+     ],
+     "beats": [
+      {
+       "t": 0,
+       "light": 0.7
+      },
+      {
+       "t": 1.0,
+       "light": 1.0
+      }
+     ],
+     "power": 11
+    }
+   ],
+   "camera": {
+    "preset": "face_close",
+    "look": "nori",
+    "offset": [
+     0.3,
+     0,
+     -0.1
+    ],
+    "lens": 31
+   },
+   "particles": [
+    {
+     "kind": "motes",
+     "count": 40
+    },
+    {
+     "kind": "trail",
+     "on": "glim",
+     "count": 40,
+     "color": "#ffc05a"
+    }
+   ],
+   "sounds": [
+    {
+     "t": 0.4,
+     "sound": "swell",
+     "gain": 0.35
+    },
+    {
+     "t": 1.0,
+     "sound": "chime",
+     "gain": 0.6
+    },
+    {
+     "t": 1.6,
+     "sound": "pop",
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "start": 4.2,
+   "end": 6.4,
+   "place": "hollow",
+   "time": "night",
+   "wake": {
+    "by": "glim",
+    "reach": 4.5,
+    "power": 0.7
+   },
+   "crystals": [
+    [
+     0.4,
+     7.5
+    ],
+    [
+     5.0,
+     8.6
+    ],
+    [
+     0.9,
+     4.6
+    ],
+    [
+     4.6,
+     12.0
+    ],
+    [
+     4.4,
+     4.4
+    ]
+   ],
+   "light": {
+    "beam": 0.8,
+    "key": 0.7,
+    "rim": 1.2
+   },
+   "characters": [
+    {
+     "name": "nori",
+     "path": [
+      {
+       "t": 0,
+       "at": [
+        3.1,
+        13.0,
+        0
+       ],
+       "yaw": -6
+      },
+      {
+       "t": 2.2,
+       "at": [
+        2.4,
+        3.2,
+        0
+       ],
+       "yaw": -6,
+       "ease": "line"
+      }
+     ],
+     "beats": [
+      {
+       "t": 0,
+       "act": "run",
+       "mood": "happy",
+       "look": "glim"
+      }
+     ]
+    }
+   ],
+   "creatures": [
+    {
+     "name": "glim",
+     "path": [
+      {
+       "t": 0,
+       "at": [
+        3.3,
+        11.6,
+        2.0
+       ],
+       "yaw": 0
+      },
+      {
+       "t": 0.8,
+       "at": [
+        3.6,
+        7.9,
+        1.5
+       ]
+      },
+      {
+       "t": 1.5,
+       "at": [
+        2.3,
+        5.0,
+        2.3
+       ]
+      },
+      {
+       "t": 2.2,
+       "at": [
+        2.9,
+        1.9,
+        1.9
+       ],
+       "ease": "line"
+      }
+     ],
+     "beats": [
+      {
+       "t": 0,
+       "light": 1.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "preset": "run_track",
+    "look": "nori",
+    "offset": [
+     0.35,
+     0,
+     0
+    ]
+   },
+   "particles": [
+    {
+     "kind": "motes",
+     "count": 50
+    },
+    {
+     "kind": "trail",
+     "on": "glim",
+     "count": 110,
+     "color": "#ffc05a"
+    }
+   ],
+   "sounds": [
+    {
+     "t": 0.3,
+     "sound": "chime",
+     "gain": 0.4
+    },
+    {
+     "t": 0.9,
+     "sound": "chime",
+     "gain": 0.45
+    },
+    {
+     "t": 1.5,
+     "sound": "chime",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "start": 6.4,
+   "end": 8.6,
+   "place": "hollow",
+   "time": "night",
+   "crystal_light": 0.8,
+   "light": {
+    "beam": 1.2,
+    "key": 1.0,
+    "rim": 1.4,
+    "lamps": [
+     {
+      "at": [
+       -4.2,
+       -1.5,
+       5
+      ],
+      "aim": [
+       -0.2,
+       3.5,
+       1.5
+      ],
+      "power": 420,
+      "size": 2.5,
+      "color": "#7fb4ff",
+      "air": 0
+     },
+     {
+      "at": [
+       3.8,
+       1.0,
+       1.0
+      ],
+      "aim": [
+       -0.2,
+       3.6,
+       2
+      ],
+      "power": 160,
+      "size": 1.5,
+      "color": "#ffb070",
+      "air": 0
+     },
+     {
+      "at": [
+       0,
+       13,
+       7
+      ],
+      "aim": [
+       0,
+       6,
+       2
+      ],
+      "power": 900,
+      "size": 3,
+      "color": "#4be8d0",
+      "air": 0.3
+     }
+    ]
+   },
+   "characters": [
+    {
+     "name": "nori",
+     "at": [
+      -0.2,
+      -1.0,
+      0
+     ],
+     "yaw": 150,
+     "beats": [
+      {
+       "t": 0,
+       "act": "idle",
+       "mood": "calm",
+       "look": [
+        0.5,
+        4,
+        1
+       ]
+      },
+      {
+       "t": 0.55,
+       "act": "startle",
+       "mood": "awe",
+       "look": "mossback"
+      }
+     ]
+    }
+   ],
+   "creatures": [
+    {
+     "kind": "mossback",
+     "name": "mossback",
+     "at": [
+      -1.35,
+      5.6,
+      0
+     ],
+     "scale": 1.0,
+     "beats": [
+      {
+       "t": 0,
+       "rise": 0.22,
+       "eyes": 0,
+       "light": 0.2,
+       "neck": [
+        -24,
+        0
+       ]
+      },
+      {
+       "t": 0.12,
+       "eyes": 1,
+       "light": 0.6
+      },
+      {
+       "t": 0.5,
+       "rise": 1,
+       "light": 1.0,
+       "neck": [
+        4,
+        0
+       ],
+       "rate": 0.65
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "crane",
+    "from": [
+     -1.0,
+     -4.6,
+     0.6
+    ],
+    "to": [
+     -1.3,
+     -5.2,
+     0.7
+    ],
+    "look": [
+     -0.4,
+     3,
+     1.4
+    ],
+    "look_to": [
+     -0.65,
+     3,
+     2.6
+    ],
+    "lens": 22,
+    "fstop": 4,
+    "focus": [
+     {
+      "t": 0,
+      "on": "nori"
+     },
+     {
+      "t": 0.1,
+      "on": "mossback"
+     }
+    ],
+    "hits": [
+     [
+      0.5,
+      1.0
+     ],
+     [
+      1.25,
+      0.6
+     ]
+    ]
+   },
+   "particles": [
+    {
+     "kind": "motes",
+     "count": 40
+    },
+    {
+     "kind": "burst",
+     "t": 0.5,
+     "at": [
+      -0.2,
+      5,
+      0.3
+     ],
+     "spread": [
+      3,
+      3,
+      0.2
+     ],
+     "count": 70,
+     "color": "#6f7aa8",
+     "glow": 0.05,
+     "speed": 4,
+     "size": 0.12
+    }
+   ],
+   "sounds": [
+    {
+     "t": 0.12,
+     "sound": "key",
+     "gain": 0.5
+    },
+    {
+     "t": 0.5,
+     "sound": "boom",
+     "gain": 0.9
+    },
+    {
+     "t": 0.6,
+     "sound": "dig",
+     "gain": 0.6
+    },
+    {
+     "t": 1.25,
+     "sound": "boom",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "start": 8.6,
+   "end": 10.4,
+   "place": "hollow",
+   "time": "night",
+   "crystal_light": 0.8,
+   "light": {
+    "beam": 0.6,
+    "key": 1.0,
+    "key_color": "#7fe8dc",
+    "rim": 1.2,
+    "rim_color": "#ffa860"
+   },
+   "characters": [
+    {
+     "name": "nori",
+     "at": [
+      0.9,
+      -1.6,
+      0
+     ],
+     "yaw": 0,
+     "beats": [
+      {
+       "t": 0,
+       "act": "startle",
+       "mood": "awe",
+       "look": [
+        0.6,
+        -6,
+        3.2
+       ]
+      },
+      {
+       "t": 0.85,
+       "act": "cheer",
+       "mood": "happy",
+       "look": [
+        0.6,
+        -6,
+        3.0
+       ]
+      }
+     ]
+    }
+   ],
+   "creatures": [
+    {
+     "name": "glim",
+     "scale": 0.7,
+     "path": [
+      {
+       "t": 0,
+       "at": [
+        1.62,
+        -1.7,
+        0.7
+       ],
+       "yaw": -10
+      },
+      {
+       "t": 0.8,
+       "at": [
+        1.55,
+        -1.8,
+        1.75
+       ],
+       "ease": "out"
+      },
+      {
+       "t": 1.8,
+       "at": [
+        1.5,
+        -1.8,
+        1.7
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "preset": "face_close",
+    "look": "nori",
+    "lens": 30,
+    "offset": [
+     0.2,
+     0,
+     0
+    ]
+   },
+   "particles": [
+    {
+     "kind": "motes",
+     "count": 40,
+     "color": "#8ff0e0"
+    }
+   ],
+   "sounds": [
+    {
+     "t": 0.85,
+     "sound": "pop",
+     "gain": 0.5
+    },
+    {
+     "t": 0.95,
+     "sound": "riser",
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "start": 10.4,
+   "end": 13.2,
+   "place": "ridge",
+   "time": "dawn",
+   "light": {
+    "key": 1.0,
+    "rim": 1.4,
+    "haze": 0.004,
+    "sun_at": [
+     -58,
+     18
+    ],
+    "sun": 5.0,
+    "sky": 0.4,
+    "exposure": -0.35
+   },
+   "characters": [
+    {
+     "name": "nori",
+     "path": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        0.4,
+        3.46
+       ],
+       "yaw": -20
+      },
+      {
+       "t": 2.8,
+       "at": [
+        -0.7,
+        -1.4,
+        3.46
+       ],
+       "yaw": -20,
+       "ease": "line"
+      }
+     ],
+     "beats": [
+      {
+       "t": 0,
+       "act": "ride",
+       "mood": "happy",
+       "look": [
+        -3,
+        -9,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "creatures": [
+    {
+     "kind": "mossback",
+     "name": "mossback",
+     "path": [
+      {
+       "t": 0,
+       "at": [
+        0,
+        1.2,
+        0
+       ],
+       "yaw": -20
+      },
+      {
+       "t": 2.8,
+       "at": [
+        -0.7,
+        -0.6,
+        0
+       ],
+       "yaw": -20,
+       "ease": "line"
+      }
+     ],
+     "beats": [
+      {
+       "t": 0,
+       "rise": 1,
+       "neck": [
+        -6,
+        -8
+       ]
+      }
+     ]
+    },
+    {
+     "name": "glim",
+     "path": [
+      {
+       "t": 0,
+       "at": [
+        1.8,
+        -1.5,
+        4.6
+       ],
+       "yaw": -20
+      },
+      {
+       "t": 2.8,
+       "at": [
+        1.2,
+        -3,
+        5.4
+       ],
+       "ease": "soft"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "move": "crane",
+    "from": [
+     -3.4,
+     -10,
+     1.0
+    ],
+    "to": [
+     -3.8,
+     -13.5,
+     3.0
+    ],
+    "look": [
+     -0.5,
+     -1,
+     3.6
+    ],
+    "look_to": [
+     -0.5,
+     -1,
+     4.7
+    ],
+    "lens": [
+     25,
+     27
+    ],
+    "fstop": 5.6,
+    "focus": "nori"
+   },
+   "particles": [
+    {
+     "kind": "petals",
+     "count": 60,
+     "color": "#ffb36b"
+    },
+    {
+     "kind": "trail",
+     "on": "glim",
+     "count": 50,
+     "color": "#ffc05a"
+    }
+   ],
+   "words": [
+    {
+     "text": "GLIM|WAKE",
+     "at": [
+      -0.5,
+      0,
+      6.3
+     ],
+     "size": 0.165,
+     "t": 0.5
+    }
+   ],
+   "sounds": [
+    {
+     "t": 0.0,
+     "sound": "swell",
+     "gain": 0.5
+    },
+    {
+     "t": 0.4,
+     "sound": "boom",
+     "gain": 0.5
+    },
+    {
+     "t": 1.0,
+     "sound": "chime",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "start": 13.2,
+   "end": 14.5,
+   "place": "hollow",
+   "time": "night",
+   "crystal_light": 0.12,
+   "light": {
+    "beam": 0.8,
+    "key": 2.1,
+    "key_color": "#9db0ff",
+    "rim": 1.6,
+    "lamps": []
+   },
+   "characters": [
+    {
+     "name": "nori",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 12,
+     "hold": "lantern",
+     "flame": [
+      {
+       "t": 0,
+       "power": 0
+      },
+      {
+       "t": 0.58,
+       "power": 0
+      },
+      {
+       "t": 0.68,
+       "power": 1.5
+      },
+      {
+       "t": 0.95,
+       "power": 1.1
+      }
+     ],
+     "beats": [
+      {
+       "t": 0,
+       "act": "lantern",
+       "mood": "happy",
+       "look": [
+        -0.6,
+        -2.4,
+        0.9
+       ]
+      },
+      {
+       "t": 0.75,
+       "act": "lantern",
+       "mood": "worried",
+       "look": [
+        -0.6,
+        -2.4,
+        0.9
+       ],
+       "blink": false
+      }
+     ]
+    }
+   ],
+   "creatures": [
+    {
+     "name": "glim",
+     "scale": 0.6,
+     "yaw": 20,
+     "path": [
+      {
+       "t": 0,
+       "at": [
+        0.9,
+        -0.9,
+        1.7
+       ],
+       "yaw": -60
+      },
+      {
+       "t": 0.6,
+       "at": [
+        -0.33,
+        -0.62,
+        0.78
+       ],
+       "yaw": -90,
+       "ease": "in"
+      }
+     ],
+     "beats": [
+      {
+       "t": 0,
+       "light": 1
+      },
+      {
+       "t": 0.58,
+       "light": 0,
+       "fade": 0.03
+      }
+     ],
+     "off_screen": true,
+     "vanish": 0.62
+    }
+   ],
+   "camera": {
+    "look": "nori",
+    "from": [
+     -0.55,
+     -3.5,
+     0.8
+    ],
+    "to": [
+     -0.75,
+     -4.1,
+     0.6
+    ],
+    "offset": [
+     0.32,
+     0,
+     0
+    ],
+    "move": "push",
+    "lens": 30,
+    "fstop": 2.0,
+    "ease": "out",
+    "hand": 0.006
+   },
+   "particles": [
+    {
+     "kind": "motes",
+     "count": 40
+    },
+    {
+     "kind": "trail",
+     "on": "glim",
+     "count": 40,
+     "color": "#ffc05a"
+    }
+   ],
+   "sounds": [
+    {
+     "t": 0.0,
+     "sound": "pass",
+     "gain": 0.3
+    },
+    {
+     "t": 0.62,
+     "sound": "chime",
+     "gain": 0.6
+    }
+   ]
+  }
+ ]
+}

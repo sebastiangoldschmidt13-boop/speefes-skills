@@ -1,0 +1,113 @@
+# The cut file of `voice_cut.py`
+
+One JSON per Short. Paths count from the file's own folder.
+
+```json
+{"game": "minecraft", "scenes": "scenes", "voice": "voice", "fps": 30,
+ "facts": {"stone": {"claim": "a 12 block fall onto stone costs 9 health", "source": "scenes/fall/log.json, health 20 to 11", "proof": "game"}},
+ "lines": [{"say": "This fall onto stone costs almost five hearts.", "fact": "stone"}],
+ "shots": [{"at": 0, "clip": "fall/top", "from": 0.2}, {"at": "costs almost", "clip": "fall/side", "from": "stone+0.75", "shake": [0.1]}],
+ "captions": {"keys": {"stone": "r", "hearts": "r"}},
+ "graphics": [{"kind": "bar", "at": "costs almost", "start": 1, "end": 0.55, "text": "HEALTH", "y": 0.13}],
+ "sounds": [{"at": "stone", "sound": "boom"}]}
+```
+
+| Field | Meaning |
+|---|---|
+| `game` | `minecraft` or `roblox`: letters, card style, music voice |
+| `scenes` | folder with one folder per scene, as `mc_scene.py` or `rblx_scene.py` leaves it: `<camera>.mp4` and `log.json` |
+| `voice` | folder with `01.wav`, `02.wav` ... one per line, or one WAV for all. 16 bit |
+| `letters`, `tempo` | pace of the own voice, see below |
+| `pace` | speed of a Piper voice, smaller is faster (default 0.92; 0.84 gave 3.7 words a second with "ryan") |
+| `font` | `minecraft`, `roblox` or a .ttf |
+| `tail` | seconds after the last word (0.35) |
+| `game_db` | loudness of the clips' own sound (-10; `minecraft` -14) |
+| `cuts_late` | A whole number of frames every cut is moved after its word; default 0. `1` lands the cuts where the Scene Engine's editor puts them (within one frame) |
+| `auto_sounds` | `minecraft`: `true` adds a boom on every shake and a pop on every `text` and `card`. `roblox`: jumps, landings and steps from the scene log with the sounds of the installed game, a boom on every impact |
+| `loudness` | the finished film (-13 LUFS) |
+| `voice_over` | how far the voice stands above everything else while it speaks (13 LU) |
+| `music` | `{"on": true, "voice": "block", "bpm": 0, "db": -5}` or `{"file": "song.mp3", "start": 12}` for the owner's own licensed song |
+
+## When
+
+`at` is a second, `"line 3"`, or words that are said: `"five hearts"`, second time `"slime#2"`. `until` works the same way.
+
+## Own voice
+
+Films are spoken in the owner's own voice, with accent and way of speaking. It runs on this PC, without upload or cost.
+
+1. Once: the owner records 30 seconds to 2 minutes of plain talking: alone, quiet room, no music, phone 20 cm away, in the language of the films.
+2. Once: a Python environment in `~/dev/voice/env` with `chatterbox-tts==0.1.7` and `setuptools<81`, and in `~/dev/voice/model` six files of `ResembleAI/chatterbox` (MIT): `ve.pt`, `s3gen.pt`, `t3_mtl23ls_v3.safetensors`, `conds.pt`, `grapheme_mtl_merged_expanded_v1.json`, `Cangjie5_TC.json`. About 5.5 GB together: ask before the download.
+3. `python tools/own_voice.py learn RECORDING` cuts, cleans and lifts a dull recording. It puts the liveliest stretch first (`refL.wav`): the model only hears the first 6 to 10 seconds, and a calm start makes a flat voice.
+4. Per film: `python tools/voice_cut.py say CUT.json own`. Each line gets four takes. Takes with a wrong word go out, then the one stays that is most like the owner in tone and pitch AND moves like the owner. Give each line a `feel`: `calm`, `normal`, `hype`, `shock` or `dry`, and end loud lines with "!". The melody of the take is then stretched to that feeling (`feeling.py`), only as far as every word stays clear. Lines that read `HEARD ...` must be listened to; write the word as it sounds in `read`.
+5. `python tools/voice_cut.py say CUT.json draw` only fits the pace again: `letters` a second (18.5), never faster than `tempo` (1.18).
+
+Rules: only the voice of a person who said yes. The recording, `refAB.wav` and the model stay on the PC. The inaudible mark for made speech stays in. Say on the platform that the voice is made with AI when its rules ask for it.
+
+## lines
+`say`; `read` if the voice needs another spelling; `fact` for every number or absolute claim, or `"opinion": true`; `pace`.
+`facts`: `claim`, `source`, `proof` (`game`, `game files` or `docs`).
+
+## shots
+| Field | Meaning |
+|---|---|
+| `at` | first one 0. Cuts come 0.08 s before the word |
+| `clip` | `scene/camera` |
+| `from` | second in the clip, or an event of the log: `"go.arrive"`, `"stone+0.75"`; a game tick: `"tick 80-0.2"`; the moment a logged value changes after an event: `"health@land-0.3"`, `"xpLevel@big_orb"` |
+| `speed` | 0.5 is half speed. Film with 60 pictures a second for it |
+| `whip` | `right` or `left`. `flash`, `zoom`, `burst` (white squares fly out, with a pop): true |
+| `split` | `{"clip": "scene/camera", "from": ...}`: two views side by side, this one left |
+| `grade` | an ffmpeg filter for this shot: `"eq=gamma=1.2"` |
+| `push` | slow push in over the whole shot, 0.08 to 0.12. Use it where the game camera stands still |
+| `shake`, `punch` | seconds after the cut |
+| `caption_y` | caption height (0 to 1) for this shot only, when a face sits where the words are |
+| `band` | a second clip whose lower strip is laid in, for the hot bar and hearts |
+
+## graphics
+`kind`, `at`, `dur` or `until`, `x` and `y` (0 to 1), `size`, `color` (w y r g a p o), `quiet` for no sound, `still` for no pop.
+
+| Kind | Fields |
+|---|---|
+| `text`, `card` | `text`, new lines with `\n` |
+| `key` | `text`: a key that is pressed |
+| `bar` | `start`, `end`, `text`, `wait`, `take`: health, progress |
+| `timer` | `start`, `end`, `unit`, `digits`, `take` |
+| `mark` | `ok`: tick or cross |
+| `stamp` | `text`, `tilt` |
+| `chat`, `toast` | `text`, `title` |
+| `board` | `title`, `rows` `[["Ana", "120"], ...]`, `every` |
+| `died` | `text` |
+| `flash`, `iris` | `strength`; `radius` |
+
+A card that repeats the spoken words gives a WARN.
+
+## sounds
+`sound`: whoosh, cut, pop, click, tick, key, chime, boom, stamp, riser, swell, place, step, dig, pass, cards, shutter; `game:block.slime_block.fall` plays the sound from the owner's Minecraft; or a file. `gain`, `after`. Shots and graphics bring their own sounds.
+
+## Words
+With whisper.cpp on the computer (`WHISPER_CLI`, `WHISPER_MODEL`, or found by itself) each word is timed from the real voice. Without it the time is shared out by the length of the words: fine for cuts, rough for a hit on one word.
+
+## captions
+`size`, `y` (middle of the line, 0 to 1), `words` (3), `keys` (word to colour), `caps`: true for capitals as in a Minecraft film, `on`: false. A shot's `caption_y` wins over `y`.
+
+## A `minecraft` film
+
+- Captions: the game's own letters from the installed client, capitals, up to 3 words, cut at `,.:;?!`, 0.15 s before the word, held until the next ones (the last one 0.6 s after its word). `size` is screen pixels per font pixel (7). `y` is the middle of the line; without it the line starts at pixel 1150.
+- `text` graphics: the game's letters, `y` pixel 700, `size` 1.0, on the word itself, 2 s unless `dur` or `until`.
+- `whip`: a sideways smear on 1 frame before the cut and 3 after it (30 fps), with a whoosh 0.22 s before it (no slide).
+- `shake`: the whole shot 5% closer, jolts that die away.
+- Sound: the clips' own sound, only the sounds you name (plus whoosh on a whip, pop on a burst). `pop`, `whoosh` and, from the installed game, `click`, `levelup`, `orb`, `hit`, `explode`.
+
+## The mix
+`voice_mix.py` runs in every film. The voice: rumble out, tone moved to the average spectrum of speech with extra weight on 2 to 5 kHz, sharp s held back, every phrase at the same level. The rest: down while somebody speaks, back up between the lines, a quiet game lifted. `make` prints the numbers; good ones are: voice 12 LU or more over the rest, lines even within 7 LU, -13 LUFS, peak under -1 dBTP. A person has to listen once.
+Put the music lower with `music.db`, single sounds with `gain`. For a film from another editor: `python tools/voice_mix.py VOICE.wav BED.wav OUT.wav`.
+
+## Effects inside a shot
+| Field | Meaning |
+|---|---|
+| `impact` | `[second]`: three drawn pictures on a hit. `look`, `impact_at`, `impact_box`. One a second at most, only on the big moments |
+| `puff` | `[[second, x, y, size]]`: dust ring where feet land, x y as shares of the picture. Take the second from the scene log and the place from the frame |
+| `confetti` | `[[second, x, y]]`: paper for the winner |
+| `lines` | `[from, to]`: speed lines from the edge, `lines_at` is the free middle |
+| `shake`, `punch` | `[second]`: jolt, short zoom |
+| `game:` sounds in `roblox` | `game:jump`, `land`, `steps`, `up`, `explode`, `ouch`, `splash`, `fall`, read from the installed player, never copied |

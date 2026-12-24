@@ -1,0 +1,239 @@
+{
+ "mode": "thumbnail",
+ "size": [
+  1280,
+  720
+ ],
+ "seed": 3,
+ "camera": {
+  "at": [
+   2.2,
+   -4.7,
+   3.7
+  ],
+  "look": [
+   1.15,
+   0.5,
+   0.75
+  ],
+  "fov": 50
+ },
+ "sky": {
+  "colours": [
+   "#3a1c78",
+   "#5a34a8",
+   "#1c0c44"
+  ],
+  "spread": 1.0,
+  "power": 1.0
+ },
+ "lights": [
+  {
+   "kind": "AREA",
+   "at": [
+    4,
+    5,
+    5
+   ],
+   "power": 420,
+   "colour": "#c48bff",
+   "size": 2.5,
+   "to": [
+    0,
+    0,
+    1.2
+   ]
+  },
+  {
+   "kind": "AREA",
+   "at": [
+    -2,
+    -5,
+    6
+   ],
+   "power": 190,
+   "colour": "#ffe9d6",
+   "size": 3,
+   "to": [
+    0,
+    0,
+    1.2
+   ]
+  },
+  {
+   "kind": "AREA",
+   "at": [
+    -5,
+    -1,
+    0
+   ],
+   "power": 120,
+   "colour": "#5a7bff",
+   "size": 2,
+   "to": [
+    0,
+    0,
+    1.2
+   ]
+  }
+ ],
+ "back": {
+  "backdrops": [
+   {
+    "kind": "web",
+    "colour": "#160a30",
+    "light": "#8b3dff",
+    "edge": 1.0,
+    "scale": 0.25,
+    "thick": 0.47,
+    "near": 13,
+    "far": 34,
+    "power": 0.5,
+    "lights": [
+     [
+      -16,
+      8,
+      8,
+      1.0
+     ],
+     [
+      14,
+      9,
+      -6,
+      1.0
+     ],
+     [
+      2,
+      6,
+      12,
+      0.7
+     ]
+    ],
+    "window_power": 0.55,
+    "windows": [
+     [
+      -0.6,
+      12.5,
+      -3.6,
+      4.0,
+      3.2,
+      "#8a5ad8"
+     ],
+     [
+      7.4,
+      15,
+      -7.0,
+      3.0,
+      2.3,
+      "#7c58e0"
+     ],
+     [
+      -8.6,
+      15,
+      -7.0,
+      2.6,
+      2.1,
+      "#d070c8"
+     ]
+    ]
+   }
+  ],
+  "fog": {
+   "from": 24,
+   "to": 70,
+   "colour": "#a978ff",
+   "most": 0.75
+  }
+ },
+ "front": {
+  "figures": [
+   {
+    "skin": "@me",
+    "at": [
+     -0.3,
+     0,
+     0
+    ],
+    "turn": 152,
+    "pose": "look_up",
+    "joints": {
+     "head": [
+      18,
+      -14,
+      0
+     ],
+     "armR": [
+      -48,
+      12,
+      0,
+      -30
+     ]
+    },
+    "hold": {
+     "item": "diamond_pickaxe",
+     "tilt": 30,
+     "glow": 0.9,
+     "scale": 1.4
+    }
+   }
+  ],
+  "blocks": [
+   {
+    "block": "bedrock",
+    "at": [
+     -1,
+     -1,
+     -1
+    ],
+    "size": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "block": "obsidian",
+    "at": [
+     4,
+     5,
+     -3
+    ],
+    "size": [
+     1,
+     1,
+     1
+    ]
+   }
+  ]
+ },
+ "rim": {
+  "colour": "#dcb8ff",
+  "width": 0.008,
+  "power": 1.2,
+  "side": "both"
+ },
+ "backlight": {
+  "colour": "#d29bff",
+  "power": 260
+ },
+ "wrap": 0.5,
+ "flare": [],
+ "mist": [],
+ "dust": {
+  "count": 100,
+  "colour": "#e6ccff",
+  "size": 0.0035
+ },
+ "outline": null,
+ "glow": null,
+ "words": null,
+ "grade": {
+  "saturation": 1.2,
+  "contrast": 1.16,
+  "vignette": 0.45,
+  "bloom": 0.45,
+  "sharpen": 0.5,
+  "shadows": "#3a1a80"
+ },
+ "samples": 128
+}

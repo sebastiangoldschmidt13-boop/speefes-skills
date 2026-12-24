@@ -1,0 +1,571 @@
+{
+ "title": "Stop mining that diamond",
+ "version": "Java 26.3",
+ "fps": 30,
+ "samples": 24,
+ "accent": "#ffd83d",
+ "tail": 0.5,
+ "facts": {
+  "one": {
+   "claim": "Without Fortune a diamond ore drops one diamond",
+   "source": "game file loot_table/blocks/deepslate_diamond_ore.json",
+   "proof": "game files"
+  },
+  "four": {
+   "claim": "With Fortune III an ore drops 1, 1, 2, 3 or 4 diamonds, each with the same chance",
+   "source": "same file, formula ore_drops: random number from 0 to 4, minus 1, not below 0, plus 1",
+   "proof": "game files"
+  },
+  "average": {
+   "claim": "(1 + 1 + 2 + 3 + 4) / 5 = 2.2 on average",
+   "source": "worked out from the fact 'four'",
+   "proof": "game files"
+  },
+  "vein": {
+   "claim": "5 ores x 2.2 = 11",
+   "source": "worked out from the fact 'average'",
+   "proof": "game files"
+  },
+  "silk": {
+   "claim": "With Silk Touch the ore drops itself",
+   "source": "same file, first entry",
+   "proof": "game files"
+  }
+ },
+ "lines": [
+  {
+   "say": "Stop! Don't mine that diamond yet.",
+   "key": "Stop",
+   "opinion": true,
+   "shot": {
+    "at": [
+     3.2,
+     2.2,
+     0
+    ],
+    "size": "medium",
+    "side": -24,
+    "height": 8,
+    "move": "push"
+   },
+   "act": {
+    "miner": {
+     "pose": "mine"
+    }
+   }
+  },
+  {
+   "say": "A plain pickaxe gets you one per ore.",
+   "key": "one",
+   "fact": "one",
+   "shot": {
+    "at": [
+     3.6,
+     2.5,
+     0
+    ],
+    "size": "medium",
+    "side": -42,
+    "height": 6,
+    "move": "push"
+   },
+   "drops": [
+    {
+     "texture": "item/diamond",
+     "at": [
+      3.2,
+      2.3,
+      0.9
+     ],
+     "size": 0.6
+    }
+   ],
+   "card": {
+    "icon": "item/diamond",
+    "text": "x1"
+   },
+   "act": {
+    "miner": {
+     "pose": "idle"
+    }
+   }
+  },
+  {
+   "say": "Go home and put Fortune three on it.",
+   "key": "Fortune",
+   "fact": "four",
+   "shot": {
+    "at": [
+     -3.4,
+     1.9,
+     -0.6
+    ],
+    "size": "wide",
+    "side": 28,
+    "height": 16,
+    "move": "orbit",
+    "cut": false
+   },
+   "act": {
+    "miner": {
+     "at": [
+      -1.2,
+      1,
+      1.1
+     ],
+     "yaw": -90,
+     "pose": "walk",
+     "to": [
+      -2.6,
+      1,
+      0.4
+     ],
+     "then": "reach",
+     "then_yaw": -120,
+     "take": 1.6
+    }
+   }
+  },
+  {
+   "say": "Now the same ore can drop up to four.",
+   "key": "four",
+   "fact": "four",
+   "shot": {
+    "at": [
+     3.3,
+     2.4,
+     0
+    ],
+    "size": "medium",
+    "side": -24,
+    "height": 12,
+    "move": "orbit",
+    "cut": false
+   },
+   "drops": [
+    {
+     "texture": "item/diamond",
+     "at": [
+      3.1,
+      2.1,
+      1.0
+     ],
+     "count": 4,
+     "spread": 0.45,
+     "size": 0.5
+    }
+   ],
+   "card": {
+    "icon": "item/diamond",
+    "text": "up to 4"
+   },
+   "act": {
+    "miner": {
+     "at": [
+      2.75,
+      1,
+      -0.3
+     ],
+     "yaw": 90,
+     "pose": "mine"
+    }
+   }
+  },
+  {
+   "say": "The average is two point two.",
+   "key": "two point two",
+   "fact": "average",
+   "shot": {
+    "who": "miner",
+    "size": "close",
+    "side": 12,
+    "height": 4,
+    "move": "hold",
+    "cut": false
+   },
+   "card": {
+    "icon": "item/diamond",
+    "text": "2.2 per ore"
+   },
+   "act": {
+    "miner": {
+     "pose": "look_up",
+     "yaw": 35
+    }
+   }
+  },
+  {
+   "say": "So a vein of five gives about eleven.",
+   "key": "eleven",
+   "fact": "vein",
+   "shot": {
+    "at": [
+     2.8,
+     2.3,
+     0.3
+    ],
+    "size": "wide",
+    "side": -16,
+    "height": 14,
+    "move": "pull",
+    "cut": false
+   },
+   "drops": [
+    {
+     "texture": "item/diamond",
+     "at": [
+      2.2,
+      3.9,
+      0.6
+     ],
+     "count": 11,
+     "spread": 1.3,
+     "size": 0.5
+    }
+   ],
+   "card": {
+    "icon": "item/diamond",
+    "text": "5 ores = 11"
+   },
+   "act": {
+    "miner": {
+     "pose": "cheer"
+    }
+   }
+  },
+  {
+   "say": "Never use Silk Touch for this.",
+   "key": "Silk Touch",
+   "fact": "silk",
+   "shot": {
+    "who": "miner",
+    "size": "medium",
+    "side": -5,
+    "height": 10,
+    "move": "orbit",
+    "turn": -30
+   },
+   "act": {
+    "miner": {
+     "pose": "idle",
+     "yaw": 60
+    }
+   }
+  },
+  {
+   "say": "You would only get the block back.",
+   "key": "block",
+   "fact": "silk",
+   "shot": {
+    "at": [
+     3.6,
+     2.5,
+     0
+    ],
+    "size": "medium",
+    "side": -35,
+    "height": 8,
+    "move": "push"
+   },
+   "act": {
+    "miner": {
+     "pose": "reach",
+     "yaw": 90
+    }
+   },
+   "drops": [
+    {
+     "texture": "block/deepslate_diamond_ore",
+     "at": [
+      3.2,
+      2.3,
+      0.9
+     ],
+     "size": 0.6
+    }
+   ]
+  },
+  {
+   "say": "So see a diamond, and walk away first.",
+   "key": "walk away",
+   "opinion": true,
+   "shot": {
+    "at": [
+     0.1,
+     1.3,
+     0.9
+    ],
+    "size": "wide",
+    "side": -8,
+    "height": 10,
+    "move": "pull",
+    "cut": false
+   },
+   "act": {
+    "miner": {
+     "yaw": -90,
+     "pose": "walk",
+     "to": [
+      -1.0,
+      1,
+      1.2
+     ],
+     "then": "wave",
+     "then_yaw": 0,
+     "take": 1.7,
+     "at": [
+      1.5,
+      1,
+      0.8
+     ]
+    }
+   }
+  }
+ ],
+ "players": [
+  {
+   "name": "miner",
+   "at": [
+    2.75,
+    1,
+    0
+   ],
+   "yaw": 90,
+   "item": "item/diamond_pickaxe"
+  }
+ ],
+ "sets": [
+  {
+   "name": "mine",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "lamps": 6,
+   "lamp_power": 1.0,
+   "blocks": [
+    [
+     "island",
+     0,
+     0,
+     0,
+     10,
+     7,
+     8
+    ],
+    [
+     "fill",
+     -8,
+     0,
+     -5,
+     8,
+     0,
+     4,
+     [
+      "deepslate",
+      "deepslate",
+      "cobbled_deepslate",
+      "tuff"
+     ]
+    ],
+    [
+     "fill",
+     -8,
+     1,
+     -5,
+     8,
+     9,
+     -4,
+     [
+      "deepslate",
+      "deepslate",
+      "deepslate",
+      "tuff"
+     ]
+    ],
+    [
+     "fill",
+     4,
+     1,
+     -4,
+     8,
+     9,
+     3,
+     [
+      "deepslate",
+      "deepslate",
+      "cobbled_deepslate",
+      "deepslate"
+     ]
+    ],
+    [
+     "fill",
+     -8,
+     1,
+     -4,
+     -7,
+     9,
+     1,
+     [
+      "deepslate",
+      "tuff",
+      "deepslate"
+     ]
+    ],
+    [
+     "set",
+     4,
+     2,
+     0,
+     "deepslate_diamond_ore"
+    ],
+    [
+     "set",
+     4,
+     3,
+     0,
+     "deepslate_diamond_ore"
+    ],
+    [
+     "set",
+     4,
+     2,
+     -1,
+     "deepslate_diamond_ore"
+    ],
+    [
+     "set",
+     4,
+     3,
+     -1,
+     "deepslate_diamond_ore"
+    ],
+    [
+     "set",
+     4,
+     1,
+     -1,
+     "deepslate_diamond_ore"
+    ],
+    [
+     "set",
+     2,
+     2,
+     -4,
+     "deepslate_gold_ore"
+    ],
+    [
+     "set",
+     -1,
+     4,
+     -4,
+     "deepslate_redstone_ore"
+    ],
+    [
+     "set",
+     0,
+     1,
+     -4,
+     "deepslate_iron_ore"
+    ],
+    [
+     "fill",
+     -6,
+     1,
+     -4,
+     -2,
+     1,
+     -4,
+     "bookshelf"
+    ],
+    [
+     "fill",
+     -6,
+     2,
+     -4,
+     -2,
+     2,
+     -4,
+     "bookshelf"
+    ],
+    [
+     "fill",
+     -6,
+     1,
+     -3,
+     -6,
+     2,
+     0,
+     "bookshelf"
+    ],
+    [
+     "set",
+     -4,
+     1,
+     -1,
+     "enchanting_table"
+    ],
+    [
+     "set",
+     -2,
+     3,
+     -4,
+     "lantern[hanging=false]"
+    ],
+    [
+     "set",
+     -6,
+     3,
+     -3,
+     "lantern[hanging=false]"
+    ],
+    [
+     "set",
+     3,
+     1,
+     3,
+     "lantern[hanging=false]"
+    ],
+    [
+     "set",
+     3,
+     1,
+     -3,
+     "lantern[hanging=false]"
+    ],
+    [
+     "set",
+     -7,
+     1,
+     3,
+     "lantern[hanging=false]"
+    ]
+   ]
+  }
+ ],
+ "clouds": {
+  "centres": [
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  "sea_y": -24,
+  "low": -6,
+  "high": 30,
+  "near": 44
+ },
+ "sky": [
+  {
+   "t": 0,
+   "look": "sunset"
+  }
+ ],
+ "exposure": 0.45,
+ "sun": [
+  20,
+  40
+ ]
+}

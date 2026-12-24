@@ -1,0 +1,4 @@
+compared with the shared style of 12 pictures
+- readability at 168 px: yours 57, theirs 53 to 86, usual 77.5; inside their range, but far from their usual: separate the subject more from the background (light, colour, edge)
+- contrast: yours 14%, theirs 17% to 28%, usual 21%; outside their range: push darks darker and lights lighter
+10 of 12 style measures match
