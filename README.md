@@ -7,7 +7,7 @@ Skills for [Claude Code](https://code.claude.com) that make videos, thumbnails a
 | Pack | What you make | Where |
 |---|---|---|
 | **Video** (22 skills) | Shorts, lyric edits, explainers, promos, thumbnails | [the list below](#game-videos) |
-| **Blender Studio** (107 skills) | scenes, characters, animation, rigs, textures, 3D films, game exports | [blender-studio/](blender-studio/README.md) |
+| **Blender Studio** (116 skills) | scenes, characters, animation, rigs, textures, 3D films, game exports | [blender-studio/](blender-studio/README.md) |
 
 ## Made with it
 
@@ -41,7 +41,7 @@ Use the skills as they are. Their licence does not allow changed copies.
 
 If this is useful, press **Star**: that is how other people find it. More is added here over time. [What you need](#what-you-need) is further down.
 
-[Blender Studio](blender-studio/README.md) · [Game videos](#game-videos) · [3D films](#3d-films) · [Music and lyric edits](#music-and-lyric-edits) · [Explainers and promos](#explainers-and-promos) · [Thumbnails and images](#thumbnails-and-images) · [Tools behind it](#tools-behind-it)
+[All / commands](COMMANDS.md) · [Blender Studio](blender-studio/README.md) · [Game videos](#game-videos) · [3D films](#3d-films) · [Music and lyric edits](#music-and-lyric-edits) · [Explainers and promos](#explainers-and-promos) · [Thumbnails and images](#thumbnails-and-images) · [Tools behind it](#tools-behind-it)
 
 ## Game videos
 

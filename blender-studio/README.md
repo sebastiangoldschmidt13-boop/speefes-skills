@@ -2,7 +2,7 @@
 
 # Speefe Blender Studio
 
-107 skills and the Python code behind them, for making 3D scenes, characters, animation, textures and films in [Blender](https://www.blender.org) with [Claude Code](https://code.claude.com).
+116 skills and the Python code behind them, for making 3D scenes, characters, animation, textures and films in [Blender](https://www.blender.org) with [Claude Code](https://code.claude.com).
 
 ## Install
 
@@ -22,6 +22,24 @@ Run the commands from this `blender-studio` folder. In the skill texts, `<blende
 This is a working studio published as it is. Some skills expect files you make yourself, such as character `.blend` files, reference pictures and film projects: none of those are included.
 
 ## The skills
+
+Every command is listed in [COMMANDS.md](../COMMANDS.md).
+
+<details><summary><b>Tools that run on any model</b> (9)</summary>
+
+| Skill | What it does |
+|---|---|
+| [bfs-uv-unwrap](skills/bfs-uv-unwrap/SKILL.md) | Unwrap and pack the UVs of every mesh in a model and report coverage and texel density. |
+| [bfs-texture-bake](skills/bfs-texture-bake/SKILL.md) | Bake colour, roughness, normal and ambient occlusion maps from a model's materials into PNG files. |
+| [bfs-geometry-scatter](skills/bfs-geometry-scatter/SKILL.md) | Scatter copies of one object over a surface with an editable Geometry Nodes modifier, with seeded random turn and size. |
+| [bfs-lod-levels](skills/bfs-lod-levels/SKILL.md) | Write lighter levels of detail of a model, one GLB per ratio, and report the triangle counts. |
+| [bfs-voxel-remesh](skills/bfs-voxel-remesh/SKILL.md) | Merge overlapping parts into one closed surface with voxel remesh and light smoothing. |
+| [bfs-cloth-drape](skills/bfs-cloth-drape/SKILL.md) | Drop a sheet of cloth over an object, simulate it and keep the settled shape as a mesh. |
+| [bfs-turntable](skills/bfs-turntable/SKILL.md) | Light a model and render one full turn as an MP4. |
+| [bfs-video-cut](skills/bfs-video-cut/SKILL.md) | Join video clips with cross fades in Blender's Video Sequencer and write one MP4. |
+| [bfs-compositor-finish](skills/bfs-compositor-finish/SKILL.md) | Give a finished render bloom, slight lens fringe, vignette and saturation with Blender's compositor. |
+
+</details>
 
 <details><summary><b>Start here</b> (7)</summary>
 
