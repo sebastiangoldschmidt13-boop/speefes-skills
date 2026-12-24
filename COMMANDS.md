@@ -1,8 +1,8 @@
 # All commands
 
-138 skills. After installing, type the command in Claude Code, or just say what you want and Claude picks the skill.
+142 skills. After installing, type the command in Claude Code, or just say what you want and Claude picks the skill.
 
-[Video (22)](#video-22) · [Blender Studio (116)](#blender-studio-116) · [Back to the start page](README.md)
+[Video (22)](#video-22) · [Blender Studio (116)](#blender-studio-116) · [Unreal (4)](#unreal-4) · [Back to the start page](README.md)
 
 ## Video (22)
 
@@ -139,7 +139,7 @@
 | `/speefes-blender-studio:bfs-tree-character` | Grow bare trees whose trunks are not ruler-straight: lean toward the light, bend, kink where a limb died, with limbs and branches thick enough to... |
 | `/speefes-blender-studio:bfs-turntable` | Light a model and render one full turn as an MP4. |
 | `/speefes-blender-studio:bfs-two-actors` | Choreograph two characters in one shot (grab, chokehold from behind, struggle, drop, hit and recoil): one table of beats for both, a second actor... |
-| `/speefes-blender-studio:bfs-uv-unwrap` | Unwrap and pack the UVs of every mesh in a model and report coverage and texel density. |
+| `/speefes-blender-studio:bfs-uv-unwrap` | Unwrap and pack the UVs of meshes that have none, or of all meshes with --replace, and report coverage and texel density. |
 | `/speefes-blender-studio:bfs-video-cut` | Join video clips with cross fades in Blender's Video Sequencer and write one MP4. |
 | `/speefes-blender-studio:bfs-video-fight-remake` | Remake a fight scene from a reference video shot for shot with the owner's Roblox R15 and R6 rigs: break the reference down (cuts, colour, camera... |
 | `/speefes-blender-studio:bfs-video-motion-check` | Check a reference video and its BVH motion before it goes onto a character rig. |
@@ -151,3 +151,12 @@
 | `/speefes-blender-studio:bfs-world-building` | Build block worlds (plains, forest, desert, snow, night clearing) with our own terrain and props, and use them as scenery behind any character. |
 | `/speefes-blender-studio:human-grip` | Make a rigged hand hold an item the way a person does: every finger, the palm, thumb, wrist and forearm get hitboxes, joints stay inside measured... |
 | `/speefes-blender-studio:reference-character` | Make or change a realistic 3D game character from reference images and check it against them: likeness, body build (muscular, lean, heavy),... |
+
+## Unreal (4)
+
+| Command | What it does |
+|---|---|
+| `/speefes-unreal:ue-add-tool` | Give Claude a new action inside Unreal by writing a tool for the editor's toolset registry, in Python or C++. |
+| `/speefes-unreal:ue-live-editor` | Work inside a running Unreal Editor over its MCP server: find the right toolset, change one thing, check it, save. |
+| `/speefes-unreal:ue-mcp-setup` | Turn on Unreal's MCP server for a project: enable the two plugins, start the server with the editor and write .mcp.json. |
+| `/speefes-unreal:ue-project-skill` | Write an Agent Skill that lives in an Unreal project or plugin, so the in-editor agent learns the team's way of doing a task. |

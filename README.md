@@ -1,13 +1,14 @@
-<p align="center"><img src="results/banner.png" width="100%" alt="Speefe's Skills: video and Blender skills for Claude Code"></p>
+<p align="center"><img src="results/banner.png" width="100%" alt="Speefe's Skills: video, Blender and Unreal skills for Claude Code"></p>
 
 # Speefe's Skills
 
-Skills for [Claude Code](https://code.claude.com) that make videos, thumbnails and 3D work. You say what you want, Claude plans it, a tool builds it and checks the result.
+Skills for [Claude Code](https://code.claude.com) that make videos, thumbnails and 3D work, and help in Unreal Engine. You say what you want, Claude plans it, a tool builds it and checks the result.
 
 | Pack | What you make | Where |
 |---|---|---|
 | **Video** (22 skills) | Shorts, lyric edits, explainers, promos, thumbnails | [the list below](#game-videos) |
 | **Blender Studio** (116 skills) | scenes, characters, animation, rigs, textures, 3D films, game exports | [blender-studio/](blender-studio/README.md) |
+| **Unreal** (4 skills) | MCP setup, work in the live editor, new editor tools | [unreal/](unreal/README.md) |
 
 ## Made with it
 
@@ -29,9 +30,10 @@ Copy this, paste it into Claude Code, done:
 Set up Speefe's Skills for me from https://github.com/sebastiangoldschmidt13-boop/speefes-skills
 
 1. Run: claude plugin marketplace add sebastiangoldschmidt13-boop/speefes-skills
-2. Ask me if I want the video pack, the Blender pack or both. Then run for each one I pick:
+2. Ask me which packs I want: video, Blender, Unreal. Then run for each one I pick:
    claude plugin install speefes-skills@speefes-skills
    claude plugin install speefes-blender-studio@speefes-skills
+   claude plugin install speefes-unreal@speefes-skills
 3. Check if Python 3.11 or newer and ffmpeg are installed (and Blender 5 for the Blender pack). Tell me what is missing and ask me before you install anything.
 4. Read the README of the repository. Install the Python packages from its requirements.txt after I say yes.
 5. Show me the list of skills with one line each and ask me what I want to make first.
@@ -41,7 +43,7 @@ Use the skills as they are. Their licence does not allow changed copies.
 
 If this is useful, press **Star**: that is how other people find it. More is added here over time. [What you need](#what-you-need) is further down.
 
-[All / commands](COMMANDS.md) · [Blender Studio](blender-studio/README.md) · [Game videos](#game-videos) · [3D films](#3d-films) · [Music and lyric edits](#music-and-lyric-edits) · [Explainers and promos](#explainers-and-promos) · [Thumbnails and images](#thumbnails-and-images) · [Tools behind it](#tools-behind-it)
+[All / commands](COMMANDS.md) · [Blender Studio](blender-studio/README.md) · [Unreal](unreal/README.md) · [Game videos](#game-videos) · [3D films](#3d-films) · [Music and lyric edits](#music-and-lyric-edits) · [Explainers and promos](#explainers-and-promos) · [Thumbnails and images](#thumbnails-and-images) · [Tools behind it](#tools-behind-it)
 
 ## Game videos
 

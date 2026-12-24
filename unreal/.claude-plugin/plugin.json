@@ -1,0 +1,14 @@
+{
+  "name": "speefes-unreal",
+  "version": "1.0.0",
+  "description": "4 Claude Code skills for Unreal Engine: MCP setup, work in the live editor, new editor tools and project skills.",
+  "author": {
+    "name": "Speefe"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "unreal-engine",
+    "mcp",
+    "gamedev"
+  ]
+}

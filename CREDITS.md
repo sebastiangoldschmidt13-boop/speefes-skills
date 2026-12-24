@@ -18,3 +18,7 @@ NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR 
 ## Software the skills can work with
 
 Filming in the real Minecraft needs the [Scene Engine by Tenax](https://github.com/tenaxtime/claude-mc-shorts). It is not part of this pack. Install it from its author and keep to its terms. The other mods, their makers and licences: `skills/speefe-mc/references/mods.md`. What each skill uses is written in point 10 of its own `LICENSE`.
+
+## Unreal pack
+
+`unreal/` is adapted from [Unreal Engine Skills for Claude Code](https://claude.com/plugins/unreal-engine-skills-for-claude-code) 3.1.2, Copyright (c) 2026 Epic Games, Inc., MIT licence (full text in `unreal/LICENSE-EPIC`). Not made or endorsed by Epic Games.

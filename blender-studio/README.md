@@ -29,7 +29,7 @@ Every command is listed in [COMMANDS.md](../COMMANDS.md).
 
 | Skill | What it does |
 |---|---|
-| [bfs-uv-unwrap](skills/bfs-uv-unwrap/SKILL.md) | Unwrap and pack the UVs of every mesh in a model and report coverage and texel density. |
+| [bfs-uv-unwrap](skills/bfs-uv-unwrap/SKILL.md) | Unwrap and pack the UVs of meshes that have none, or of all meshes with --replace, and report coverage and texel density. |
 | [bfs-texture-bake](skills/bfs-texture-bake/SKILL.md) | Bake colour, roughness, normal and ambient occlusion maps from a model's materials into PNG files. |
 | [bfs-geometry-scatter](skills/bfs-geometry-scatter/SKILL.md) | Scatter copies of one object over a surface with an editable Geometry Nodes modifier, with seeded random turn and size. |
 | [bfs-lod-levels](skills/bfs-lod-levels/SKILL.md) | Write lighter levels of detail of a model, one GLB per ratio, and report the triangle counts. |
