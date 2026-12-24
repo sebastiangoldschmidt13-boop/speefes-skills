@@ -19,6 +19,8 @@ Read the line that starts with `RESULT`: it is JSON.
 
 ## What you get
 
+It stops if one of the PNG files is already there.
+
 One PNG per object and map. `single_colour` says a map came out flat, which is normal when the material has no detail of that kind.
 
 ## Steps
@@ -29,7 +31,7 @@ One PNG per object and map. `single_colour` says a map came out flat, which is n
 
 ## Limits
 
-Needs UVs and materials. There is no high-to-low cage bake.
+Needs UVs and materials. Bake on the UVs the textures were made for: after `bfs-uv-unwrap --replace`, image textures no longer fit and the bake comes out scrambled. Overlapping UVs bake over each other. There is no high-to-low cage bake.
 
 ## Licence
 

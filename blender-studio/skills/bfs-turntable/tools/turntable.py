@@ -22,7 +22,9 @@ def load(path):
         ops = {".glb": bpy.ops.import_scene.gltf, ".gltf": bpy.ops.import_scene.gltf,
                ".fbx": bpy.ops.import_scene.fbx, ".obj": bpy.ops.wm.obj_import}
         ops[ext](filepath=str(path))
-    return [o for o in bpy.context.scene.objects if o.type == "MESH" and o.data.polygons]
+    # the glTF importer puts bone display shapes in "glTF_not_exported": they are not part of the model
+    return [o for o in bpy.context.scene.objects if o.type == "MESH" and o.data.polygons
+            and not any(c.name == "glTF_not_exported" for c in o.users_collection)]
 
 
 def main():

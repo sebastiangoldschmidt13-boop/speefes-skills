@@ -1,4 +1,7 @@
-"""Unwrap and pack every mesh, then report coverage and texel density.
+"""Unwrap and pack meshes that have no UVs, then report coverage and texel density.
+
+Meshes that already have UVs are left as they are, because their textures are painted on those UVs.
+--replace unwraps them too.
 
 blender -b --factory-startup --python-exit-code 1 -P uv_unwrap.py -- --in model.glb --out unwrapped.blend
 """
@@ -22,7 +25,9 @@ def load(path):
         ops = {".glb": bpy.ops.import_scene.gltf, ".gltf": bpy.ops.import_scene.gltf,
                ".fbx": bpy.ops.import_scene.fbx, ".obj": bpy.ops.wm.obj_import}
         ops[ext](filepath=str(path))
-    return [o for o in bpy.context.scene.objects if o.type == "MESH" and o.data.polygons]
+    # the glTF importer puts bone display shapes in "glTF_not_exported": they are not part of the model
+    return [o for o in bpy.context.scene.objects if o.type == "MESH" and o.data.polygons
+            and not any(c.name == "glTF_not_exported" for c in o.users_collection)]
 
 
 def poly_area(points):
@@ -53,6 +58,7 @@ def main():
     ap.add_argument("--angle", type=float, default=66.0)
     ap.add_argument("--margin", type=float, default=0.02)
     ap.add_argument("--texture", type=int, default=1024)
+    ap.add_argument("--replace", action="store_true", help="also unwrap meshes that have UVs; their textures will no longer fit")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
     out = Path(a.out).resolve()
     if out.exists():
@@ -62,6 +68,9 @@ def main():
         raise SystemExit("no mesh in the file")
     report = []
     for obj in meshes:
+        if obj.data.uv_layers and not a.replace:
+            report.append(dict(measure(obj, a.texture), kept_existing_uvs=True))
+            continue
         bpy.ops.object.select_all(action="DESELECT")
         obj.select_set(True)
         bpy.context.view_layer.objects.active = obj

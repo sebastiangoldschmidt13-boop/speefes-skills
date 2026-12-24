@@ -1,11 +1,11 @@
 ---
 name: bfs-uv-unwrap
-description: Unwrap and pack the UVs of every mesh in a model and report coverage and texel density. Use when a model needs UVs before texturing or baking.
+description: Unwrap and pack the UVs of meshes that have none, or of all meshes with --replace, and report coverage and texel density. Use when a model needs UVs before texturing or baking.
 ---
 
 # Uv unwrap
 
-Unwrap and pack the UVs of every mesh in a model and report coverage and texel density.
+Unwrap and pack the UVs of meshes that have none, or of all meshes with --replace, and report coverage and texel density.
 
 ## Run
 
@@ -18,6 +18,8 @@ blender -b --factory-startup --python-exit-code 1 -P tools/uv_unwrap.py -- --in 
 Read the line that starts with `RESULT`: it is JSON.
 
 ## What you get
+
+Meshes that already have UVs are kept and marked `kept_existing_uvs`: their textures are painted on those UVs. Use `--replace` only when you will redo the textures.
 
 A .blend with packed UVs, and per object: share of the square used, faces outside it, texels per unit.
 

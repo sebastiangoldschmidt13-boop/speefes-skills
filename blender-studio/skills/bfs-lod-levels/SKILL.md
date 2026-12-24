@@ -19,6 +19,8 @@ Read the line that starts with `RESULT`: it is JSON.
 
 ## What you get
 
+It stops if one of the GLB files is already there.
+
 One GLB per level with its triangle count.
 
 ## Steps

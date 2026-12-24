@@ -23,7 +23,9 @@ def load(path):
         ops = {".glb": bpy.ops.import_scene.gltf, ".gltf": bpy.ops.import_scene.gltf,
                ".fbx": bpy.ops.import_scene.fbx, ".obj": bpy.ops.wm.obj_import}
         ops[ext](filepath=str(path))
-    return [o for o in bpy.context.scene.objects if o.type == "MESH" and o.data.polygons]
+    # the glTF importer puts bone display shapes in "glTF_not_exported": they are not part of the model
+    return [o for o in bpy.context.scene.objects if o.type == "MESH" and o.data.polygons
+            and not any(c.name == "glTF_not_exported" for c in o.users_collection)]
 
 
 def main():
@@ -44,6 +46,9 @@ def main():
         raise SystemExit("needs at least one mesh with UVs and a material (run bfs-uv-unwrap first)")
     outdir = Path(a.outdir).resolve()
     outdir.mkdir(parents=True, exist_ok=True)
+    taken = [p for o in ready for m in wanted if (p := outdir / f"{bpy.path.clean_name(o.name)}_{m}.png").exists()]
+    if taken:
+        raise SystemExit(f"refusing to overwrite {taken[0]}")
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = a.samples
