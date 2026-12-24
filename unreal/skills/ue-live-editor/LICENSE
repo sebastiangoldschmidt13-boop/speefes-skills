@@ -2,7 +2,7 @@ This skill is adapted from "Unreal Engine Skills for Claude Code" 3.1.2 by Epic 
 Material from that work stays under the MIT licence in LICENSE-EPIC, and nothing below limits it.
 The licence below covers only what Speefe added.
 
-SPEEFE BLENDER STUDIO PACK LICENCE
+SPEEFE UNREAL PACK LICENCE
 Version 1.0, 2026-12-24. All rights reserved. No changes. No sharing.
 
 Covers: the skill "ue-live-editor", a part of the Speefe Unreal Pack, with its instructions, code, examples, tests and notes (the "Skill").
@@ -12,14 +12,13 @@ Copyright (c) 2026 Speefe (the "Owner"). All rights reserved.
 "You" means anyone other than the Owner who has a copy. The limits below do not bind the Owner.
 
 1. Permission to use. If the Owner gave You this copy, or You got it from a place where the Owner published it, You may
-   install the Skill and run it, unchanged, to make models, animations, pictures and videos for yourself or for your
-   clients. This permission is personal, not exclusive, and cannot be passed on. A copy from anywhere else gives You no
+   install the Skill and run it, unchanged, to do your own
+   Unreal Engine work or work for your clients. This permission is personal, not exclusive, and cannot be passed on. A copy from anywhere else gives You no
    permission.
 
 2. No changes. Without the Owner's written permission You may not edit, translate, adapt, shorten, merge or build on the
    Skill, or move parts of its code or text into another skill, tool, prompt or product. This also holds when a program
-   or an AI assistant makes the change for You. Writing your own plan files and settings and adding your own models,
-   textures, pictures, songs or clips is normal use and not a change.
+   or an AI assistant makes the change for You. Writing your own project files and settings and adding your own assets is normal use and not a change.
 
 3. No sharing. Without the Owner's written permission You may not copy the Skill for others, upload, publish, sell, rent,
    lend or sublicense it, whole or in part, free or paid. You may keep one backup copy.
@@ -42,9 +41,8 @@ Copyright (c) 2026 Speefe (the "Owner"). All rights reserved.
    gives no copyright in some part, these terms still apply as an agreement with anyone who accepts them to get or use
    the Skill.
 
-10. Other software. Blender, Roblox, Minecraft, ffmpeg and the Python packages the Skill uses are not part of it and keep
-    their own terms. Scripts that run inside Blender use its Python API: where the GNU GPL of Blender applies to such a
-    script, the GPL counts for that script and these terms do not limit it.
+10. Other software. Unreal Engine and Python are not part of the Skill and keep their own terms. Unreal Engine is a
+    trademark of Epic Games, which did not make or endorse the Skill.
 
 11. No warranty. The Skill is provided as it is. As far as the law allows, the Owner gives no warranty and is not liable
     for loss that comes from using it.
