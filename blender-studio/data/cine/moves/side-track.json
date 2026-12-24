@@ -1,0 +1,18 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "side-track",
+  "title": "Side travel",
+  "use_for": "walking and talking",
+  "keys": [
+    {
+      "t": 0,
+      "azimuth": 62
+    },
+    {
+      "t": 1,
+      "azimuth": 98
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "ease": "linear"
+}

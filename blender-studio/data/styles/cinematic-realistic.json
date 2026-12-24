@@ -1,0 +1,21 @@
+{
+  "schema": "bs.style.v1",
+  "id": "cinematic-realistic",
+  "name": "Cinematic realistic",
+  "tier": "realistic",
+  "lens_mm": 35,
+  "shot_default": "MS",
+  "lighting_rig": "cinematic-three-point",
+  "colour_intent": "Natural skin and neutral whites. Warm and cool contrast comes from motivated light, not from a global tint.",
+  "grade_notes": "Gentle filmic S-curve, soft highlight roll-off, no teal-and-orange push. Motion blur at a 180 degree shutter (1/48 s at 24 fps). Taste decisions belong to the owner.",
+  "motion": {"walk_cycle_frames": 26, "blink_interval_s": [3, 5]},
+  "physics_preset": "world-realistic",
+  "audio": {"dialogue_lufs": -27, "music_lufs": -33, "delivery_target": "streaming-netflix-dialog-gated"},
+  "sources": [
+    {"field": "lens_mm", "basis": "unverified", "ref": "House choice: 35 mm is a common narrative lens on a full-frame sensor. Not read from a source."},
+    {"field": "motion.walk_cycle_frames", "basis": "secondary", "ref": "Frames per full two-step cycle at 24 fps: steps per minute = 2880 / frames, so 26 gives 110.8 steps per minute. Inside the 100 to 120 band in vault Research/Realism-Facts (secondary: gait tables via a search digest; Wikipedia cites about 100 at a typical pace)."},
+    {"field": "motion.blink_interval_s", "basis": "secondary", "ref": "Vault Research/Realism-Facts: about 17 blinks a minute at rest (Bentivoglio 1997, via search digest), intervals 2 to 10 s. The range 3 to 5 s is the addendum default."},
+    {"field": "audio.dialogue_lufs", "basis": "sourced", "ref": "Netflix sound mix specification, read 2026-11-29 at studiopartner.netflix.net/studio/branded-sound-mix-spec-and-best-practices: -27 LKFS, plus or minus 2 LU, dialog-gated; true peak at most -2 dBTP."},
+    {"field": "audio.music_lufs", "basis": "unverified", "ref": "House value: music bed 6 LU under the dialogue target. No source read."}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "sad",
+  "title": "Sad",
+  "mood": "sad",
+  "use_for": "loss, regret",
+  "face": {
+    "lid": 0.3,
+    "lid_tilt": -12,
+    "brow_inner_up_deg": 20,
+    "smile": -0.7,
+    "pupil": 1.12,
+    "look_y": -0.6
+  },
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

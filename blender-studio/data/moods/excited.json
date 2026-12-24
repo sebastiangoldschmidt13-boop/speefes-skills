@@ -1,0 +1,53 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "excited",
+  "title": "Excited",
+  "feeling": "can hardly keep still",
+  "posture": {
+    "head": {
+      "rot_x_deg": -6
+    },
+    "chest": {
+      "rot_x_deg": -5
+    },
+    "shoulder": {
+      "out_deg": 5
+    },
+    "upper_arm": {
+      "rot_x_deg": -12,
+      "out_deg": 16
+    },
+    "forearm": {
+      "rot_x_deg": -30
+    }
+  },
+  "motion": {
+    "tempo": 1.4,
+    "amplitude": {
+      "arms": 1.6,
+      "legs": 1.2,
+      "torso": 1.5,
+      "bob": 2.2
+    },
+    "sway_deg": 4.0,
+    "sway_hz": 1.8,
+    "tremble_deg": 0.8,
+    "tremble_hz": 6.0
+  },
+  "face": {
+    "blinks_per_min": 28,
+    "mouth": 0.6,
+    "brow_raise": 0.1,
+    "glow": 1.5,
+    "wander": 0.5,
+    "saccade_s": 0.6,
+    "pupil": 1.4,
+    "smile": 0.7
+  },
+  "stage": {
+    "angle": "low-angle",
+    "lighting_rig": "commercial-high-key",
+    "grade": "warm-golden"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "bs.style.v1",
+  "id": "toon-soft",
+  "name": "Toon soft",
+  "tier": "stylised",
+  "lens_mm": 50,
+  "shot_default": "MS",
+  "lighting_rig": "soft-wrap",
+  "colour_intent": "Pastel to mid-saturation palette, soft wrapped light, gentle value steps instead of hard shadow.",
+  "grade_notes": "Flat or two-step shading, soft edges, warm and friendly. Fill is almost as strong as the key (0.8) so the form reads round and shadow stays light.",
+  "motion": {"walk_cycle_frames": 24, "blink_interval_s": [2, 4]},
+  "physics_preset": "world-stylised",
+  "audio": {"dialogue_lufs": -14, "music_lufs": -22, "delivery_target": "web-youtube"},
+  "sources": [
+    {"field": "lens_mm", "basis": "unverified", "ref": "House choice: 50 mm."},
+    {"field": "motion.walk_cycle_frames", "basis": "unverified", "ref": "House value: 2880 / 24 = 120 steps per minute for a light, bouncy walk."},
+    {"field": "motion.blink_interval_s", "basis": "unverified", "ref": "House value: frequent blinking reads as lively and friendly. Inside the 2 to 10 s range in Realism-Facts."},
+    {"field": "audio.dialogue_lufs", "basis": "secondary", "ref": "Soundplate streaming loudness table (read 2026-11-29): YouTube -14 LUFS, true peak -1.0 dB. A mastering company's page, not the platform's own."},
+    {"field": "audio.music_lufs", "basis": "unverified", "ref": "House value: music bed 8 LU under the platform target."}
+  ]
+}

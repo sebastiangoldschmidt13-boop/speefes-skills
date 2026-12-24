@@ -1,0 +1,33 @@
+{
+  "schema": "bs.efx.v1",
+  "id": "spark-burst-impact",
+  "kind": "efx",
+  "description": "A short burst of hot orange sparks thrown out from a metal-on-metal hit; small bright streaks that arc down under gravity and die in about a third of a second.",
+  "duration_s": 0.5,
+  "trigger": "impact",
+  "build": "particles",
+  "seed": 23,
+  "fps": 24,
+  "still": {"t_s": 0.1, "camera": {"distance_m": 1.6, "target_z_m": 0.25}},
+  "emitter": {"shape": "sphere", "radius_m": 0.02, "height_m": 0.0, "z_m": 0.25},
+  "particles": {
+    "count": 40,
+    "emit_window_s": 0.02,
+    "lifetime_s": 0.35,
+    "lifetime_random": 0.5,
+    "velocity_mps": [2.0, 5.0],
+    "size_m": [0.008, 0.02],
+    "gravity_mps2": 9.81,
+    "drag": 0.02,
+    "stretch": 6.0,
+    "align_to_velocity": true
+  },
+  "look": {"colour": [1.0, 0.3, 0.05], "emission_strength": 1.5, "alpha": 1.0, "soft_edge": false},
+  "mesh": null,
+  "paired_sfx": "impact-metal",
+  "paired_sfx_seconds": 0.8,
+  "paired_sfx_seed": 1,
+  "paired_sfx_fit": "good: sparks come from a metal strike; the preset is shortened from 1.6 s to 0.8 s",
+  "sources": "house choice",
+  "notes": "Every number is a house choice picked by eye, not measured from footage. Eevee in Blender 5.2 draws no bloom, so the glow is only the bright colour; the strength is kept low so the Standard view transform does not clip every spark to white. stretch is the streak length over its width."
+}

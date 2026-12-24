@@ -1,0 +1,20 @@
+{
+  "schema": "bs.target.v1",
+  "id": "minecraft",
+  "name": "Minecraft (glTF, 1 unit = 1 block)",
+  "kind": "character",
+  "notes": "A block-model JSON export is NOT written (not required by the brief). This target writes a glTF with 1 unit = 1 block, as the brief asks; whether any Minecraft tool reads it unchanged was not checked. Nothing is uploaded.",
+  "file_format": {
+    "primary": {"value": "glb", "status": "house", "basis": "Task brief 2026-11-29: for Minecraft targets export a glTF with 1 unit = 1 block."},
+    "optional": {"value": [], "status": "house", "basis": "No FBX route is defined for Minecraft."}
+  },
+  "scale": {
+    "metres_per_unit": {"value": 1.0, "status": "unverified", "basis": "Task brief sets 1 unit = 1 block. That one block equals one metre was not read from a source; the studio treats the 1.8 m blocky base as the 1.8 block player. The metres figure is a house convention."},
+    "up_axis": {"value": "Y", "status": "unverified", "basis": "glTF specification default. Minecraft tooling was not read."}
+  },
+  "triangle_budget_per_mesh": {"value": 20000, "status": "unverified", "basis": "House budget. No Minecraft cap was read."},
+  "texture_max_px": {"value": 1024, "status": "unverified", "basis": "House limit. Skin textures are 64 by 64 in this studio's blocky base; no Minecraft limit was read."},
+  "height_range_target_units": {"value": [1.62, 1.98], "status": "house", "basis": "Plus or minus 10 percent (house tolerance) around the player's standing hitbox of 1.8 blocks tall and 0.6 wide, read from minecraft.wiki/w/Player on 2026-11-29. Outside the range the check warns."},
+  "reference_height_target_units": {"value": 1.8, "status": "verified", "source": "minecraft.wiki/w/Player, read 2026-11-29: standing hitbox 1.8 blocks tall and 0.6 blocks wide."},
+  "max_bone_influences": {"value": null, "status": "not-applicable", "basis": "No bone-influence rule is claimed for Minecraft."}
+}

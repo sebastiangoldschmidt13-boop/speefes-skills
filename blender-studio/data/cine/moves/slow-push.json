@@ -1,0 +1,22 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "slow-push",
+  "title": "Slow push in",
+  "use_for": "a quiet setup shot",
+  "keys": [
+    {
+      "t": 0,
+      "distance": 1.12
+    },
+    {
+      "t": 1,
+      "distance": 0.94
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "ease": "linear",
+  "shake": {
+    "deg": 0.25,
+    "hz": 0.8
+  }
+}

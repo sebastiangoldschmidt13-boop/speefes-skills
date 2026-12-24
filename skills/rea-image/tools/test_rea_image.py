@@ -274,5 +274,52 @@ class Commands(unittest.TestCase):
         self.assertEqual(run("apply", self.p("nothing"))[0], 2)
 
 
+class Version2(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d, True)
+
+    def path(self, name, a=None):
+        p = os.path.join(self.d, name)
+        if a is not None:
+            Image.fromarray(a).save(p)
+        return p
+
+    def test_words_leave_the_subject_guess(self):
+        a = scene()
+        x, y, w, h = R.auto_subject(a, [{"box": [0.55, 0.05, 0.4, 0.2]}])
+        self.assertTrue(x < 0.3 < x + w and y < 0.6 < y + h, (x, y, w, h))
+
+    def test_reads_words(self):
+        im = Image.new("RGB", (640, 360), (30, 30, 60))
+        ImageDraw.Draw(im).text((60, 40), "SECRET BASE", font=FONT(60), fill=(255, 255, 255))
+        found = R.read_words(np.asarray(im))
+        if not R._OCR[0]:
+            self.skipTest("rapidocr is not installed")
+        self.assertIn("SECRET", " ".join(t["words"] for t in found).upper())
+
+    def test_grade_moves_colours_and_writes_a_lut(self):
+        mine = self.path("mine.png", scene())
+        warm = scene().astype(float) * [1.25, 0.95, 0.6] + [20, 0, 0]
+        ref = self.path("ref.png", np.clip(warm, 0, 255).astype(np.uint8))
+        code, _ = run("grade", mine, ref, self.path("out"), "--strength", "1")
+        self.assertEqual(code, 0)
+        done = np.asarray(Image.open(self.path("out/graded.png"))).reshape(-1, 3).mean(0)
+        want = np.asarray(Image.open(ref)).reshape(-1, 3).mean(0)
+        start = np.asarray(Image.open(mine)).reshape(-1, 3).mean(0)
+        self.assertLess(np.abs(done - want).sum(), np.abs(start - want).sum() / 2)
+        with open(self.path("out/grade.cube"), encoding="ascii") as fh:
+            lines = fh.read().split("\n")
+        self.assertEqual(lines[1], "LUT_3D_SIZE 33")
+        self.assertEqual(len([ln for ln in lines[2:] if ln]), 33 ** 3)
+        self.assertTrue(os.path.isfile(self.path("out/before-after.jpg")))
+
+    def test_grade_zero_strength_changes_nothing(self):
+        mine = self.path("mine.png", scene())
+        run("grade", mine, self.path("ref.png", scene(rim=True)), self.path("out"), "--strength", "0")
+        d = np.abs(np.asarray(Image.open(self.path("out/graded.png")), float) - scene())
+        self.assertLess(d.max(), 3)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,31 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "wave",
+  "title": "Wave",
+  "bones": {
+    "upper_arm.R": [
+      0,
+      100,
+      0
+    ],
+    "forearm.R": [
+      0,
+      40,
+      0
+    ],
+    "head": [
+      0,
+      -6,
+      0
+    ]
+  },
+  "motion": [
+    {
+      "bone": "forearm.R",
+      "axis": "y",
+      "deg": 24,
+      "hz": 2.0
+    }
+  ],
+  "basis": "house pose made for this studio's A-pose rigs; to be judged by eye"
+}

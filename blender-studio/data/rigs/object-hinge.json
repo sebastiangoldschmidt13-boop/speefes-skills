@@ -1,0 +1,38 @@
+{
+  "schema": "bs.rig.v1",
+  "id": "object-hinge",
+  "name": "Hinged object (door, lid, hatch)",
+  "kind": "object",
+  "units": "m",
+  "orientation": {"forward": "-Y", "left": "+X", "up": "+Z"},
+  "source": {
+    "builder": "bfs/blender/build_object.py",
+    "maths": "bfs/rigmath.py (door key table)",
+    "library_file": "library/props/OBJ-001_door-hinge_v001.blend"
+  },
+  "bones": [
+    {"name": "root", "parent": null, "role": "the frame and the floor line; nothing is keyed on it"},
+    {"name": "hinge", "parent": "root", "role": "sits on the hinge line, along the door's vertical edge; the panel turns about this bone's own Y axis (its length)"}
+  ],
+  "limits_note": "degrees about the hinge bone's own Y axis (the hinge line), relative to the closed pose, applied as a LIMIT_ROTATION constraint in local space with euler order YXZ so that Y is the first axis and a 110 degree turn does not hit the Euler gimbal range of the middle axis. Positive turns the free edge toward +Y (the door opens away from a viewer standing at -Y).",
+  "limits": {
+    "hinge": {"axis": "y", "world_axis": "z", "min_deg": 0, "max_deg": 110, "euler_order": "YXZ"}
+  },
+  "hinge_bones": {"hinges": ["hinge"]},
+  "range_deg": [-180, 180],
+  "contact_bones": [],
+  "contact_note": "a door has no feet. The frame sits on the floor line z = 0 and the panel's bottom edge is 10 mm above it, so the panel clears the floor over the whole swing.",
+  "stops": {"closed_deg": 0, "open_max_deg": 110},
+  "clips": ["open-close"],
+  "clip_defs": {
+    "open-close": {
+      "kind": "keyed",
+      "action": "{id}_open-close",
+      "frames": 48, "fps": 24, "loop": false,
+      "keys_deg": [[0, 0], [24, 110], [48, 0]],
+      "builder": "bfs/blender/build_object.py",
+      "bones_keyed": ["hinge"]
+    }
+  },
+  "shape_keys": []
+}

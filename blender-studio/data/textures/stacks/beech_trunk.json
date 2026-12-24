@@ -1,0 +1,158 @@
+{
+ "schema": "bs.texstack.v1",
+ "id": "beech_trunk",
+ "title": "Upright beech trunk: smooth silver-grey bark, fine vertical streaks, lichen blotches, faint cracks, a little moss low down",
+ "macro": {
+  "scale": 3,
+  "octaves": 5,
+  "persistence": 0.5
+ },
+ "blend_depth": 0.12,
+ "normal_strength": 1.6,
+ "wet_darkening": 0.0,
+ "layers": [
+  {
+   "name": "bark",
+   "albedo": [
+    [
+     0,
+     "#2f2b25"
+    ],
+    [
+     0.4,
+     "#554f46"
+    ],
+    [
+     0.75,
+     "#78726a"
+    ],
+    [
+     1,
+     "#8f8a7e"
+    ]
+   ],
+   "roughness": [
+    0.7,
+    0.9
+   ],
+   "tone_scale": [
+    2,
+    10
+   ],
+   "detail_scale": [
+    3,
+    140
+   ],
+   "height": 0.3
+  },
+  {
+   "name": "cracks",
+   "albedo": [
+    [
+     0,
+     "#2a251f"
+    ],
+    [
+     1,
+     "#3b352d"
+    ]
+   ],
+   "roughness": [
+    0.85,
+    0.97
+   ],
+   "height": 0.0,
+   "lift": -0.3,
+   "strength": 1.0,
+   "mask": {
+    "rule": "noise",
+    "scale": [
+     2,
+     14
+    ],
+    "ridged": true,
+    "lo": 0.84,
+    "hi": 0.93,
+    "seed": 12,
+    "octaves": 5
+   }
+  },
+  {
+   "name": "lichen",
+   "albedo": [
+    [
+     0,
+     "#7f7a6c"
+    ],
+    [
+     0.5,
+     "#9a9586"
+    ],
+    [
+     1,
+     "#aeaa9a"
+    ]
+   ],
+   "roughness": [
+    0.8,
+    0.95
+   ],
+   "height": 0.3,
+   "strength": 0.9,
+   "stamps": {
+    "kind": "pebble",
+    "count": 380,
+    "length": [
+     0.02,
+     0.09
+    ],
+    "aspect": 1.0
+   },
+   "mask": {
+    "rule": "noise",
+    "scale": 4,
+    "lo": 0.3,
+    "hi": 0.5
+   }
+  },
+  {
+   "name": "moss",
+   "albedo": [
+    [
+     0,
+     "#3f4a1c"
+    ],
+    [
+     0.55,
+     "#5f6e26"
+    ],
+    [
+     1,
+     "#86933a"
+    ]
+   ],
+   "roughness": [
+    0.82,
+    0.97
+   ],
+   "height": 0.7,
+   "strength": 1.0,
+   "stamps": {
+    "kind": "pebble",
+    "count": 500,
+    "length": [
+     0.012,
+     0.04
+    ],
+    "aspect": 1.0
+   },
+   "mask": {
+    "rule": "noise",
+    "scale": 3,
+    "lo": 0.6,
+    "hi": 0.75,
+    "seed": 9
+   }
+  }
+ ]
+}

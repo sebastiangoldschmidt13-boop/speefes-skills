@@ -1,0 +1,21 @@
+{
+  "schema": "bs.style.v1",
+  "id": "stylised-game",
+  "name": "Stylised game",
+  "tier": "stylised",
+  "lens_mm": 35,
+  "shot_default": "MS",
+  "lighting_rig": "stylised-key",
+  "colour_intent": "Bold, readable colour families with clear value separation between character and background.",
+  "grade_notes": "Simple materials, strong silhouettes. Exaggerated timing is allowed: stronger anticipation and overshoot than the realistic tier. Contact must still be clean, so a planted foot does not slide.",
+  "motion": {"walk_cycle_frames": 24, "blink_interval_s": [3, 5]},
+  "physics_preset": "world-stylised",
+  "audio": {"dialogue_lufs": -14, "music_lufs": -20, "delivery_target": "web-youtube"},
+  "sources": [
+    {"field": "lens_mm", "basis": "unverified", "ref": "House choice: 35 mm."},
+    {"field": "motion.walk_cycle_frames", "basis": "unverified", "ref": "House value: 2880 / 24 = 120 steps per minute, the top of the realistic band, bouncier for a stylised walk."},
+    {"field": "motion.blink_interval_s", "basis": "unverified", "ref": "Addendum default range."},
+    {"field": "audio.dialogue_lufs", "basis": "secondary", "ref": "Soundplate streaming loudness table (read 2026-11-29): YouTube -14 LUFS, true peak -1.0 dB. A mastering company's page, not the platform's own."},
+    {"field": "audio.music_lufs", "basis": "unverified", "ref": "House value: music bed 6 LU under the platform target."}
+  ]
+}

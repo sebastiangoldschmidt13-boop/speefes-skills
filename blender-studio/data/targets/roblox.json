@@ -1,0 +1,27 @@
+{
+  "schema": "bs.target.v1",
+  "id": "roblox",
+  "name": "Roblox (local export only)",
+  "kind": "character",
+  "notes": "A local file for an owner-run Import 3D. This build never uploads to Roblox and never opens Studio. 1 glTF unit is written as 1 stud, so geometry is scaled by 1 / 0.28 from metres. Every number below comes from a vault note, not from a page read in this session.",
+  "file_format": {
+    "primary": {"value": "glb", "status": "verified", "source": "Vault note 06-Projects/Roblox/Knowledge/Blender-And-Realism-Facts-2026.md, row Axes: a .glb (Y up, 1 unit = 1 stud) imported at the same size (Studio-tested for the facing, 2026-11-02)."},
+    "optional": {"value": ["fbx"], "status": "verified", "source": "Same vault note, row FBX export (manager read of Creator Docs art/modeling/export-requirements)."}
+  },
+  "scale": {
+    "metres_per_unit": {"value": 0.28, "status": "verified", "source": "Vault note Blender-And-Realism-Facts-2026.md, row Stud: 1 stud is 28 cm (manager read of Creator Docs physics/units). Not re-read this session."},
+    "up_axis": {"value": "Y", "status": "verified", "source": "Same vault note, row Axes: glb is Y up."}
+  },
+  "triangle_budget_per_mesh": {"value": 20000, "status": "verified", "source": "Vault note Blender-And-Realism-Facts-2026.md, row Mesh: at most 20,000 triangles per mesh; forum posts saying 10k or 21k conflict and the official page says 20,000 (manager read of Creator Docs art/modeling/specifications). Not re-read this session."},
+  "texture_max_px": {"value": 4096, "status": "verified", "source": "Vault note Blender-And-Realism-Facts-2026.md, row Mesh: texture files up to 4096 by 4096 (manager read of Creator Docs texture-specifications). Size guide there: 256 for a 5 by 5 stud object, 512 for 10 by 10, 1024 for 20 by 20."},
+  "height_range_target_units": {"value": [4.0, 10.0], "status": "verified", "source": "Vault note, row Avatar height: a custom character body must total 4.0 to 10.0 studs tall (manager read of the Avatar Settings page). Outside this range the check warns."},
+  "reference_height_target_units": {"value": 5.0, "status": "verified", "source": "Vault note, row Avatar height: classic avatars are about 5 studs tall; humanoid proportions about 6 to 6.5. Reported as information. The character is never resized to it."},
+  "max_bone_influences": {"value": 4, "status": "verified", "source": "Vault note, row Rig: at most 4 bone influences per vertex (manager read of Creator Docs art/modeling/specifications)."},
+  "fbx_options": {
+    "apply_scale_options": {"value": "FBX_SCALE_UNITS", "status": "verified", "source": "Vault note, row FBX export: Apply Scalings = FBX Unit Scale. Blender 5.2 names that enum FBX_SCALE_UNITS (read from the running Blender)."},
+    "add_leaf_bones": {"value": false, "status": "verified", "source": "Vault note, row FBX export: Add Leaf Bones off."},
+    "axis_forward": {"value": "-Z", "status": "unverified", "basis": "Blender 5.2 exporter default. The vault note names Studio import settings (World Forward Front, World Up Top), not the export axes."},
+    "axis_up": {"value": "Y", "status": "unverified", "basis": "Blender 5.2 exporter default. See axis_forward."}
+  },
+  "blender_unit_system": {"value": "NONE", "status": "verified", "source": "Vault note, row Blender units: Unit System None so that one unit is one stud. Applied to the in-memory copy only."}
+}

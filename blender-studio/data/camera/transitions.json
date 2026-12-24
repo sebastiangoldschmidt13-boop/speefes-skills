@@ -1,0 +1,447 @@
+{
+  "schema": "bs.camera-transitions.v1",
+  "transitions": [
+    {
+      "id": "cut-on-action",
+      "name": "Cut on action (match on action)",
+      "when": "A character or object is mid-movement in shot A; shot B shows the same movement continuing from another camera position or shot size.",
+      "how": [
+        "Pick the start of the movement in shot A so the viewer is already committed to it.",
+        "Cut during the movement, not at its end.",
+        "Start shot B on the same movement phase, with the same direction and similar speed.",
+        "Change angle or shot size enough to pass the thirty-degree rule.",
+        "Do not stop the action exactly where the cut is expected; leave a little room on the far side."
+      ],
+      "needs": {
+        "min_angle_deg": 30,
+        "motion_at_cut": true,
+        "max_eye_jump": 0.25,
+        "overlap_frames": 0,
+        "number_basis": {
+          "min_angle_deg": "sourced",
+          "max_eye_jump": "house choice",
+          "overlap_frames": "house choice"
+        }
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cutting_on_action",
+        "https://learnaboutfilm.com/film-language/sequence/",
+        "https://howtofilmschool.com/cinema-studies/continuity-editing-explained/",
+        "https://help.editmentor.com/en/articles/4811207-30-degree-rule"
+      ]
+    },
+    {
+      "id": "whip-pan",
+      "name": "Whip pan (hidden cut in blur)",
+      "when": "Energy change or a jump between two places or subjects; both shots carry a fast pan in the same direction.",
+      "how": [
+        "Pan shot A fast past the frame edge until the image smears into blur.",
+        "Start shot B already in blur, or at the same pan speed and direction.",
+        "Cut on the blurriest frames of each side, so the cut is inside the blur.",
+        "Keep about six to eight frames of blur on each side of the cut (example figure, check at the project frame rate)."
+      ],
+      "needs": {
+        "min_angle_deg": 90,
+        "motion_at_cut": true,
+        "max_eye_jump": null,
+        "overlap_frames": 0,
+        "number_basis": {
+          "min_angle_deg": "sourced example (ninety degrees in a third of a second), not a rule",
+          "overlap_frames": "house choice"
+        }
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://zuhuri.com/learn/stories/whip-pans/",
+        "https://flashboards.yaroflasher.com/learn/camera-movement/whip-pan/",
+        "https://www.studiobinder.com/camera-shots/camera-movements/whip-pan-shot/",
+        "https://motionarray.com/learn/filmmaking/in-camera-transitions/"
+      ]
+    },
+    {
+      "id": "match-cut",
+      "name": "Match cut",
+      "when": "A shape, position or graphic line in shot A is repeated in shot B; the likeness carries the link across time or place.",
+      "how": [
+        "Find a shape, position or movement that repeats in both shots.",
+        "Line up the matching element at the same frame position and size.",
+        "Cut on the frame where the likeness is strongest."
+      ],
+      "needs": {
+        "min_angle_deg": null,
+        "motion_at_cut": false,
+        "max_eye_jump": 0.1,
+        "overlap_frames": 0,
+        "number_basis": {
+          "max_eye_jump": "house choice"
+        }
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://vinc.ai/blog/continuity-editing-grammar"
+      ]
+    },
+    {
+      "id": "flash-cut",
+      "name": "Flash cut on impact",
+      "when": "A hit, explosion or lightning strike; a one- or two-frame flash punctuates the impact and hides the cut to the next angle.",
+      "how": [
+        "Place a one- to two-frame full white or near-black flash on the impact frame.",
+        "Start shot B on the frame after the flash, from the new angle.",
+        "Put the sound hit on the same frame as the flash."
+      ],
+      "needs": {
+        "min_angle_deg": null,
+        "motion_at_cut": true,
+        "max_eye_jump": null,
+        "overlap_frames": 0,
+        "number_basis": {
+          "overlap_frames": "house choice"
+        }
+      },
+      "basis": "house choice",
+      "sources": [
+        "https://www.adobe.com/creativecloud/video/post-production/cuts-in-film.html"
+      ]
+    },
+    {
+      "id": "wipe",
+      "name": "Wipe",
+      "when": "A clear change of scene or time where a hard cut feels too abrupt; a moving edge carries the image from A to B.",
+      "how": [
+        "Pick a wipe direction that matches the travel direction of the action (house choice).",
+        "Keep the wipe short for action, around twelve frames (house choice).",
+        "Avoid wipes inside fast cut sequences."
+      ],
+      "needs": {
+        "min_angle_deg": null,
+        "motion_at_cut": true,
+        "max_eye_jump": null,
+        "overlap_frames": 12,
+        "number_basis": {
+          "overlap_frames": "house choice"
+        }
+      },
+      "basis": "house choice",
+      "sources": []
+    },
+    {
+      "id": "momentum-carry",
+      "name": "Momentum carry",
+      "when": "The camera or subject is moving in one direction; the next shot keeps that direction so the motion reads as one move.",
+      "how": [
+        "Keep the screen direction of the motion the same in shot A and shot B.",
+        "Keep the camera on the same side of the subject's travel direction.",
+        "Match the rough speed of the move; the exact tolerance is a house choice."
+      ],
+      "needs": {
+        "min_angle_deg": null,
+        "motion_at_cut": true,
+        "max_eye_jump": null,
+        "overlap_frames": 0,
+        "number_basis": {}
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://learnaboutfilm.com/film-language/sequence/",
+        "https://www.videomaker.com/article/7468-edit-suite-five-types-of-continuity/"
+      ]
+    },
+    {
+      "id": "push-continuation",
+      "name": "Push continuation",
+      "when": "The camera pushes in on a subject; the cut continues the push into a closer shot to keep energy and reveal detail.",
+      "how": [
+        "Let shot A push in to a medium shot.",
+        "Cut mid-push to shot B at a closer size, on the same centre line of the subject.",
+        "Keep the push speed and direction the same across the cut."
+      ],
+      "needs": {
+        "min_angle_deg": null,
+        "motion_at_cut": true,
+        "max_eye_jump": 0.15,
+        "overlap_frames": 0,
+        "number_basis": {
+          "max_eye_jump": "house choice"
+        }
+      },
+      "basis": "house choice",
+      "sources": [
+        "https://learnaboutfilm.com/film-language/sequence/"
+      ]
+    },
+    {
+      "id": "j-cut",
+      "name": "J-cut (sound leads picture)",
+      "when": "Sound from the next shot should arrive before its picture, to pull the viewer into the next shot.",
+      "how": [
+        "Move shot B's audio so it starts before shot B's picture.",
+        "Lead by about eight to twenty-four frames (house choice).",
+        "Land the audio on a beat or a sound accent."
+      ],
+      "needs": {
+        "min_angle_deg": null,
+        "motion_at_cut": false,
+        "max_eye_jump": null,
+        "overlap_frames": 12,
+        "number_basis": {
+          "overlap_frames": "house choice"
+        }
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/l-and-j-cut.html",
+        "https://img.ly/glossary/j-cut-and-l-cut/",
+        "https://loopdesk.ai/blog/j-cut-and-l-cut-explained"
+      ]
+    },
+    {
+      "id": "l-cut",
+      "name": "L-cut (sound trails picture)",
+      "when": "The sound of shot A should carry on after its picture has changed to shot B.",
+      "how": [
+        "Keep shot A's audio running past the picture cut into shot B.",
+        "Trail by about eight to twenty-four frames (house choice).",
+        "End the trailing audio on a beat or a sound accent."
+      ],
+      "needs": {
+        "min_angle_deg": null,
+        "motion_at_cut": false,
+        "max_eye_jump": null,
+        "overlap_frames": 12,
+        "number_basis": {
+          "overlap_frames": "house choice"
+        }
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/l-and-j-cut.html",
+        "https://img.ly/glossary/j-cut-and-l-cut/"
+      ]
+    },
+    {
+      "id": "eyeline-match",
+      "name": "Eyeline match",
+      "when": "A character looks off-screen; the next shot shows what they look at, from a believable side.",
+      "how": [
+        "Shoot the looking shot and the target shot on matching lenses and heights.",
+        "Keep the off-screen target equidistant on the opposite side from the looker.",
+        "Cut when the gaze is at its clearest point."
+      ],
+      "needs": {
+        "min_angle_deg": null,
+        "motion_at_cut": false,
+        "max_eye_jump": null,
+        "overlap_frames": 0,
+        "number_basis": {}
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Eyeline_match",
+        "https://www.filmmakersacademy.com/glossary/eyeline-match/"
+      ]
+    },
+    {
+      "id": "speed-ramp-hit",
+      "name": "Speed ramp into a hit",
+      "when": "A slow-motion beat around an impact, then back to normal speed; the cut sits inside the ramp.",
+      "how": [
+        "Shoot at two times or more the timeline frame rate.",
+        "Add two speed keyframes and ease between them.",
+        "Cut in the slow part of the ramp, where the eye can follow."
+      ],
+      "needs": {
+        "min_angle_deg": null,
+        "motion_at_cut": true,
+        "max_eye_jump": null,
+        "overlap_frames": 0,
+        "number_basis": {}
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://loopdesk.ai/blog/speed-ramping-explained"
+      ]
+    },
+    {
+      "id": "beat-cut",
+      "name": "Beat cut",
+      "when": "Music-driven action or montage; cuts land on the strong beats of the track.",
+      "how": [
+        "Mark the strong beats of the track.",
+        "Cut on some of the strong beats, not every beat.",
+        "Hold useful action long enough to read before the next cut.",
+        "Land the final shot on a musical resolution."
+      ],
+      "needs": {
+        "min_angle_deg": null,
+        "motion_at_cut": null,
+        "max_eye_jump": null,
+        "overlap_frames": 0,
+        "number_basis": {}
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://cubix.design/guides/beat-editing-best-practices",
+        "https://kudoflix.com/blog/2026/10/27/cut-to-the-beat/"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "thirty-degree",
+      "rule": "Cutting between two shots of the same subject needs at least about 30 degrees of camera movement, or a change of shot size or lens; less reads as a jump cut.",
+      "check": "From the subject position, compute the angle between the two camera direction vectors (projected onto the ground plane). Pass if the angle is at least 30 degrees, or if the shot size or focal length differs by a stated amount. Use the subject's screen position and the camera positions from the scene.",
+      "numbers": {
+        "min_angle_deg": 30,
+        "kind": "minimum",
+        "alt_change_shot_size": true
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://help.editmentor.com/en/articles/4811207-30-degree-rule",
+        "https://storyenvelope.com/three-basic-rules-of-filmmaking-explained/",
+        "https://studiobinder.com/blog/what-is-continuity-editing-in-film/"
+      ]
+    },
+    {
+      "id": "one-eighty-line",
+      "rule": "Keep all cameras on one side of the line between the subjects. Crossing the line flips screen direction unless the move is continuous or the shot is a clear new point of view.",
+      "check": "Take the line through the two subjects (or along the action axis). For each camera, compute the sign of the cross product of (subject B minus subject A) and (camera minus subject A). Pass if the sign is the same for every shot in the cut, unless the crossing camera move is continuous across the cut.",
+      "numbers": {
+        "sign_must_hold": true,
+        "exception_needs_continuous_move": true
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://en.wikipedia.org/wiki/180-degree_rule",
+        "https://www.adobe.com/creativecloud/video/discover/what-is-the-180-degree-rule.html",
+        "https://storyenvelope.com/three-basic-rules-of-filmmaking-explained/"
+      ]
+    },
+    {
+      "id": "shot-size-change",
+      "rule": "When the angle change is too small, change the shot size (or lens) to make the cut read as deliberate.",
+      "check": "Compare the subject's frame height as a fraction of the frame between shot A and shot B. Pass if the ratio differs by a stated amount (house choice: 1.5x or more) when the angle change is under 30 degrees.",
+      "numbers": {
+        "min_size_ratio": 1.5,
+        "basis_of_ratio": "house choice"
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://learnaboutfilm.com/film-language/sequence/",
+        "https://studiobinder.com/blog/what-is-continuity-editing-in-film/"
+      ]
+    },
+    {
+      "id": "eye-trace-priority",
+      "rule": "Judge each cut in priority order: emotion, story, rhythm, eye-trace, the 2D screen plane, then 3D space. Weights are attributed to Murch in secondary sources.",
+      "check": "Not directly testable by a program; the eye-trace part can be scored by comparing the screen position of the attention point in the frames before and after the cut.",
+      "numbers": {
+        "priority_weights_percent": {
+          "emotion": 51,
+          "story": 23,
+          "rhythm": 10,
+          "eye_trace": 7,
+          "plane_2d": 5,
+          "space_3d": 4
+        }
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://artlist.io/blog/eye-trace-and-rule-of-six-editing/",
+        "https://www.studiobinder.com/blog/walter-murch-rule-of-six/"
+      ]
+    },
+    {
+      "id": "screen-direction-hold",
+      "rule": "A movement keeps its screen direction across the cut: a subject moving left to right in shot A keeps moving left to right in shot B.",
+      "check": "Compute the horizontal screen velocity of the subject before and after the cut. Pass if the signs match and the speeds are within a stated tolerance (house choice).",
+      "numbers": {
+        "same_sign_required": true,
+        "speed_tolerance_frac": 0.3,
+        "tolerance_basis": "house choice"
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://learnaboutfilm.com/film-language/sequence/",
+        "https://www.videomaker.com/article/7468-edit-suite-five-types-of-continuity/"
+      ]
+    },
+    {
+      "id": "match-on-action-overlap",
+      "rule": "Cut during the action, not after it has finished, and shoot the action so both shots show it.",
+      "check": "Find the action interval in shot A and the same action in shot B. Pass if the cut time lies inside both intervals with at least the overlap frames given below.",
+      "numbers": {
+        "overlap_frames": 0,
+        "basis_of_overlap": "house choice"
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://howtofilmschool.com/cinema-studies/continuity-editing-explained/",
+        "https://learnaboutfilm.com/film-language/sequence/"
+      ]
+    },
+    {
+      "id": "whip-blur-cut",
+      "rule": "A whip-pan cut hides the join inside blur: cut on the blurriest frames, with blur of about six to eight frames on each side.",
+      "check": "Measure a horizontal motion-streak metric per frame (for example mean horizontal gradient energy). Pass if the cut frame is a local maximum and at least six frames on each side exceed a stated blur threshold (house choice).",
+      "numbers": {
+        "blur_frames_each_side_min": 6,
+        "blur_frames_each_side_max": 8
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://flashboards.yaroflasher.com/learn/camera-movement/whip-pan/",
+        "https://zuhuri.com/learn/stories/whip-pans/"
+      ]
+    },
+    {
+      "id": "speed-ramp-capture-rate",
+      "rule": "Shoot a speed ramp at a higher frame rate than the timeline so the slow section has real frames.",
+      "check": "Compare the capture frame rate with the timeline frame rate. Pass if capture fps is at least two times the timeline fps; otherwise flag the ramp as needing frame blending or optical flow.",
+      "numbers": {
+        "capture_fps_multiple_min": 2
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://loopdesk.ai/blog/speed-ramping-explained"
+      ]
+    },
+    {
+      "id": "beat-grid",
+      "rule": "Cut on strong beats; at 120 BPM a beat is 0.5 s, which is 15 frames at 30 fps.",
+      "check": "Compute the beat times from the tempo. Pass if each cut lies within a stated number of frames of a chosen beat (house choice: 1 frame) and no two cuts fall on consecutive beats for more than a stated run (house choice: 4).",
+      "numbers": {
+        "frames_per_beat_at_120bpm_30fps": 15,
+        "cut_tolerance_frames": 1,
+        "max_consecutive_beat_cuts": 4,
+        "tolerance_basis": "house choice"
+      },
+      "basis": "sourced",
+      "sources": [
+        "https://kudoflix.com/blog/2026/10/27/cut-to-the-beat/",
+        "https://cubix.design/guides/beat-editing-best-practices"
+      ]
+    },
+    {
+      "id": "motion-blur-at-cut",
+      "rule": "Motion blur settings for Blender cuts (shutter, sample count) are a house choice; no source was found.",
+      "check": "Render a test pair across the cut and check the frames around the cut by eye; a program can check that the shutter setting matches the project default.",
+      "numbers": {
+        "shutter_deg": 180
+      },
+      "basis": "house choice",
+      "sources": []
+    }
+  ],
+  "pacing": {
+    "typical_action_shot_s": [2.0, 3.5],
+    "notes": "Action films average about 3.5 s per shot (Follows, action and adventure). Very short action ASLs of about 2.4 s appear in examples. The English-language average has fallen to about 2.5 s. A convincing action sequence can run about 25 cuts per minute, which is about 2.4 s a shot. The lower bound is a house choice for short-form action edits and may go below 2.0 s for bursts of impact cuts.",
+    "sources": [
+      "https://stephenfollows.com/p/how-many-shots-are-in-the-average",
+      "https://www.filmmakersacademy.com/glossary/average-shot-length-asl/",
+      "https://www.wired.com/2014/09/cinema-is-evolving/"
+    ]
+  }
+}

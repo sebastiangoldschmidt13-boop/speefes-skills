@@ -1,0 +1,95 @@
+{
+  "schema": "bs.rig.v1",
+  "id": "quadruped-blocky",
+  "name": "Blocky quadruped",
+  "kind": "quadruped",
+  "units": "m",
+  "orientation": {"forward": "-Y", "left": "+X", "up": "+Z"},
+  "source": {
+    "builder": "bfs/blender/build_animal.py",
+    "maths": "bfs/rigmath.py (two-bone IK, gait schedule, contact rule; pure Python)",
+    "library_file": "library/characters/ANM-001_blocky-quad_v001.blend"
+  },
+  "dimensions_m": {
+    "body_length": 0.9, "body_width": 0.30, "body_height": 0.28, "body_bottom_z": 0.32, "shoulder_height": 0.60,
+    "hip_joint_z": 0.42, "hip_x": 0.11, "front_hip_y": -0.32, "hind_hip_y": 0.32,
+    "hip_bone_length": 0.24, "knee_bone_length": 0.18, "foot_box_height": 0.08, "foot_box_length": 0.14
+  },
+  "bones": [
+    {"name": "root", "parent": null, "role": "ground point, nothing is keyed on it"},
+    {"name": "hips", "parent": "root", "role": "rear third of the body"},
+    {"name": "spine", "parent": "hips", "role": "middle third of the body"},
+    {"name": "chest", "parent": "spine", "role": "front third of the body, carries the front legs and the neck"},
+    {"name": "neck", "parent": "chest"},
+    {"name": "head", "parent": "neck"},
+    {"name": "jaw", "parent": "head"},
+    {"name": "tail.001", "parent": "hips"},
+    {"name": "tail.002", "parent": "tail.001"},
+    {"name": "hip.FL", "parent": "chest", "role": "upper leg, turns at the hip joint"},
+    {"name": "knee.FL", "parent": "hip.FL", "role": "lower leg, turns at the knee joint"},
+    {"name": "foot.FL", "parent": "knee.FL", "role": "foot, turns at the ankle"},
+    {"name": "hip.FR", "parent": "chest"},
+    {"name": "knee.FR", "parent": "hip.FR"},
+    {"name": "foot.FR", "parent": "knee.FR"},
+    {"name": "hip.HL", "parent": "hips"},
+    {"name": "knee.HL", "parent": "hip.HL"},
+    {"name": "foot.HL", "parent": "knee.HL"},
+    {"name": "hip.HR", "parent": "hips"},
+    {"name": "knee.HR", "parent": "hip.HR"},
+    {"name": "foot.HR", "parent": "knee.HR"}
+  ],
+  "naming_note": "F front, H hind, L left (+X), R right. The bone named hip is the upper leg and the bone named knee is the lower leg: a bone turns about its own head, so rotating knee.FL is the knee joint.",
+  "limits_note": "degrees, a rotation of the bone about its own LOCAL axis relative to the rest pose, applied as a LIMIT_ROTATION constraint in local space. Every walk value in bfs/rigmath stays inside them (tested).",
+  "limits": {
+    "hip.FL": {"axis": "x", "min_deg": -45, "max_deg": 45},
+    "hip.FR": {"axis": "x", "min_deg": -45, "max_deg": 45},
+    "hip.HL": {"axis": "x", "min_deg": -45, "max_deg": 45},
+    "hip.HR": {"axis": "x", "min_deg": -45, "max_deg": 45},
+    "knee.FL": {"axis": "x", "min_deg": -60, "max_deg": 75, "note": "rest bend is 72.8 degrees; -60 stops the knee straightening past a few degrees of bend (no hyperextension)"},
+    "knee.FR": {"axis": "x", "min_deg": -60, "max_deg": 75},
+    "knee.HL": {"axis": "x", "min_deg": -75, "max_deg": 60, "note": "mirror of the front knee: the hind knee bends the other way"},
+    "knee.HR": {"axis": "x", "min_deg": -75, "max_deg": 60},
+    "foot.FL": {"axis": "x", "min_deg": -45, "max_deg": 45},
+    "foot.FR": {"axis": "x", "min_deg": -45, "max_deg": 45},
+    "foot.HL": {"axis": "x", "min_deg": -45, "max_deg": 45},
+    "foot.HR": {"axis": "x", "min_deg": -45, "max_deg": 45},
+    "hips": {"axis": "z", "min_deg": -12, "max_deg": 12},
+    "spine": {"axis": "z", "min_deg": -12, "max_deg": 12},
+    "chest": {"axis": "z", "min_deg": -12, "max_deg": 12},
+    "neck": {"axis": "x", "min_deg": -35, "max_deg": 45},
+    "head": {"axis": "x", "min_deg": -40, "max_deg": 40},
+    "jaw": {"axis": "x", "min_deg": 0, "max_deg": 28, "note": "positive opens the mouth; the jaw cannot close past its rest"},
+    "tail.001": {"axis": "z", "min_deg": -45, "max_deg": 45},
+    "tail.002": {"axis": "x", "min_deg": -30, "max_deg": 30}
+  },
+  "hinge_bones": {"knees": ["knee.FL", "knee.FR", "knee.HL", "knee.HR"], "elbows": []},
+  "hinge_bones_note": "the joints bfs rigcheck requires to carry their limit. The front knee here is the carpus (the horse-like front knee); there is no separate elbow bone.",
+  "range_deg": [-180, 180],
+  "contact_bones": ["foot.FL", "foot.FR", "foot.HL", "foot.HR"],
+  "contact_rule": {
+    "ground_z_m": 0.0,
+    "stance_tolerance_m": 0.01,
+    "basis": "lowest vertex of the evaluated mesh weighted to each foot bone, constraints active, on every stance frame of the gait schedule"
+  },
+  "gait": {
+    "name": "four-beat diagonal-sequence walk, in place",
+    "frames": 48, "fps": 24, "stance_frames": 30, "swing_frames": 18,
+    "footfall_frames_0_based": {"HL": 0, "FR": 12, "HR": 24, "FL": 36},
+    "diagonal_pairs": [["HL", "FR"], ["HR", "FL"]],
+    "stride_m": 0.30, "swing_lift_m": 0.07, "swing_pitch_deg": 12.0,
+    "note": "footfalls are 12 frames apart, so four evenly spaced beats; the diagonal pairs land on consecutive beats and the two pairs are half a cycle apart. This is one of the two four-beat walks; the lateral-sequence walk of a horse is the other and is not built."
+  },
+  "clips": ["walk"],
+  "clip_defs": {
+    "walk": {
+      "kind": "procedural-ik",
+      "action": "{id}_walk",
+      "frames": 48, "fps": 24, "loop": true,
+      "builder": "bfs/blender/build_animal.py",
+      "bones_keyed": ["hips", "spine", "chest", "neck", "head", "tail.001", "tail.002",
+                      "hip.FL", "knee.FL", "foot.FL", "hip.FR", "knee.FR", "foot.FR",
+                      "hip.HL", "knee.HL", "foot.HL", "hip.HR", "knee.HR", "foot.HR"]
+    }
+  },
+  "shape_keys": []
+}

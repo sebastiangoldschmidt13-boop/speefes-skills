@@ -1,0 +1,25 @@
+{
+  "schema": "bs.world.v1",
+  "id": "minecraft-plains",
+  "name": "Minecraft plains",
+  "description": "Open grass land with low block hills, a few trees, rocks, flowers and crates under a day sky.",
+  "seed": 101,
+  "terrain": {
+    "hill_height_blocks": 3,
+    "feature_size_m": 24,
+    "threshold": 0.32,
+    "rim": {"height_blocks": 6, "width_m": 28}
+  },
+  "scatter": [
+    {"prop": "tree-oak", "count": 22, "min_spacing_m": 11, "min_origin_distance_m": 10},
+    {"prop": "tree-birch", "count": 9, "min_spacing_m": 11, "min_origin_distance_m": 12},
+    {"prop": "crate", "count": 5, "min_spacing_m": 2, "max_origin_distance_m": 18},
+    {"prop": "rock", "count": 24, "min_spacing_m": 5},
+    {"prop": "grass-tuft", "count": 800, "min_spacing_m": 1},
+    {"prop": "flower", "count": 140, "min_spacing_m": 1.5}
+  ],
+  "sky": {"colour": [0.63, 0.78, 0.94]},
+  "sources": [
+    {"field": "*", "basis": "unverified", "ref": "All numbers and colours are house choices, to be judged by eye. No third-party texture or file is used."}
+  ]
+}

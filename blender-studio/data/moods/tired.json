@@ -1,0 +1,53 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "tired",
+  "title": "Tired",
+  "feeling": "running on empty",
+  "posture": {
+    "head": {
+      "rot_x_deg": 8
+    },
+    "chest": {
+      "rot_x_deg": 8
+    },
+    "spine": {
+      "rot_x_deg": 4
+    },
+    "shoulder": {
+      "out_deg": -8
+    },
+    "forearm": {
+      "rot_x_deg": 4
+    }
+  },
+  "motion": {
+    "tempo": 0.6,
+    "amplitude": {
+      "arms": 0.5,
+      "legs": 0.7,
+      "torso": 0.6,
+      "bob": 0.35
+    },
+    "sway_deg": 3.0,
+    "sway_hz": 0.18
+  },
+  "face": {
+    "blinks_per_min": 26,
+    "lid": 0.55,
+    "mouth": 0.12,
+    "brow_raise": -0.02,
+    "brow_inner_up_deg": 6,
+    "glow": 0.35,
+    "look_y": -0.35,
+    "wander": 0.1,
+    "saccade_s": 3.5,
+    "pupil": 0.9,
+    "smile": -0.2
+  },
+  "stage": {
+    "angle": "eye-level",
+    "motion_style": "smooth",
+    "grade": "faded-vintage"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

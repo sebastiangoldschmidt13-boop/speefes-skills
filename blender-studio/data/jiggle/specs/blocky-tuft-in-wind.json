@@ -1,0 +1,6 @@
+{
+  "schema": "bs.jiggle-spec.v1",
+  "note": "blocky base: the hair tuft leans and wobbles in a breeze (house choice, to be judged by eye)",
+  "driver": {"wind": "gusty", "seed": 2},
+  "targets": [{"bone": "hair_tuft", "axis": "x", "preset": "hair-soft", "gain": 1.0}]
+}

@@ -1,0 +1,13 @@
+{
+ "scores": {
+  "position": 100.0,
+  "making": 90.0
+ },
+ "faults": {
+  "position": [],
+  "making": [
+   "set: 18 flat objects with no thickness (SET_window_sky, SET_sidewall, SET_sidepanel_d42)"
+  ]
+ },
+ "facing_deg": {}
+}

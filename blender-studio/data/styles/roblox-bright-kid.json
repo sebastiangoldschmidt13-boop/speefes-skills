@@ -1,0 +1,51 @@
+{
+  "schema": "bs.style.v1",
+  "id": "roblox-bright-kid",
+  "name": "Roblox bright kid",
+  "tier": "stylised",
+  "lens_mm": 35,
+  "shot_default": "MS",
+  "lighting_rig": "commercial-high-key",
+  "colour_intent": "Bright, friendly, saturated colour with soft shadows, built for kids reading on a small screen. Roblox-proportion characters (1 stud = 0.28 m, an approximation built here, not a Roblox asset).",
+  "grade_notes": "High key, saturated but not neon, soft shadows, clear silhouettes and large readable shapes. Keep the camera moves gentle so a young viewer can follow the action. Taste decisions belong to the owner.",
+  "motion": {
+    "walk_cycle_frames": 22,
+    "blink_interval_s": [
+      3,
+      5
+    ]
+  },
+  "physics_preset": "world-stylised",
+  "audio": {
+    "dialogue_lufs": -14,
+    "music_lufs": -20,
+    "delivery_target": "web-youtube"
+  },
+  "sources": [
+    {
+      "field": "lens_mm",
+      "basis": "unverified",
+      "ref": "House choice: 35 mm, the same as game-grounded, so a cut between the two keeps the same perspective."
+    },
+    {
+      "field": "motion.walk_cycle_frames",
+      "basis": "unverified",
+      "ref": "House value: 2880 / 22 = 130.9 steps per minute. No source read. Stylised tier: the realistic gait band does not apply. Short legs mean a faster cadence; scale step length by leg length."
+    },
+    {
+      "field": "motion.blink_interval_s",
+      "basis": "secondary",
+      "ref": "Vault Research/Realism-Facts: about 17 blinks a minute at rest (Bentivoglio 1997, via search digest), intervals 2 to 10 s. The range 3 to 5 s is the addendum default, as in cinematic-realistic.json."
+    },
+    {
+      "field": "audio.dialogue_lufs",
+      "basis": "secondary",
+      "ref": "Soundplate streaming loudness table (read 2026-11-29): YouTube -14 LUFS, true peak -1.0 dB. A mastering company's page, not the platform's own."
+    },
+    {
+      "field": "audio.music_lufs",
+      "basis": "unverified",
+      "ref": "House value: music bed 6 LU under the delivery target. No source read."
+    }
+  ]
+}

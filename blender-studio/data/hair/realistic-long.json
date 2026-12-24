@@ -1,0 +1,16 @@
+{
+  "schema": "bs.hair.v1",
+  "id": "realistic-long",
+  "title": "Realistic long hair",
+  "note": "slow, heavy, hangs straight",
+  "freq_hz": 1.3,
+  "zeta": 0.45,
+  "gravity": 0.95,
+  "inertia": 3.5,
+  "wind": 24,
+  "limit_deg": 55,
+  "hold": 1,
+  "length": 0.65,
+  "segments": 4,
+  "basis": "house choice, to be judged by eye"
+}

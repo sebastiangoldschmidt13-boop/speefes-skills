@@ -1,0 +1,118 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "shrug",
+ "name": "Shrug",
+ "duration_s": 1.0,
+ "fps": 24,
+ "loop": false,
+ "frames": 24,
+ "bones_used": [
+  "shoulder.L",
+  "forearm.L",
+  "shoulder.R",
+  "forearm.R"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "house choice, to be judged by eye",
+ "purpose": "Both arms: shoulders up 14 degrees, forearms 35 degrees forward, hold, release.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "forearm.L",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   8,
+   "forearm.L",
+   "rot_x_deg",
+   -35.0
+  ],
+  [
+   14,
+   "forearm.L",
+   "rot_x_deg",
+   -35.0
+  ],
+  [
+   24,
+   "forearm.L",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   0,
+   "forearm.R",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   8,
+   "forearm.R",
+   "rot_x_deg",
+   -35.0
+  ],
+  [
+   14,
+   "forearm.R",
+   "rot_x_deg",
+   -35.0
+  ],
+  [
+   24,
+   "forearm.R",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   0,
+   "shoulder.L",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   8,
+   "shoulder.L",
+   "rot_y_deg",
+   -14.0
+  ],
+  [
+   14,
+   "shoulder.L",
+   "rot_y_deg",
+   -14.0
+  ],
+  [
+   24,
+   "shoulder.L",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   0,
+   "shoulder.R",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   8,
+   "shoulder.R",
+   "rot_y_deg",
+   14.0
+  ],
+  [
+   14,
+   "shoulder.R",
+   "rot_y_deg",
+   14.0
+  ],
+  [
+   24,
+   "shoulder.R",
+   "rot_y_deg",
+   0.0
+  ]
+ ]
+}

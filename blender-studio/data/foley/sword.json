@@ -1,0 +1,12 @@
+{
+  "schema": "bs.foley-profile.v1",
+  "id": "sword",
+  "name": "Sword swings (right hand)",
+  "basis": "house choice; no source read and not tried on a real sword animation. Only the right hand swings; it is the hand speed that is measured, not a blade tip.",
+  "settings": {
+    "hands": ["hand.R"],
+    "swing_preset": "swoosh-sword",
+    "swing_threshold_mps": 3.0,
+    "min_swing_gap_s": 0.25
+  }
+}

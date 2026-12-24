@@ -1,0 +1,11 @@
+{
+  "schema": "bs.jiggle.v1",
+  "id": "tail-whip",
+  "freq_hz": 1.2,
+  "zeta": 0.12,
+  "gain": 1.2,
+  "limit_deg": 35,
+  "purpose": "A tail or a long flexible part: a long wobble after each move.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "A damped spring on a rotation (degrees). Not a measured material: no real fabric or flesh was read. Zeta below 1 means overshoot. Stable at 24 fps for freq_hz up to 6 (bfs.physics)."
+}

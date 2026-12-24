@@ -1,0 +1,21 @@
+{
+  "schema": "bs.style.v1",
+  "id": "horror-dim",
+  "name": "Horror dim",
+  "tier": "realistic",
+  "lens_mm": 24,
+  "shot_default": "MS",
+  "lighting_rig": "horror-dim",
+  "colour_intent": "Dim, mostly dark. A weak warm practical against cold moonlight. Dark areas stay open enough to hide something in.",
+  "grade_notes": "Low exposure, lifted but cool shadows, no clipped highlights. A wide lens close to the subject exaggerates space. Never rely on darkness to hide a poor render: the shot must still pass the realism gates.",
+  "motion": {"walk_cycle_frames": 34, "blink_interval_s": [4, 7]},
+  "physics_preset": "world-realistic",
+  "audio": {"dialogue_lufs": -27, "music_lufs": -35, "delivery_target": "streaming-netflix-dialog-gated"},
+  "sources": [
+    {"field": "lens_mm", "basis": "unverified", "ref": "House choice: 24 mm for unease through distortion and space."},
+    {"field": "motion.walk_cycle_frames", "basis": "secondary", "ref": "2880 / 34 = 84.7 steps per minute, a hesitant slow walk. Inside the plausible 80 to 120 range in vault Research/Realism-Facts (secondary); at the slow edge by choice."},
+    {"field": "motion.blink_interval_s", "basis": "unverified", "ref": "House choice: wide-eyed, infrequent blinking. Stays inside the 2 to 10 s range in Realism-Facts."},
+    {"field": "audio.dialogue_lufs", "basis": "sourced", "ref": "Netflix sound mix specification, read 2026-11-29: -27 LKFS plus or minus 2 LU, dialog-gated; true peak at most -2 dBTP."},
+    {"field": "audio.music_lufs", "basis": "unverified", "ref": "House value: music bed 8 LU under the dialogue target; horror leans on quiet and on sound effects."}
+  ]
+}

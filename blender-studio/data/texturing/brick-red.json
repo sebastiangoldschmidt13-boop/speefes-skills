@@ -1,0 +1,33 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "brick-red",
+  "generator": "brick",
+  "seed": 31,
+  "size": 1024,
+  "tiles_per_metre": 1.0,
+  "relief_mm": 5.0,
+  "metallic": 0.0,
+  "params": {
+    "colour_a": [
+      0.62,
+      0.27,
+      0.18
+    ],
+    "colour_b": [
+      0.42,
+      0.17,
+      0.12
+    ],
+    "colour_mortar": [
+      0.7,
+      0.67,
+      0.62
+    ],
+    "bricks_x": 4,
+    "rows": 12,
+    "mortar": 0.01,
+    "roughness": 0.84
+  },
+  "purpose": "Running-bond red brick, 25 cm by 8.3 cm per brick with mortar.",
+  "basis": "house choice, to be judged by eye"
+}

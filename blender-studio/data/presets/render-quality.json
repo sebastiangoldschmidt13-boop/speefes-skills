@@ -1,0 +1,321 @@
+{
+  "schema": "bs.render-quality.v1",
+  "default": "preview",
+  "convention": "Each preset lists the Eevee properties it sets, by their real Blender 5.2.2 names (read from the running Blender, see eevee_property_reference). A property not listed keeps Blender's own default, so `preview` changes nothing except the sample count and is identical to the renders made before this file existed. `samples` is taa_render_samples; a shot's own `samples` key wins over it. stage_apply reads every value back from Blender and reports what was applied and what was refused.",
+  "blender_version": "5.2.2 LTS",
+  "engine": "BLENDER_EEVEE",
+  "presets": {
+    "draft": {
+      "samples": 4,
+      "eevee": {},
+      "ray_tracing_options": {},
+      "light": {},
+      "basis": "house choice, to be judged by eye",
+      "note": "Fast look at framing and exposure. 4 samples is visibly noisy at the edges of soft shadows."
+    },
+    "preview": {
+      "samples": 16,
+      "eevee": {},
+      "ray_tracing_options": {},
+      "light": {},
+      "basis": "house choice, to be judged by eye",
+      "note": "The default and the setting every earlier stage render used: 16 samples and Blender's own defaults for everything else."
+    },
+    "final": {
+      "samples": 256,
+      "eevee": {
+        "use_shadows": true,
+        "shadow_ray_count": 4,
+        "shadow_step_count": 16,
+        "use_raytracing": true,
+        "ray_tracing_method": "SCREEN",
+        "use_fast_gi": true,
+        "fast_gi_method": "AMBIENT_OCCLUSION_ONLY",
+        "fast_gi_ray_count": 4,
+        "fast_gi_step_count": 16,
+        "fast_gi_distance": 1.0
+      },
+      "ray_tracing_options": {
+        "resolution_scale": "1",
+        "use_denoise": true
+      },
+      "light": {
+        "use_shadow_jitter": true
+      },
+      "basis": "house choice, to be judged by eye",
+      "intent": {
+        "soft_shadows": "Eevee 5.2 has no soft-shadow switch: shadows are soft from the light's size. Final raises shadow_ray_count to its maximum (4) and shadow_step_count to its maximum (16), and turns on use_shadow_jitter on each light so the area size shapes the penumbra.",
+        "ambient_occlusion": "Eevee 5.2 has no AO switch either. The equivalent is Fast GI set to AMBIENT_OCCLUSION_ONLY (darkens creases without adding bounce light, so the key exposure rule keeps holding). It only works with ray tracing on, so use_raytracing is True with the SCREEN method.",
+        "bloom": "Off. Eevee 5.2 has no bloom property, and stage_apply adds no glare or bloom node, so there is no bloom to switch off."
+      },
+      "note": "256 samples, denoised screen-space ray tracing at full resolution. Slower; use it for the frame that matters."
+    },
+    "cinema": {
+      "samples": 48,
+      "eevee": {
+        "use_shadows": true,
+        "shadow_ray_count": 2,
+        "shadow_step_count": 12,
+        "use_raytracing": true,
+        "ray_tracing_method": "SCREEN",
+        "use_fast_gi": true,
+        "fast_gi_method": "GLOBAL_ILLUMINATION",
+        "fast_gi_ray_count": 2,
+        "fast_gi_step_count": 12
+      },
+      "ray_tracing_options": {
+        "resolution_scale": "1",
+        "use_denoise": true
+      },
+      "light": {
+        "use_shadow_jitter": true
+      },
+      "basis": "house choice, to be judged by eye",
+      "note": "For cinematic shorts: ray traced bounce light and soft shadows at 48 samples. Use with haze, focus, motion_blur and a grade (bfs.grade)."
+    }
+  },
+  "eevee_property_reference": {
+    "read_from": "the running Blender 5.2.2 LTS, factory scene, 2026-11-29 (stage\\blender\\stage_apply.py reads back every value it sets)",
+    "scene.eevee": {
+      "taa_render_samples": {
+        "type": "int",
+        "default": 64,
+        "min": 1,
+        "max": 2147483647
+      },
+      "use_shadows": {
+        "type": "boolean",
+        "default": true
+      },
+      "shadow_ray_count": {
+        "type": "int",
+        "default": 1,
+        "min": 1,
+        "max": 4
+      },
+      "shadow_step_count": {
+        "type": "int",
+        "default": 6,
+        "min": 1,
+        "max": 16
+      },
+      "shadow_resolution_scale": {
+        "type": "float",
+        "default": 1.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "use_raytracing": {
+        "type": "boolean",
+        "default": false
+      },
+      "ray_tracing_method": {
+        "type": "enum",
+        "default": "SCREEN",
+        "allowed": [
+          "PROBE",
+          "SCREEN"
+        ]
+      },
+      "use_fast_gi": {
+        "type": "boolean",
+        "default": true
+      },
+      "fast_gi_method": {
+        "type": "enum",
+        "default": "GLOBAL_ILLUMINATION",
+        "allowed": [
+          "AMBIENT_OCCLUSION_ONLY",
+          "GLOBAL_ILLUMINATION"
+        ]
+      },
+      "fast_gi_ray_count": {
+        "type": "int",
+        "default": 2,
+        "min": 1,
+        "max": 16
+      },
+      "fast_gi_step_count": {
+        "type": "int",
+        "default": 8,
+        "min": 1,
+        "max": 64
+      },
+      "fast_gi_quality": {
+        "type": "float",
+        "default": 0.25,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "fast_gi_distance": {
+        "type": "float",
+        "default": 0.0,
+        "min": 0.0,
+        "max": 100000.0
+      },
+      "fast_gi_resolution": {
+        "type": "enum",
+        "default": "2",
+        "allowed": [
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+        ]
+      },
+      "gi_diffuse_bounces": {
+        "type": "int",
+        "default": 3,
+        "min": 0,
+        "max": 2147483647
+      },
+      "light_threshold": {
+        "type": "float",
+        "default": 0.009999999776482582,
+        "min": 0.0,
+        "max": 3.4028234663852886e+38
+      },
+      "use_overscan": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "scene.eevee.ray_tracing_options": {
+      "resolution_scale": {
+        "type": "enum",
+        "default": "2",
+        "allowed": [
+          "1",
+          "2",
+          "4",
+          "8",
+          "16"
+        ]
+      },
+      "use_denoise": {
+        "type": "boolean",
+        "default": true
+      },
+      "denoise_spatial": {
+        "type": "boolean",
+        "default": true
+      },
+      "denoise_temporal": {
+        "type": "boolean",
+        "default": true
+      },
+      "denoise_bilateral": {
+        "type": "boolean",
+        "default": true
+      },
+      "screen_trace_quality": {
+        "type": "float",
+        "default": 0.25,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "trace_max_roughness": {
+        "type": "float",
+        "default": 0.5,
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    "light (area)": {
+      "use_shadow": {
+        "type": "boolean",
+        "default": true
+      },
+      "use_shadow_jitter": {
+        "type": "boolean",
+        "default": false
+      },
+      "shadow_filter_radius": {
+        "type": "float",
+        "default": 1.0,
+        "min": 0.0,
+        "max": 3.4028234663852886e+38
+      },
+      "shadow_jitter_overblur": {
+        "type": "float",
+        "default": 10.0,
+        "min": 0.0,
+        "max": 100.0
+      }
+    },
+    "names_that_do_not_exist_in_this_version": [
+      "use_bloom",
+      "bloom_threshold",
+      "bloom_intensity",
+      "use_gtao",
+      "gtao_distance",
+      "gtao_factor",
+      "use_soft_shadows",
+      "use_ssr",
+      "taa_samples_legacy"
+    ],
+    "all_scene_eevee_property_names": [
+      "bokeh_max_size",
+      "bokeh_neighbor_max",
+      "bokeh_overblur",
+      "bokeh_threshold",
+      "clamp_surface_direct",
+      "clamp_surface_indirect",
+      "clamp_volume_direct",
+      "clamp_volume_indirect",
+      "direct_light_intensity",
+      "fast_gi_bias",
+      "fast_gi_distance",
+      "fast_gi_method",
+      "fast_gi_quality",
+      "fast_gi_ray_count",
+      "fast_gi_resolution",
+      "fast_gi_step_count",
+      "fast_gi_thickness_near",
+      "gi_cubemap_resolution",
+      "gi_diffuse_bounces",
+      "gi_glossy_clamp",
+      "gi_irradiance_pool_size",
+      "gi_visibility_resolution",
+      "indirect_light_intensity",
+      "light_threshold",
+      "motion_blur_depth_scale",
+      "motion_blur_max",
+      "motion_blur_steps",
+      "overscan_size",
+      "ray_tracing_method",
+      "ray_tracing_options",
+      "shadow_pool_size",
+      "shadow_ray_count",
+      "shadow_resolution_scale",
+      "shadow_step_count",
+      "taa_render_samples",
+      "taa_samples",
+      "use_bokeh_jittered",
+      "use_fast_gi",
+      "use_overscan",
+      "use_raytracing",
+      "use_shadow_jitter_viewport",
+      "use_shadows",
+      "use_taa_reprojection",
+      "use_volume_custom_range",
+      "use_volumetric_shadows",
+      "volumetric_end",
+      "volumetric_light_clamp",
+      "volumetric_ray_depth",
+      "volumetric_sample_distribution",
+      "volumetric_samples",
+      "volumetric_shadow_samples",
+      "volumetric_start",
+      "volumetric_tile_size"
+    ]
+  },
+  "sources": [
+    {
+      "field": "presets.*",
+      "basis": "house choice, to be judged by eye",
+      "ref": "Sample counts and settings are house choices. The property names, types, ranges and defaults in eevee_property_reference were read from Blender, not guessed."
+    }
+  ]
+}

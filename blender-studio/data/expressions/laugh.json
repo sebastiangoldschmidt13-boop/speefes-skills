@@ -1,0 +1,14 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "laugh",
+  "title": "Laughing",
+  "mood": "excited",
+  "use_for": "a big laugh, eyes squeezed shut",
+  "face": {
+    "lid": 1.0,
+    "smile": 1.0,
+    "mouth": 0.8,
+    "brow_raise": 0.055
+  },
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

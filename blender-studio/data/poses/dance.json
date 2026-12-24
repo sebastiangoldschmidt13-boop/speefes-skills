@@ -1,0 +1,97 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "dance",
+  "title": "Dance",
+  "bones": {
+    "upper_arm.L": [
+      -15,
+      -55,
+      0
+    ],
+    "upper_arm.R": [
+      -15,
+      55,
+      0
+    ],
+    "forearm.L": [
+      -50,
+      0,
+      0
+    ],
+    "forearm.R": [
+      -50,
+      0,
+      0
+    ],
+    "chest": [
+      0,
+      0,
+      0
+    ],
+    "head": [
+      0,
+      0,
+      0
+    ],
+    "thigh.L": [
+      -8,
+      0,
+      0
+    ],
+    "shin.L": [
+      14,
+      0,
+      0
+    ],
+    "thigh.R": [
+      -8,
+      0,
+      0
+    ],
+    "shin.R": [
+      14,
+      0,
+      0
+    ]
+  },
+  "hips_drop_legs": 0.04,
+  "motion": [
+    {
+      "bone": "upper_arm.L",
+      "axis": "y",
+      "deg": 38,
+      "hz": 1.0
+    },
+    {
+      "bone": "upper_arm.R",
+      "axis": "y",
+      "deg": 38,
+      "hz": 1.0
+    },
+    {
+      "bone": "chest",
+      "axis": "z",
+      "deg": 16,
+      "hz": 1.0
+    },
+    {
+      "bone": "head",
+      "axis": "y",
+      "deg": 12,
+      "hz": 2.0
+    },
+    {
+      "bone": "forearm.L",
+      "axis": "x",
+      "deg": 25,
+      "hz": 2.0
+    },
+    {
+      "bone": "forearm.R",
+      "axis": "x",
+      "deg": 25,
+      "hz": 2.0
+    }
+  ],
+  "basis": "house pose made for this studio's A-pose rigs; to be judged by eye"
+}

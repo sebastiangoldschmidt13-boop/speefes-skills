@@ -1,0 +1,30 @@
+{
+  "schema": "bs.delivery.v1",
+  "id": "master-prores-1080p",
+  "title": "Editing master 1080p",
+  "render": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "quality": "final",
+    "bit_depth": 16
+  },
+  "video": {
+    "container": "mov",
+    "codec": "prores_ks",
+    "profile": "3",
+    "pix_fmt": "yuv422p10le"
+  },
+  "audio": {
+    "codec": "pcm_s24le",
+    "rate": 48000,
+    "channels": 2,
+    "loudness_lufs": null,
+    "true_peak_dbtp": -1.0
+  },
+  "basis": {
+    "format": "House: ProRes 422 HQ 10-bit with 24-bit PCM as the editing master, rendered from 16-bit frames. The sound is not loudness-adjusted in a master.",
+    "bitrate": "ProRes sets its own rate."
+  }
+}

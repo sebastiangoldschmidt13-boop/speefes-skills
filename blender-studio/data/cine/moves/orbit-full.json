@@ -1,0 +1,18 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "orbit-full",
+  "title": "Full circle",
+  "use_for": "a reveal or a show-off turn",
+  "keys": [
+    {
+      "t": 0,
+      "azimuth": 0
+    },
+    {
+      "t": 1,
+      "azimuth": 360
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "ease": "linear"
+}

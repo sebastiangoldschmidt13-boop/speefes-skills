@@ -1,0 +1,20 @@
+{
+  "schema": "bs.physics.v1",
+  "id": "falling-body",
+  "gravity_mps2": 9.81,
+  "rigid": {
+    "mass_kg": 1.0,
+    "friction": 0.5,
+    "bounce": 0.0,
+    "linear_damping": 0.04,
+    "angular_damping": 0.1,
+    "collision_margin_m": 0.04,
+    "collision_shape": "CONVEX_HULL"
+  },
+  "cloth": {},
+  "notes": "A free rigid body under gravity: a dropped object. Fall time from rest is t = sqrt(2 h / g): 1 m takes 0.452 s, which is 10.8 frames at 24 fps; 2 m takes 0.639 s, 15.3 frames. If a drop is animated by hand the frame count should match this within one frame. These are Blender 5.2 rigid body defaults, not measurements of a real material. Bounce 0 means no rebound; raise it per material.",
+  "sources": [
+    {"field": "gravity_mps2", "basis": "blender-default", "ref": "Blender 5.2 headless: scene.gravity = (0, 0, -9.81) (read 2026-11-29). Standard gravity is 9.80665 m/s2 (CGPM 1901); 9.81 is that value rounded. The standard was not re-read in this build."},
+    {"field": "rigid.*", "basis": "blender-default", "ref": "Blender 5.2 headless: a new rigid body reports mass 1.0, friction 0.5, restitution 0.0, linear damping 0.04, angular damping 0.1, collision margin 0.04, shape CONVEX_HULL (read 2026-11-29). Defaults, not material measurements. H2 read the same defaults on the Blender API page for RigidBodyObject (data\\research\\physics-assets.md RB-01 to RB-06, 5.3 documentation). Neither H2's pages nor the manual state the mass unit, so kg in mass_kg is the usual reading and is not confirmed by a page."}
+  ]
+}

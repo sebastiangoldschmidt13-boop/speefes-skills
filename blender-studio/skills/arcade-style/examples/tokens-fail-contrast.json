@@ -1,0 +1,185 @@
+{
+  "schema": "arcade.tokens.v1",
+  "name": "Arcade Candy Ink",
+  "version": "1.0.0",
+  "licence": "Original palette and rules written for the owner. No colour, font or shape is taken from another game or pack.",
+  "colors": {
+    "ink": "#1B1433",
+    "white": "#FFFFFF",
+    "cream": "#FFF6E0",
+    "lilac": "#F1EBFF",
+    "lilac-shade": "#DDD3F5",
+    "indigo": "#3A2A6B",
+    "hud-indigo": "#2B1F4D",
+    "muted": "#B8B2C8",
+    "gold": "#FFC53D",
+    "gold-dark": "#D98E04",
+    "cyan": "#19C6E0",
+    "cyan-dark": "#0B8DA6",
+    "magenta": "#FF4FA3",
+    "magenta-dark": "#B8246F",
+    "mint": "#4BD66B",
+    "mint-dark": "#23994A",
+    "coral": "#FF5A4E",
+    "coral-dark": "#B93229",
+    "rarity-common-c": "#C9D1E0",
+    "rarity-rare-c": "#3DA5FF",
+    "rarity-epic-c": "#C77DFF",
+    "rarity-legendary-c": "#FFB020"
+  },
+  "roles": {
+    "surface-hud": "hud-indigo",
+    "surface-panel": "lilac",
+    "surface-card": "white",
+    "surface-card-shade": "lilac-shade",
+    "surface-header": "indigo",
+    "text": "ink",
+    "text-muted": "muted",
+    "text-on-accent": "ink",
+    "text-on-header": "white",
+    "accent": "cyan",
+    "accent-dark": "cyan-dark",
+    "accent-alt": "magenta",
+    "accent-alt-dark": "magenta-dark",
+    "success": "mint",
+    "success-dark": "mint-dark",
+    "danger": "coral",
+    "danger-dark": "coral-dark",
+    "gold": "gold",
+    "gold-dark": "gold-dark",
+    "white": "white",
+    "outline": "ink",
+    "button-primary": "cyan",
+    "button-secondary": "lilac-shade",
+    "button-danger": "coral",
+    "button-success": "mint",
+    "rarity-common": "rarity-common-c",
+    "rarity-rare": "rarity-rare-c",
+    "rarity-epic": "rarity-epic-c",
+    "rarity-legendary": "rarity-legendary-c"
+  },
+  "text_pairs": [
+    {
+      "text": "text",
+      "surface": "surface-panel"
+    },
+    {
+      "text": "text",
+      "surface": "surface-card"
+    },
+    {
+      "text": "text",
+      "surface": "surface-card-shade"
+    },
+    {
+      "text": "text-muted",
+      "surface": "surface-card"
+    },
+    {
+      "text": "text-on-header",
+      "surface": "surface-header",
+      "large": true
+    },
+    {
+      "text": "text-on-header",
+      "surface": "surface-hud",
+      "large": true
+    },
+    {
+      "text": "text-on-accent",
+      "surface": "button-primary"
+    },
+    {
+      "text": "text-on-accent",
+      "surface": "button-secondary"
+    },
+    {
+      "text": "text-on-accent",
+      "surface": "button-danger"
+    },
+    {
+      "text": "text-on-accent",
+      "surface": "button-success"
+    },
+    {
+      "text": "text-on-accent",
+      "surface": "accent-alt"
+    },
+    {
+      "text": "text-on-accent",
+      "surface": "gold"
+    },
+    {
+      "text": "text-on-accent",
+      "surface": "rarity-common"
+    },
+    {
+      "text": "text-on-accent",
+      "surface": "rarity-rare"
+    },
+    {
+      "text": "text-on-accent",
+      "surface": "rarity-epic"
+    },
+    {
+      "text": "text-on-accent",
+      "surface": "rarity-legendary"
+    }
+  ],
+  "type": {
+    "font": {
+      "display": "FredokaOne",
+      "body": "GothamBold"
+    },
+    "display": {
+      "family": "'Fredoka One', 'Arial Rounded MT Bold', sans-serif",
+      "weight": "700"
+    },
+    "body": {
+      "family": "'Gotham', 'Segoe UI', Arial, sans-serif",
+      "weight": "700"
+    },
+    "scale": {
+      "title": 34,
+      "label": 22,
+      "body": 18,
+      "small": 14
+    }
+  },
+  "radius": {
+    "panel": 22,
+    "control": 14,
+    "pill": 999
+  },
+  "stroke": {
+    "thick": 6,
+    "thin": 4
+  },
+  "size": {
+    "header": 44,
+    "touch_min": 44
+  },
+  "grid": {
+    "stroke_thick": 6,
+    "stroke_thin": 4,
+    "shadow_dx": 5,
+    "shadow_dy": 6
+  },
+  "motion": {
+    "press_ms": 90,
+    "spring_ms": 220,
+    "squash": 0.88,
+    "pop_ms": 260,
+    "shut_ms": 160,
+    "count_ms": 450,
+    "bar_ms": 380,
+    "float_ms": 600
+  },
+  "rules": [
+    "Dark ink outline on every panel, button and icon; the outline is the same colour as the text.",
+    "Text on a bright candy colour is ink, never white (white on cyan or gold fails contrast).",
+    "One accent per screen beyond the primary button; state colours (success, danger) only for state.",
+    "Hard shadow, not a blur: the shadow is the outline colour moved by grid.shadow_dx and grid.shadow_dy.",
+    "Motion: presses squash to motion.squash, panels pop with overshoot, closes ease in quickly."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "bs.delivery.v1",
+  "id": "shorts-vertical",
+  "title": "YouTube Shorts, vertical",
+  "render": {
+    "resolution": [
+      1080,
+      1920
+    ],
+    "quality": "final",
+    "bit_depth": 8
+  },
+  "video": {
+    "container": "mp4",
+    "codec": "libx264",
+    "profile": "high",
+    "pix_fmt": "yuv420p",
+    "speed": "slow",
+    "bitrate": "12M",
+    "maxrate": "16M",
+    "bufsize": "24M",
+    "bframes": 2,
+    "gop_seconds": 0.5,
+    "faststart": true
+  },
+  "audio": {
+    "codec": "aac",
+    "rate": 48000,
+    "channels": 2,
+    "bitrate": "384k",
+    "loudness_lufs": -14.0,
+    "true_peak_dbtp": -1.0
+  },
+  "limits": {
+    "max_seconds": {
+      "value": 180,
+      "level": "fail",
+      "basis": "official: YouTube help 15424877, Shorts up to 3 minutes"
+    },
+    "aspect_range": {
+      "value": [
+        0.0,
+        1.0
+      ],
+      "level": "fail",
+      "basis": "official: YouTube help 15424877, vertical or square"
+    }
+  },
+  "basis": {
+    "format": "Official: YouTube recommended upload settings (support.google.com/youtube/answer/1722171), as recorded in the vault note Video-Editing/Platform-Profiles (read 2026-11-11): MP4, H.264 High, 2 B-frames, closed GOP at half the frame rate, 4:2:0, BT.709, AAC-LC 48 kHz stereo 384 kbps, moov at the front.",
+    "loudness": "House (vault Platform-Profiles): -14 LUFS +/-2, true peak at most -1 dBTP; no platform page gives a target.",
+    "bitrate": "House: the 1080p settings turned vertical (vertical or square is the official Shorts shape)."
+  }
+}

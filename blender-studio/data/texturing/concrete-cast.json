@@ -1,0 +1,23 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "concrete-cast",
+  "generator": "concrete",
+  "seed": 81,
+  "size": 1024,
+  "tiles_per_metre": 0.5,
+  "relief_mm": 4.0,
+  "metallic": 0.0,
+  "params": {
+    "colour": [
+      0.6,
+      0.59,
+      0.57
+    ],
+    "blotch": 0.6,
+    "pits": 0.4,
+    "pit_cells": 44,
+    "roughness": 0.84
+  },
+  "purpose": "Cast concrete with blotches and air pits, one tile per 2 m.",
+  "basis": "house choice, to be judged by eye"
+}

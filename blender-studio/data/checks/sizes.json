@@ -1,0 +1,35 @@
+{
+ "schema": "bs.sizes.v1",
+ "about": "Expected sizes for bfs.clipcheck. A size is judged as a share of the same measure on the library file. head_m and length_m are the longest distance between two corners (the same however the thing is turned or posed); height_m is the body mesh's height in the rest pose, without hair or worn things.",
+ "measured": "2026-12-01, Blender 5.2 headless, with the checker's own functions (bfs\\blender\\clip_check.py: Geo, diameter)",
+ "rigs": {
+  "blocky": {"head_m": 0.8609, "height_m": 1.8281, "source": "measured: library/characters/CHR-005_minecraft-main_v017.blend (CHR-016_crowd4_v009 gives the same)"},
+  "roblox-r15": {"head_m": 0.4326, "height_m": 1.428, "source": "measured: library/characters/CHR-006_roblox-main_v001.blend"},
+  "humanoid-rigify": {"head_m": 0.2394, "height_m": 1.7679, "source": "measured: library/characters/CHR-008_humanoid-main_v001.blend"}
+ },
+ "meshes": {"CHR-001": "blocky", "CHR-004": "roblox-r15", "CHR-007": "humanoid-rigify"},
+ "ranges": {
+  "actor": [0.95, 1.05],
+  "figure": [0.75, 1.2],
+  "prop": [0.9, 1.1],
+  "head_to_actor_head": [0.75, 1.25],
+  "source": "our assumption, not measured. An acting character is appended unscaled, so only small rounding is expected. Figures are wider because sets are rescaled around the hero (SET_scaled_root was 0.848 in REMA v307 and 0.862 in v123, measured) and the chokehold victim is built at 0.86 (projects/REMS/scripts/choke_data.py, SCALE)."
+ },
+ "props": {
+  "sword": {"length_m": 0.985, "source": "measured: library/props/OBJ-002_sword_v001.blend"},
+  "staff": {"length_m": 1.5301, "source": "measured: library/props/OBJ-003_staff_v001.blend"},
+  "torch": {"length_m": 0.5203, "source": "measured: library/props/OBJ-004_torch_v001.blend"},
+  "lantern": {"length_m": 0.3196, "source": "measured: library/props/OBJ-005_lantern_v001.blend"},
+  "cup": {"length_m": 0.1435, "source": "measured: library/props/OBJ-006_cup_v001.blend"},
+  "book": {"length_m": 0.2786, "source": "measured: library/props/OBJ-007_book_v001.blend"},
+  "phone": {"length_m": 0.1667, "source": "measured: library/props/OBJ-008_phone_v001.blend"},
+  "ball": {"length_m": 0.2249, "source": "measured: library/props/OBJ-009_ball_v001.blend"},
+  "shield": {"length_m": 0.56, "source": "measured: library/props/OBJ-010_shield_v001.blend"},
+  "chair": {"length_m": 1.1347, "source": "measured: library/props/OBJ-011_chair_v001.blend"},
+  "table": {"length_m": 1.462, "source": "measured: library/props/OBJ-012_table_v001.blend"},
+  "crate": {"length_m": 0.866, "source": "measured: library/props/OBJ-013_crate_v001.blend"},
+  "block-sword": {"length_m": 1.0343, "source": "measured: library/props/OBJ-014_block-sword_v001.blend"},
+  "hero-sword": {"length_m": 1.1001, "source": "measured: library/props/OBJ-015_hero-sword_v001.blend"},
+  "OBJ_debt_letter": {"length_m": 0.5001, "source": "measured: library/props/OBJ-016_debt-letter_v001.blend and v002"}
+ }
+}

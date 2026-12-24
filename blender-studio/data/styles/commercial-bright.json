@@ -1,0 +1,21 @@
+{
+  "schema": "bs.style.v1",
+  "id": "commercial-bright",
+  "name": "Commercial bright",
+  "tier": "realistic",
+  "lens_mm": 85,
+  "shot_default": "MCU",
+  "lighting_rig": "commercial-high-key",
+  "colour_intent": "Clean whites, saturated brand colours, even soft light with little shadow.",
+  "grade_notes": "High key, high but not clipped exposure, brisk contrast. Keep whites below the clipped-pixel limit in frameworks/lighting-craft.md. Brand colours are checked against the brand sheet by reading.",
+  "motion": {"walk_cycle_frames": 26, "blink_interval_s": [3, 5]},
+  "physics_preset": "world-realistic",
+  "audio": {"dialogue_lufs": -14, "music_lufs": -20, "delivery_target": "web-youtube"},
+  "sources": [
+    {"field": "lens_mm", "basis": "unverified", "ref": "House choice: 85 mm for flattering product and portrait framing."},
+    {"field": "motion.walk_cycle_frames", "basis": "secondary", "ref": "2880 / 26 = 110.8 steps per minute; inside the 100 to 120 band in vault Research/Realism-Facts (secondary)."},
+    {"field": "motion.blink_interval_s", "basis": "secondary", "ref": "Vault Research/Realism-Facts: about 17 per minute at rest; range 3 to 5 s is the addendum default."},
+    {"field": "audio.dialogue_lufs", "basis": "secondary", "ref": "Soundplate streaming loudness table (soundplate.com/streaming-loudness-lufs-table/, read 2026-11-29): YouTube -14 LUFS, true peak -1.0 dB. A mastering company's page, not the platform's own."},
+    {"field": "audio.music_lufs", "basis": "unverified", "ref": "House value: music bed 6 LU under the platform target."}
+  ]
+}

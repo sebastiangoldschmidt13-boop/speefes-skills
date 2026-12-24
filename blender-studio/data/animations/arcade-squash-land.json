@@ -1,0 +1,74 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "arcade-squash-land",
+ "name": "Arcade squash on landing",
+ "duration_s": 0.5,
+ "fps": 24,
+ "loop": false,
+ "frames": 12,
+ "bones_used": [
+  "chest",
+  "hips"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "arcade motion set, keyed by hand from the arcade motion rules; judge by eye and by the proof frames",
+ "purpose": "Hips drop on impact, overshoot up, settle. The chest leans into the landing.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "hips",
+   "loc_z_m",
+   0.0
+  ],
+  [
+   3,
+   "hips",
+   "loc_z_m",
+   -0.07
+  ],
+  [
+   6,
+   "hips",
+   "loc_z_m",
+   0.02
+  ],
+  [
+   9,
+   "hips",
+   "loc_z_m",
+   -0.005
+  ],
+  [
+   12,
+   "hips",
+   "loc_z_m",
+   0.0
+  ],
+  [
+   0,
+   "chest",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   3,
+   "chest",
+   "rot_x_deg",
+   9.0
+  ],
+  [
+   7,
+   "chest",
+   "rot_x_deg",
+   -2.0
+  ],
+  [
+   12,
+   "chest",
+   "rot_x_deg",
+   0.0
+  ]
+ ]
+}

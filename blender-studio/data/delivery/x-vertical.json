@@ -1,0 +1,56 @@
+{
+  "schema": "bs.delivery.v1",
+  "id": "x-vertical",
+  "title": "X post, vertical video",
+  "render": {
+    "resolution": [
+      1080,
+      1920
+    ],
+    "quality": "final",
+    "bit_depth": 8
+  },
+  "video": {
+    "container": "mp4",
+    "codec": "libx264",
+    "profile": "high",
+    "pix_fmt": "yuv420p",
+    "speed": "slow",
+    "bitrate": "12M",
+    "maxrate": "16M",
+    "bufsize": "24M",
+    "bframes": 2,
+    "gop_seconds": 0.5,
+    "faststart": true
+  },
+  "audio": {
+    "codec": "aac",
+    "rate": 48000,
+    "channels": 2,
+    "bitrate": "192k",
+    "loudness_lufs": -14.0,
+    "true_peak_dbtp": -1.0
+  },
+  "limits": {
+    "max_seconds": {
+      "value": 140,
+      "level": "warn",
+      "basis": "conflict: 140 s for accounts without a subscription (snippet); the API allows 20 minutes"
+    },
+    "max_bytes": {
+      "value": 512000000,
+      "level": "warn",
+      "basis": "conflict: 512 MB for accounts without a subscription (snippet)"
+    },
+    "max_bitrate": {
+      "value": 25000000,
+      "level": "warn",
+      "basis": "excerpt: X ads creative specifications, 25 Mbps"
+    }
+  },
+  "basis": {
+    "format": "Excerpts only: help.x.com and docs.x.com snippets, vault note Video-Editing/Platform-Profiles (read 2026-11-11, corrected 2026-11-13).",
+    "loudness": "House: -14 LUFS +/-2, true peak at most -1 dBTP; no platform page read gives a target.",
+    "bitrate": "House."
+  }
+}

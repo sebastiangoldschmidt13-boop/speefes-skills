@@ -1,0 +1,16 @@
+{
+  "schema": "bs.hair.v1",
+  "id": "cartoon-bouncy",
+  "title": "Cartoon bouncy locks",
+  "note": "springy, overshoots, animated on twos",
+  "freq_hz": 2.2,
+  "zeta": 0.12,
+  "gravity": 0.45,
+  "inertia": 5.0,
+  "wind": 22,
+  "limit_deg": 50,
+  "hold": 2,
+  "length": 0.3,
+  "segments": 2,
+  "basis": "house choice, to be judged by eye"
+}

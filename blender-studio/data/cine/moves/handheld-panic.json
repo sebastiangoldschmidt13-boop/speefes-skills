@@ -1,0 +1,21 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "handheld-panic",
+  "title": "Hand held, panicked",
+  "use_for": "a chase or a fright",
+  "keys": [
+    {
+      "t": 0,
+      "distance": 1.0
+    },
+    {
+      "t": 1,
+      "distance": 0.92
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "shake": {
+    "deg": 2.6,
+    "hz": 3.4
+  }
+}

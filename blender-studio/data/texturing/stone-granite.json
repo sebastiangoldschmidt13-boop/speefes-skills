@@ -1,0 +1,33 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "stone-granite",
+  "generator": "stone",
+  "seed": 21,
+  "size": 1024,
+  "tiles_per_metre": 1.0,
+  "relief_mm": 8.0,
+  "metallic": 0.0,
+  "params": {
+    "colour_a": [
+      0.58,
+      0.56,
+      0.53
+    ],
+    "colour_b": [
+      0.36,
+      0.35,
+      0.35
+    ],
+    "speckle": [
+      0.75,
+      0.73,
+      0.69
+    ],
+    "grains": 90,
+    "crack_cells": 5,
+    "cracks": 0.7,
+    "roughness": 0.78
+  },
+  "purpose": "Rough grey stone with grains and broken cracks.",
+  "basis": "house choice, to be judged by eye"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "hand-held-push",
+  "title": "Hand-held push in",
+  "use_for": "tension close to a face",
+  "keys": [
+    {
+      "t": 0,
+      "distance": 1.05,
+      "azimuth": -4
+    },
+    {
+      "t": 1,
+      "distance": 0.86,
+      "azimuth": 3
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "shake": {
+    "deg": 0.8,
+    "hz": 1.8
+  }
+}

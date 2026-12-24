@@ -1,0 +1,529 @@
+{
+  "schema": "bs.film-lessons.v1",
+  "checked": "2026-11-29",
+  "from": [
+    "data/research/blender-films/A_productions.json",
+    "data/research/blender-films/B_pipeline.json"
+  ],
+  "basis_note": "basis 'page' means the page was read by a research agent; 'excerpt' means only a search snippet. Nothing here was re-read by hand unless a note says so.",
+  "lessons": [
+    {
+      "id": "flow-2024-01",
+      "from": "Flow",
+      "year": 2024,
+      "topic": "render",
+      "lesson": "EEVEE real-time renderer on one PC",
+      "detail": "Chosen for real-time rendering; 4K frames took roughly 0.5 to 10 seconds each. The final render ran on the director's own PC with no render farm.",
+      "basis": "page",
+      "url": "https://80.lv/articles/award-winning-flow-s-director-breaks-down-how-blender-made-the-film-possible"
+    },
+    {
+      "id": "flow-2024-02",
+      "from": "Flow",
+      "year": 2024,
+      "topic": "render",
+      "lesson": "No compositing; colour through shaders",
+      "detail": "The article says there was no compositing step; colour adjustments were made with shaders and effects were built inside the 3D scene.",
+      "basis": "page",
+      "url": "https://80.lv/articles/award-winning-flow-s-director-breaks-down-how-blender-made-the-film-possible"
+    },
+    {
+      "id": "flow-2024-03",
+      "from": "Flow",
+      "year": 2024,
+      "topic": "story",
+      "lesson": "Previz from rough sketches in Blender",
+      "detail": "The director built the animatic in Blender for speed because he is not a strong drawer; concept artists then rebuilt the sketches in 3D at correct proportions.",
+      "basis": "page",
+      "url": "https://80.lv/articles/award-winning-flow-s-director-breaks-down-how-blender-made-the-film-possible"
+    },
+    {
+      "id": "flow-2024-04",
+      "from": "Flow",
+      "year": 2024,
+      "topic": "pipeline",
+      "lesson": "Large single file per sequence, no library overrides",
+      "detail": "All assets were imported into large files so materials and lighting could be adjusted per shot; linked assets broke when moving between two machines, so overrides were avoided.",
+      "basis": "page",
+      "url": "https://80.lv/articles/award-winning-flow-s-director-breaks-down-how-blender-made-the-film-possible"
+    },
+    {
+      "id": "flow-2024-05",
+      "from": "Flow",
+      "year": 2024,
+      "topic": "team",
+      "lesson": "Tiny crew with one director doing all lighting",
+      "detail": "About 15 to 20 people in total, 3 to 5 working at a time; the director wrote, directed and lit the film himself, with a separate set-dressing team.",
+      "basis": "page",
+      "url": "https://80.lv/articles/award-winning-flow-s-director-breaks-down-how-blender-made-the-film-possible"
+    },
+    {
+      "id": "flow-2024-06",
+      "from": "Flow",
+      "year": 2024,
+      "topic": "effects",
+      "lesson": "Water simulation as a two-person effort with a public add-on",
+      "detail": "Two people handled water; one built a Blender add-on for the water simulations that is now public. The page does not describe the simulation or shading method.",
+      "basis": "page",
+      "url": "https://80.lv/articles/behind-the-scenes-blender-water-development-in-animated-movie-flow"
+    },
+    {
+      "id": "flow-2024-07",
+      "from": "Flow",
+      "year": 2024,
+      "topic": "pipeline",
+      "lesson": "Add-on toolkit for scatter, fluids and animation",
+      "detail": "Named add-ons include GeoScatter, FLIP Fluids, Cell Fluids and Animation Layers, plus smaller utilities.",
+      "basis": "page",
+      "url": "https://80.lv/articles/award-winning-flow-s-director-breaks-down-how-blender-made-the-film-possible"
+    },
+    {
+      "id": "flow-2024-08",
+      "from": "Flow",
+      "year": 2024,
+      "topic": "pipeline",
+      "lesson": "Test existing files before each Blender update",
+      "detail": "Before each Blender update the team opened existing project files to catch breakage; the director says EEVEE was chosen mainly for its real-time rendering.",
+      "basis": "excerpt",
+      "url": "https://www.blender.org/?p=93732"
+    },
+    {
+      "id": "i-lost-my-body-2019-09",
+      "from": "I Lost My Body",
+      "year": 2019,
+      "topic": "animation",
+      "lesson": "Grease Pencil layers parented to CG objects (assisted rotoscoping)",
+      "detail": "2D drawings are attached to 3D objects so they track the CG frame by frame; artists draw only key expressions and poses.",
+      "basis": "page",
+      "url": "https://beforesandafters.com/2019/11/30/how-the-i-lost-my-body-filmmakers-used-blender-to-create-their-startling-animated-feature/"
+    },
+    {
+      "id": "i-lost-my-body-2019-10",
+      "from": "I Lost My Body",
+      "year": 2019,
+      "topic": "camera",
+      "lesson": "Full 3D build enables moves hard to draw",
+      "detail": "Every element including backgrounds was modelled in 3D, which allowed camera movement that is hard to achieve in purely hand-drawn animation.",
+      "basis": "page",
+      "url": "https://beforesandafters.com/2019/11/30/how-the-i-lost-my-body-filmmakers-used-blender-to-create-their-startling-animated-feature/"
+    },
+    {
+      "id": "i-lost-my-body-2019-11",
+      "from": "I Lost My Body",
+      "year": 2019,
+      "topic": "pipeline",
+      "lesson": "Switch from 3ds Max and TVPaint after finding Grease Pencil",
+      "detail": "The director had planned 3ds Max with TVPaint, then found Grease Pencil in Blender and chose it to combine a 2D look with CG animation and camera in one application. He had used Blender on an earlier short with texture projection.",
+      "basis": "page",
+      "url": "https://beforesandafters.com/2019/11/30/how-the-i-lost-my-body-filmmakers-used-blender-to-create-their-startling-animated-feature/"
+    },
+    {
+      "id": "i-lost-my-body-2019-12",
+      "from": "I Lost My Body",
+      "year": 2019,
+      "topic": "animation",
+      "lesson": "Flat viewport colour to check silhouettes during animation",
+      "detail": "The team limited detail and used very flat colour in the viewport to check that the hand's shape read clearly.",
+      "basis": "page",
+      "url": "https://beforesandafters.com/2019/11/30/how-the-i-lost-my-body-filmmakers-used-blender-to-create-their-startling-animated-feature/"
+    },
+    {
+      "id": "i-lost-my-body-2019-13",
+      "from": "I Lost My Body",
+      "year": 2019,
+      "topic": "pipeline",
+      "lesson": "Hand-off chain across studios with final compositing",
+      "detail": "Layout in Paris, CG animation in Reunion, 2D detail and final look in Lyon, then final compositing in Paris, where compositing also unified underwater shots through colour, shadow and depth of field.",
+      "basis": "page",
+      "url": "https://beforesandafters.com/2019/11/30/how-the-i-lost-my-body-filmmakers-used-blender-to-create-their-startling-animated-feature/"
+    },
+    {
+      "id": "next-gen-2018-14",
+      "from": "Next Gen",
+      "year": 2018,
+      "topic": "render",
+      "lesson": "Cycles as the final render engine",
+      "detail": "Rendering used Cycles; Houdini and FumeFX data was rendered inside it.",
+      "basis": "page",
+      "url": "https://80.lv/articles/next-gen-a-netflix-film-made-with-blender"
+    },
+    {
+      "id": "next-gen-2018-15",
+      "from": "Next Gen",
+      "year": 2018,
+      "topic": "effects",
+      "lesson": "Volumes from Houdini and FumeFX via VDB and Alembic",
+      "detail": "Houdini and FumeFX generated VDB and Alembic data that artists imported into Blender and rendered in Cycles.",
+      "basis": "page",
+      "url": "https://80.lv/articles/next-gen-a-netflix-film-made-with-blender"
+    },
+    {
+      "id": "next-gen-2018-16",
+      "from": "Next Gen",
+      "year": 2018,
+      "topic": "look",
+      "lesson": "Surfacing split between Substance Painter, Photoshop and Blender paint",
+      "detail": "Surfacing and texturing used Substance Painter and Photoshop, with Blender's paint tools used for balance.",
+      "basis": "page",
+      "url": "https://80.lv/articles/next-gen-a-netflix-film-made-with-blender"
+    },
+    {
+      "id": "next-gen-2018-17",
+      "from": "Next Gen",
+      "year": 2018,
+      "topic": "pipeline",
+      "lesson": "Studio-side Blender tooling for VDB and Alembic",
+      "detail": "The article reports added VDB voxel support, better Alembic import and attribute exposure for Cycles material networks.",
+      "basis": "page",
+      "url": "https://80.lv/articles/next-gen-a-netflix-film-made-with-blender"
+    },
+    {
+      "id": "evangelion-3-0-1-0-2021-18",
+      "from": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+      "year": 2021,
+      "topic": "pipeline",
+      "lesson": "Partial rollout on selected shots",
+      "detail": "Khara tested Blender on some shots first, with wider use planned once the workflow matured.",
+      "basis": "excerpt",
+      "url": "https://www.ithome.com.tw/news/132502"
+    },
+    {
+      "id": "evangelion-3-0-1-0-2021-19",
+      "from": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+      "year": 2021,
+      "topic": "pipeline",
+      "lesson": "Switch driven by 3ds Max licence cost",
+      "detail": "Per iThome, per-seat 3ds Max licensing was expensive and Blender's open source code lets a studio build its own tools.",
+      "basis": "excerpt",
+      "url": "https://www.ithome.com.tw/news/132502"
+    },
+    {
+      "id": "evangelion-3-0-1-0-2021-20",
+      "from": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+      "year": 2021,
+      "topic": "look",
+      "lesson": "Grease Pencil as a deciding factor",
+      "detail": "The same report names Blender's Grease Pencil, which draws in 3D space, as a key reason for the move.",
+      "basis": "excerpt",
+      "url": "https://www.ithome.com.tw/news/132502"
+    },
+    {
+      "id": "evangelion-3-0-1-0-2021-21",
+      "from": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+      "year": 2021,
+      "topic": "pipeline",
+      "lesson": "Mixed toolchain during adoption",
+      "detail": "A 2019 Anime News Network report says Khara was already combining Blender with other software on this film, with full adoption planned afterwards.",
+      "basis": "excerpt",
+      "url": "https://www.animenewsnetwork.com/news/2019-08-18/khara-to-completely-switch-to-blender-open-source-3d-software-after-evangelion-3.0-1.0/.150173"
+    },
+    {
+      "id": "evangelion-3-0-46h-2023-22",
+      "from": "Evangelion:3.0(-46h)",
+      "year": 2023,
+      "topic": "look",
+      "lesson": "Pencil+ 4 Line for Blender for line work",
+      "detail": "The bonus footage, released with the Blu-ray and DVD in March 2023, used Pencil+ 4 Line for Blender. The page gives no shot counts, team or schedule.",
+      "basis": "page",
+      "url": "https://psoft.co.jp/en/product/gallery/20230426-evangelion3_-46h"
+    },
+    {
+      "id": "evangelion-3-0-46h-2023-23",
+      "from": "Evangelion:3.0(-46h)",
+      "year": 2023,
+      "topic": "render",
+      "lesson": "Pencil+ 4 Render App alongside the line tool",
+      "detail": "The page says the Pencil+ 4 Render App was also used in production; it does not name a separate render engine.",
+      "basis": "page",
+      "url": "https://psoft.co.jp/en/product/gallery/20230426-evangelion3_-46h"
+    },
+    {
+      "id": "ochibisan-2023-24",
+      "from": "Ochibisan",
+      "year": 2023,
+      "topic": "look",
+      "lesson": "Blender as primary tool with Pencil+ 4 Line for Blender",
+      "detail": "The Pencil+ 4 Line for Blender plugin was developed during pre-production and used in production; the team built its own Blender tools for efficiency.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/306-ochibisan01.html"
+    },
+    {
+      "id": "ochibisan-2023-25",
+      "from": "Ochibisan",
+      "year": 2023,
+      "topic": "look",
+      "lesson": "Woodblock-print look from flat, sharply separated colour",
+      "detail": "The look reproduces a stencil colouring method with bold black outlines, colour areas separated sharply, and digitally recreated misregistration gaps as print character.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/306-ochibisan01.html"
+    },
+    {
+      "id": "ochibisan-2023-26",
+      "from": "Ochibisan",
+      "year": 2023,
+      "topic": "story",
+      "lesson": "Background art first, character look-dev second",
+      "detail": "Characters were developed only after the art direction was set, so characters match the backgrounds; background art went through many pre-production rounds.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/306-ochibisan01.html"
+    },
+    {
+      "id": "ochibisan-2023-27",
+      "from": "Ochibisan",
+      "year": 2023,
+      "topic": "look",
+      "lesson": "Palette grew from about 10 to about 70 colour patterns",
+      "detail": "The team first planned about 10 colour patterns (four seasonal palettes plus interiors); as the art boards grew more varied the count rose to about 70.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/306-ochibisan01.html"
+    },
+    {
+      "id": "ochibisan-2023-28",
+      "from": "Ochibisan",
+      "year": 2023,
+      "topic": "team",
+      "lesson": "Weekly 5-minute short schedule with a long pre-production",
+      "detail": "Pre-production began in spring 2022 and production in February 2023; about 120 minutes were finished by November, roughly ten months in. Each episode adapts 5 to 6 manga pages.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/306-ochibisan01.html"
+    },
+    {
+      "id": "ochibisan-2023-29",
+      "from": "Ochibisan",
+      "year": 2023,
+      "topic": "team",
+      "lesson": "Small named CG leadership",
+      "detail": "Credits on the page include a CGI look development director, a CGI technical director and a CGI modelling director; the team size is not given.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/306-ochibisan01.html"
+    },
+    {
+      "id": "tomeiotoko-op-2026-30",
+      "from": "Tomeiotoko (opening movie)",
+      "year": 2026,
+      "topic": "look",
+      "lesson": "Grease Pencil for natural elements with a hand-drawn feel",
+      "detail": "Grease Pencil gives backgrounds a soft, watercolour-like look while staying 3DCG; it is used mainly for trees and grass.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/140-tomeiotoko01.html"
+    },
+    {
+      "id": "tomeiotoko-op-2026-31",
+      "from": "Tomeiotoko (opening movie)",
+      "year": 2026,
+      "topic": "pipeline",
+      "lesson": "Deep Paint add-on for drawn-curve models",
+      "detail": "Deep Paint converts drawn curves into 3D objects, which made hand-drawn-feeling models efficient to build; it was used for the first time on this project.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/140-tomeiotoko01.html"
+    },
+    {
+      "id": "tomeiotoko-op-2026-32",
+      "from": "Tomeiotoko (opening movie)",
+      "year": 2026,
+      "topic": "camera",
+      "lesson": "Projection cameras with layered art for parallax",
+      "detail": "Three projection cameras carry the background; the artwork is split into many fine layers because parallax is strong. Projection cameras share settings with the shooting camera, with face and mask switches to hide seams.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/140-tomeiotoko01.html"
+    },
+    {
+      "id": "tomeiotoko-op-2026-33",
+      "from": "Tomeiotoko (opening movie)",
+      "year": 2026,
+      "topic": "layout",
+      "lesson": "Previs in the series' 3D sets to test a camera move",
+      "detail": "Previs was built first using the series' own 3D background models to test window-passing methods, and camera-map art references were made from the previs.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/140-tomeiotoko01.html"
+    },
+    {
+      "id": "tomeiotoko-op-2026-34",
+      "from": "Tomeiotoko (opening movie)",
+      "year": 2026,
+      "topic": "camera",
+      "lesson": "Glass logo moved on a camera path with opacity fade",
+      "detail": "The glass logo was moved on an animated path following the camera and its opacity raised gradually so it would not hide the characters.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/140-tomeiotoko01.html"
+    },
+    {
+      "id": "tomeiotoko-op-2026-35",
+      "from": "Tomeiotoko (opening movie)",
+      "year": 2026,
+      "topic": "team",
+      "lesson": "About six months for a short OP",
+      "detail": "Production started in May of the previous year and took about six months, with 2D and 3DCG direction by one lead.",
+      "basis": "page",
+      "url": "https://cgworld.jp/article/140-tomeiotoko01.html"
+    },
+    {
+      "id": "chainsaw-man-reze-arc-36",
+      "from": "Chainsaw Man: The Movie - Reze Arc",
+      "year": null,
+      "topic": "look",
+      "lesson": "Texture count cut with procedural node setups",
+      "detail": "Texture count was reduced by swapping in procedurally customised nodes.",
+      "basis": "page",
+      "url": "https://80.lv/articles/blender-was-used-in-chainsaw-man-the-movie-reze-arc"
+    },
+    {
+      "id": "chainsaw-man-reze-arc-37",
+      "from": "Chainsaw Man: The Movie - Reze Arc",
+      "year": null,
+      "topic": "layout",
+      "lesson": "Environment split into pre-damage and post-damage sets",
+      "detail": "The station data was split into pre-damage and post-damage sets, and the post-damage set was divided into three damage locations.",
+      "basis": "page",
+      "url": "https://80.lv/articles/blender-was-used-in-chainsaw-man-the-movie-reze-arc"
+    },
+    {
+      "id": "chainsaw-man-reze-arc-38",
+      "from": "Chainsaw Man: The Movie - Reze Arc",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Blender alongside 3ds Max",
+      "detail": "The article names 3ds Max and Blender as the main tools, without the full pipeline. Release year not found in the pages read.",
+      "basis": "page",
+      "url": "https://80.lv/articles/blender-was-used-in-chainsaw-man-the-movie-reze-arc"
+    },
+    {
+      "id": "blender-studio-01",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Story and editorial (edit-centric)",
+      "detail": "The editorial and previz department is described as playing a key role at every production stage, because storytelling is turned into production work by creating and editing. The Blender Studio edit is the main source from which tasks are derived.",
+      "basis": "page",
+      "url": "https://studio.blender.org/tools/pipeline-overview/design-principles"
+    },
+    {
+      "id": "blender-studio-02",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Production tracking (Attract, then Kitsu)",
+      "detail": "Tasks, assets, shots, reviews and statuses are tracked in a production tracker. Blender Studio used its own Attract tool from Tears of Steel, then replaced it with the open-source Kitsu tracker for Sprite Fright.",
+      "basis": "page",
+      "url": "https://studio.blender.org/blog/the-blender-studio-pipeline/"
+    },
+    {
+      "id": "blender-studio-03",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Asset creation (modeling, shading, rigging)",
+      "detail": "Asset creation is one of the listed department breakdowns, split into modeling, shading and texturing, and rigging. The step-by-step criteria for each part were not found on the page read.",
+      "basis": "page",
+      "url": "https://studio.blender.org/tools/pipeline-overview/introduction"
+    },
+    {
+      "id": "blender-studio-04",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Rigging (metarig plus CloudRig rig generation)",
+      "detail": "CloudRig generates helper bones, constraints and drivers from a simple armature called a metarig, adding IK/FK and related controls. The Rain rig page says the same rig UI features (IK/FK toggle and snapping, stretchy IK, IK parent switching) are built in.",
+      "basis": "page",
+      "url": "https://extensions.blender.org/add-ons/cloudrig/"
+    },
+    {
+      "id": "blender-studio-05",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Shot assembly",
+      "detail": "Shot assembly is listed as one of the breakdown departments between asset creation and animation. The detailed method was not found on the pages read.",
+      "basis": "page",
+      "url": "https://studio.blender.org/tools/pipeline-overview/introduction"
+    },
+    {
+      "id": "blender-studio-06",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Animation on the rig",
+      "detail": "Animators work on the rig through its controls. The Rain page lists the controls provided (IK/FK, hinge, parent switch, layered face controls with shape-key correctives). The wider animation workflow was not found.",
+      "basis": "page",
+      "url": "https://studio.blender.org/characters/rain/v4/"
+    },
+    {
+      "id": "blender-studio-07",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Shading and lighting",
+      "detail": "Shading and lighting are a listed breakdown department. The Sprite Fright lessons page says a lighting process is explained by a named artist, but its method was not read.",
+      "basis": "page",
+      "url": "https://studio.blender.org/blog/more-sprite-fright-production-lessons/"
+    },
+    {
+      "id": "blender-studio-08",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Rendering and render management",
+      "detail": "Rendering is a listed department. Flamenco is named in the Blender Studio pipeline as the render management tool used across shorts since Cosmos Laundromat, with Attract and an SVN manager.",
+      "basis": "page",
+      "url": "https://studio.blender.org/blog/the-blender-studio-pipeline/"
+    },
+    {
+      "id": "blender-studio-09",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Editing in the Video Sequence Editor (metadata strips)",
+      "detail": "Blender Studio edits its open movies in Blender's Video Sequence Editor. A Kitsu add-on links movie strips to Kitsu shots so frame ranges, thumbnails and names sync from the edit, and a render of each strip can be uploaded for review.",
+      "basis": "page",
+      "url": "https://studio.blender.org/blog/kitsu-addon-for-blender/"
+    },
+    {
+      "id": "blender-studio-10",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Task review",
+      "detail": "Task review is a listed breakdown department. The review method was not found on the page read.",
+      "basis": "page",
+      "url": "https://studio.blender.org/tools/pipeline-overview/introduction"
+    },
+    {
+      "id": "blender-studio-11",
+      "from": "Blender Studio pipeline",
+      "year": null,
+      "topic": "pipeline",
+      "lesson": "Coloring",
+      "detail": "Coloring is a listed final breakdown department. Method not found on the page read.",
+      "basis": "page",
+      "url": "https://studio.blender.org/tools/pipeline-overview/introduction"
+    }
+  ],
+  "dropped": [
+    {
+      "production": "i-lost-my-body-2019",
+      "name": "Render engine and schedule not found",
+      "why": "context only, or recorded as not found"
+    },
+    {
+      "production": "next-gen-2018",
+      "name": "Netflix release date and deal (context only)",
+      "why": "context only, or recorded as not found"
+    }
+  ],
+  "open_rigs_not_downloaded": [
+    {
+      "name": "Rain (humanoid, Blender Studio rig)",
+      "licence": "CC-BY 4.0 (free; credit required)",
+      "url": "https://studio.blender.org/characters/rain/v4/",
+      "size": "64.2 MB (.blend download shown on page)",
+      "basis": "page"
+    },
+    {
+      "name": "Critter (creature rig from Singularity)",
+      "licence": "CC-BY 4.0",
+      "url": "https://studio.blender.org/characters/critter/v1/",
+      "size": "not found (download is behind a login on the page)",
+      "basis": "page"
+    }
+  ]
+}

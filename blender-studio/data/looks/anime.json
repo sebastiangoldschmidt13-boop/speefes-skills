@@ -1,0 +1,30 @@
+{
+  "schema": "bs.look.v1",
+  "id": "anime",
+  "title": "Anime",
+  "note": "tall shining eyes, flowing hair, two-tone shading",
+  "mood": {
+    "express": 1.2,
+    "hold": 2
+  },
+  "face": {
+    "eye_shape": "oval",
+    "iris_shape": "oval",
+    "pupil_shape": "oval",
+    "pupil_size": 0.55,
+    "highlight": true,
+    "glow": false,
+    "mouth_shape": "soft"
+  },
+  "hair": {
+    "preset": "anime-flowing",
+    "wind": "breeze"
+  },
+  "shading": "toon-2band",
+  "outline": "outline-black",
+  "shot": {
+    "rig": "golden-hour-warm",
+    "view_transform": "Standard"
+  },
+  "basis": "house choice, to be judged by eye"
+}

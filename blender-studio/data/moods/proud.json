@@ -1,0 +1,48 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "proud",
+  "title": "Proud",
+  "feeling": "pleased with itself",
+  "posture": {
+    "head": {
+      "rot_x_deg": -6
+    },
+    "chest": {
+      "rot_x_deg": -6
+    },
+    "spine": {
+      "rot_x_deg": -2
+    },
+    "shoulder": {
+      "out_deg": 3
+    },
+    "upper_arm": {
+      "rot_x_deg": 6,
+      "out_deg": 9
+    }
+  },
+  "motion": {
+    "tempo": 0.9,
+    "amplitude": {
+      "arms": 0.9,
+      "legs": 1.05,
+      "torso": 0.7,
+      "bob": 0.8
+    }
+  },
+  "face": {
+    "blinks_per_min": 10,
+    "lid": 0.2,
+    "brow_raise": 0.03,
+    "look_y": 0.35,
+    "wander": 0.1,
+    "saccade_s": 2.5,
+    "smile": 0.35
+  },
+  "stage": {
+    "angle": "low-angle",
+    "lighting_rig": "golden-hour-warm",
+    "grade": "warm-golden"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

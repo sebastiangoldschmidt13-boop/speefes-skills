@@ -1,0 +1,30 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "wood-oak",
+  "generator": "wood",
+  "seed": 11,
+  "size": 1024,
+  "tiles_per_metre": 1.0,
+  "relief_mm": 1.4,
+  "metallic": 0.0,
+  "params": {
+    "colour_light": [
+      0.66,
+      0.46,
+      0.27
+    ],
+    "colour_dark": [
+      0.36,
+      0.21,
+      0.11
+    ],
+    "rings": 22,
+    "warp": 0.65,
+    "knots": 1,
+    "planks": 1,
+    "pore_strength": 0.45,
+    "roughness": 0.52
+  },
+  "purpose": "One solid timber face, grain running along V (up on a box-mapped wall or door).",
+  "basis": "house choice, to be judged by eye"
+}

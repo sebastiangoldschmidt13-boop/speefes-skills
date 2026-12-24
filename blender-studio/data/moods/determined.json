@@ -1,0 +1,50 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "determined",
+  "title": "Determined",
+  "feeling": "set on it",
+  "posture": {
+    "head": {
+      "rot_x_deg": 3
+    },
+    "chest": {
+      "rot_x_deg": 6
+    },
+    "spine": {
+      "rot_x_deg": 3
+    },
+    "upper_arm": {
+      "rot_x_deg": -4,
+      "out_deg": 7
+    },
+    "forearm": {
+      "rot_x_deg": -22
+    }
+  },
+  "motion": {
+    "tempo": 1.15,
+    "amplitude": {
+      "arms": 1.15,
+      "legs": 1.15,
+      "torso": 0.6,
+      "bob": 0.7
+    }
+  },
+  "face": {
+    "blinks_per_min": 8,
+    "lid": 0.1,
+    "brow_raise": -0.03,
+    "brow_inner_up_deg": -16,
+    "glow": 1.4,
+    "wander": 0.05,
+    "saccade_s": 3.0,
+    "pupil": 0.85,
+    "smile": -0.15
+  },
+  "stage": {
+    "angle": "low-angle",
+    "lighting_rig": "cinematic-three-point",
+    "grade": "natural-neutral"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

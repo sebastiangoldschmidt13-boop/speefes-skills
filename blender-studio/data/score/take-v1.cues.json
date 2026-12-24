@@ -1,0 +1,39 @@
+{
+  "schema": "bs.cues.v1",
+  "title": "CINE take v1: the sword in the hall",
+  "seconds": 15.0,
+  "bpm": 96,
+  "sections": [
+    {"from_s": 0.0, "to_s": 5.0, "mood": "tension"},
+    {"from_s": 5.0, "to_s": 8.8, "mood": "drive"},
+    {"from_s": 8.8, "to_s": 9.4, "mood": "silence"},
+    {"from_s": 9.4, "to_s": 12.0, "mood": "impact"},
+    {"from_s": 12.0, "to_s": 15.0, "mood": "aftermath"}
+  ],
+  "events": [
+    {"t": 0.0, "kind": "wind", "for_s": 5.2, "intensity": 0.65, "pan": -0.2, "note": "quiet hall room tone"},
+    {"t": 2.5, "kind": "heartbeat", "for_s": 0.35, "intensity": 0.5, "pan": 0.0},
+    {"t": 3.125, "kind": "heartbeat", "for_s": 0.35, "intensity": 0.65, "pan": 0.0},
+    {"t": 3.75, "kind": "heartbeat", "for_s": 0.35, "intensity": 0.8, "pan": 0.0},
+    {"t": 4.2, "kind": "cloth", "for_s": 0.3, "intensity": 0.55, "pan": 0.15, "note": "arms move to the hilt"},
+    {"t": 4.5, "kind": "grip", "for_s": 0.4, "intensity": 0.75, "pan": 0.0, "note": "hands take the hilt"},
+    {"t": 5.0, "kind": "sword-draw", "for_s": 0.9, "intensity": 0.95, "pan": 0.0, "note": "the sword leaves the floor"},
+    {"t": 5.0, "kind": "charge", "for_s": 1.0, "intensity": 0.75, "pan": 0.0},
+    {"t": 5.05, "kind": "debris", "for_s": 0.6, "intensity": 0.35, "pan": 0.0, "note": "floor chips"},
+    {"t": 5.375, "kind": "sparks", "for_s": 0.65, "intensity": 0.55, "pan": 0.2, "note": "crackle on the blade"},
+    {"t": 6.2, "kind": "whoosh", "for_s": 0.45, "intensity": 0.9, "pan": -0.15, "note": "sword swing"},
+    {"t": 7.0, "kind": "whoosh", "for_s": 0.34, "intensity": 0.55, "pan": 0.2, "note": "sword raised overhead"},
+    {"t": 7.4, "kind": "lightning", "for_s": 1.0, "intensity": 0.95, "pan": 0.0, "note": "sky strike on the blade"},
+    {"t": 7.6, "kind": "riser", "for_s": 1.2, "intensity": 0.75, "pan": 0.0},
+    {"t": 8.8, "kind": "wind", "for_s": 0.65, "intensity": 0.0, "pan": 0.0, "note": "faint room air so the silence is not dead"},
+    {"t": 9.0, "kind": "heartbeat", "for_s": 0.34, "intensity": 0.15, "pan": 0.0, "note": "one faint beat on the eyes"},
+    {"t": 9.3, "kind": "whoosh", "for_s": 0.15, "intensity": 0.35, "pan": 0.1, "note": "slash"},
+    {"t": 9.45, "kind": "impact", "for_s": 1.8, "intensity": 1.0, "pan": 0.0, "note": "blade into the floor"},
+    {"t": 9.45, "kind": "boom", "for_s": 2.4, "intensity": 0.9, "pan": 0.0},
+    {"t": 9.45, "kind": "lightning", "for_s": 0.9, "intensity": 0.8, "pan": 0.0, "note": "lightning burst"},
+    {"t": 9.62, "kind": "debris", "for_s": 1.4, "intensity": 1.0, "pan": 0.0},
+    {"t": 9.8, "kind": "sparks", "for_s": 1.2, "intensity": 0.85, "pan": -0.2},
+    {"t": 12.0, "kind": "embers", "for_s": 3.0, "intensity": 0.95, "pan": 0.1},
+    {"t": 12.0, "kind": "wind", "for_s": 3.0, "intensity": 0.95, "pan": 0.25}
+  ]
+}

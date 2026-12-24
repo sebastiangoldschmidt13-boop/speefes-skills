@@ -1,0 +1,35 @@
+{
+  "schema": "bs.cameras.v1",
+  "sensor_width_mm": 36.0,
+  "aspect": [16, 9],
+  "lenses_mm": [16, 24, 35, 50, 85, 135],
+  "shot_sizes": {
+    "EWS": {"subject_fill": 0.12, "framed_fraction": 1.0, "basis": "house choice, to be judged by eye"},
+    "WS": {"subject_fill": 0.30, "framed_fraction": 1.0, "basis": "house choice, to be judged by eye"},
+    "MS": {"subject_fill": 0.55, "framed_fraction": 0.85, "basis": "house choice, to be judged by eye"},
+    "MCU": {"subject_fill": 0.80, "framed_fraction": 0.42, "basis": "house choice, to be judged by eye"},
+    "CU": {"subject_fill": 1.00, "framed_fraction": 0.35, "basis": "house choice, to be judged by eye"},
+    "ECU": {"subject_fill": 1.50, "framed_fraction": 0.2, "basis": "house choice, to be judged by eye"}
+  },
+  "movements": {
+    "static": {"frames": 0},
+    "dolly-in": {"start_scale": 1.0, "end_scale": 0.8, "frames": 48, "ease": "in-out"},
+    "dolly-out": {"start_scale": 1.0, "end_scale": 1.25, "frames": 48, "ease": "in-out"},
+    "push-in-slow": {"start_scale": 1.0, "end_scale": 0.92, "frames": 120, "ease": "in-out"}
+  },
+  "notes": {
+    "distance_rule": "d = subject_height_m / (subject_fill * 2 * tan(vfov / 2)); vfov from the focal length and sensor height (sensor_width_mm * 9 / 16).",
+    "movement_frames": "Frames are counted at 24 fps. start_scale and end_scale multiply the shot distance.",
+    "sourced_hfov_deg": {"24": 73.7, "35": 54.4, "50": 39.6, "85": 23.9},
+    "sourced_hfov_note": "Horizontal angle of view on a 36 mm wide sensor, from the Wikipedia Angle of view table (data\\research\\camera-light.md section 1, read through a summarising tool). 135 mm is not in that table. check_data.py compares 2 * atan(sensor_width / 2 / lens) with these values within 0.2 degrees. The table's 16 mm row (95.1) is left out because it disagrees with the geometry by 1.6 degrees: 2 * atan(18 / 16) is 96.7. Either the row was mis-transcribed or it uses another definition; the geometric formula is what the stage code uses.",
+    "shutter":"Motion blur convention: 180 degree shutter, which is 1/48 s at 24 fps. Stated in the frameworks, not a key here."
+  },
+  "sources": [
+    {"field": "sensor_width_mm", "basis": "sourced", "ref": "data\\research\\camera-light.md section 1 (H1), Wikipedia Angle of view (photography), read 2026-11-29: the 35 mm image format is 36 mm wide by 24 mm high. Also confirmed by running Blender 5.2 headless: bpy.data.cameras.new() reports sensor_width 36.0, sensor_height 24.0, lens 50.0. H1 could not reach Blender's own manual (403). The 16:9 height 20.25 mm is the addendum's rule."},
+    {"field": "aspect", "basis": "unverified", "ref": "Addendum 2026-11-29 gives 16:9 as the project default; a house choice."},
+    {"field": "lenses_mm", "basis": "unverified", "ref": "Common prime focal lengths for a full-frame sensor; the set is a house convention, not read from a standard."},
+    {"field": "shot_sizes.*.subject_fill", "basis": "unverified", "ref": "Values come from the orchestrator addendum. They are house conventions for how much of the frame height the subject fills, not measured from a source."},
+    {"field": "shot_sizes.*.framed_fraction", "basis": "unverified", "ref": "House choice, to be judged by eye (owner decision 2026-11-29: an MCU frames head and chest). The share of the subject height that the shot frames, measured from the top of the head down. Not read from a source; the stage code multiplies it by the subject height to get the framed height used in the distance rule."},
+    {"field": "movements.*", "basis": "unverified", "ref": "dolly-in and static come from the addendum; dolly-out and push-in-slow are S3 additions in the same shape. Scales and frame counts are house values."}
+  ]
+}

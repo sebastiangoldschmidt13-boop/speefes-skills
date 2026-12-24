@@ -1,0 +1,10 @@
+{
+  "schema": "bs.light-fx.v1",
+  "id": "campfire-flicker",
+  "title": "Campfire flicker",
+  "kind": "flicker",
+  "basis": "house choice, to be judged by eye",
+  "amount": 0.35,
+  "hz": 3.1,
+  "light": "key"
+}

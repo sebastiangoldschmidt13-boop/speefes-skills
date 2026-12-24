@@ -1,0 +1,28 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "fabric-linen",
+  "generator": "fabric",
+  "seed": 51,
+  "size": 1024,
+  "tiles_per_metre": 4.0,
+  "relief_mm": 0.7,
+  "metallic": 0.0,
+  "params": {
+    "colour_warp": [
+      0.72,
+      0.67,
+      0.56
+    ],
+    "colour_weft": [
+      0.66,
+      0.61,
+      0.5
+    ],
+    "threads": 64,
+    "weave": "plain",
+    "fibre": 0.6,
+    "roughness": 0.86
+  },
+  "purpose": "Plain-weave cloth, threads about 4 mm so they read in a medium close shot.",
+  "basis": "house choice, to be judged by eye"
+}

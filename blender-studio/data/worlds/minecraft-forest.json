@@ -1,0 +1,30 @@
+{
+  "schema": "bs.world.v1",
+  "id": "minecraft-forest",
+  "name": "Minecraft forest",
+  "description": "A dense block forest of oaks and birches with bushes, logs and mushrooms around an open lane.",
+  "seed": 202,
+  "terrain": {
+    "hill_height_blocks": 3,
+    "feature_size_m": 20,
+    "threshold": 0.35,
+    "rim": {"height_blocks": 6, "width_m": 24},
+    "patch": {"material": "dirt", "feature_size_m": 9, "threshold": 0.66}
+  },
+  "palette": {
+    "grass": {"colours": [[0.31, 0.52, 0.21], [0.29, 0.495, 0.195], [0.335, 0.545, 0.225]]}
+  },
+  "scatter": [
+    {"prop": "tree-oak", "count": 110, "min_spacing_m": 5.5, "min_origin_distance_m": 17},
+    {"prop": "tree-birch", "count": 50, "min_spacing_m": 6, "min_origin_distance_m": 17},
+    {"prop": "fallen-log", "count": 10, "min_spacing_m": 8},
+    {"prop": "bush", "count": 90, "min_spacing_m": 3, "min_origin_distance_m": 10},
+    {"prop": "rock", "count": 30, "min_spacing_m": 4},
+    {"prop": "grass-tuft", "count": 550, "min_spacing_m": 1},
+    {"prop": "mushroom", "count": 50, "min_spacing_m": 2}
+  ],
+  "sky": {"colour": [0.64, 0.77, 0.89]},
+  "sources": [
+    {"field": "*", "basis": "unverified", "ref": "All numbers and colours are house choices, to be judged by eye. No third-party texture or file is used."}
+  ]
+}

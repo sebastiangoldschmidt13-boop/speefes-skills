@@ -1,0 +1,9 @@
+{
+  "schema": "bs.shader.v1",
+  "id": "silhouette",
+  "kind": "flat",
+  "level": 0.0,
+  "interpolation": "Closest",
+  "purpose": "Solid black shapes, to check that a pose reads from its outline alone. Render on a white world with the Standard view.",
+  "basis": "house choice, to be judged by eye"
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "scared",
+  "title": "Scared",
+  "feeling": "danger",
+  "posture": {
+    "head": {
+      "rot_x_deg": -2
+    },
+    "chest": {
+      "rot_x_deg": -6
+    },
+    "spine": {
+      "rot_x_deg": -3
+    },
+    "shoulder": {
+      "out_deg": 14
+    },
+    "upper_arm": {
+      "rot_x_deg": -34,
+      "out_deg": 12
+    },
+    "forearm": {
+      "rot_x_deg": -62
+    },
+    "hand": {
+      "rot_x_deg": -12
+    }
+  },
+  "motion": {
+    "tempo": 1.3,
+    "amplitude": {
+      "arms": 0.35,
+      "legs": 0.8,
+      "torso": 0.5,
+      "bob": 0.6
+    },
+    "tremble_deg": 3.2,
+    "tremble_hz": 7.0
+  },
+  "face": {
+    "blinks_per_min": 4,
+    "mouth": 0.7,
+    "brow_raise": 0.14,
+    "brow_inner_up_deg": 22,
+    "glow": 1.3,
+    "wander": 0.7,
+    "saccade_s": 0.45,
+    "pupil": 0.55,
+    "smile": -0.5
+  },
+  "stage": {
+    "angle": "high-angle",
+    "lighting_rig": "thriller-cool-blue",
+    "motion_style": "handheld-subtle",
+    "grade": "cool-tense"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

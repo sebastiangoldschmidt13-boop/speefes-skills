@@ -1,0 +1,29 @@
+{
+  "schema": "bs.physics.v1",
+  "id": "cloth-silk",
+  "gravity_mps2": 9.81,
+  "rigid": {},
+  "cloth": {
+    "quality_steps": 5,
+    "mass_kg_per_vertex": 0.15,
+    "tension_stiffness": 5,
+    "compression_stiffness": 5,
+    "shear_stiffness": 5,
+    "bending_stiffness": 0.05,
+    "tension_damping": 0,
+    "compression_damping": 0,
+    "shear_damping": 0,
+    "air_damping": 1.0,
+    "collider_friction": 5.0,
+    "self_friction": 5.0,
+    "collision_distance_m": 0.015
+  },
+  "notes": "Light, drapey fabric: a scarf, a flag, a curtain, a dress hem, a cape. Values are Blender 5.2's own Silk preset, so they are known to simulate stably; they are not measured from real silk. Silk has very low bending stiffness (0.05) and no internal damping, so it flows and ripples and keeps moving for a long time: use air_damping and a pin group (collar, curtain rail, flag pole) to tame it, and give it a few frames of settling from a relaxed pose before the shot starts. Cloth has no bounce value in Blender, so none is invented here. Friction values are the collider and self friction defaults, not tuned for silk. Blender's cloth mass is per vertex, so total mass depends on mesh density.",
+  "sources": [
+    {"field": "gravity_mps2", "basis": "blender-default", "ref": "Blender 5.2 scene gravity (0, 0, -9.81), read 2026-11-29."},
+    {"field": "cloth.collider_friction", "basis": "blender-default", "ref": "Blender 5.2 headless: a new Collision modifier reports cloth_friction 5.0 (read 2026-11-29, recorded in cloth-cotton.json)."},
+    {"field": "cloth.self_friction", "basis": "blender-default", "ref": "Blender 5.2 headless: Cloth collision self_friction 5.0 (read 2026-11-29, recorded in cloth-cotton.json)."},
+    {"field": "cloth.collision_distance_m", "basis": "blender-default", "ref": "Blender 5.2 headless: Cloth collision distance_min 0.015 (read 2026-11-29, recorded in cloth-cotton.json)."},
+    {"field": "cloth.*", "basis": "blender-default", "ref": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\presets\\cloth\\Silk.py (read again 2026-11-29): quality 5, mass 0.150, tension, compression and shear stiffness 5, bending stiffness 0.05, tension, compression and shear damping 0, air damping 1."}
+  ]
+}

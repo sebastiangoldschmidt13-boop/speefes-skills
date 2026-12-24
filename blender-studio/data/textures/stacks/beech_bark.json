@@ -1,0 +1,189 @@
+{
+ "schema": "bs.texstack.v1",
+ "id": "beech_bark",
+ "title": "Beech log bark: fine vertical streaks, dark cracks, lichen blotches, moss on the upper side",
+ "macro": {
+  "scale": 3,
+  "octaves": 5,
+  "persistence": 0.55,
+  "wrap": "u"
+ },
+ "blend_depth": 0.14,
+ "normal_strength": 2.2,
+ "wet_darkening": 0.0,
+ "layers": [
+  {
+   "name": "bark",
+   "albedo": [
+    [
+     0,
+     "#3a342c"
+    ],
+    [
+     0.4,
+     "#6a6458"
+    ],
+    [
+     0.75,
+     "#8f8a7c"
+    ],
+    [
+     1,
+     "#a8a393"
+    ]
+   ],
+   "roughness": [
+    0.7,
+    0.92
+   ],
+   "tone_scale": [
+    2,
+    12
+   ],
+   "detail_scale": [
+    3,
+    110
+   ],
+   "height": 0.4
+  },
+  {
+   "name": "cracks",
+   "albedo": [
+    [
+     0,
+     "#1d1914"
+    ],
+    [
+     1,
+     "#2c2720"
+    ]
+   ],
+   "roughness": [
+    0.85,
+    0.97
+   ],
+   "tone_scale": [
+    2,
+    20
+   ],
+   "height": 0.0,
+   "lift": -0.35,
+   "strength": 1.1,
+   "mask": {
+    "rule": "noise",
+    "scale": [
+     2,
+     16
+    ],
+    "ridged": true,
+    "lo": 0.78,
+    "hi": 0.9,
+    "seed": 12,
+    "octaves": 5
+   }
+  },
+  {
+   "name": "lichen",
+   "albedo": [
+    [
+     0,
+     "#9b9686"
+    ],
+    [
+     0.5,
+     "#b7b2a1"
+    ],
+    [
+     1,
+     "#d0cbba"
+    ]
+   ],
+   "roughness": [
+    0.8,
+    0.95
+   ],
+   "height": 0.35,
+   "strength": 0.9,
+   "stamps": {
+    "kind": "pebble",
+    "count": 260,
+    "length": [
+     0.02,
+     0.07
+    ],
+    "aspect": 1.0
+   },
+   "mask": {
+    "mul": [
+     {
+      "rule": "noise",
+      "scale": 5,
+      "lo": 0.35,
+      "hi": 0.55
+     },
+     {
+      "rule": "convex",
+      "gain": 1.0,
+      "bias": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "name": "moss",
+   "albedo": [
+    [
+     0,
+     "#3f4a1c"
+    ],
+    [
+     0.55,
+     "#5f6e26"
+    ],
+    [
+     1,
+     "#86933a"
+    ]
+   ],
+   "roughness": [
+    0.82,
+    0.97
+   ],
+   "height": 0.8,
+   "strength": 1.0,
+   "stamps": {
+    "kind": "pebble",
+    "count": 2600,
+    "length": [
+     0.014,
+     0.06
+    ],
+    "aspect": 1.0
+   },
+   "mask": {
+    "mul": [
+     {
+      "rule": "up",
+      "gain": 1.0,
+      "lo": 0.4,
+      "hi": 0.74
+     },
+     {
+      "rule": "concave",
+      "gain": 1.6,
+      "bias": 0.42,
+      "lo": 0.16,
+      "hi": 0.5
+     },
+     {
+      "rule": "noise",
+      "scale": 3,
+      "lo": 0.31,
+      "hi": 0.52,
+      "seed": 9
+     }
+    ]
+   }
+  }
+ ]
+}

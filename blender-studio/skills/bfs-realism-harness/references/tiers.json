@@ -1,0 +1,196 @@
+{
+  "version": 2,
+  "built": "2026-11-29",
+  "note": "Thresholds were set from Research/Realism-Facts.md (read 2026-11-29). Each metric names its basis. 'sourced' means a page was read, 'secondary' means a search digest or summary was read and the primary was not opened, and 'house starting value, unverified' means no source: it is our own number. A pass or warn band marked secondary or sourced still has house-set outer limits where the text says so. Replace a value and its basis together. A metric that is not measured is reported as not measured, never as a pass.",
+  "units": {
+    "walk_speed_mps": "metres per second of the root while walking",
+    "step_cadence_error_pct": "percent difference between the root speed and step length times cadence",
+    "foot_slide_m": "largest distance a planted foot moves during its stance phase, in metres",
+    "loop_closure_m": "largest distance any bone is from its first-frame position at the last frame of a loop, in metres",
+    "jaw_sync_ms": "offset between the audio and the jaw opening in milliseconds; positive means the sound is early (leads the picture), negative means the sound is late, as in ITU-R BT.1359-1",
+    "blink_interval_s": "mean time between blinks in seconds",
+    "blink_duration_ms": "mean time from the lids starting to close until fully open again, in milliseconds",
+    "breath_rate_hz": "breath cycles per second of the idle breathing curve",
+    "head_yaw_speed_walk_dps": "peak head yaw speed while the character walks, in degrees per second"
+  },
+  "tiers": {
+    "stylised": {
+      "description": "Minecraft or Roblox proportion characters: boxy limbs, a simple face. Scale is metres, 1 stud = 0.28 m.",
+      "metrics": {
+        "walk_speed_mps": {
+          "kind": "range",
+          "pass": [
+            3.5,
+            5.5
+          ],
+          "warn": [
+            2.5,
+            6.5
+          ],
+          "basis": "house starting value, unverified (Roblox default 16 studs per second at 0.28 m per stud is 4.48 m/s; Minecraft walking is about 4.3 blocks per second)"
+        },
+        "step_cadence_error_pct": {
+          "kind": "max",
+          "pass": 15,
+          "warn": 30,
+          "basis": "house starting value, unverified (Realism-Facts: speed = step length x cadence; the percent limits are house values)"
+        },
+        "foot_slide_m": {
+          "kind": "max",
+          "pass": 0.03,
+          "warn": 0.08,
+          "basis": "house starting value, unverified (Realism-Facts says to scale the human limits by leg length; the leg ratio of the blocky model is not measured)"
+        },
+        "loop_closure_m": {
+          "kind": "max",
+          "pass": 0.01,
+          "warn": 0.04,
+          "basis": "house starting value, unverified"
+        },
+        "jaw_sync_ms": {
+          "kind": "range",
+          "pass": [
+            -125,
+            45
+          ],
+          "warn": [
+            -185,
+            90
+          ],
+          "basis": "secondary: ITU-R BT.1359-1 detection window +45 to -125 ms and acceptability +90 to -185 ms (Realism-Facts), used loosely because a blocky mouth is a simple shape"
+        },
+        "blink_interval_s": {
+          "kind": "range",
+          "pass": [
+            2.0,
+            10.0
+          ],
+          "warn": [
+            1.5,
+            15.0
+          ],
+          "basis": "secondary: about 17 blinks a minute at rest, 26 talking, 4.5 reading (Bentivoglio 1997 via Realism-Facts); the warn band is a house value"
+        },
+        "blink_duration_ms": {
+          "kind": "range",
+          "pass": [
+            80,
+            400
+          ],
+          "warn": [
+            40,
+            600
+          ],
+          "basis": "house starting value, unverified (Realism-Facts gives 100 to 400 ms for people)"
+        },
+        "breath_rate_hz": {
+          "kind": "range",
+          "pass": [
+            0.15,
+            0.35
+          ],
+          "warn": [
+            0.1,
+            0.5
+          ],
+          "basis": "house starting value, unverified (Realism-Facts gives 0.2 to 0.3 Hz for people)"
+        },
+        "head_yaw_speed_walk_dps": {
+          "kind": "max",
+          "pass": 90,
+          "warn": 240,
+          "basis": "secondary: median maximum head speed while walking did not exceed 90 degrees per second (Realism-Facts); the warn limit is a house value"
+        }
+      }
+    },
+    "realistic": {
+      "description": "Human proportions for a film that wants to read as real. Stricter than stylised.",
+      "metrics": {
+        "walk_speed_mps": {
+          "kind": "range",
+          "pass": [
+            1.1,
+            1.65
+          ],
+          "warn": [
+            0.9,
+            2.0
+          ],
+          "basis": "sourced: preferred adult walking speed 1.10 to 1.65 m/s (Wikipedia, Preferred walking speed, via Realism-Facts); the warn band is a house value"
+        },
+        "step_cadence_error_pct": {
+          "kind": "max",
+          "pass": 10,
+          "warn": 20,
+          "basis": "house starting value, unverified (Realism-Facts: speed = step length x cadence; the 10 percent is a house value)"
+        },
+        "foot_slide_m": {
+          "kind": "max",
+          "pass": 0.01,
+          "warn": 0.025,
+          "basis": "secondary: viewers could detect foot sliding below about 21 mm (Prazak, Hoyet, O'Sullivan 2011, via Realism-Facts); the 10 mm and 25 mm limits are house values, unverified"
+        },
+        "loop_closure_m": {
+          "kind": "max",
+          "pass": 0.005,
+          "warn": 0.02,
+          "basis": "house starting value, unverified"
+        },
+        "jaw_sync_ms": {
+          "kind": "range",
+          "pass": [
+            -60,
+            40
+          ],
+          "warn": [
+            -125,
+            45
+          ],
+          "basis": "secondary: EBU R37 +40 to -60 ms and ITU-R BT.1359-1 detection window +45 to -125 ms (Realism-Facts); at 24 fps one frame is 41.7 ms"
+        },
+        "blink_interval_s": {
+          "kind": "range",
+          "pass": [
+            2.0,
+            10.0
+          ],
+          "warn": [
+            1.5,
+            15.0
+          ],
+          "basis": "secondary: about 17 blinks a minute at rest, 26 talking, 4.5 reading (Bentivoglio 1997 via Realism-Facts); the warn band is a house value"
+        },
+        "blink_duration_ms": {
+          "kind": "range",
+          "pass": [
+            100,
+            400
+          ],
+          "warn": [
+            60,
+            600
+          ],
+          "basis": "secondary: 100 to 400 ms (Harvard database via Realism-Facts); closures over 1000 ms are microsleeps; the warn band is a house value"
+        },
+        "breath_rate_hz": {
+          "kind": "range",
+          "pass": [
+            0.2,
+            0.3
+          ],
+          "warn": [
+            0.15,
+            0.4
+          ],
+          "basis": "sourced: resting adult 12 to 18 breaths a minute (Wikipedia, Respiratory rate, via Realism-Facts); the warn band is a house value"
+        },
+        "head_yaw_speed_walk_dps": {
+          "kind": "max",
+          "pass": 90,
+          "warn": 180,
+          "basis": "secondary: median maximum head speed while walking did not exceed 90 degrees per second (Realism-Facts); the warn limit is a house value"
+        }
+      }
+    }
+  }
+}

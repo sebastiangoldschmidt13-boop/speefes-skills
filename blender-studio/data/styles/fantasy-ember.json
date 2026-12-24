@@ -1,0 +1,51 @@
+{
+  "schema": "bs.style.v1",
+  "id": "fantasy-ember",
+  "name": "Fantasy ember",
+  "tier": "realistic",
+  "lens_mm": 35,
+  "shot_default": "MS",
+  "lighting_rig": "ember-firelight",
+  "colour_intent": "Warm orange firelight against a cool moonlit dark. Rich, slightly saturated warm skin and gold highlights, with deep blue-black shadow.",
+  "grade_notes": "Warm highlights, cool deep shadows, moderate saturation, gentle bloom on bright flame sources. Fire flicker is an animation or light-keyframe job, not a grade. Taste decisions belong to the owner.",
+  "motion": {
+    "walk_cycle_frames": 27,
+    "blink_interval_s": [
+      3,
+      6
+    ]
+  },
+  "physics_preset": "world-realistic",
+  "audio": {
+    "dialogue_lufs": -27,
+    "music_lufs": -33,
+    "delivery_target": "streaming-netflix-dialog-gated"
+  },
+  "sources": [
+    {
+      "field": "lens_mm",
+      "basis": "unverified",
+      "ref": "House choice: 35 mm keeps the room and the fire in the frame together. Not read from a source."
+    },
+    {
+      "field": "motion.walk_cycle_frames",
+      "basis": "secondary",
+      "ref": "Frames per full two-step cycle at 24 fps: steps per minute = 2880 / frames, so 27 gives 106.7 steps per minute. Inside the 100 to 120 band in vault Research/Realism-Facts (secondary: gait tables via a search digest), the same basis as cinematic-realistic.json."
+    },
+    {
+      "field": "motion.blink_interval_s",
+      "basis": "unverified",
+      "ref": "House value inside the 2 to 10 s range in Realism-Facts."
+    },
+    {
+      "field": "audio.dialogue_lufs",
+      "basis": "sourced",
+      "ref": "Netflix sound mix specification, read 2026-11-29 at studiopartner.netflix.net/studio/branded-sound-mix-spec-and-best-practices: -27 LKFS, plus or minus 2 LU, dialog-gated; true peak at most -2 dBTP."
+    },
+    {
+      "field": "audio.music_lufs",
+      "basis": "unverified",
+      "ref": "House value: music bed 6 LU under the delivery target. No source read."
+    }
+  ]
+}

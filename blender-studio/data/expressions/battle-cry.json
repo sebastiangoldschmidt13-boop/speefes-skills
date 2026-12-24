@@ -1,0 +1,17 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "battle-cry",
+  "title": "Battle cry",
+  "mood": "angry",
+  "use_for": "the shout on a strike",
+  "face": {
+    "lid": 0.2,
+    "lid_tilt": 17,
+    "brow_raise": -0.04,
+    "brow_inner_up_deg": -27,
+    "mouth": 0.9,
+    "smile": -0.25,
+    "pupil": 0.78
+  },
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

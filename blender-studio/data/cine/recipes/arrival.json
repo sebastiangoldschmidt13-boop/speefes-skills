@@ -1,0 +1,11 @@
+{
+  "schema": "bs.cine-recipe.v1",
+  "id": "arrival",
+  "title": "Arrival",
+  "use_for": "the first look at a place",
+  "shot": {
+    "cine_move": "crane-down",
+    "rig": "golden-hour-warm"
+  },
+  "basis": "house choice, to be judged by eye"
+}

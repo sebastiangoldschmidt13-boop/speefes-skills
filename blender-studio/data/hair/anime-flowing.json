@@ -1,0 +1,16 @@
+{
+  "schema": "bs.hair.v1",
+  "id": "anime-flowing",
+  "title": "Anime flowing hair",
+  "note": "big soft waves that drift in any breeze",
+  "freq_hz": 0.9,
+  "zeta": 0.22,
+  "gravity": 0.7,
+  "inertia": 4.0,
+  "wind": 40,
+  "limit_deg": 65,
+  "hold": 2,
+  "length": 0.7,
+  "segments": 4,
+  "basis": "house choice, to be judged by eye"
+}

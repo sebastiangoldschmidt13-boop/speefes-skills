@@ -1,0 +1,152 @@
+{
+  "schema": "bs.score-style.v1",
+  "name": "epic-hybrid",
+  "title": "Epic hybrid drums in C minor",
+  "idea": "Synth bass, sub and a rock-style kit under fast strings, with trumpet and horns on the tune; the loop Cm Ab Eb Bb.",
+  "tonic": "C",
+  "mode": "minor",
+  "seed": 23,
+  "reverb": {"seconds": 1.8, "predelay_ms": 20, "damp_hz": 6500, "return_db": -2.5},
+  "section_db": {"tension": 0.5, "drive": 0.0, "impact": 1.0, "aftermath": -0.5},
+  "music_db": 0.0,
+  "air_db": 3.0,
+  "sfx_db": 0.0,
+  "expression": {"tension": [62, 108], "drive": [110, 127], "impact": [127, 76], "aftermath": [92, 54]},
+  "harmony": {
+    "tension": {"chords": ["i", "VI", "III", "VII"], "weights": [1, 1, 1, 1], "beats": 2},
+    "drive": {"chords": ["i", "VI", "III", "VII"], "weights": [2, 2, 1, 1], "beats": 2},
+    "impact": {"chords": ["i"], "weights": [1], "beats": 4},
+    "aftermath": {"chords": ["VI", "i"], "weights": [1, 2], "beats": 2}
+  },
+  "motif": {
+    "hint": [[0, 0.0, 1.0, -5], [1, 0.0, 1.0, 0], [2, 0.0, 1.0, 2], [3, 0.0, 0.5, 3], [3, 0.5, 0.5, 2]],
+    "drive": [[0, 0.0, 0.375, -5], [0, 0.375, 0.375, 0], [0, 0.75, 0.25, 2], [1, 0.0, 0.75, 3], [1, 0.75, 0.25, 0], [2, 0.0, 0.5, -2], [2, 0.5, 0.5, 3], [3, 0.0, 0.5, 2], [3, 0.5, 0.5, 5]],
+    "close": [[0, 0.0, 0.25, -5], [0, 0.25, 0.25, 0], [0, 0.5, 0.25, 2], [0, 0.75, 0.25, 3], [1, 0.0, 0.3, 2], [1, 0.3, 0.7, 0]]
+  },
+  "parts": [
+    {
+      "id": "warm-pad", "bank": 0, "program": 89, "lead_ms": 110, "expressive": true,
+      "mix": {"level_db": -25, "pan": 0.0, "width": 1.5, "hp": 110, "lp": 6500, "send_db": -8},
+      "play": {
+        "tension": [{"role": "chords", "voices": [[0, 48], [2, 55], [1, 63], [0, 60]], "vel": 62}],
+        "drive": [{"role": "chords", "voices": [[0, 48], [2, 55], [1, 63]], "vel": 70}],
+        "impact": [{"role": "chords", "voices": [[0, 48], [2, 55], [0, 60], [1, 63]], "vel": 104}],
+        "aftermath": [{"role": "chords", "voices": [[0, 48], [2, 55], [1, 63]], "vel": 66}]
+      }
+    },
+    {
+      "id": "strings-pulse", "bank": 0, "program": 48, "lead_ms": 14,
+      "mix": {"level_db": -23, "pan": -0.3, "width": 1.2, "hp": 150, "lp": 9500, "send_db": -11},
+      "play": {
+        "tension": [{"role": "ostinato", "base": 48, "step": 0.5, "figure": [0, 2, 0, 2], "len": 0.35, "accent": [12, -8], "vel": 46}],
+        "drive": [{"role": "ostinato", "base": 60, "step": 0.25, "figure": [0, 0, 2, 0, 1, 0, 2, 3], "len": 0.55, "accent": [20, -8, 2, -8], "vel": 92}]
+      }
+    },
+    {
+      "id": "synth-bass", "bank": 0, "program": 38, "lead_ms": 2,
+      "mix": {"level_db": -21, "pan": 0.06, "width": 1.05, "hp": 40, "lp": 3200, "send_db": -22},
+      "play": {
+        "drive": [{"role": "bass", "base": 36, "step": 0.25, "len": 0.7, "accent": [20, -14, -4, -14], "vel": 96}],
+        "impact": [{"role": "bass", "base": 36, "vel": 120}]
+      }
+    },
+    {
+      "id": "sub", "bank": 8, "program": 80, "lead_ms": 6, "expressive": true,
+      "mix": {"level_db": -25, "pan": 0.0, "width": 1.0, "hp": 28, "lp": 400, "send_db": -30},
+      "play": {
+        "tension": [{"role": "bass", "base": 33, "vel": 52}],
+        "drive": [{"role": "bass", "base": 33, "vel": 82}],
+        "impact": [{"role": "bass", "base": 33, "vel": 118}],
+        "aftermath": [{"role": "bass", "base": 33, "vel": 56}]
+      }
+    },
+    {
+      "id": "brass-section", "bank": 0, "program": 61, "lead_ms": 8,
+      "mix": {"level_db": -23, "pan": 0.22, "width": 1.2, "hp": 90, "lp": 8000, "send_db": -10},
+      "play": {
+        "drive": [{"role": "stabs", "voices": [[0, 48], [2, 55], [0, 60]], "beats": 0.45, "vel": 108}],
+        "impact": [{"role": "chords", "voices": [[0, 48], [2, 55], [0, 60], [1, 63]], "vel": 124}]
+      }
+    },
+    {
+      "id": "trumpet", "bank": 0, "program": 56, "lead_ms": 8, "expressive": true,
+      "mix": {"level_db": -23, "pan": -0.14, "width": 1.0, "hp": 180, "lp": 7000, "send_db": -7, "haas_ms": 10},
+      "play": {"drive": [{"role": "motif", "motif": "drive", "base": 72, "vel": 92}]}
+    },
+    {
+      "id": "horns", "bank": 0, "program": 60, "lead_ms": 18, "expressive": true,
+      "mix": {"level_db": -20, "pan": -0.26, "width": 1.15, "hp": 90, "lp": 7000, "send_db": -8, "haas_ms": 8},
+      "play": {
+        "drive": [{"role": "motif", "motif": "drive", "base": 60, "vel": 104}],
+        "impact": [{"role": "chords", "voices": [[0, 48], [2, 55], [1, 63]], "vel": 122}]
+      }
+    },
+    {
+      "id": "choir", "bank": 0, "program": 52, "lead_ms": 75, "expressive": true,
+      "mix": {"level_db": -25, "pan": 0.0, "width": 1.35, "hp": 140, "lp": 8500, "send_db": -6},
+      "play": {
+        "drive": [{"role": "chords", "voices": [[0, 60], [1, 63], [2, 67]], "vel": 66}],
+        "impact": [{"role": "chords", "voices": [[0, 48], [2, 55], [0, 60], [1, 63], [2, 67]], "vel": 120}],
+        "aftermath": [{"role": "chords", "voices": [[0, 48], [1, 51], [2, 55]], "vel": 44}]
+      }
+    },
+    {
+      "id": "kit", "bank": 128, "program": 16, "drums": true, "lead_ms": 0,
+      "mix": {"peak_db": -8, "pan": 0.0, "width": 1.1, "hp": 35, "lp": 11000, "send_db": -14},
+      "play": {
+        "drive": [{"role": "drums", "bar": 4, "hits": [[0, 36, 118], [0.75, 36, 70], [1, 38, 108], [1.5, 36, 92], [2, 36, 112], [2.5, 36, 76], [3, 38, 112], [3.75, 38, 56], [0, 42, 74], [0.5, 42, 54], [1, 42, 68], [1.5, 42, 52], [2, 42, 74], [2.5, 42, 54], [3, 42, 68], [3.5, 46, 70]], "fill": [[-1.25, 45, 78], [-1.0, 45, 86], [-0.75, 43, 94], [-0.5, 41, 104], [-0.25, 41, 116]]}],
+        "impact": [{"role": "hit", "notes": [36, 49], "vel": 127}]
+      }
+    },
+    {
+      "id": "taiko", "bank": 0, "program": 116, "lead_ms": 0,
+      "mix": {"peak_db": -10, "pan": -0.18, "width": 1.0, "hp": 35, "lp": 9000, "send_db": -9, "haas_ms": 7},
+      "play": {
+        "tension": [{"role": "drums", "bar": 4, "hits": [[0, 43, 54], [2.5, 43, 34], [3, 43, 44]]}],
+        "drive": [{"role": "drums", "bar": 4, "hits": [[0, 43, 116], [1.5, 45, 74], [2, 43, 100], [3.25, 45, 80], [3.5, 45, 92]]}],
+        "impact": [{"role": "hit", "notes": [36, 43], "vel": 127}]
+      }
+    },
+    {
+      "id": "piano", "bank": 0, "program": 0, "lead_ms": 3,
+      "mix": {"level_db": -22, "pan": 0.12, "width": 1.05, "hp": 60, "lp": 8500, "send_db": -6},
+      "play": {
+        "tension": [{"role": "motif", "motif": "hint", "base": 72, "vel": 58}],
+        "impact": [{"role": "hit", "notes": [24, 36], "vel": 120}],
+        "aftermath": [{"role": "motif", "motif": "close", "base": 72, "vel": 66}]
+      }
+    },
+    {
+      "id": "low-cellos", "bank": 0, "program": 49, "lead_ms": 48, "expressive": true,
+      "mix": {"level_db": -25, "pan": 0.28, "width": 1.2, "hp": 55, "lp": 6000, "send_db": -9},
+      "play": {
+        "impact": [{"role": "chords", "voices": [[0, 36], [2, 43], [0, 48]], "vel": 116}],
+        "aftermath": [{"role": "chords", "voices": [[0, 36], [2, 43], [1, 51]], "vel": 58}]
+      }
+    },
+    {
+      "id": "bass-drum", "bank": 8, "program": 116, "lead_ms": 0,
+      "mix": {"peak_db": -9, "pan": 0.0, "width": 1.0, "hp": 28, "lp": 4000, "send_db": -13},
+      "play": {
+        "drive": [{"role": "hit", "notes": [36], "vel": 122}],
+        "impact": [{"role": "hit", "notes": [36], "vel": 127}]
+      }
+    },
+    {
+      "id": "cymbals", "bank": 11, "program": 119, "lead_ms": 0,
+      "mix": {"peak_db": -16, "pan": -0.24, "width": 1.0, "hp": 450, "lp": 11000, "send_db": -10, "haas_ms": 14},
+      "play": {
+        "drive": [{"role": "hit", "notes": [60], "vel": 100}],
+        "impact": [{"role": "hit", "notes": [60], "vel": 120}]
+      }
+    },
+    {
+      "id": "reverse-cymbal", "bank": 0, "program": 119, "lead_ms": 0,
+      "mix": {"peak_db": -16, "pan": 0.2, "width": 1.0, "hp": 500, "lp": 10000, "send_db": -9, "haas_ms": 15},
+      "play": {
+        "tension": [{"role": "swell", "note": 60, "peak_s": 1.3, "vel": 84}],
+        "drive": [{"role": "swell", "note": 60, "peak_s": 1.3, "vel": 106}]
+      }
+    }
+  ]
+}

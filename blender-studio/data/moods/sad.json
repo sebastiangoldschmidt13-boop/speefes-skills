@@ -1,0 +1,59 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "sad",
+  "title": "Sad",
+  "feeling": "heavy",
+  "posture": {
+    "head": {
+      "rot_x_deg": 12
+    },
+    "chest": {
+      "rot_x_deg": 9
+    },
+    "spine": {
+      "rot_x_deg": 4
+    },
+    "neck": {
+      "rot_x_deg": 3
+    },
+    "shoulder": {
+      "rot_x_deg": -4,
+      "out_deg": -6
+    },
+    "upper_arm": {
+      "rot_x_deg": -5,
+      "out_deg": -3
+    },
+    "forearm": {
+      "rot_x_deg": 6
+    }
+  },
+  "motion": {
+    "tempo": 0.7,
+    "amplitude": {
+      "arms": 0.35,
+      "legs": 0.7,
+      "torso": 0.5,
+      "bob": 0.4
+    },
+    "sway_deg": 1.5,
+    "sway_hz": 0.2
+  },
+  "face": {
+    "blinks_per_min": 14,
+    "lid": 0.35,
+    "brow_inner_up_deg": 24,
+    "glow": 0.5,
+    "look_y": -0.75,
+    "wander": 0.2,
+    "saccade_s": 2.5,
+    "smile": -0.8
+  },
+  "stage": {
+    "angle": "high-angle",
+    "lighting_rig": "noir-low-key",
+    "motion_style": "smooth",
+    "grade": "faded-vintage"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

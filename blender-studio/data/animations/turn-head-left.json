@@ -1,0 +1,43 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "turn-head-left",
+ "name": "Turn head left",
+ "duration_s": 1.2,
+ "fps": 24,
+ "loop": false,
+ "frames": 29,
+ "bones_used": [
+  "head"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "house choice, to be judged by eye",
+ "purpose": "Head yaw only. A glance to the character's left and back to rest.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "head",
+   "rot_z_deg",
+   0.0
+  ],
+  [
+   13,
+   "head",
+   "rot_z_deg",
+   40.0
+  ],
+  [
+   17,
+   "head",
+   "rot_z_deg",
+   40.0
+  ],
+  [
+   29,
+   "head",
+   "rot_z_deg",
+   0.0
+  ]
+ ]
+}

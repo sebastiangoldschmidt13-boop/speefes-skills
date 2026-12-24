@@ -1,0 +1,55 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "nod-yes",
+ "name": "Nod yes",
+ "duration_s": 0.8,
+ "fps": 24,
+ "loop": false,
+ "frames": 19,
+ "bones_used": [
+  "head"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "house choice, to be judged by eye",
+ "purpose": "Head only. Two nods, ends at rest.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "head",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   4,
+   "head",
+   "rot_x_deg",
+   11.0
+  ],
+  [
+   8,
+   "head",
+   "rot_x_deg",
+   -1.5
+  ],
+  [
+   12,
+   "head",
+   "rot_x_deg",
+   7.0
+  ],
+  [
+   16,
+   "head",
+   "rot_x_deg",
+   -0.5
+  ],
+  [
+   19,
+   "head",
+   "rot_x_deg",
+   0.0
+  ]
+ ]
+}

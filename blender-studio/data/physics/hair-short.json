@@ -1,0 +1,24 @@
+{
+  "schema": "bs.physics.v1",
+  "id": "hair-short",
+  "gravity_mps2": 9.81,
+  "rigid": {},
+  "cloth": {
+    "quality_steps": 5,
+    "mass": 0.3,
+    "bending_stiffness": 0.5,
+    "bending_damping": 0.5,
+    "air_damping": 1.0,
+    "pin_stiffness": 0.0,
+    "internal_friction": 0.0,
+    "hair_length_m": 0.08,
+    "collider_friction": 5.0
+  },
+  "notes": "Hair has no bounce value in Blender, so none is invented here. Collider friction 5.0 is the Blender collision default; the hair system's own collision struct could not be read headless, so that value is not confirmed for hair. Short hair strands on a Blender particle hair system with hair dynamics on. Dynamics values are Blender 5.2's own hair dynamics Default preset. hair_length_m is a house value for short hair (a few centimetres, below the ears); short strands barely swing, so the main job is to keep them from clipping into the head: add the head as a collision object.",
+  "sources": [
+    {"field": "gravity_mps2", "basis": "blender-default", "ref": "Blender 5.2 scene gravity (0, 0, -9.81), read 2026-11-29."},
+    {"field": "cloth.hair_length_m", "basis": "unverified", "ref": "House value of 0.08 m for short hair; no source read."},
+    {"field": "cloth.collider_friction", "basis": "unverified", "ref": "Blender 5.2 Collision modifier default is 5.0 (read headless 2026-11-29), but whether hair dynamics uses it the same way was not confirmed."},
+    {"field": "cloth.*", "basis": "blender-default", "ref": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\presets\\hair_dynamics\\Default.py (read 2026-11-29): quality 5, mass 0.3, bending stiffness 0.5, bending damping 0.5, air damping 1.0, pin stiffness 0.0, internal friction 0.0."}
+  ]
+}

@@ -1,0 +1,82 @@
+{
+ "schema": "bs.cast.v1",
+ "name": "patient",
+ "skin": [
+  238,
+  196,
+  160
+ ],
+ "hair": {
+  "style": "long",
+  "colour": [
+   104,
+   68,
+   44
+  ]
+ },
+ "eyes": {
+  "iris": [
+   70,
+   96,
+   110
+  ],
+  "closed": true
+ },
+ "outfit": {
+  "style": "gown",
+  "main": [
+   150,
+   206,
+   196
+  ],
+  "second": [
+   236,
+   244,
+   240
+  ],
+  "accent": [
+   92,
+   156,
+   150
+  ],
+  "trousers": [
+   150,
+   206,
+   196
+  ],
+  "boots": [
+   122,
+   170,
+   164
+  ]
+ },
+ "details": [
+  "collar",
+  "buttons",
+  "cuffs",
+  "pockets"
+ ],
+ "accessories": [],
+ "face": {
+  "eye_top": 20,
+  "eye_h": 7,
+  "eye_w": 7,
+  "eye_gap": 7,
+  "iris": 0.5,
+  "eye_off": 0,
+  "nose_w": 4,
+  "freckles": 0,
+  "brow_lift": 0.032,
+  "brow_thick": 0.03,
+  "brow_len": 1.05,
+  "brow_tilt": -5.0,
+  "brow_uneven": -0.006,
+  "mouth_row": 0.13,
+  "mouth_width": 0.21,
+  "mouth_tilt": -1.2,
+  "mouth_shape": "soft",
+  "pupil": 0.36
+ },
+ "style": "blocky",
+ "forehead": "small"
+}

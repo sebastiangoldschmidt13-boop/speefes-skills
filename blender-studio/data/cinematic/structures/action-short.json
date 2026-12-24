@@ -1,0 +1,18 @@
+{
+  "schema": "bs.structure.v1",
+  "id": "action-short",
+  "title": "Quiet setup, beat drop, silence, big hit",
+  "basis": "the pacing shape measured from a reference (data/references/cinematic-action-short): quiet first act, cuts on the beat after the drop, one short silence before the biggest hit; written as our own slots",
+  "slots": [
+    {"role": "setup", "beats": 4, "size": "WS", "idea": "show the place and the character alone in it", "camera": "slow-push", "grade": "night-blue"},
+    {"role": "setup", "beats": 3, "size": "CU", "idea": "the face: what they feel", "camera": "hand-held-push", "grade": "night-blue"},
+    {"role": "key-object", "beats": 2, "size": "CU", "idea": "the object the story turns on, filling the frame", "camera": "push-in", "grade": "night-blue"},
+    {"role": "drop", "beats": 2, "size": "MS", "idea": "the character takes a stance as the music starts", "camera": "low-angle-push", "grade": "teal-fight"},
+    {"role": "action", "beats": 2, "size": "MCU", "idea": "wind-up", "camera": "hand-held-push", "grade": "teal-fight", "repeat": true},
+    {"role": "action", "beats": 2, "size": "MS", "idea": "strike with an effect that lights the frame", "camera": "whip-pan", "grade": "teal-fight", "effects": ["lightning"], "repeat": true},
+    {"role": "stop", "beats": 1, "size": "ECU", "idea": "the eyes, in silence", "camera": "slow-push", "grade": "teal-fight", "sound": "silence"},
+    {"role": "hit", "beats": 3, "size": "MS", "idea": "the biggest impact: sparks, flash, shake", "camera": "hit-zoom", "grade": "arena-warm", "effects": ["sparks", "flash"], "sound": "impact"},
+    {"role": "payoff", "beats": 4, "size": "WS", "idea": "the aftermath: who stands, who falls", "camera": "slow-push", "grade": "teal-fight"},
+    {"role": "black", "beats": 1, "size": "WS", "idea": "hard cut to black", "sound": "tail"}
+  ]
+}

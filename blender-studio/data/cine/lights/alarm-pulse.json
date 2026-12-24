@@ -1,0 +1,10 @@
+{
+  "schema": "bs.light-fx.v1",
+  "id": "alarm-pulse",
+  "title": "Alarm pulse",
+  "kind": "pulse",
+  "basis": "house choice, to be judged by eye",
+  "amount": 0.8,
+  "hz": 1.2,
+  "light": "rim"
+}

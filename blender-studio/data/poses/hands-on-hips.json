@@ -1,0 +1,33 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "hands-on-hips",
+  "title": "Hands on hips",
+  "bones": {
+    "upper_arm.L": [
+      8,
+      -2,
+      0
+    ],
+    "forearm.L": [
+      -10,
+      75,
+      0
+    ],
+    "upper_arm.R": [
+      8,
+      2,
+      0
+    ],
+    "forearm.R": [
+      -10,
+      -75,
+      0
+    ],
+    "chest": [
+      -5,
+      0,
+      0
+    ]
+  },
+  "basis": "house pose made for this studio's A-pose rigs; to be judged by eye"
+}

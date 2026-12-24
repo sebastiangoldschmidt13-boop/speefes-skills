@@ -1,0 +1,93 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "arcade-hop-pop",
+ "name": "Arcade hop with overshoot",
+ "duration_s": 0.8,
+ "fps": 24,
+ "loop": false,
+ "frames": 19,
+ "bones_used": [
+  "hips",
+  "upper_arm.L",
+  "upper_arm.R"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "arcade motion set, keyed by hand from the arcade motion rules; judge by eye and by the proof frames",
+ "purpose": "A small hop: crouch, jump, overshoot a little, land, settle. For a reward or a happy beat.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "hips",
+   "loc_z_m",
+   0.0
+  ],
+  [
+   4,
+   "hips",
+   "loc_z_m",
+   -0.05
+  ],
+  [
+   10,
+   "hips",
+   "loc_z_m",
+   0.16
+  ],
+  [
+   14,
+   "hips",
+   "loc_z_m",
+   0.0
+  ],
+  [
+   17,
+   "hips",
+   "loc_z_m",
+   -0.03
+  ],
+  [
+   19,
+   "hips",
+   "loc_z_m",
+   0.0
+  ],
+  [
+   0,
+   "upper_arm.L",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   10,
+   "upper_arm.L",
+   "rot_y_deg",
+   -40.0
+  ],
+  [
+   19,
+   "upper_arm.L",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   0,
+   "upper_arm.R",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   10,
+   "upper_arm.R",
+   "rot_y_deg",
+   40.0
+  ],
+  [
+   19,
+   "upper_arm.R",
+   "rot_y_deg",
+   0.0
+  ]
+ ]
+}

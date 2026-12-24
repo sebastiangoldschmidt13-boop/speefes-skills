@@ -1,0 +1,29 @@
+{
+  "schema": "bs.hd-character.v1",
+  "id": "CHR-009",
+  "title": "The owner's Minecraft character, high-end plain base (no face parts)",
+  "file": "library/characters/CHR-009_minecraft-hd_v009.blend",
+  "face_map": "library/characters/maps/CHR-009_minecraft-hd_v009_face.json",
+  "built_from": "library/characters/CHR-001_blocky-base_v004.blend",
+  "builder": "bfs/blender/build_hd_minecraft.py",
+  "skill": "skills/bfs-hd-character/SKILL.md",
+  "face_parts": "not included: add them with bfs/blender/add_face_parts.py --parts brows,lids,pupils,mouth --highlight yes",
+  "eye_area": "flat panel level with the outer layer, y -0.25313 m; no hair raised over the eyes",
+  "grip": "armature properties bfs_grip_point_L/R, bfs_grip_axis_L/R, bfs_grip_radius_m (hand bone space)",
+  "triangles": 42484,
+  "height_m": 1.82812,
+  "is_main_model": false,
+  "superseded": {
+    "v001": "had face parts of an old eye rig; slit between the legs",
+    "v002": "had face parts of an old eye rig",
+    "v003": "had face parts of an old eye rig",
+    "v004": "had face parts with the rejected two-tone lids",
+    "v005": "eye panel ended 3.5 mm above the lower edge of the painted eyes, so lids were built wrong",
+    "v006": "a thin skin-coloured sliver under the fringe; broken thumb end faces showed as dark shards on the fist",
+    "v007": "broken thumb end faces showed as dark shards on the fist",
+    "v008": "the fist's grip leaned the blade back toward the elbow: a sword could not follow a film's poses"
+  },
+  "note": "Version main:minecraft@hd. The owner found the hands and joints creepy (2026-11-30): only when asked by name. Switching main:minecraft is the owner's decision.",
+  "updated": "2026-11-30",
+  "acting": "library/characters/CHR-010_minecraft-hd-acting_v003.blend"
+}

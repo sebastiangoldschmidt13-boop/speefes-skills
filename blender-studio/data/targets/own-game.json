@@ -1,0 +1,19 @@
+{
+  "schema": "bs.target.v1",
+  "id": "own-game",
+  "name": "Own game (house glTF)",
+  "kind": "character",
+  "notes": "The sixth target. The brief named five (unity, roblox, minecraft, film, youtube) and asked for six files; own-game is added because bfs.projects.TARGETS already has it. Every number is a house choice. Nothing is uploaded.",
+  "file_format": {
+    "primary": {"value": "glb", "status": "house", "basis": "House choice: one self-contained glTF binary."},
+    "optional": {"value": [], "status": "house", "basis": "No FBX route for an own engine."}
+  },
+  "scale": {
+    "metres_per_unit": {"value": 1.0, "status": "house", "basis": "CONTRACT.md: units are metres, 1 Blender unit = 1 m."},
+    "up_axis": {"value": "Y", "status": "house", "basis": "glTF specification default."}
+  },
+  "triangle_budget_per_mesh": {"value": 50000, "status": "unverified", "basis": "House budget; the own engine has no measured limit yet."},
+  "texture_max_px": {"value": 2048, "status": "unverified", "basis": "House limit; the own engine has no measured limit yet."},
+  "height_range_target_units": {"value": null, "status": "not-applicable", "basis": "No height rule for an own engine."},
+  "max_bone_influences": {"value": 4, "status": "unverified", "basis": "House limit, equal to the glTF exporter default."}
+}

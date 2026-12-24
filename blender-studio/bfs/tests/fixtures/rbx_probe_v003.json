@@ -1,0 +1,432 @@
+{
+  "mode": "probe",
+  "blender": "5.2.2 LTS",
+  "addon_version": [
+    7,
+    12,
+    0
+  ],
+  "addon_parent": "%USERPROFILE%\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\scripts\\addons",
+  "operators": [
+    {
+      "class": "RBX_OT_LC_ANIM_V2",
+      "idname": "object.rbx_lc_anim_v2",
+      "label": "Spawn Rig",
+      "module": "RBX_Toolbox.func_import_v2.func_lc_animations",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_LC_ANIM_V2_ADD_ANIM",
+      "idname": "object.rbx_lc_anim_v2_add_anim",
+      "label": "Add Animation",
+      "module": "RBX_Toolbox.func_import_v2.func_lc_animations",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_LC_ANIM_V2_DELETE",
+      "idname": "object.rbx_lc_anim_v2_delete",
+      "label": "Delete Rig",
+      "module": "RBX_Toolbox.func_import_v2.func_lc_animations",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_LC_ANIM_V2_PLAY",
+      "idname": "object.rbx_lc_anim_v2_play",
+      "label": "Play / Pause",
+      "module": "RBX_Toolbox.func_import_v2.func_lc_animations",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_LC_ANIM_V2_SPEED",
+      "idname": "object.rbx_lc_anim_v2_speed",
+      "label": "Speed",
+      "module": "RBX_Toolbox.func_import_v2.func_lc_animations",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_LC_ANIM_V2_STOP",
+      "idname": "object.rbx_lc_anim_v2_stop",
+      "label": "Pause",
+      "module": "RBX_Toolbox.func_import_v2.func_lc_animations",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_lc_anim_test_info_popup",
+      "idname": "object.rbx_lc_anim_test_info_popup",
+      "label": "Info",
+      "module": "RBX_Toolbox.func_import_v2.func_lc_animations",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_adv_upload_info_popup",
+      "idname": "object.rbx_adv_upload_info_popup",
+      "label": "Advanced Upload",
+      "module": "RBX_Toolbox.func_import_v2.rbx_build_keyframesequence",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_generate_keyframes",
+      "idname": "rbx.generate_keyframes",
+      "label": "Generate Keyframes",
+      "module": "RBX_Toolbox.func_import_v2.rbx_build_keyframesequence",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_import_discovery",
+      "idname": "object.rbx_import_discovery",
+      "label": "Asset Discovery",
+      "module": "RBX_Toolbox.func_import_v2.rbx_import_discovery",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_import_discovery_download",
+      "idname": "object.rbx_import_discovery_download",
+      "label": "Download",
+      "module": "RBX_Toolbox.func_import_v2.rbx_import_discovery",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_import_discovery_info_popup",
+      "idname": "object.rbx_import_discovery_info_popup",
+      "label": "Info",
+      "module": "RBX_Toolbox.func_import_v2.rbx_import_discovery",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_import_discovery_open_folder",
+      "idname": "object.rbx_import_discovery_open_folder",
+      "label": "Open Folder",
+      "module": "RBX_Toolbox.func_import_v2.rbx_import_discovery",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_import_discovery_options",
+      "idname": "object.rbx_import_discovery_options",
+      "label": "Options",
+      "module": "RBX_Toolbox.func_import_v2.rbx_import_discovery",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_import_discovery_tick",
+      "idname": "object.rbx_import_discovery_tick",
+      "label": "Tick Items",
+      "module": "RBX_Toolbox.func_import_v2.rbx_import_discovery",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_import_model_summary",
+      "idname": "wm.rbx_import_model_summary",
+      "label": "Import Summary",
+      "module": "RBX_Toolbox.func_import_v2.rbx_import_discovery",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_import_reset",
+      "idname": "object.rbx_import_reset",
+      "label": "Reset",
+      "module": "RBX_Toolbox.func_import_v2.rbx_import_discovery",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_open_tmp_folder",
+      "idname": "object.rbx_open_tmp_folder",
+      "label": "Open Junk (tmp) Folder",
+      "module": "RBX_Toolbox.func_import_v2.rbx_import_discovery",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_import_user_avatar",
+      "idname": "object.rbx_import_user_avatar",
+      "label": "Import My Avatar",
+      "module": "RBX_Toolbox.func_import_v2.rbx_import_user_avatar",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_BestFeature",
+      "idname": "rbx.best_feature",
+      "label": "Play RBX Toolbox Invaders",
+      "module": "RBX_Toolbox.func_import_v2.readers.mesh_reader_v2",
+      "description": "Take over the viewport for a game. Esc restores everything"
+    },
+    {
+      "class": "RBX_OT_BestFeatureUnlock",
+      "idname": "rbx.best_feature_unlock",
+      "label": "",
+      "module": "RBX_Toolbox.func_import_v2.readers.mesh_reader_v2",
+      "description": "RBX Toolbox"
+    },
+    {
+      "class": "RBX_OT_aifill_apply_anyway",
+      "idname": "rbx.aifill_apply_anyway",
+      "label": "Apply Anyway",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_cancel",
+      "idname": "rbx.aifill_cancel",
+      "label": "Cancel",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_clear_area",
+      "idname": "rbx.aifill_clear_area",
+      "label": "Clear Area",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_compare",
+      "idname": "rbx.aifill_compare",
+      "label": "Compare",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_generate",
+      "idname": "rbx.aifill_generate",
+      "label": "Generate",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_link",
+      "idname": "rbx.aifill_link",
+      "label": "Link OpenAI Key",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_load_result",
+      "idname": "rbx.aifill_load_result",
+      "label": "Use Existing AI Image",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_make_space",
+      "idname": "rbx.aifill_make_space",
+      "label": "Reserve UV Space",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_open_temp",
+      "idname": "rbx.aifill_open_temp",
+      "label": "Open AI Images Folder",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_save",
+      "idname": "rbx.aifill_save",
+      "label": "Save",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_save_as",
+      "idname": "rbx.aifill_save_as",
+      "label": "Save As",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_undo",
+      "idname": "rbx.aifill_undo",
+      "label": "Undo Fill",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_unlink",
+      "idname": "rbx.aifill_unlink",
+      "label": "Unlink OpenAI Key?",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_use_selection",
+      "idname": "rbx.aifill_use_selection",
+      "label": "Select Area to Generate",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_view",
+      "idname": "rbx.aifill_view",
+      "label": "View Full Size",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ops",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_aifill_info",
+      "idname": "rbx.aifill_info",
+      "label": "Info",
+      "module": "RBX_Toolbox.functions.ai_texture_fill.ui",
+      "description": ""
+    },
+    {
+      "class": "BUTTON_BN",
+      "idname": "object.button_bn",
+      "label": "BUTTON_BN",
+      "module": "RBX_Toolbox.functions.armature_buttons",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_attach_to_attachment",
+      "idname": "object.rbx_attach_to_attachment",
+      "label": "Attach to Attachment",
+      "module": "RBX_Toolbox.functions.attach_parent",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_attach_to_bone",
+      "idname": "object.rbx_attach_to_bone",
+      "label": "Attach to Bone",
+      "module": "RBX_Toolbox.functions.attach_parent",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_attach_to_mesh",
+      "idname": "object.rbx_attach_to_mesh",
+      "label": "Attach to Mesh",
+      "module": "RBX_Toolbox.functions.attach_parent",
+      "description": ""
+    },
+    {
+      "class": "RBX_BUTTON_AVA",
+      "idname": "object.rbx_button_ava",
+      "label": "RBX_BUTTON_AVA",
+      "module": "RBX_Toolbox.functions.avatar_buttons",
+      "description": ""
+    },
+    {
+      "class": "BUTTON_CMR",
+      "idname": "object.button_cmr",
+      "label": "BUTTON_CMR",
+      "module": "RBX_Toolbox.functions.cam_staging",
+      "description": ""
+    },
+    {
+      "class": "BUTTON_DMMY",
+      "idname": "object.button_dmmy",
+      "label": "BUTTON_DMMY",
+      "module": "RBX_Toolbox.functions.dmy_buttons",
+      "description": ""
+    },
+    {
+      "class": "RBX_BUTTON_LC",
+      "idname": "object.rbx_button_lc",
+      "label": "RBX_BUTTON_LC",
+      "module": "RBX_Toolbox.functions.dmy_lc_buttons",
+      "description": ""
+    },
+    {
+      "class": "RBX_OPERATORS",
+      "idname": "object.rbx_operators",
+      "label": "RBX_OPERATORS",
+      "module": "RBX_Toolbox.functions.func_export",
+      "description": ""
+    },
+    {
+      "class": "RBX_BUTTON_OF",
+      "idname": "object.rbx_button_of",
+      "label": "RBX_BUTTON_OF",
+      "module": "RBX_Toolbox.functions.funct_others",
+      "description": ""
+    },
+    {
+      "class": "BUTTON_HAIR",
+      "idname": "object.button_hair",
+      "label": "BUTTON_HAIR",
+      "module": "RBX_Toolbox.functions.hair_buttons",
+      "description": ""
+    },
+    {
+      "class": "RBX_BUTTON_HDRI",
+      "idname": "object.rbx_button_hdrifull",
+      "label": "RBX_BUTTON_HDRIFULL",
+      "module": "RBX_Toolbox.functions.hdri_sky",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_terms_of_use",
+      "idname": "object.rbx_terms_of_use",
+      "label": "Terms of Use",
+      "module": "RBX_Toolbox.functions.menu_ui",
+      "description": ""
+    },
+    {
+      "class": "BUTTON_BNDS",
+      "idname": "object.button_bnds",
+      "label": "BUTTON_BNDS",
+      "module": "RBX_Toolbox.functions.ugc_bounds",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_ugc_template",
+      "idname": "object.rbx_ugc_template",
+      "label": "RBX UGC Template",
+      "module": "RBX_Toolbox.functions.ugc_templates",
+      "description": ""
+    },
+    {
+      "class": "URL_HANDLER",
+      "idname": "object.url_handler",
+      "label": "URL_HANDLER",
+      "module": "RBX_Toolbox.functions.url_handler",
+      "description": ""
+    },
+    {
+      "class": "BUTTON_WEAR",
+      "idname": "object.button_wear",
+      "label": "BUTTON_WEAR",
+      "module": "RBX_Toolbox.functions.wear_r6_rig",
+      "description": ""
+    },
+    {
+      "class": "RBX_OT_check_animation_emote",
+      "idname": "rbx.check_animation_emote",
+      "label": "Check Emote",
+      "module": "RBX_Toolbox.oauth.lib.check_animation_operator",
+      "description": ""
+    },
+    {
+      "class": "RBX_INSTALL_UPDATE",
+      "idname": "wm.install_update",
+      "label": "Install Update",
+      "module": "RBX_Toolbox.update",
+      "description": ""
+    },
+    {
+      "class": "RBX_UPDATE_AEPBR",
+      "idname": "wm.update_aepbr",
+      "label": "Install AEPBR Update",
+      "module": "RBX_Toolbox.update_aepbr",
+      "description": ""
+    }
+  ],
+  "network_attempts": [
+    {
+      "address": "('140.82.121.3', 443)",
+      "thread": "MainThread",
+      "main_thread": true,
+      "t": 1796550235.846
+    },
+    {
+      "address": "('140.82.121.3', 443)",
+      "thread": "MainThread",
+      "main_thread": true,
+      "t": 1796550235.847
+    },
+    {
+      "address": "('127.0.0.1', 45888)",
+      "thread": "MainThread",
+      "main_thread": true,
+      "t": 1796550236.216
+    }
+  ],
+  "operator_count": 57
+}

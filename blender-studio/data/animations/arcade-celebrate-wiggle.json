@@ -1,0 +1,111 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "arcade-celebrate-wiggle",
+ "name": "Arcade celebrate wiggle",
+ "duration_s": 1.2,
+ "fps": 24,
+ "loop": false,
+ "frames": 29,
+ "bones_used": [
+  "hips",
+  "upper_arm.L",
+  "upper_arm.R"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "arcade motion set, keyed by hand from the arcade motion rules; judge by eye and by the proof frames",
+ "purpose": "Both arms swing up and down out of step, the hips rock. For a win or a claim.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "upper_arm.L",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   7,
+   "upper_arm.L",
+   "rot_y_deg",
+   -35.0
+  ],
+  [
+   14,
+   "upper_arm.L",
+   "rot_y_deg",
+   5.0
+  ],
+  [
+   21,
+   "upper_arm.L",
+   "rot_y_deg",
+   -35.0
+  ],
+  [
+   28,
+   "upper_arm.L",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   0,
+   "upper_arm.R",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   7,
+   "upper_arm.R",
+   "rot_y_deg",
+   5.0
+  ],
+  [
+   14,
+   "upper_arm.R",
+   "rot_y_deg",
+   -35.0
+  ],
+  [
+   21,
+   "upper_arm.R",
+   "rot_y_deg",
+   5.0
+  ],
+  [
+   28,
+   "upper_arm.R",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   0,
+   "hips",
+   "rot_z_deg",
+   0.0
+  ],
+  [
+   7,
+   "hips",
+   "rot_z_deg",
+   8.0
+  ],
+  [
+   14,
+   "hips",
+   "rot_z_deg",
+   -8.0
+  ],
+  [
+   21,
+   "hips",
+   "rot_z_deg",
+   8.0
+  ],
+  [
+   28,
+   "hips",
+   "rot_z_deg",
+   0.0
+  ]
+ ]
+}

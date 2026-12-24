@@ -1,0 +1,54 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "crouch",
+  "title": "Crouch",
+  "bones": {
+    "thigh.L": [
+      -70,
+      -5,
+      0
+    ],
+    "shin.L": [
+      115,
+      0,
+      0
+    ],
+    "foot.L": [
+      -45,
+      0,
+      0
+    ],
+    "thigh.R": [
+      -70,
+      5,
+      0
+    ],
+    "shin.R": [
+      115,
+      0,
+      0
+    ],
+    "foot.R": [
+      -45,
+      0,
+      0
+    ],
+    "chest": [
+      22,
+      0,
+      0
+    ],
+    "upper_arm.L": [
+      -35,
+      25,
+      0
+    ],
+    "upper_arm.R": [
+      -35,
+      -25,
+      0
+    ]
+  },
+  "hips_drop_legs": 0.42,
+  "basis": "house pose made for this studio's A-pose rigs; to be judged by eye"
+}

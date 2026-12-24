@@ -1,0 +1,20 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "pull-back-reveal",
+  "title": "Pull back and reveal",
+  "use_for": "showing where we are",
+  "keys": [
+    {
+      "t": 0,
+      "distance": 0.75,
+      "height": 0.05
+    },
+    {
+      "t": 1,
+      "distance": 2.2,
+      "height": -0.15,
+      "elevation": 10
+    }
+  ],
+  "basis": "house choice, to be judged by eye"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "bs.wave.v1",
+  "id": "flag-flap",
+  "amp_deg": 18.0,
+  "freq_hz": 1.6,
+  "wavelength_bones": 4.0,
+  "growth": 1.0,
+  "axis": "z",
+  "purpose": "A flag or banner flapping.",
+  "basis": "house choice, to be judged by eye"
+}

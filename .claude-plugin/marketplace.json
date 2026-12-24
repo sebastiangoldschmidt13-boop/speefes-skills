@@ -1,6 +1,6 @@
 {
   "name": "speefes-skills",
-  "description": "Speefe's Skills for video makers",
+  "description": "Speefe's Skills for video and 3D makers",
   "owner": {
     "name": "Speefe"
   },
@@ -9,6 +9,11 @@
       "name": "speefes-skills",
       "source": "./",
       "description": "22 skills that plan, make and check videos and thumbnails: Minecraft and Roblox Shorts, 3D films, lyric edits, explainers, promos."
+    },
+    {
+      "name": "speefes-blender-studio",
+      "source": "./blender-studio",
+      "description": "107 skills and their Python code for scenes, characters, animation, rigs, textures and films in Blender."
     }
   ]
 }

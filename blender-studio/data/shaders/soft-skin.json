@@ -1,0 +1,13 @@
+{
+  "schema": "bs.shader.v1",
+  "id": "soft-skin",
+  "kind": "soft-skin",
+  "subsurface_weight": 1.0,
+  "subsurface_radius": [1.0, 0.45, 0.25],
+  "subsurface_scale_m": 0.012,
+  "roughness": 0.55,
+  "specular": 0.35,
+  "purpose": "Softer, warmer shading through subsurface scattering, with a slight sheen.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "A copy of the material's Principled BSDF with these values; every other input is carried over. It works on the whole material, so on a one-texture character the clothes are treated like the skin. The scale is in metres and suits a figure about 1.8 m tall; scale it with the model."
+}

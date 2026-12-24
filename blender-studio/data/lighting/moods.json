@@ -1,0 +1,510 @@
+{
+  "schema": "bs.light-moods.v1",
+  "basis": "house values for the film hall, Cycles lamp powers in watts; judged by eye and by bfs/moodlight.py checks",
+  "roles": {
+    "back": [
+      "moon",
+      "sun",
+      "back"
+    ],
+    "key": [
+      "key"
+    ],
+    "rim": [
+      "rim"
+    ],
+    "edge": [
+      "rim2",
+      "edge"
+    ],
+    "face": [
+      "eyes",
+      "face"
+    ]
+  },
+  "moods": {
+    "moonlit-watch": {
+      "title": "Moonlit watch",
+      "use_for": "a quiet, cold beginning: waiting, guarding, thinking",
+      "bolts": "storm-blue",
+      "lamps": {
+        "back": {
+          "colour": [
+            0.35,
+            0.5,
+            1.0
+          ],
+          "power": 260
+        },
+        "key": {
+          "colour": [
+            0.65,
+            0.82,
+            1.0
+          ],
+          "power": 40
+        },
+        "rim": {
+          "colour": [
+            0.2,
+            0.6,
+            1.0
+          ],
+          "power": 90
+        },
+        "edge": {
+          "colour": [
+            0.25,
+            0.35,
+            1.0
+          ],
+          "power": 40
+        },
+        "face": {
+          "colour": [
+            0.85,
+            0.92,
+            1.0
+          ],
+          "power": 4.0
+        }
+      },
+      "set": {
+        "SET_window": 0.13,
+        "SET_torch": 0.08
+      },
+      "world": {
+        "colour": [
+          0.004,
+          0.007,
+          0.016
+        ],
+        "strength": 1.0
+      },
+      "expect": {
+        "cast": "cool",
+        "face_luma": [
+          0.06,
+          0.42
+        ],
+        "face_over_back": 1.1,
+        "crushed": 0.6,
+        "clipped": 0.03
+      }
+    },
+    "storm-charge": {
+      "title": "Storm charging",
+      "use_for": "tension rising before power breaks out",
+      "bolts": "storm-blue",
+      "lamps": {
+        "back": {
+          "colour": [
+            0.2,
+            0.42,
+            1.0
+          ],
+          "power": 280
+        },
+        "key": {
+          "colour": [
+            0.4,
+            0.72,
+            1.0
+          ],
+          "power": 55
+        },
+        "rim": {
+          "colour": [
+            0.1,
+            0.8,
+            0.9
+          ],
+          "power": 140
+        },
+        "edge": {
+          "colour": [
+            0.2,
+            0.3,
+            1.0
+          ],
+          "power": 60
+        },
+        "face": {
+          "colour": [
+            0.75,
+            0.92,
+            1.0
+          ],
+          "power": 6.5
+        }
+      },
+      "set": {
+        "SET_window": 0.24,
+        "SET_torch": 0.06
+      },
+      "world": {
+        "colour": [
+          0.003,
+          0.012,
+          0.014
+        ],
+        "strength": 1.0
+      },
+      "expect": {
+        "cast": "cool",
+        "face_luma": [
+          0.07,
+          0.5
+        ],
+        "face_over_back": 1.1,
+        "crushed": 0.6,
+        "clipped": 0.05
+      }
+    },
+    "wrath": {
+      "title": "Wrath",
+      "use_for": "an angry strike: hot key against a cold edge",
+      "bolts": "wrath-crimson",
+      "lamps": {
+        "back": {
+          "colour": [
+            0.4,
+            0.35,
+            1.0
+          ],
+          "power": 180
+        },
+        "key": {
+          "colour": [
+            1.0,
+            0.58,
+            0.38
+          ],
+          "power": 70
+        },
+        "rim": {
+          "colour": [
+            1.0,
+            0.25,
+            0.12
+          ],
+          "power": 150
+        },
+        "edge": {
+          "colour": [
+            0.2,
+            0.3,
+            1.0
+          ],
+          "power": 70
+        },
+        "face": {
+          "colour": [
+            1.0,
+            0.8,
+            0.65
+          ],
+          "power": 6.0
+        }
+      },
+      "set": {
+        "SET_window": 0.2,
+        "SET_torch": 0.16
+      },
+      "world": {
+        "colour": [
+          0.018,
+          0.006,
+          0.004
+        ],
+        "strength": 1.0
+      },
+      "expect": {
+        "cast": "warm",
+        "face_luma": [
+          0.1,
+          0.6
+        ],
+        "face_over_back": 1.2,
+        "crushed": 0.55,
+        "clipped": 0.05
+      }
+    },
+    "torch-triumph": {
+      "title": "Golden triumph",
+      "use_for": "victory, pride, a hero held in warm light",
+      "bolts": "holy-gold",
+      "lamps": {
+        "back": {
+          "colour": [
+            0.55,
+            0.6,
+            1.0
+          ],
+          "power": 120
+        },
+        "key": {
+          "colour": [
+            1.0,
+            0.72,
+            0.42
+          ],
+          "power": 75
+        },
+        "rim": {
+          "colour": [
+            1.0,
+            0.55,
+            0.2
+          ],
+          "power": 120
+        },
+        "edge": {
+          "colour": [
+            0.6,
+            0.5,
+            0.9
+          ],
+          "power": 40
+        },
+        "face": {
+          "colour": [
+            1.0,
+            0.85,
+            0.65
+          ],
+          "power": 6.0
+        }
+      },
+      "set": {
+        "SET_window": 0.08,
+        "SET_torch": 0.22
+      },
+      "world": {
+        "colour": [
+          0.018,
+          0.011,
+          0.006
+        ],
+        "strength": 1.0
+      },
+      "expect": {
+        "cast": "warm",
+        "face_luma": [
+          0.12,
+          0.65
+        ],
+        "face_over_back": 1.2,
+        "crushed": 0.5,
+        "clipped": 0.04
+      }
+    },
+    "dread": {
+      "title": "Dread",
+      "use_for": "something wrong in the dark: sickly green from the side and below",
+      "bolts": "toxic-green",
+      "lamps": {
+        "back": {
+          "colour": [
+            0.2,
+            0.35,
+            0.5
+          ],
+          "power": 90
+        },
+        "key": {
+          "colour": [
+            0.45,
+            0.95,
+            0.5
+          ],
+          "power": 30
+        },
+        "rim": {
+          "colour": [
+            0.3,
+            1.0,
+            0.35
+          ],
+          "power": 100
+        },
+        "edge": {
+          "colour": [
+            0.1,
+            0.2,
+            0.5
+          ],
+          "power": 30
+        },
+        "face": {
+          "colour": [
+            0.6,
+            1.0,
+            0.7
+          ],
+          "power": 2.0
+        }
+      },
+      "set": {
+        "SET_window": 0.05,
+        "SET_torch": 0.03
+      },
+      "world": {
+        "colour": [
+          0.002,
+          0.008,
+          0.004
+        ],
+        "strength": 1.0
+      },
+      "expect": {
+        "cast": "green",
+        "face_luma": [
+          0.04,
+          0.4
+        ],
+        "face_over_back": 1.1,
+        "crushed": 0.7,
+        "clipped": 0.02
+      }
+    },
+    "aftermath": {
+      "title": "Aftermath",
+      "use_for": "after the blow: embers and a soft cool return",
+      "bolts": "ember",
+      "lamps": {
+        "back": {
+          "colour": [
+            0.5,
+            0.6,
+            0.9
+          ],
+          "power": 150
+        },
+        "key": {
+          "colour": [
+            0.95,
+            0.8,
+            0.65
+          ],
+          "power": 45
+        },
+        "rim": {
+          "colour": [
+            1.0,
+            0.5,
+            0.25
+          ],
+          "power": 75
+        },
+        "edge": {
+          "colour": [
+            0.3,
+            0.4,
+            0.9
+          ],
+          "power": 35
+        },
+        "face": {
+          "colour": [
+            1.0,
+            0.9,
+            0.8
+          ],
+          "power": 4.5
+        }
+      },
+      "set": {
+        "SET_window": 0.13,
+        "SET_torch": 0.12
+      },
+      "world": {
+        "colour": [
+          0.008,
+          0.007,
+          0.01
+        ],
+        "strength": 1.0
+      },
+      "expect": {
+        "cast": "any",
+        "face_luma": [
+          0.08,
+          0.5
+        ],
+        "face_over_back": 1.1,
+        "crushed": 0.6,
+        "clipped": 0.03
+      }
+    },
+    "dawn-calm": {
+      "title": "Dawn calm",
+      "use_for": "relief and morning light",
+      "bolts": "holy-gold",
+      "lamps": {
+        "back": {
+          "colour": [
+            1.0,
+            0.75,
+            0.55
+          ],
+          "power": 230
+        },
+        "key": {
+          "colour": [
+            1.0,
+            0.9,
+            0.8
+          ],
+          "power": 65
+        },
+        "rim": {
+          "colour": [
+            1.0,
+            0.7,
+            0.5
+          ],
+          "power": 60
+        },
+        "edge": {
+          "colour": [
+            0.6,
+            0.7,
+            1.0
+          ],
+          "power": 30
+        },
+        "face": {
+          "colour": [
+            1.0,
+            0.95,
+            0.9
+          ],
+          "power": 6.0
+        }
+      },
+      "set": {
+        "SET_window": 0.35,
+        "SET_torch": 0.06
+      },
+      "world": {
+        "colour": [
+          0.03,
+          0.025,
+          0.03
+        ],
+        "strength": 1.0
+      },
+      "expect": {
+        "cast": "warm",
+        "face_luma": [
+          0.14,
+          0.7
+        ],
+        "face_over_back": 1.05,
+        "crushed": 0.35,
+        "clipped": 0.05
+      }
+    }
+  }
+}

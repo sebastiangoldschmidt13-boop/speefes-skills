@@ -1,0 +1,17 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "push-in",
+  "title": "Push in",
+  "use_for": "a feeling growing or an important moment",
+  "keys": [
+    {
+      "t": 0,
+      "distance": 1.25
+    },
+    {
+      "t": 1,
+      "distance": 0.85
+    }
+  ],
+  "basis": "house choice, to be judged by eye"
+}

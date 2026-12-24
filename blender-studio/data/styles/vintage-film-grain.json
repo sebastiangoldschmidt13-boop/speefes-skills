@@ -1,0 +1,51 @@
+{
+  "schema": "bs.style.v1",
+  "id": "vintage-film-grain",
+  "name": "Vintage film grain",
+  "tier": "realistic",
+  "lens_mm": 50,
+  "shot_default": "MS",
+  "lighting_rig": "cinematic-three-point",
+  "colour_intent": "Faded, warm-shifted colour like an aged print: lifted blacks, softened highlights, slightly muted saturation, gentle grain.",
+  "grade_notes": "Lifted blacks, warm cast in the highlights, soft contrast, fine grain and mild edge softness. Grain and halation are applied as an effect on the finished frame, not simulated in the scene lights. Taste decisions belong to the owner.",
+  "motion": {
+    "walk_cycle_frames": 28,
+    "blink_interval_s": [
+      3,
+      5
+    ]
+  },
+  "physics_preset": "world-realistic",
+  "audio": {
+    "dialogue_lufs": -27,
+    "music_lufs": -33,
+    "delivery_target": "streaming-netflix-dialog-gated"
+  },
+  "sources": [
+    {
+      "field": "lens_mm",
+      "basis": "unverified",
+      "ref": "House choice: 50 mm, the classic standard lens of older cameras. Not read from a source."
+    },
+    {
+      "field": "motion.walk_cycle_frames",
+      "basis": "secondary",
+      "ref": "Frames per full two-step cycle at 24 fps: steps per minute = 2880 / frames, so 28 gives 102.9 steps per minute. Inside the 100 to 120 band in vault Research/Realism-Facts (secondary: gait tables via a search digest), the same basis as cinematic-realistic.json."
+    },
+    {
+      "field": "motion.blink_interval_s",
+      "basis": "secondary",
+      "ref": "Vault Research/Realism-Facts: about 17 blinks a minute at rest (Bentivoglio 1997, via search digest), intervals 2 to 10 s. The range 3 to 5 s is the addendum default, as in cinematic-realistic.json."
+    },
+    {
+      "field": "audio.dialogue_lufs",
+      "basis": "sourced",
+      "ref": "Netflix sound mix specification, read 2026-11-29 at studiopartner.netflix.net/studio/branded-sound-mix-spec-and-best-practices: -27 LKFS, plus or minus 2 LU, dialog-gated; true peak at most -2 dBTP."
+    },
+    {
+      "field": "audio.music_lufs",
+      "basis": "unverified",
+      "ref": "House value: music bed 6 LU under the delivery target. No source read."
+    }
+  ]
+}

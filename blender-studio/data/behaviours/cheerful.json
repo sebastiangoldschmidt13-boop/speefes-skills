@@ -1,0 +1,81 @@
+{
+  "schema": "bs.behaviour.v1",
+  "id": "cheerful",
+  "title": "The cheerful one",
+  "note": "happy at rest, shows everything, gets over things fast",
+  "default_mood": "happy",
+  "expressiveness": 1.2,
+  "reactions": {
+    "sees-monster": {
+      "mood": "scared",
+      "strength": 1.0,
+      "attack_s": 0.1,
+      "hold_s": 0.8,
+      "fade_s": 0.6
+    },
+    "gets-gift": {
+      "mood": "happy",
+      "strength": 1.0,
+      "attack_s": 0.3,
+      "hold_s": 2.0,
+      "fade_s": 1.0
+    },
+    "wins": {
+      "mood": "excited",
+      "strength": 1.0,
+      "attack_s": 0.25,
+      "hold_s": 1.8,
+      "fade_s": 1.2
+    },
+    "loses": {
+      "mood": "sad",
+      "strength": 0.7,
+      "attack_s": 0.6,
+      "hold_s": 1.2,
+      "fade_s": 0.8
+    },
+    "is-insulted": {
+      "mood": "confused",
+      "strength": 0.8,
+      "attack_s": 0.4,
+      "hold_s": 1.2,
+      "fade_s": 0.8
+    },
+    "loud-noise": {
+      "mood": "surprised",
+      "strength": 1.0,
+      "attack_s": 0.08,
+      "hold_s": 0.6,
+      "fade_s": 0.6
+    },
+    "finds-something": {
+      "mood": "curious",
+      "strength": 1.0,
+      "attack_s": 0.4,
+      "hold_s": 2.5,
+      "fade_s": 1.0
+    },
+    "is-watched": {
+      "mood": "shy",
+      "strength": 0.7,
+      "attack_s": 0.6,
+      "hold_s": 2.0,
+      "fade_s": 1.0
+    },
+    "waits-too-long": {
+      "mood": "bored",
+      "strength": 1.0,
+      "attack_s": 1.5,
+      "hold_s": 4.0,
+      "fade_s": 1.0
+    },
+    "works-all-night": {
+      "mood": "tired",
+      "strength": 1.0,
+      "attack_s": 1.0,
+      "hold_s": 10.0,
+      "fade_s": 3.0
+    }
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

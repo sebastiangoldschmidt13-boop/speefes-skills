@@ -1,0 +1,98 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "wave-hand",
+ "name": "Wave hand",
+ "duration_s": 1.6,
+ "fps": 24,
+ "loop": false,
+ "frames": 38,
+ "bones_used": [
+  "upper_arm.R",
+  "forearm.R"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "house choice, to be judged by eye",
+ "purpose": "Right arm only (the character's right, bones ending .R). Raise, three sweeps, lower.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "forearm.R",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   8,
+   "forearm.R",
+   "rot_y_deg",
+   25.0
+  ],
+  [
+   11,
+   "forearm.R",
+   "rot_y_deg",
+   43.0
+  ],
+  [
+   15,
+   "forearm.R",
+   "rot_y_deg",
+   7.0
+  ],
+  [
+   19,
+   "forearm.R",
+   "rot_y_deg",
+   43.0
+  ],
+  [
+   23,
+   "forearm.R",
+   "rot_y_deg",
+   7.0
+  ],
+  [
+   27,
+   "forearm.R",
+   "rot_y_deg",
+   43.0
+  ],
+  [
+   30,
+   "forearm.R",
+   "rot_y_deg",
+   25.0
+  ],
+  [
+   38,
+   "forearm.R",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   0,
+   "upper_arm.R",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   8,
+   "upper_arm.R",
+   "rot_y_deg",
+   95.0
+  ],
+  [
+   30,
+   "upper_arm.R",
+   "rot_y_deg",
+   95.0
+  ],
+  [
+   38,
+   "upper_arm.R",
+   "rot_y_deg",
+   0.0
+  ]
+ ]
+}

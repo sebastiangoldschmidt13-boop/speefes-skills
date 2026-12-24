@@ -1,0 +1,17 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "orbit-left",
+  "title": "Orbit to the left",
+  "use_for": "showing a character from more than one side",
+  "keys": [
+    {
+      "t": 0,
+      "azimuth": 25
+    },
+    {
+      "t": 1,
+      "azimuth": -25
+    }
+  ],
+  "basis": "house choice, to be judged by eye"
+}

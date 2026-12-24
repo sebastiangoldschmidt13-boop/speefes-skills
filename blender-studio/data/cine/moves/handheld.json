@@ -1,0 +1,19 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "handheld",
+  "title": "Hand held",
+  "use_for": "being there with them",
+  "keys": [
+    {
+      "t": 0
+    },
+    {
+      "t": 1
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "shake": {
+    "deg": 0.9,
+    "hz": 1.6
+  }
+}

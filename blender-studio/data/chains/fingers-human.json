@@ -1,0 +1,14 @@
+{
+  "schema": "bs.chain.v1",
+  "id": "fingers-human",
+  "note": "Five fingers with three joints (the thumb two), for a human-length hand bone that runs from the wrist to the middle fingertip.",
+  "basis": "house choice, to be judged by eye; segment lengths are not from a source",
+  "parents": ["hand.L", "hand.R"],
+  "chains": [
+    {"name": "thumb", "start_along": 0.18, "across": -0.22, "splay_deg": -35, "segments": [0.24, 0.18], "width": 0.13},
+    {"name": "index", "start_along": 0.52, "across": -0.15, "segments": [0.22, 0.14, 0.11], "width": 0.1},
+    {"name": "middle", "start_along": 0.52, "across": -0.04, "segments": [0.24, 0.15, 0.11], "width": 0.1},
+    {"name": "ring", "start_along": 0.51, "across": 0.07, "segments": [0.22, 0.14, 0.11], "width": 0.1},
+    {"name": "pinky", "start_along": 0.49, "across": 0.18, "segments": [0.17, 0.11, 0.1], "width": 0.09}
+  ]
+}

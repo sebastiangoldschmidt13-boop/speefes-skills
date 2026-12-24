@@ -1,0 +1,12 @@
+{
+  "schema": "bs.shader.v1",
+  "id": "toon-2band",
+  "kind": "toon",
+  "bands": [
+    {"from": 0.0, "level": 0.35},
+    {"from": 0.45, "level": 1.0}
+  ],
+  "purpose": "Cel shading with a shadow band and a lit band.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "The scene's lighting on a white surface, divided by the light reference, picks the band: 'from' is where a band starts on that scale, 'level' is how bright the base colour shows in it (1.0 = as painted). Eevee only (Shader to RGB)."
+}

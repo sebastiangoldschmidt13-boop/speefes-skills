@@ -1,0 +1,10 @@
+{
+  "schema": "bs.chain.v1",
+  "id": "tail-simple",
+  "note": "A five-bone tail off the back of the hips, for wave and jiggle tools (animals, costumes).",
+  "basis": "house choice, to be judged by eye",
+  "parents": ["hips"],
+  "chains": [
+    {"name": "tail", "start_along": 0.2, "across": 0.5, "splay_deg": 120, "segments": [0.55, 0.5, 0.45, 0.4, 0.35], "width": 0.35}
+  ]
+}

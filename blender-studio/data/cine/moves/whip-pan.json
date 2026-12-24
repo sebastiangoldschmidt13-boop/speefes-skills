@@ -1,0 +1,22 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "whip-pan",
+  "title": "Whip onto the subject",
+  "use_for": "a surprise or a cut between actions",
+  "keys": [
+    {
+      "t": 0,
+      "azimuth": -70
+    },
+    {
+      "t": 0.18,
+      "azimuth": 0
+    },
+    {
+      "t": 1,
+      "azimuth": 3
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "ease": "out"
+}

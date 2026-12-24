@@ -1,0 +1,64 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "blade-high",
+  "title": "Blade raised out to the side",
+  "bones": {
+    "upper_arm.R": [
+      -45,
+      35,
+      10
+    ],
+    "forearm.R": [
+      -100,
+      0,
+      0
+    ],
+    "upper_arm.L": [
+      -35,
+      15,
+      -10
+    ],
+    "forearm.L": [
+      -35,
+      0,
+      0
+    ],
+    "chest": [
+      4,
+      0,
+      -22
+    ],
+    "thigh.L": [
+      -28,
+      -4,
+      0
+    ],
+    "shin.L": [
+      30,
+      0,
+      0
+    ],
+    "thigh.R": [
+      20,
+      6,
+      0
+    ],
+    "shin.R": [
+      20,
+      0,
+      0
+    ],
+    "head": [
+      0,
+      0,
+      12
+    ],
+    "hand.R": [
+      95,
+      25,
+      0
+    ]
+  },
+  "hips_drop_legs": 0.1,
+  "basis": "house pose for a held blade, chosen by measuring blade-to-head clearance on the blocky main character; to be judged by eye"
+}

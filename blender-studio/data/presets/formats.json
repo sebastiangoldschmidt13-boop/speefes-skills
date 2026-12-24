@@ -1,0 +1,111 @@
+{
+  "schema": "bs.formats.v1",
+  "default_aspect": "16-9",
+  "default_resolution": "1080p",
+  "default_fps": "24",
+  "aspects": {
+    "16-9": {
+      "label": "16:9",
+      "ratio": [16, 9],
+      "resolutions": [
+        {"name": "720p", "width": 1280, "height": 720},
+        {"name": "1080p", "width": 1920, "height": 1080},
+        {"name": "1440p", "width": 2560, "height": 1440},
+        {"name": "2160p", "width": 3840, "height": 2160}
+      ],
+      "typical": "HDTV, YouTube and web video, phones and laptops held sideways. The project default."
+    },
+    "239-100": {
+      "label": "2.39:1",
+      "ratio": [239, 100],
+      "resolutions": [
+        {"name": "scope-1080-wide", "width": 1920, "height": 804},
+        {"name": "scope-2k", "width": 2048, "height": 858},
+        {"name": "scope-uhd-wide", "width": 3840, "height": 1608}
+      ],
+      "typical": "Anamorphic widescreen (scope) cinema, some commercials and music videos. Delivered as a letterboxed 16:9 file on the web."
+    },
+    "1-1": {
+      "label": "1:1",
+      "ratio": [1, 1],
+      "resolutions": [
+        {"name": "square-1080", "width": 1080, "height": 1080},
+        {"name": "square-1440", "width": 1440, "height": 1440}
+      ],
+      "typical": "Square posts on social apps."
+    },
+    "4-5": {
+      "label": "4:5",
+      "ratio": [4, 5],
+      "resolutions": [
+        {"name": "portrait-1080", "width": 1080, "height": 1350},
+        {"name": "portrait-864", "width": 864, "height": 1080}
+      ],
+      "typical": "Tall feed posts on social apps, a little taller than square."
+    },
+    "9-16": {
+      "label": "9:16",
+      "ratio": [9, 16],
+      "resolutions": [
+        {"name": "vertical-720", "width": 720, "height": 1280},
+        {"name": "vertical-1080", "width": 1080, "height": 1920},
+        {"name": "vertical-2160", "width": 2160, "height": 3840}
+      ],
+      "typical": "Vertical phone video: Shorts, Reels, TikTok and stories."
+    },
+    "4-3": {
+      "label": "4:3",
+      "ratio": [4, 3],
+      "resolutions": [
+        {"name": "vga", "width": 640, "height": 480},
+        {"name": "xga", "width": 1024, "height": 768},
+        {"name": "hd-4x3", "width": 1440, "height": 1080}
+      ],
+      "typical": "Older television and monitors, silent-era film, and a deliberate retro look."
+    }
+  },
+  "frame_rates": {
+    "23-976": {
+      "fps": 23.976,
+      "exact": "24000/1001",
+      "typical": "Film-look video that must fit NTSC-style 59.94 Hz systems: streaming masters and many US deliveries. Visually the same as 24."
+    },
+    "24": {
+      "fps": 24,
+      "exact": "24/1",
+      "typical": "Cinema and the film look. The project default. Hand-drawn animation is often drawn on twos (12 drawings a second)."
+    },
+    "25": {
+      "fps": 25,
+      "exact": "25/1",
+      "typical": "PAL-region television and web video made there (Europe and many other regions)."
+    },
+    "30": {
+      "fps": 30,
+      "exact": "30/1",
+      "typical": "NTSC-region television (stated 29.97, exactly 30000/1001), social video and screen recordings. Use 30 only when the platform asks for it."
+    },
+    "48": {
+      "fps": 48,
+      "exact": "48/1",
+      "typical": "High frame rate cinema experiments. Evenly resamples to 24 by dropping every other frame. Rare in delivery."
+    },
+    "60": {
+      "fps": 60,
+      "exact": "60/1",
+      "typical": "Sports, gameplay capture and smooth screen motion. 60 is not a whole multiple of 24 (it is 2.5 times), so avoid mixing it with 24 fps footage in one timeline."
+    }
+  },
+  "notes": {
+    "ratio_check": "check_data.py checks that every resolution's width divided by height is within 1 percent of its ratio. 2.39:1 sizes are rounded to even pixel counts, so they sit 0.1 to 0.2 percent from exact.",
+    "keys": "Keys avoid dots and colons so they match the sources field patterns: 239-100 is 2.39:1, 23-976 is 23.976 fps.",
+    "stage": "The stage code renders its proof frames at 640x360 (16:9) and does not read this file yet.",
+    "frame_counts": "Frame counts in moves.json and walk cycles are counted at 24 fps. At another rate multiply the count by new_fps / 24 to keep the same duration.",
+    "ntsc": "23.976 and 29.97 are the exact ratios 24000/1001 and 30000/1001; project files should store the fraction, not the rounded number."
+  },
+  "sources": [
+    {"field": "aspects.*", "basis": "secondary", "ref": "Wikipedia Aspect ratio (image), read 2026-11-29 through a summarising tool (WebFetch): 16:9 is the international HDTV format; 2.39:1 is scope cinema, commercials and some music videos; 1:1 square on social apps; 9:16 vertical phone video; 4:3 old TV and monitors, and VGA 640x480. The page gives no pixel sizes except 640x480 and a Blu-ray 1920x800 for 2.4:1. The other pixel sizes and the 4:5 social use are common sizes, not read from a page (unverified); their ratios are checked by arithmetic in check_data.py."},
+    {"field": "frame_rates.*", "basis": "secondary", "ref": "Wikipedia Frame rate, read 2026-11-29 through a summarising tool (WebFetch): 24 is the 35 mm sound film standard; 25 is the PAL-region rate; 30 (29.97) is the NTSC-region rate for interlaced formats; 48 is a two-blade-shutter multiple of 24 and was planned for the Avatar sequels; 60 was the analog TV rate in North America and Japan and is called a minimum for smooth gameplay. The page does not mention 23.976, so that row and the use notes for 30 and 60 in streaming and web are unverified. The exact fractions are arithmetic."},
+    {"field": "default_aspect", "basis": "unverified", "ref": "The project default is 16:9 from the addendum; a house choice."}
+  ]
+}

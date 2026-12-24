@@ -1,0 +1,16 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "smug",
+  "title": "Smug",
+  "mood": "proud",
+  "use_for": "confident, teasing",
+  "face": {
+    "lid_L": 0.36,
+    "lid_R": 0.36,
+    "brow_raise_L": 0.055,
+    "brow_raise_R": -0.012,
+    "smile": 0.45,
+    "look_x": 0.5
+  },
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

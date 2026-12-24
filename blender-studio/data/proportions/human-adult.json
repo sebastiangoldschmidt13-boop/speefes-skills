@@ -1,0 +1,41 @@
+{
+  "schema": "bs.proportions.v1",
+  "id": "human-adult",
+  "archetype": "humanoid",
+  "reference_height_m": 1.75,
+  "hip_height": 0.53,
+  "trunk_joints": {
+    "spine": [0.0, 0.0, 0.096],
+    "chest": [0.0, 0.0, 0.192],
+    "neck": [0.0, 0.0, 0.288],
+    "head": [0.0, 0.0, 0.34],
+    "head_top": [0.0, 0.0, 0.47],
+    "shoulder.L": [0.02, 0.0, 0.27],
+    "upper_arm.L": [0.1295, 0.0, 0.288],
+    "thigh.L": [0.0625, 0.0, 0.0]
+  },
+  "segments": {
+    "upper_arm": 0.186,
+    "forearm": 0.146,
+    "hand": 0.108,
+    "thigh": 0.245,
+    "shin": 0.246,
+    "foot": 0.114
+  },
+  "tolerance": 0.03,
+  "basis": "read from published tables where marked; the split of the trunk and the clavicle place are house choices",
+  "sources": [
+    {"fields": ["segments.upper_arm", "segments.forearm", "segments.hand", "segments.thigh", "segments.shin"], "basis": "read",
+     "ref": "Muhajir Ab. Rahim et al., Modeling and Simulation of Sit-to-Stand Exercise (IFMBE Proceedings 15, 2007): arm 0.186H, lower arm 0.146H, hand 0.108H, thigh 0.245H, shank 0.246H, foot height 0.039H, trunk 0.288H, neck 0.052H, head 0.13H. https://www.researchgate.net/publication/302391908 (read 2026-11-29)"},
+    {"fields": ["hip_height", "trunk_joints.neck", "trunk_joints.head", "trunk_joints.head_top"], "basis": "derived",
+     "ref": "Sums of the read segments: 0.039+0.246+0.245 = 0.530 hip height; +0.288 trunk = 0.818 shoulder height; +0.052 neck = 0.870 chin; +0.13 head = 1.0."},
+    {"fields": ["trunk_joints.thigh.L"], "basis": "derived",
+     "ref": "M. Dekker, Mechanical design of a humanoid robot's lower body (2010): human hip joint width 0.236 of leg height; 0.236 x 0.530 = 0.125H, half 0.0625H. https://techunited.nl/media/files/humanoid/MaartenDekker_GRAD2010_Mechanical_design_of_a_humanoid_robots_lower_body.pdf (read 2026-11-29)"},
+    {"fields": ["trunk_joints.upper_arm.L"], "basis": "unverified",
+     "ref": "0.259H shoulder width, half 0.1295H. The figure value was seen in search excerpts; its label was not confirmed in text, and the joint centres sit a little inside the shoulder breadth."},
+    {"fields": ["segments.foot"], "basis": "house choice",
+     "ref": "Foot length is 0.152H in the read table; the ankle-to-toe bone is taken as three quarters of it."},
+    {"fields": ["trunk_joints.spine", "trunk_joints.chest", "trunk_joints.shoulder.L"], "basis": "house choice",
+     "ref": "The trunk split into thirds and the place of the clavicle joint are not from a source."}
+  ]
+}

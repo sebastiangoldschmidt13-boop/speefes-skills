@@ -1,0 +1,49 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "punch-right",
+  "title": "Right punch",
+  "bones": {
+    "upper_arm.R": [
+      -92,
+      0,
+      45
+    ],
+    "forearm.R": [
+      0,
+      0,
+      0
+    ],
+    "upper_arm.L": [
+      -40,
+      25,
+      -15
+    ],
+    "forearm.L": [
+      -110,
+      0,
+      0
+    ],
+    "chest": [
+      8,
+      0,
+      24
+    ],
+    "thigh.L": [
+      -26,
+      0,
+      0
+    ],
+    "shin.L": [
+      30,
+      0,
+      0
+    ],
+    "thigh.R": [
+      16,
+      0,
+      0
+    ]
+  },
+  "hips_drop_legs": 0.08,
+  "basis": "house pose made for this studio's A-pose rigs; to be judged by eye"
+}

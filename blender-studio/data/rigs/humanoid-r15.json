@@ -1,0 +1,106 @@
+{
+  "schema": "bs.rig.v1",
+  "id": "humanoid-r15",
+  "name": "Roblox R15 (measured from the installed Studio)",
+  "kind": "humanoid",
+  "units": "m",
+  "orientation": {
+    "forward": "-Y",
+    "left": "+X",
+    "up": "+Z"
+  },
+  "source": {
+    "bones_and_parents": "bfs/blender/build_r15.py PARENT",
+    "measured": "version-8d7a1009c17e4ff8/content/avatar/characterR15.rbxm",
+    "library_files": "library/characters/CHR-00N_roblox-r15_v00N.blend"
+  },
+  "bones": [
+    {
+      "name": "HumanoidRootPart",
+      "parent": null
+    },
+    {
+      "name": "LowerTorso",
+      "parent": "HumanoidRootPart"
+    },
+    {
+      "name": "UpperTorso",
+      "parent": "LowerTorso"
+    },
+    {
+      "name": "Head",
+      "parent": "UpperTorso"
+    },
+    {
+      "name": "LeftUpperArm",
+      "parent": "UpperTorso"
+    },
+    {
+      "name": "LeftLowerArm",
+      "parent": "LeftUpperArm"
+    },
+    {
+      "name": "LeftHand",
+      "parent": "LeftLowerArm"
+    },
+    {
+      "name": "RightUpperArm",
+      "parent": "UpperTorso"
+    },
+    {
+      "name": "RightLowerArm",
+      "parent": "RightUpperArm"
+    },
+    {
+      "name": "RightHand",
+      "parent": "RightLowerArm"
+    },
+    {
+      "name": "LeftUpperLeg",
+      "parent": "LowerTorso"
+    },
+    {
+      "name": "LeftLowerLeg",
+      "parent": "LeftUpperLeg"
+    },
+    {
+      "name": "LeftFoot",
+      "parent": "LeftLowerLeg"
+    },
+    {
+      "name": "RightUpperLeg",
+      "parent": "LowerTorso"
+    },
+    {
+      "name": "RightLowerLeg",
+      "parent": "RightUpperLeg"
+    },
+    {
+      "name": "RightFoot",
+      "parent": "RightLowerLeg"
+    }
+  ],
+  "limits": {},
+  "limits_note": "none: the builder adds no limit constraint",
+  "hinge_bones": {
+    "knees": [
+      "LeftLowerLeg",
+      "RightLowerLeg"
+    ],
+    "elbows": [
+      "LeftLowerArm",
+      "RightLowerArm"
+    ]
+  },
+  "contact_bones": [
+    "LeftFoot",
+    "RightFoot"
+  ],
+  "contact_rule": {
+    "ground_z_m": 0.0,
+    "rest_pose_tolerance_m": 0.02
+  },
+  "clips": [],
+  "clip_defs": {},
+  "clips_note": "the shared clips use our standard names and reach this rig through data/proportions/bone-maps/roblox-r15.json"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "snap-zoom",
+  "title": "Snap zoom",
+  "use_for": "a shock or a sudden idea (anime)",
+  "keys": [
+    {
+      "t": 0,
+      "lens": 1.0
+    },
+    {
+      "t": 0.45,
+      "lens": 1.0
+    },
+    {
+      "t": 0.55,
+      "lens": 1.8
+    },
+    {
+      "t": 1,
+      "lens": 1.86
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "ease": "out"
+}

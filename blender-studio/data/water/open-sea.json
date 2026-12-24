@@ -1,0 +1,17 @@
+{
+  "schema": "bs.water.v1",
+  "id": "open-sea",
+  "size_m": 40.0,
+  "resolution": 9,
+  "wave_scale": 1.2,
+  "choppiness": 1.2,
+  "wind_velocity": 20.0,
+  "time_rate": 0.8,
+  "colour": [
+    0.01,
+    0.07,
+    0.14
+  ],
+  "purpose": "A rough open sea.",
+  "basis": "house choice, to be judged by eye"
+}

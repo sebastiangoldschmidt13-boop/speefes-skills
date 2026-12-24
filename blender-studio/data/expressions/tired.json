@@ -1,0 +1,15 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "tired",
+  "title": "Tired",
+  "mood": "tired",
+  "use_for": "worn out, after the fight",
+  "face": {
+    "lid": 0.4,
+    "lid_tilt": -4,
+    "brow_raise": -0.008,
+    "mouth": 0.08,
+    "smile": -0.2
+  },
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

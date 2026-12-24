@@ -1,0 +1,27 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "neutral",
+  "title": "Neutral",
+  "feeling": "nothing in particular",
+  "posture": {},
+  "motion": {
+    "tempo": 1.0,
+    "amplitude": {
+      "arms": 1.0,
+      "legs": 1.0,
+      "torso": 1.0,
+      "bob": 1.0
+    }
+  },
+  "face": {
+    "blinks_per_min": 16,
+    "wander": 0.15,
+    "saccade_s": 1.8,
+    "smile": 0.0
+  },
+  "stage": {
+    "angle": "eye-level",
+    "grade": "natural-neutral"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

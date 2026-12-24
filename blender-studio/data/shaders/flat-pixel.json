@@ -1,0 +1,10 @@
+{
+  "schema": "bs.shader.v1",
+  "id": "flat-pixel",
+  "kind": "flat",
+  "level": 1.0,
+  "interpolation": "Closest",
+  "purpose": "Unlit pixel-art look for Minecraft skins and other pixel textures: no shading, hard pixel edges.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "The base colour is emitted as it is, so lights and shadows do not change it. The render's view transform still does: use Standard to see the painted colours, since AgX shifts them. Image textures that feed the colour or the cut-out are set to the named interpolation and set back when the look is removed."
+}

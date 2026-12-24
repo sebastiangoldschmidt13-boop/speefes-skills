@@ -1,0 +1,33 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "skin-deep",
+  "generator": "skin",
+  "seed": 72,
+  "size": 1024,
+  "tiles_per_metre": 4.0,
+  "relief_mm": 0.4,
+  "metallic": 0.0,
+  "params": {
+    "colour": [
+      0.42,
+      0.27,
+      0.2
+    ],
+    "colour_red": [
+      0.4,
+      0.2,
+      0.17
+    ],
+    "colour_yellow": [
+      0.47,
+      0.31,
+      0.19
+    ],
+    "mottling": 0.45,
+    "pores": 90,
+    "freckles": 0.0,
+    "roughness": 0.48
+  },
+  "purpose": "The same skin structure with a deep tone.",
+  "basis": "house choice, to be judged by eye"
+}

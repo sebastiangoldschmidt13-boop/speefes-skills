@@ -1,0 +1,12 @@
+{
+  "schema": "bs.bolt-styles.v1",
+  "basis": "house colour sets for electric effects; the core is near white, the shell and the light carry the colour",
+  "styles": {
+    "storm-blue": {"title": "Storm blue", "use_for": "natural lightning, power waking", "core": [0.55, 0.78, 1.0], "shell": [0.1, 0.38, 1.0], "crawl": [0.12, 0.45, 1.0], "sparks": [0.55, 0.75, 1.0], "flash": [0.6, 0.75, 1.0]},
+    "wrath-crimson": {"title": "Wrath crimson", "use_for": "anger, a destructive strike", "core": [1.0, 0.72, 0.62], "shell": [1.0, 0.08, 0.03], "crawl": [1.0, 0.14, 0.05], "sparks": [1.0, 0.45, 0.2], "flash": [1.0, 0.55, 0.4]},
+    "arcane-violet": {"title": "Arcane violet", "use_for": "magic, an ancient power", "core": [0.85, 0.72, 1.0], "shell": [0.45, 0.1, 1.0], "crawl": [0.5, 0.15, 1.0], "sparks": [0.75, 0.5, 1.0], "flash": [0.75, 0.6, 1.0]},
+    "holy-gold": {"title": "Golden", "use_for": "triumph, a blessed blade", "core": [1.0, 0.94, 0.75], "shell": [1.0, 0.6, 0.08], "crawl": [1.0, 0.65, 0.12], "sparks": [1.0, 0.8, 0.4], "flash": [1.0, 0.85, 0.65]},
+    "toxic-green": {"title": "Toxic green", "use_for": "corruption, poison, dread", "core": [0.78, 1.0, 0.72], "shell": [0.12, 1.0, 0.1], "crawl": [0.2, 1.0, 0.15], "sparks": [0.55, 1.0, 0.35], "flash": [0.6, 1.0, 0.6]},
+    "ember": {"title": "Ember", "use_for": "the quiet after: warm crawling remains", "core": [1.0, 0.85, 0.6], "shell": [1.0, 0.35, 0.05], "crawl": [1.0, 0.42, 0.1], "sparks": [1.0, 0.6, 0.25], "flash": [1.0, 0.75, 0.55]}
+  }
+}

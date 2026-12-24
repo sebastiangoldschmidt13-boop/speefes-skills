@@ -1,0 +1,23 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "look-up",
+  "title": "Look up",
+  "bones": {
+    "head": [
+      -24,
+      0,
+      0
+    ],
+    "neck": [
+      -8,
+      0,
+      0
+    ],
+    "chest": [
+      -4,
+      0,
+      0
+    ]
+  },
+  "basis": "house pose made for this studio's A-pose rigs; to be judged by eye"
+}

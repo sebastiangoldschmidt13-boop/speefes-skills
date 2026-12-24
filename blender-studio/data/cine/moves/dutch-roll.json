@@ -1,0 +1,18 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "dutch-roll",
+  "title": "Rolling tilt",
+  "use_for": "things going wrong",
+  "keys": [
+    {
+      "t": 0,
+      "roll": 0
+    },
+    {
+      "t": 1,
+      "roll": 13,
+      "distance": 0.92
+    }
+  ],
+  "basis": "house choice, to be judged by eye"
+}

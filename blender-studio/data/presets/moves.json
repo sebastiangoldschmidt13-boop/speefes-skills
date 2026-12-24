@@ -1,0 +1,58 @@
+{
+  "schema": "bs.moves.v1",
+  "fps_basis": 24,
+  "kinds": ["static", "dolly", "crane", "pan", "tilt", "orbit", "handheld"],
+  "moves": {
+    "static": {
+      "kind": "static", "frames": 0,
+      "description": "The camera does not move. The default, and often the best choice."
+    },
+    "dolly-in": {
+      "kind": "dolly", "frames": 48, "start_scale": 1.0, "end_scale": 0.8, "ease": "in-out",
+      "description": "Move toward the subject. Scales multiply the shot distance, so 0.8 ends at 80 percent of the starting distance."
+    },
+    "dolly-out": {
+      "kind": "dolly", "frames": 48, "start_scale": 1.0, "end_scale": 1.25, "ease": "in-out",
+      "description": "Move away from the subject. Reveals space or marks a moment of loss."
+    },
+    "push-in-slow": {
+      "kind": "dolly", "frames": 120, "start_scale": 1.0, "end_scale": 0.92, "ease": "in-out",
+      "description": "A slow creeping push over 5 seconds. The viewer feels it more than sees it."
+    },
+    "crane-up": {
+      "kind": "crane", "frames": 96, "rise_m": 1.5, "tilt_down_deg": 8, "ease": "in-out",
+      "description": "The camera rises and tilts down a little to keep the subject in frame. Reveals the scene around the subject."
+    },
+    "pan-left": {
+      "kind": "pan", "frames": 72, "start_angle_deg": 0, "end_angle_deg": -25, "ease": "in-out",
+      "description": "The camera turns left about its vertical axis. Negative degrees are left, positive are right."
+    },
+    "tilt-up": {
+      "kind": "tilt", "frames": 72, "start_angle_deg": 0, "end_angle_deg": 18, "ease": "in-out",
+      "description": "The camera turns up about its side axis. Positive degrees are up, negative are down. Shows height."
+    },
+    "handheld-subtle": {
+      "kind": "handheld", "frames": 96, "noise_rot_deg": 0.25, "noise_pos_mm": 4, "noise_hz": [0.6, 2.0], "ease": "linear",
+      "description": "A small continuous shake as if held by a person. Loops over 96 frames (4 seconds). Keep it small: a large shake reads as an accident."
+    },
+    "orbit-slow": {
+      "kind": "orbit", "frames": 144, "start_angle_deg": 0, "end_angle_deg": 30, "ease": "in-out",
+      "description": "The camera circles the subject at a constant distance, keeping it in frame. Positive degrees go to the camera's right of the subject."
+    }
+  },
+  "notes": {
+    "frames": "Frames are counted at fps_basis (24). At another frame rate multiply by new_fps / 24 to keep the duration.",
+    "overlap": "static, dolly-in, dolly-out and push-in-slow repeat the values in cameras.json movements, which the stage code reads. check_data.py fails if the two files disagree. Do not edit one without the other.",
+    "stage": "The stage code reads only cameras.json movements today. crane-up, pan-left, tilt-up, handheld-subtle and orbit-slow are not read by it yet; they are catalogue entries for the owner and the agents.",
+    "units": "Angles are in degrees, lengths in metres and noise_pos_mm in millimetres. noise_hz is the low and high frequency of the shake.",
+    "ease": "One of linear, in, out, in-out (the same list cameras.json uses). An ease is not needed when frames is 0."
+  },
+  "sources": [
+    {"field": "fps_basis", "basis": "unverified", "ref": "Movement frames are counted at 24 fps in cameras.json notes (the addendum default); a house convention."},
+    {"field": "moves.static", "basis": "unverified", "ref": "From the addendum 2026-11-29 (static, frames 0)."},
+    {"field": "moves.dolly-in.*", "basis": "unverified", "ref": "From the addendum 2026-11-29 and cameras.json; a house value, not measured."},
+    {"field": "moves.dolly-out.*", "basis": "unverified", "ref": "S3 addition in cameras.json, same shape; house value."},
+    {"field": "moves.push-in-slow.*", "basis": "unverified", "ref": "S3 addition in cameras.json, same shape; house value."},
+    {"field": "moves.*", "basis": "unverified", "ref": "House values written 2026-11-29 by S3: frame counts, angles, rise, tilt compensation and shake size and frequency are craft conventions to be judged by eye on a real shot. No source read; the move names are common film-grammar terms."}
+  ]
+}

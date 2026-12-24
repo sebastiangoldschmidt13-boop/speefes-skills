@@ -1,0 +1,11 @@
+{
+  "schema": "bs.shader.v1",
+  "id": "rim-light",
+  "kind": "rim",
+  "colour": [0.35, 0.6, 1.0],
+  "strength": 1.2,
+  "power": 3.0,
+  "purpose": "A coloured light on surfaces seen at a grazing angle, added on top of the material or of a base look.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "Strength is relative to the light reference. Power makes the rim narrower. It follows the view angle, so on flat-faced blocky meshes it tints whole side faces and does not draw a thin line."
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "bs.delivery.v1",
+  "id": "meta-reels-ads",
+  "title": "Meta Reels ad, vertical",
+  "render": {
+    "resolution": [
+      1440,
+      2560
+    ],
+    "quality": "final",
+    "bit_depth": 8
+  },
+  "video": {
+    "container": "mp4",
+    "codec": "libx264",
+    "profile": "high",
+    "pix_fmt": "yuv420p",
+    "speed": "slow",
+    "bitrate": "18M",
+    "maxrate": "24M",
+    "bufsize": "36M",
+    "bframes": 2,
+    "gop_seconds": 0.5,
+    "faststart": true
+  },
+  "audio": {
+    "codec": "aac",
+    "rate": 48000,
+    "channels": 2,
+    "bitrate": "192k",
+    "loudness_lufs": -14.0,
+    "true_peak_dbtp": -1.0
+  },
+  "limits": {
+    "max_seconds": {
+      "value": 900,
+      "level": "fail",
+      "basis": "official: Meta ads guide, up to 15 minutes"
+    },
+    "max_bytes": {
+      "value": 4000000000,
+      "level": "fail",
+      "basis": "official: Meta ads guide, 4 GB"
+    }
+  },
+  "basis": {
+    "format": "Official: Meta ads guide, Instagram Reels video: MP4 or MOV, 9:16, 1440x2560 recommended, H.264, AAC stereo 128 kbps or more, vault note Video-Editing/Platform-Profiles (read 2026-11-11, corrected 2026-11-13).",
+    "loudness": "House: -14 LUFS +/-2, true peak at most -1 dBTP; no platform page read gives a target.",
+    "bitrate": "House."
+  },
+  "safe_zone": {
+    "top": 0.14,
+    "bottom": 0.35,
+    "left": 0.06,
+    "right": 0.06,
+    "basis": "official for Meta Reels ads: keep 14% top, 35% bottom and 6% each side free of text and logos (facebook.com/business/ads-guide/update/video/instagram-reels)"
+  }
+}

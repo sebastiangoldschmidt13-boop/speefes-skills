@@ -1,0 +1,83 @@
+{
+ "schema": "bfs.animguard.v1.report",
+ "rig": {
+  "root": "root",
+  "hips": "hips",
+  "spine": "spine",
+  "chest": "chest",
+  "neck": "neck",
+  "head": "head",
+  "upper_arm.L": "upper_arm.L",
+  "forearm.L": "forearm.L",
+  "hand.L": "hand.L",
+  "upper_arm.R": "upper_arm.R",
+  "forearm.R": "forearm.R",
+  "hand.R": "hand.R",
+  "thigh.L": "thigh.L",
+  "shin.L": "shin.L",
+  "foot.L": "foot.L",
+  "thigh.R": "thigh.R",
+  "shin.R": "shin.R",
+  "foot.R": "foot.R"
+ },
+ "floor": 0.0,
+ "frames": [
+  1,
+  84
+ ],
+ "findings": [
+  {
+   "kind": "knee_backwards",
+   "bones": [
+    "thigh.L",
+    "shin.L"
+   ],
+   "frames": [
+    1,
+    2,
+    3
+   ],
+   "value": 0.151,
+   "unit": "m",
+   "text": "the knee L bends the wrong way: 15 cm to the wrong side of the hip-ankle line, at frames 1-84"
+  },
+  {
+   "kind": "knee_splayed",
+   "bones": [
+    "thigh.L",
+    "shin.L"
+   ],
+   "frames": [
+    1,
+    2,
+    3
+   ],
+   "value": 0.1406,
+   "unit": "m",
+   "text": "the knee L is pushed 14 cm sideways at frames 1-84"
+  },
+  {
+   "kind": "knee_splayed",
+   "bones": [
+    "thigh.R",
+    "shin.R"
+   ],
+   "frames": [
+    1,
+    2,
+    3
+   ],
+   "value": 0.164,
+   "unit": "m",
+   "text": "the knee R is pushed 16 cm sideways at frames 1-84"
+  }
+ ],
+ "counts": {
+  "knee_backwards": 1,
+  "knee_splayed": 2
+ },
+ "not_checked": [
+  "elbow L: the rest pose has no bend side to judge against",
+  "elbow R: the rest pose has no bend side to judge against"
+ ]
+}

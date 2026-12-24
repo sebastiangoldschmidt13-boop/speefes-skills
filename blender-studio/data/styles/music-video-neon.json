@@ -1,0 +1,51 @@
+{
+  "schema": "bs.style.v1",
+  "id": "music-video-neon",
+  "name": "Music video neon",
+  "tier": "realistic",
+  "lens_mm": 85,
+  "shot_default": "MCU",
+  "lighting_rig": "neon-night",
+  "colour_intent": "Night city colour: cool blue and warm magenta-orange light fighting across faces, glossy highlights and deep dark backgrounds.",
+  "grade_notes": "High saturation in the light colours, crushed but not clipped blacks, strong bloom on light sources, contrasting warm and cool sides on the face. The colour of the neon is added by the stage or the owner, not stored in the rig. Taste decisions belong to the owner.",
+  "motion": {
+    "walk_cycle_frames": 26,
+    "blink_interval_s": [
+      3,
+      6
+    ]
+  },
+  "physics_preset": "world-realistic",
+  "audio": {
+    "dialogue_lufs": -14,
+    "music_lufs": -20,
+    "delivery_target": "web-youtube"
+  },
+  "sources": [
+    {
+      "field": "lens_mm",
+      "basis": "unverified",
+      "ref": "House choice: 85 mm compresses the background lights into soft bokeh behind a face. Not read from a source."
+    },
+    {
+      "field": "motion.walk_cycle_frames",
+      "basis": "secondary",
+      "ref": "Frames per full two-step cycle at 24 fps: steps per minute = 2880 / frames, so 26 gives 110.8 steps per minute. Inside the 100 to 120 band in vault Research/Realism-Facts (secondary: gait tables via a search digest), the same basis as cinematic-realistic.json."
+    },
+    {
+      "field": "motion.blink_interval_s",
+      "basis": "unverified",
+      "ref": "House value inside the 2 to 10 s range in Realism-Facts."
+    },
+    {
+      "field": "audio.dialogue_lufs",
+      "basis": "secondary",
+      "ref": "Soundplate streaming loudness table (read 2026-11-29): YouTube -14 LUFS, true peak -1.0 dB. A mastering company's page, not the platform's own."
+    },
+    {
+      "field": "audio.music_lufs",
+      "basis": "unverified",
+      "ref": "House value: music bed 6 LU under the delivery target. In a music video the music is the main track, so the owner may set the dialogue and music targets the other way round per project."
+    }
+  ]
+}

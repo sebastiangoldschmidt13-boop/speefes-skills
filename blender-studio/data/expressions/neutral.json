@@ -1,0 +1,9 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "neutral",
+  "title": "Neutral",
+  "mood": "neutral",
+  "use_for": "resting, listening",
+  "face": {},
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

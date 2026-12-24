@@ -1,0 +1,13 @@
+{
+  "schema": "bs.material.v1",
+  "id": "satin-cloth",
+  "roughness": 0.9,
+  "metallic": 0.0,
+  "specular": 0.3,
+  "coat": 0.0,
+  "transmission": 0.0,
+  "ior": 1.0,
+  "purpose": "Cloth and fabric: soft, almost no specular.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "Values for the Principled BSDF inputs of any material (Roughness, Metallic, Specular IOR Level, Coat Weight, Transmission Weight, IOR). Reflections need an environment: the stage world is a flat colour and no HDRI is shipped, so a metal reflects only what the world shows."
+}

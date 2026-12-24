@@ -1,0 +1,87 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "arcade-idle-bob",
+ "name": "Arcade idle bob (loops)",
+ "duration_s": 1.5,
+ "fps": 24,
+ "loop": true,
+ "frames": 36,
+ "bones_used": [
+  "chest",
+  "head",
+  "hips"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "arcade motion set, keyed by hand from the arcade motion rules; judge by eye and by the proof frames",
+ "purpose": "A slow bob with a head look left and right. Loops: the last frame equals the first.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "hips",
+   "loc_z_m",
+   0.0
+  ],
+  [
+   18,
+   "hips",
+   "loc_z_m",
+   0.035
+  ],
+  [
+   36,
+   "hips",
+   "loc_z_m",
+   0.0
+  ],
+  [
+   0,
+   "chest",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   18,
+   "chest",
+   "rot_x_deg",
+   -3.0
+  ],
+  [
+   36,
+   "chest",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   0,
+   "head",
+   "rot_z_deg",
+   0.0
+  ],
+  [
+   9,
+   "head",
+   "rot_z_deg",
+   11.0
+  ],
+  [
+   18,
+   "head",
+   "rot_z_deg",
+   0.0
+  ],
+  [
+   27,
+   "head",
+   "rot_z_deg",
+   -11.0
+  ],
+  [
+   36,
+   "head",
+   "rot_z_deg",
+   0.0
+  ]
+ ]
+}

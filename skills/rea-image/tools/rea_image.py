@@ -1,6 +1,6 @@
 """rea_image: take a still picture apart and say how to remake its STYLE with own content."""
 # Copyright (c) 2026 Speefe. All rights reserved. No changes, no sharing: see LICENSE.
-import argparse, glob, html, json, os, re, subprocess, sys
+import argparse, base64, glob, html, json, os, re, subprocess, sys
 
 for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "4")  # small job: do not take every core
@@ -208,13 +208,52 @@ def hue_scheme(h):
     return ("complementary" if gap > 140 else "two hues apart" if gap > 80 else "neighbouring hues"), peaks
 
 
-def auto_subject(a):
-    """Rough guess only: the most colour-different, detailed blob away from the border."""
-    s = np.asarray(Image.fromarray(a).resize((192, 108))).astype(float)
-    diff = np.sqrt(((ndi.gaussian_filter(s, (2, 2, 0)) - np.median(s.reshape(-1, 3), 0)) ** 2).sum(2))
+_OCR = []  # holds the reader after the first use; [None] when it is not installed
+
+
+def read_words(a, min_conf=0.6):
+    """Words on the picture, with boxes as fractions. Needs rapidocr-onnxruntime (optional, local, free)."""
+    if not _OCR:
+        try:
+            from rapidocr_onnxruntime import RapidOCR
+            _OCR.append(RapidOCR())
+        except ImportError:
+            _OCR.append(None)
+    if _OCR[0] is None:
+        return []
+    H, W = a.shape[:2]
+    found, _ = _OCR[0](np.ascontiguousarray(a[..., ::-1]))
+    out = []
+    for pts, text, conf in found or []:
+        if float(conf) < min_conf or len(text.strip()) < 2:
+            continue
+        p = np.array(pts)
+        (x0, y0), (x1, y1) = p.min(0), p.max(0)
+        out.append({"words": text.strip(), "confidence": round(float(conf), 2),
+                    "box": [round(float(x0 / W), 3), round(float(y0 / H), 3),
+                            round(float((x1 - x0) / W), 3), round(float((y1 - y0) / H), 3)]})
+    return out
+
+
+def auto_subject(a, words=()):
+    """A guess: the blob whose colours are least like the colours along the top and sides, words left out."""
+    s = np.asarray(Image.fromarray(a).resize((192, 108), Image.LANCZOS))
     yy, xx = np.mgrid[0:108, 0:192]
-    sal = diff * np.exp(-(((xx - 96) / 130.0) ** 2 + ((yy - 62) / 75.0) ** 2))
-    lab, n = ndi.label(ndi.binary_opening(sal > np.percentile(sal, 82), np.ones((3, 3))))
+    if cv2 is None:
+        s = s.astype(float)
+        diff = np.sqrt(((ndi.gaussian_filter(s, (2, 2, 0)) - np.median(s.reshape(-1, 3), 0)) ** 2).sum(2))
+    else:
+        cv2.setRNGSeed(1)
+        c = cv2.cvtColor(s, cv2.COLOR_RGB2LAB).astype(float)
+        edge = np.concatenate([c[:6].reshape(-1, 3), c[:, :6].reshape(-1, 3), c[:, -6:].reshape(-1, 3)])
+        centres = cv2.kmeans(edge.astype(np.float32), 5, None, (3, 20, 1.0), 3, cv2.KMEANS_PP_CENTERS)[2]
+        blur = ndi.gaussian_filter(c, (2, 2, 0))
+        diff = np.min([np.sqrt(((blur - k) ** 2).sum(2)) for k in centres], 0)
+    sal = diff * np.exp(-(((xx - 96) / 125.0) ** 2 + ((yy - 65) / 76.0) ** 2))
+    for t in words:
+        x, y, w, h = t["box"]
+        sal[max(0, int(y * 108) - 2):int((y + h) * 108) + 3, max(0, int(x * 192) - 2):int((x + w) * 192) + 3] *= 0.1
+    lab, n = ndi.label(ndi.binary_opening(sal > np.percentile(sal, 70), np.ones((3, 3))))
     if not n:
         return [0.25, 0.25, 0.5, 0.5]
     i = 1 + int(np.argmax(ndi.sum(sal, lab, range(1, n + 1))))
@@ -346,7 +385,8 @@ def measure(a, box=None, kind="thumbnail", cut=False):
     a = paint_over(a, labels, cut)
     Y, h = luma(a), hsv(a)
     by = "reviewer" if box else "guess"
-    box = box or auto_subject(a)
+    words = read_words(a)
+    box = box or auto_subject(a, words)
     mask, how = subject_mask(a, box)
     bg = ~mask
     deg, sat, val = h[..., 0] * 360 / 255, h[..., 1] / 255, h[..., 2] / 255
@@ -420,6 +460,7 @@ def measure(a, box=None, kind="thumbnail", cut=False):
         "fine_detail": round(fine, 4), "axis_edge_share": round(float(((ang < 6) | (ang > 84)).mean()), 3) if ang.size else 0.0,
         "lines": vanishing(Y), "free_space": free, "text_boxes": texts,
         "text_area": round(sum(t["box"][2] * t["box"][3] for t in texts), 3), "readability_168": read,
+        "words_read": words,
     }
     if kind == "thumbnail":
         f["badge_zone"] = {"subject_covered": round(float(mask[bz].mean()), 2),
@@ -667,7 +708,8 @@ def sections(r, f):
                          [f"Subject ({'judged box' if f['subject']['box_by'] == 'reviewer' else 'ROUGH GUESS box, set subject_box in review.json'}): {f['subject']['area']:.0%} of the frame, its middle at x={f['subject']['anchor'][0]:.2f}, y={f['subject']['anchor'][1]:.2f}.",
                           f"Detail subject/background {sh['subject_over_back']} (flat block faces read below 1, so this is no proof of depth of field).",
                           f"Readability at 168 px: {f['readability_168']}/100.", w["vanish"].capitalize() + ".", w["calm"].capitalize() + ".", w["badge"].capitalize() + "."]]),
-        ("Text", [[f"{k}: {v}" for k, v in r["text"].items() if v] or "No text.", f"Detector boxes: {len(f['text_boxes'])}, area {f['text_area']:.1%}"]),
+        ("Text", [[f"{k}: {v}" for k, v in r["text"].items() if v] or "No text.", f"Detector boxes: {len(f['text_boxes'])}, area {f['text_area']:.1%}",
+                  "Read by machine (check it): " + (", ".join(f"\"{t['words']}\" {t['confidence']:.0%}" for t in f.get("words_read", [])) or "no words")]),
         ("How it was made", [tuple([("class", "probability")] + [(k, f"{v:.0%}") for k, v in probs]),
                              [f"[{c.get('basis', 'unknown')}, {c.get('confidence', 0):.0%}] {c['claim']}" for c in r["how"]["claims"]],
                              tuple([("tool (guess)", "evidence", "confidence")] + [(t["tool"], t["evidence"], f"{t.get('confidence', 0):.0%}") for t in r["tools"]]),
@@ -725,6 +767,10 @@ def cmd_apply(args):
         jdump(f, os.path.join(d, "facts.json"))
         sheet(a, f, mask, os.path.join(d, "sheet.jpg"))
     md, ht = render(f"rea-image: {os.path.basename(os.path.normpath(d))}", sections(r, f))
+    pic = os.path.join(d, "sheet.jpg")
+    if os.path.isfile(pic):  # one file that can be sent on: the sheet travels inside the page
+        with open(pic, "rb") as fh:
+            ht += "<h2>Sheet</h2><img style=\"max-width:100%\" src=\"data:image/jpeg;base64," + base64.b64encode(fh.read()).decode() + "\">"
     for name, body in (("report.md", md), ("report.html", ht)):
         with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
             fh.write(body)
@@ -919,6 +965,59 @@ def cmd_compare(args):
     return 1 if gaps or fixed else 0
 
 
+# ---------- grade: a reference's colours on an own picture ----------
+def grade_map(mine, ref, strength):
+    """A function that moves colours of `mine` towards the mean and spread of `ref`, in Lab."""
+    to_lab = lambda a: cv2.cvtColor(a.astype(np.float32) / 255, cv2.COLOR_RGB2LAB).reshape(-1, 3)
+    m, r = to_lab(mine), to_lab(ref)
+    gain = np.clip(r.std(0) / (m.std(0) + 1e-6), 0.6, 1.6)  # a wider change than this breaks the picture
+    mm, rm = m.mean(0), r.mean(0)
+
+    def apply(a):
+        c = cv2.cvtColor(a.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+        moved = (c - mm) * gain + rm
+        c = (c + (moved - c) * strength).astype(np.float32)
+        return np.clip(cv2.cvtColor(c, cv2.COLOR_LAB2RGB), 0, 1)
+
+    return apply
+
+
+def write_cube(path, apply, n=33):
+    g = np.linspace(0, 255, n)
+    b, gg, r = np.meshgrid(g, g, g, indexing="ij")  # .cube order: red changes fastest
+    grid = np.stack([r, gg, b], -1).reshape(1, -1, 3).astype(np.float32)
+    out = apply(grid).reshape(-1, 3)
+    with open(path, "w", encoding="ascii") as fh:
+        fh.write(f"TITLE \"rea-image grade\"\nLUT_3D_SIZE {n}\n")
+        fh.writelines(f"{x:.5f} {y:.5f} {z:.5f}\n" for x, y, z in out)
+
+
+def cmd_grade(args):
+    if cv2 is None:
+        print("grade needs opencv-python")
+        return 2
+    if not 0 <= args.strength <= 1:
+        print("--strength must be from 0 to 1")
+        return 1
+    mine = np.asarray(load(args.mine).convert("RGB"))
+    ref = np.asarray(load(args.ref).convert("RGB"))
+    (x, y, w, h), _ = find_picture(ref)
+    apply = grade_map(mine, ref[y:y + h, x:x + w], args.strength)
+    done = (apply(mine) * 255).round().astype(np.uint8)
+    os.makedirs(args.out, exist_ok=True)
+    Image.fromarray(done).save(os.path.join(args.out, "graded.png"))
+    write_cube(os.path.join(args.out, "grade.cube"), apply)
+    W = 640
+    H = round(mine.shape[0] * W / mine.shape[1])
+    pair = Image.new("RGB", (W * 2 + 8, H), (20, 20, 20))
+    for i, a in enumerate((mine, done)):
+        pair.paste(Image.fromarray(a).resize((W, H), Image.LANCZOS), (i * (W + 8), 0))
+    pair.save(os.path.join(args.out, "before-after.jpg"), quality=90)
+    print("wrote graded.png, grade.cube, before-after.jpg in", args.out)
+    print("colours only: light direction, camera and shapes stay yours")
+    return 0
+
+
 # ---------- Minecraft starting plan ----------
 def find_mc_thumb(given=None):
     here = os.path.dirname(os.path.abspath(__file__))
@@ -1049,6 +1148,11 @@ def main(argv=None):
     p.add_argument("--type", help="compare to one type in a style.json")
     p.add_argument("--ref-subject", help="x,y,w,h as fractions, when the reference is a picture file")
     p.add_argument("--top", type=int, default=5)
+    p = sub.add_parser("grade", help="MINE REF OUT: put the reference's colours on your picture, with a .cube LUT")
+    p.add_argument("mine")
+    p.add_argument("ref")
+    p.add_argument("out")
+    p.add_argument("--strength", type=float, default=0.8)
     p = sub.add_parser("mc", help="OUT/name PLAN.json: starting plan for mc_thumb.py")
     p.add_argument("dir")
     p.add_argument("plan")
@@ -1057,7 +1161,7 @@ def main(argv=None):
     p.add_argument("--type", help="picture type of mc_thumb.py")
     p.add_argument("--tool", help="path of mc_thumb.py")
     args = ap.parse_args(argv)
-    return {"look": cmd_look, "apply": cmd_apply, "style": cmd_style, "compare": cmd_compare, "mc": cmd_mc}[args.cmd](args)
+    return {"look": cmd_look, "apply": cmd_apply, "style": cmd_style, "compare": cmd_compare, "grade": cmd_grade, "mc": cmd_mc}[args.cmd](args)
 
 
 if __name__ == "__main__":

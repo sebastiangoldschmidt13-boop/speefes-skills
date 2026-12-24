@@ -1,0 +1,81 @@
+{
+  "schema": "bs.behaviour.v1",
+  "id": "timid",
+  "title": "The timid one",
+  "note": "shy at rest, small movements, scares easily and stays scared",
+  "default_mood": "shy",
+  "expressiveness": 0.9,
+  "reactions": {
+    "sees-monster": {
+      "mood": "scared",
+      "strength": 1.0,
+      "attack_s": 0.1,
+      "hold_s": 3.5,
+      "fade_s": 3.0
+    },
+    "gets-gift": {
+      "mood": "shy",
+      "strength": 1.0,
+      "attack_s": 0.5,
+      "hold_s": 2.0,
+      "fade_s": 1.0
+    },
+    "wins": {
+      "mood": "happy",
+      "strength": 0.8,
+      "attack_s": 0.6,
+      "hold_s": 1.5,
+      "fade_s": 1.0
+    },
+    "loses": {
+      "mood": "sad",
+      "strength": 0.9,
+      "attack_s": 0.8,
+      "hold_s": 3.0,
+      "fade_s": 2.0
+    },
+    "is-insulted": {
+      "mood": "angry",
+      "strength": 0.9,
+      "attack_s": 0.3,
+      "hold_s": 2.0,
+      "fade_s": 1.5
+    },
+    "loud-noise": {
+      "mood": "scared",
+      "strength": 0.8,
+      "attack_s": 0.08,
+      "hold_s": 1.0,
+      "fade_s": 1.5
+    },
+    "finds-something": {
+      "mood": "curious",
+      "strength": 1.0,
+      "attack_s": 0.4,
+      "hold_s": 2.5,
+      "fade_s": 1.0
+    },
+    "is-watched": {
+      "mood": "shy",
+      "strength": 0.7,
+      "attack_s": 0.6,
+      "hold_s": 2.0,
+      "fade_s": 1.0
+    },
+    "waits-too-long": {
+      "mood": "bored",
+      "strength": 1.0,
+      "attack_s": 1.5,
+      "hold_s": 4.0,
+      "fade_s": 1.0
+    },
+    "works-all-night": {
+      "mood": "tired",
+      "strength": 1.0,
+      "attack_s": 1.0,
+      "hold_s": 10.0,
+      "fade_s": 3.0
+    }
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

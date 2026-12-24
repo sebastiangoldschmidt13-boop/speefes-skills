@@ -1,0 +1,92 @@
+{
+ "schema": "bs.cast.v1",
+ "name": "crowd1",
+ "skin": [
+  214,
+  166,
+  128
+ ],
+ "hair": {
+  "colour": [
+   88,
+   56,
+   34
+  ],
+  "style": "short",
+  "scalp_gain": [
+   1.136,
+   1.17,
+   1.168
+  ],
+  "type": "2b",
+  "density": "medium",
+  "thickness": "coarse",
+  "parting": "none",
+  "hairline": "medium",
+  "line_shape": "straight",
+  "product": "wax"
+ },
+ "eyes": {
+  "iris": [
+   66,
+   122,
+   70
+  ],
+  "closed": false
+ },
+ "outfit": {
+  "style": "tracksuit",
+  "main": [
+   30,
+   108,
+   102
+  ],
+  "second": [
+   226,
+   232,
+   224
+  ],
+  "accent": [
+   214,
+   158,
+   66
+  ],
+  "trousers": [
+   24,
+   88,
+   84
+  ],
+  "boots": [
+   226,
+   226,
+   220
+  ]
+ },
+ "details": [
+  "collar",
+  "zip",
+  "cuffs",
+  "soles"
+ ],
+ "accessories": [],
+ "face": {
+  "eye_top": 16,
+  "eye_h": 7,
+  "eye_w": 6,
+  "eye_gap": 8,
+  "iris": 0.5,
+  "eye_off": 1,
+  "nose_w": 6,
+  "freckles": 0,
+  "brow_lift": 0.03,
+  "brow_thick": 0.056,
+  "brow_len": 1.2,
+  "brow_tilt": 0.0,
+  "brow_uneven": 0.008,
+  "mouth_row": 0.17,
+  "mouth_width": 0.33,
+  "mouth_tilt": -1.2,
+  "mouth_shape": "soft",
+  "pupil": 0.36
+ }
+}

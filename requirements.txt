@@ -5,5 +5,8 @@ opencv-python
 soundfile
 pyloudnorm
 pedalboard
+# extras: rea-image reads words, Blender Studio finds faces
+rapidocr-onnxruntime
+mediapipe
 # only for topic_search.py of video-style-studio:
 yt-dlp

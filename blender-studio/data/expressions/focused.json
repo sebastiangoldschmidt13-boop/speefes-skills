@@ -1,0 +1,17 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "focused",
+  "title": "Focused",
+  "mood": "determined",
+  "use_for": "aiming, the eyes before a hit",
+  "face": {
+    "lid": 0.3,
+    "lower_lid": 0.3,
+    "lid_tilt": 6,
+    "brow_raise": -0.028,
+    "brow_inner_up_deg": -9,
+    "smile": 0.0,
+    "pupil": 0.9
+  },
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

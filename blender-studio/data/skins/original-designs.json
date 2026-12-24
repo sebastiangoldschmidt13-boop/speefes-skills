@@ -1,0 +1,150 @@
+{
+  "schema": "bs.skin-design.v1",
+  "licence": "Blender Studio original, own work, free for any use",
+  "note": "Eight original skin designs for make_original.py. Every colour is chosen here; none is read from another skin. Patch rectangles are [u, v, w, h] in the local pixels of a face. Faces: top, bottom, front, back, left, right, sides (the four upright faces), all.",
+  "designs": [
+    {
+      "name": "ember-hoodie",
+      "arms": "slim",
+      "regions": {
+        "head": {"skin": "#e3ad82", "eye": "#c85a1a", "hair": {"style": "short", "pattern": "plain", "colours": ["#4a2012"]}},
+        "body": {"pattern": "plain", "colours": ["#2c2f3a"]},
+        "arms": {"pattern": "plain", "colours": ["#2c2f3a"], "hands": 2},
+        "legs": {"pattern": "plain", "colours": ["#587a9c"], "patches": [{"face": "sides", "rect": [0, 10, 99, 2], "colour": "#16161c"}]}
+      },
+      "layers": ["hat", "jacket", "sleeves"],
+      "overlay": {
+        "hat": {"style": "hood", "pattern": "plain", "colours": ["#e0561f"]},
+        "jacket": {"pattern": "plain", "colours": ["#e0561f"], "patches": [
+          {"face": "front", "rect": [2, 7, 4, 3], "colour": "#b5400f"},
+          {"face": "front", "rect": [3, 1, 1, 4], "colour": "#f4e8d2"},
+          {"face": "front", "rect": [4, 1, 1, 4], "colour": "#f4e8d2"},
+          {"face": "sides", "rect": [0, 11, 99, 1], "colour": "#b5400f"}]},
+        "sleeves": {"pattern": "plain", "colours": ["#e0561f"], "rows": [0, 10], "patches": [
+          {"face": "sides", "rect": [0, 9, 99, 1], "colour": "#b5400f"}]}
+      }
+    },
+    {
+      "name": "tide-coat",
+      "arms": "slim",
+      "regions": {
+        "head": {"skin": "#c78d68", "eye": "#1f6fa8", "hair": {"style": "short", "pattern": "plain", "colours": ["#16263a"]}},
+        "body": {"pattern": "plain", "colours": ["#eef4f6"]},
+        "arms": {"pattern": "plain", "colours": ["#eef4f6"], "hands": 2},
+        "legs": {"pattern": "plain", "colours": ["#1b3556"], "patches": [{"face": "sides", "rect": [0, 10, 99, 2], "colour": "#0c1a2c"}]}
+      },
+      "layers": ["jacket", "sleeves"],
+      "overlay": {
+        "jacket": {"pattern": "gradient", "colours": ["#8fc1e6", "#0f3b6b"], "params": {"steps": 4}, "patches": [
+          {"face": "sides", "rect": [0, 0, 99, 1], "colour": "#f2f7fa"},
+          {"face": "sides", "rect": [0, 11, 99, 1], "colour": "#f2f7fa"}]},
+        "sleeves": {"pattern": "gradient", "colours": ["#8fc1e6", "#0f3b6b"], "params": {"steps": 4}, "rows": [0, 10], "patches": [
+          {"face": "sides", "rect": [0, 9, 99, 1], "colour": "#f2f7fa"}]}
+      }
+    },
+    {
+      "name": "mint-sweater",
+      "arms": "slim",
+      "regions": {
+        "head": {"skin": "#f2cbab", "eye": "#37a88a", "hair": {"style": "long", "pattern": "plain", "colours": ["#8a5a3c"]}},
+        "body": {"pattern": "plain", "colours": ["#f6f3ea"]},
+        "arms": {"pattern": "plain", "colours": ["#f6f3ea"], "hands": 2},
+        "legs": {"pattern": "plain", "colours": ["#7a6a5c"], "patches": [{"face": "sides", "rect": [0, 10, 99, 2], "colour": "#fafafa"}]}
+      },
+      "layers": ["jacket", "sleeves"],
+      "overlay": {
+        "jacket": {"pattern": "checks", "colours": ["#9fe3c4", "#d4f5e5"], "params": {"size": 2}, "patches": [
+          {"face": "sides", "rect": [0, 0, 99, 1], "colour": "#f6f3ea"},
+          {"face": "sides", "rect": [0, 11, 99, 1], "colour": "#f6f3ea"}]},
+        "sleeves": {"pattern": "checks", "colours": ["#9fe3c4", "#d4f5e5"], "params": {"size": 2}, "rows": [0, 10], "patches": [
+          {"face": "sides", "rect": [0, 9, 99, 1], "colour": "#f6f3ea"}]}
+      }
+    },
+    {
+      "name": "violet-stripe",
+      "arms": "slim",
+      "regions": {
+        "head": {"skin": "#a46f4b", "eye": "#5b2fb0", "hair": {"style": "short", "pattern": "plain", "colours": ["#e6defa"]}},
+        "body": {"pattern": "hoops", "colours": ["#6c3fcf", "#f1ecfd"], "params": {"width": 2}},
+        "arms": {"pattern": "hoops", "colours": ["#6c3fcf", "#f1ecfd"], "params": {"width": 2}, "hands": 2},
+        "legs": {"pattern": "plain", "colours": ["#ddd6f3"], "patches": [{"face": "sides", "rect": [0, 9, 99, 3], "colour": "#6c3fcf"}]}
+      },
+      "layers": [],
+      "overlay": {}
+    },
+    {
+      "name": "sand-explorer",
+      "arms": "slim",
+      "regions": {
+        "head": {"skin": "#d6a273", "eye": "#6b4a1e", "hair": {"style": "short", "pattern": "plain", "colours": ["#3d2a18"]}},
+        "body": {"pattern": "plain", "colours": ["#d9c89a"]},
+        "arms": {"pattern": "plain", "colours": ["#cf9a45"], "hands": 2},
+        "legs": {"pattern": "plain", "colours": ["#8b4a2b"], "patches": [{"face": "sides", "rect": [0, 9, 99, 3], "colour": "#3b2a18"}]}
+      },
+      "layers": ["hat", "jacket"],
+      "overlay": {
+        "hat": {"style": "cap", "pattern": "plain", "colours": ["#a8793a"]},
+        "jacket": {"pattern": "plain", "colours": ["#cf9a45"], "patches": [
+          {"face": "front", "rect": [1, 2, 2, 2], "colour": "#a87a2e"},
+          {"face": "front", "rect": [5, 2, 2, 2], "colour": "#a87a2e"},
+          {"face": "sides", "rect": [0, 9, 99, 1], "colour": "#4f3a1f"},
+          {"face": "front", "rect": [3, 9, 2, 1], "colour": "#f0d88a"}]}
+      }
+    },
+    {
+      "name": "night-robe",
+      "arms": "slim",
+      "regions": {
+        "head": {"skin": "#e8c0a8", "eye": "#7aa8ff", "hair": {"style": "long", "pattern": "plain", "colours": ["#0b0b14"]}},
+        "body": {"pattern": "plain", "colours": ["#1a1840"]},
+        "arms": {"pattern": "plain", "colours": ["#1a1840"], "hands": 2},
+        "legs": {"pattern": "plain", "colours": ["#101030"]}
+      },
+      "layers": ["hat", "jacket", "sleeves", "pants"],
+      "overlay": {
+        "hat": {"style": "hood", "pattern": "plain", "colours": ["#1f2a78"]},
+        "jacket": {"pattern": "gradient", "colours": ["#2b3a9a", "#0c1240"], "params": {"steps": 4}, "patches": [
+          {"face": "sides", "rect": [0, 0, 99, 1], "colour": "#e6c04a"},
+          {"face": "sides", "rect": [0, 11, 99, 1], "colour": "#e6c04a"},
+          {"face": "front", "rect": [0, 7, 8, 1], "colour": "#e6c04a"},
+          {"face": "front", "rect": [2, 3, 1, 1], "colour": "#f3e4a2"},
+          {"face": "front", "rect": [5, 4, 1, 1], "colour": "#f3e4a2"},
+          {"face": "front", "rect": [6, 2, 1, 1], "colour": "#f3e4a2"}]},
+        "sleeves": {"pattern": "gradient", "colours": ["#2b3a9a", "#0c1240"], "params": {"steps": 4}, "rows": [0, 10], "patches": [
+          {"face": "sides", "rect": [0, 9, 99, 1], "colour": "#e6c04a"}]},
+        "pants": {"pattern": "gradient", "colours": ["#2b3a9a", "#0c1240"], "params": {"steps": 4}, "patches": [
+          {"face": "sides", "rect": [0, 11, 99, 1], "colour": "#e6c04a"}]}
+      }
+    },
+    {
+      "name": "forest-scout",
+      "arms": "slim",
+      "regions": {
+        "head": {"skin": "#b88460", "eye": "#4a7a3a", "hair": {"style": "short", "pattern": "plain", "colours": ["#2a1d12"]}},
+        "body": {"pattern": "plain", "colours": ["#d8c9a0"]},
+        "arms": {"pattern": "plain", "colours": ["#d8c9a0"], "hands": 2},
+        "legs": {"pattern": "plain", "colours": ["#4a3f2a"], "patches": [{"face": "sides", "rect": [0, 9, 99, 3], "colour": "#241b10"}]}
+      },
+      "layers": ["hat", "jacket", "sleeves"],
+      "overlay": {
+        "hat": {"style": "cap", "pattern": "plain", "colours": ["#5a4328"]},
+        "jacket": {"pattern": "checks", "colours": ["#2e7a4a", "#4a9a52", "#1f6244"], "params": {"size": 2}, "rows": [0, 10], "patches": [
+          {"face": "sides", "rect": [0, 0, 99, 1], "colour": "#c8442b"},
+          {"face": "front", "rect": [3, 1, 2, 1], "colour": "#c8442b"}]},
+        "sleeves": {"pattern": "checks", "colours": ["#2e7a4a", "#4a9a52", "#1f6244"], "params": {"size": 2}, "rows": [0, 10]}
+      }
+    },
+    {
+      "name": "plain-grey",
+      "arms": "slim",
+      "regions": {
+        "head": {"skin": "#d4ac8c", "eye": "#3c3c44", "hair": {"style": "short", "pattern": "plain", "colours": ["#55555c"]}},
+        "body": {"pattern": "plain", "colours": ["#a2a7ae"]},
+        "arms": {"pattern": "plain", "colours": ["#a2a7ae"], "hands": 2},
+        "legs": {"pattern": "plain", "colours": ["#2a2c32"], "patches": [{"face": "sides", "rect": [0, 10, 99, 2], "colour": "#16171a"}]}
+      },
+      "layers": [],
+      "overlay": {}
+    }
+  ]
+}

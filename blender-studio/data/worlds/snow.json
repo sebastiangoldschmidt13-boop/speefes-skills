@@ -1,0 +1,30 @@
+{
+  "schema": "bs.world.v1",
+  "id": "snow",
+  "name": "Snow land",
+  "description": "Snow covered block hills with snow capped pines, snowy rocks and dry grass under a pale sky.",
+  "seed": 404,
+  "terrain": {
+    "hill_height_blocks": 4,
+    "feature_size_m": 22,
+    "threshold": 0.33,
+    "rim": {"height_blocks": 8, "width_m": 28},
+    "surface": "snow",
+    "side": "dirt",
+    "under": "dirt",
+    "deep": "stone"
+  },
+  "scatter": [
+    {"prop": "tree-pine-snow", "count": 65, "min_spacing_m": 6.5, "min_origin_distance_m": 18},
+    {"prop": "fallen-log", "count": 5, "min_spacing_m": 10},
+    {"prop": "rock-snow", "count": 32, "min_spacing_m": 5},
+    {"prop": "dead-bush", "count": 40, "min_spacing_m": 3},
+    {"prop": "dry-tuft", "count": 120, "min_spacing_m": 2}
+  ],
+  "sky": {"colour": [0.77, 0.81, 0.87]},
+  "stage": {"exposure_offset_ev": -0.5},
+  "sun": {"azimuth_deg": 40, "elevation_deg": 30, "strength": 10},
+  "sources": [
+    {"field": "*", "basis": "unverified", "ref": "All numbers and colours are house choices, to be judged by eye. No third-party texture or file is used."}
+  ]
+}

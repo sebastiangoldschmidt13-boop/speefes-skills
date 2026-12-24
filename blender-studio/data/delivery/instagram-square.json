@@ -1,0 +1,90 @@
+{
+  "schema": "bs.delivery.v1",
+  "id": "instagram-square",
+  "title": "Instagram feed video, square",
+  "render": {
+    "resolution": [
+      1080,
+      1080
+    ],
+    "quality": "final",
+    "bit_depth": 8,
+    "fps": 30
+  },
+  "video": {
+    "container": "mp4",
+    "codec": "libx264",
+    "profile": "high",
+    "pix_fmt": "yuv420p",
+    "speed": "slow",
+    "bitrate": "8M",
+    "maxrate": "12M",
+    "bufsize": "16M",
+    "bframes": 2,
+    "gop_seconds": 0.5,
+    "faststart": true
+  },
+  "audio": {
+    "codec": "aac",
+    "rate": 48000,
+    "channels": 2,
+    "bitrate": "192k",
+    "loudness_lufs": -14.0,
+    "true_peak_dbtp": -1.0
+  },
+  "limits": {
+    "aspect_range": {
+      "value": [
+        0.5625,
+        1.91
+      ],
+      "level": "fail",
+      "basis": "official: Instagram help 1038071743007909, 9:16 to 1.91:1"
+    },
+    "min_short_side": {
+      "value": 720,
+      "level": "fail",
+      "basis": "official: Instagram help 1038071743007909, minimum 720 px"
+    },
+    "min_fps": {
+      "value": 30,
+      "level": "warn",
+      "basis": "conflict: the help page says at least 30 fps, the API excerpt allows 23"
+    },
+    "max_fps": {
+      "value": 60,
+      "level": "warn",
+      "basis": "excerpt: Instagram API media reference"
+    },
+    "max_width": {
+      "value": 1920,
+      "level": "warn",
+      "basis": "excerpt: Instagram API media reference"
+    },
+    "min_seconds": {
+      "value": 3,
+      "level": "warn",
+      "basis": "excerpt: Instagram API media reference"
+    },
+    "max_seconds": {
+      "value": 900,
+      "level": "warn",
+      "basis": "conflict: API excerpt 15 minutes, help snippet 20 minutes"
+    },
+    "max_bytes": {
+      "value": 300000000,
+      "level": "warn",
+      "basis": "excerpt: Instagram API media reference, 300 MB"
+    },
+    "max_bitrate": {
+      "value": 25000000,
+      "level": "warn",
+      "basis": "excerpt: Instagram API media reference, 25 Mbps"
+    }
+  },
+  "basis": {
+    "format": "The shape is inside the official ranges: reels 1.91:1 to 9:16 (help 1038071743007909) and photos 1.91:1 to 3:4 at 1080 px wide (help 1631821640426723, read 2026-11-29). Choosing this size for a feed video is a house value; a feed video is checked with the reel limits.",
+    "loudness": "House: -14 LUFS +/-2, true peak at most -1 dBTP; no platform page read gives a target.",
+    "bitrate": "House."
+  }
+}

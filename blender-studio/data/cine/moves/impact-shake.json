@@ -1,0 +1,21 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "impact-shake",
+  "title": "Impact shake",
+  "use_for": "a hit, a stomp or an explosion",
+  "keys": [
+    {
+      "t": 0,
+      "distance": 1.0
+    },
+    {
+      "t": 1,
+      "distance": 1.0
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "shake": {
+    "deg": 3.5,
+    "hz": 5.0
+  }
+}

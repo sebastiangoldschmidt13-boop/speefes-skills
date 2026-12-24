@@ -1,0 +1,100 @@
+{
+  "schema": "bs.framings.v1",
+  "camera_heights": ["eye", "low", "high", "overhead"],
+  "framings": {
+    "wide-establishing": {
+      "shot_size": "EWS", "lens_mm": 24, "camera_height": "high", "camera_azimuth_deg": 0,
+      "subject_count": 1, "camera_is_character": false,
+      "headroom_frac": null, "eyeline_height_frac": null,
+      "description": "Shows the place first and the person as a small shape in it. Use at the start of a scene to set where we are.",
+      "eyeline_note": "No eyeline: faces are not readable at this size. Place the subject on a thirds line and leave open space."
+    },
+    "wide-full-figure": {
+      "shot_size": "WS", "lens_mm": 35, "camera_height": "eye", "camera_azimuth_deg": 0,
+      "subject_count": 1, "camera_is_character": false,
+      "headroom_frac": null, "eyeline_height_frac": null,
+      "description": "The whole body with some floor and background around it. Good for movement and for showing how a character stands.",
+      "eyeline_note": "No headroom rule: the shot is set by the feet, which sit above the bottom edge with a little floor visible."
+    },
+    "medium-conversation": {
+      "shot_size": "MS", "lens_mm": 50, "camera_height": "eye", "camera_azimuth_deg": 15,
+      "subject_count": 1, "camera_is_character": false,
+      "headroom_frac": [0.08, 0.12], "eyeline_height_frac": 0.36,
+      "description": "Waist up, slightly off the lens axis. The everyday dialogue shot.",
+      "eyeline_note": "Leave lead room on the side the character looks toward."
+    },
+    "tight-mcu-chest": {
+      "shot_size": "MCU", "lens_mm": 85, "camera_height": "eye", "camera_azimuth_deg": 10,
+      "subject_count": 1, "camera_is_character": false,
+      "headroom_frac": [0.06, 0.10], "eyeline_height_frac": 0.36,
+      "description": "Head and chest, the owner's definition of a medium close-up. For emotion in a conversation.",
+      "eyeline_note": "Eyes sit on the upper third line; lead room on the side of the look."
+    },
+    "close-up-face": {
+      "shot_size": "CU", "lens_mm": 85, "camera_height": "eye", "camera_azimuth_deg": 5,
+      "subject_count": 1, "camera_is_character": false,
+      "headroom_frac": [0.03, 0.07], "eyeline_height_frac": 0.36,
+      "description": "The face fills the frame, cut at the chin or the collar. For the moment that matters.",
+      "eyeline_note": "Crop through the top of the head only if the owner asks for it; otherwise keep a thin band of headroom."
+    },
+    "extreme-close-up-eyes": {
+      "shot_size": "ECU", "lens_mm": 135, "camera_height": "eye", "camera_azimuth_deg": 0,
+      "subject_count": 1, "camera_is_character": false,
+      "headroom_frac": null, "eyeline_height_frac": null,
+      "description": "Eyes or mouth only. Use rarely, for a pointed beat.",
+      "eyeline_note": "No headroom: the frame is a part of the face. Keep the eyes level and in the middle band."
+    },
+    "two-shot": {
+      "shot_size": "MS", "lens_mm": 35, "camera_height": "eye", "camera_azimuth_deg": 0,
+      "subject_count": 2, "camera_is_character": false,
+      "headroom_frac": [0.08, 0.12], "eyeline_height_frac": 0.36,
+      "description": "Two people side by side or facing each other, waist up. Shows the relationship, not one face.",
+      "eyeline_note": "Put both pairs of eyes at roughly the same height; keep the camera on one side of the line between them (180-degree rule)."
+    },
+    "over-shoulder": {
+      "shot_size": "MCU", "lens_mm": 50, "camera_height": "eye", "camera_azimuth_deg": 25,
+      "subject_count": 2, "camera_is_character": false,
+      "headroom_frac": [0.06, 0.10], "eyeline_height_frac": 0.36,
+      "description": "The listener's shoulder and the back of their head in the foreground edge, the speaker's face beyond it.",
+      "eyeline_note": "Keep the speaker's eyes on the upper third; the foreground shoulder takes about a quarter of the frame width."
+    },
+    "insert-detail": {
+      "shot_size": "ECU", "lens_mm": 50, "camera_height": "eye", "camera_azimuth_deg": 0,
+      "subject_count": 0, "camera_is_character": false,
+      "headroom_frac": null, "eyeline_height_frac": null,
+      "description": "An object: a hand on a handle, a letter, a screen. Tells the viewer what to look at.",
+      "eyeline_note": "No eyeline. Keep the object's main edge on a thirds line."
+    },
+    "pov": {
+      "shot_size": "MS", "lens_mm": 35, "camera_height": "eye", "camera_azimuth_deg": 0,
+      "subject_count": 1, "camera_is_character": true,
+      "headroom_frac": [0.08, 0.12], "eyeline_height_frac": 0.36,
+      "description": "The camera is a character's eyes and shows what they see. The viewed person looks near the lens, not into it, unless the story wants a direct look.",
+      "eyeline_note": "The camera height is the watching character's eye height, which matters when the characters have different heights."
+    },
+    "low-angle-hero": {
+      "shot_size": "MS", "lens_mm": 24, "camera_height": "low", "camera_azimuth_deg": 0,
+      "subject_count": 1, "camera_is_character": false,
+      "headroom_frac": [0.08, 0.12], "eyeline_height_frac": 0.36,
+      "description": "Camera below the eyes looking up. Makes the subject look tall, strong or threatening.",
+      "eyeline_note": "Keep the horizon low and the ceiling or sky in frame behind the head."
+    },
+    "high-angle-vulnerable": {
+      "shot_size": "MS", "lens_mm": 35, "camera_height": "high", "camera_azimuth_deg": 0,
+      "subject_count": 1, "camera_is_character": false,
+      "headroom_frac": [0.08, 0.12], "eyeline_height_frac": 0.36,
+      "description": "Camera above the eyes looking down. Makes the subject look small or exposed.",
+      "eyeline_note": "Tilt the camera down; the eyes still sit near the upper third."
+    }
+  },
+  "notes": {
+    "null_rule": "headroom_frac and eyeline_height_frac may be null only for the shot sizes EWS, WS and ECU, where a head is not framed. check_data.py enforces this.",
+    "eyeline": "eyeline_height_frac repeats composition.json's value. composition.json warns that which frame edge it is measured from is defined by the stage code (thirds_offset); confirm there before relying on it.",
+    "shot_sizes": "Each framing names a shot size that exists in cameras.json. The framing table adds no shot size: cameras.json shot_sizes is read by the stage code and counted by its tests.",
+    "stage": "The stage code does not read this file yet. It is a catalogue for shot cards and for the agents that write them.",
+    "camera_azimuth_deg": "Degrees off the subject's front: 0 is straight on. The sign is not fixed here; the 180-degree rule decides the side."
+  },
+  "sources": [
+    {"field": "framings.*", "basis": "unverified", "ref": "House framings written 2026-11-29 by S3. The framing names are common film-grammar terms (Wikipedia Shot (filmmaking) was read by H1 for the shot-size names only, see data\\research\\camera-light.md). Lenses, headroom ranges (narrowed from composition.json's 0.08 to 0.12 for tighter shots), azimuths and eyeline value are house conventions to be judged by eye; none was read from a source."}
+  ]
+}

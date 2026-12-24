@@ -1,0 +1,1147 @@
+{
+ "schema": "bs.matter.v1",
+ "note": "density kg/m3, mohs hardness, young_gpa stiffness, elongation_pct before breaking, viscosity_mpas, surface_mnm surface tension, bounce 0 to 1. Every value says where it comes from.",
+ "solids": {
+  "steel": {
+   "density": {
+    "value": 7820.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "mohs": {
+    "value": 4.25,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt, table of hardness by substance)",
+    "range": "4 to 4.5"
+   },
+   "young_gpa": {
+    "value": 200.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "elongation_pct": {
+    "value": 23.0,
+    "confidence": "stated by source",
+    "source": "https://www.weerg.com/guides/elongation-at-break (search excerpt)",
+    "range": "20 to 26"
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.6,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "iron": {
+   "mohs": {
+    "value": 4.0,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)"
+   },
+   "young_gpa": {
+    "value": 210.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "density": {
+    "value": 7200.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)",
+    "range": "7000 to 7400"
+   },
+   "elongation_pct": {
+    "value": 18,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.55,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "aluminium": {
+   "density": {
+    "value": 2700.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "young_gpa": {
+    "value": 69.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "elongation_pct": {
+    "value": 15.0,
+    "confidence": "stated by source",
+    "source": "https://www.weerg.com/guides/elongation-at-break (search excerpt)",
+    "range": "8 to 22"
+   },
+   "mohs": {
+    "value": 2.75,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "copper": {
+   "density": {
+    "value": 8790.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "mohs": {
+    "value": 2.75,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)",
+    "range": "2.5 to 3"
+   },
+   "young_gpa": {
+    "value": 117.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "elongation_pct": {
+    "value": 40.0,
+    "confidence": "stated by source",
+    "source": "https://www.weerg.com/guides/elongation-at-break (search excerpt)",
+    "range": "30 to 50"
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.4,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "gold": {
+   "density": {
+    "value": 19290.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "young_gpa": {
+    "value": 74.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "mohs": {
+    "value": 2.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 45,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.25,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "silver": {
+   "density": {
+    "value": 10500.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "young_gpa": {
+    "value": 72.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "mohs": {
+    "value": 2.7,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 40,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.35,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "lead": {
+   "density": {
+    "value": 11350.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "mohs": {
+    "value": 1.5,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)"
+   },
+   "young_gpa": {
+    "value": 13.8,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "elongation_pct": {
+    "value": 45,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.15,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "titanium": {
+   "density": {
+    "value": 4500.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "young_gpa": {
+    "value": 112.5,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)",
+    "range": "105 to 120"
+   },
+   "elongation_pct": {
+    "value": 27.0,
+    "confidence": "stated by source",
+    "source": "https://www.weerg.com/guides/elongation-at-break (search excerpt)",
+    "range": "24 to 30"
+   },
+   "mohs": {
+    "value": 6,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.65,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "brass": {
+   "density": {
+    "value": 8575.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)",
+    "range": "8400 to 8750"
+   },
+   "mohs": {
+    "value": 3.0,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)"
+   },
+   "young_gpa": {
+    "value": 113.5,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)",
+    "range": "102 to 125"
+   },
+   "elongation_pct": {
+    "value": 30.0,
+    "confidence": "stated by source",
+    "source": "https://www.weerg.com/guides/elongation-at-break (search excerpt)",
+    "range": "15 to 45"
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.55,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "glass": {
+   "density": {
+    "value": 2600.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)",
+    "range": "2400 to 2800"
+   },
+   "mohs": {
+    "value": 5.5,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)"
+   },
+   "young_gpa": {
+    "value": 70.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)",
+    "range": "50 to 90"
+   },
+   "elongation_pct": {
+    "value": 0.1,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "brittle",
+   "bounce": {
+    "value": 0.65,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "stone": {
+   "density": {
+    "value": 2700.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)",
+    "range": "2600 to 2800"
+   },
+   "mohs": {
+    "value": 6.5,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)",
+    "range": "6 to 7"
+   },
+   "young_gpa": {
+    "value": 52.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "elongation_pct": {
+    "value": 0.1,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "brittle",
+   "bounce": {
+    "value": 0.4,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "concrete": {
+   "density": {
+    "value": 2200.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)",
+    "range": "2000 to 2400"
+   },
+   "young_gpa": {
+    "value": 17.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "mohs": {
+    "value": 5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 0.1,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "brittle",
+   "bounce": {
+    "value": 0.35,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "wood": {
+   "density": {
+    "value": 720.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "mohs": {
+    "value": 2.0,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)"
+   },
+   "young_gpa": {
+    "value": 11.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "elongation_pct": {
+    "value": 1.0,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "fibrous",
+   "bounce": {
+    "value": 0.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "pine": {
+   "young_gpa": {
+    "value": 9.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "density": {
+    "value": 500,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "mohs": {
+    "value": 1.6,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 1.0,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "fibrous",
+   "bounce": {
+    "value": 0.45,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "balsa": {
+   "density": {
+    "value": 130.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "young_gpa": {
+    "value": 3.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "mohs": {
+    "value": 0.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 1.2,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "fibrous",
+   "bounce": {
+    "value": 0.35,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "plastic": {
+   "density": {
+    "value": 1060.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "mohs": {
+    "value": 2.25,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)",
+    "range": "2 to 2.5"
+   },
+   "young_gpa": {
+    "value": 2.25,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)",
+    "range": "1.4 to 3.1"
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.6,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 25.0,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "pvc": {
+   "density": {
+    "value": 1405.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)",
+    "range": "1390 to 1420"
+   },
+   "mohs": {
+    "value": 2.25,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)",
+    "range": "2 to 2.5"
+   },
+   "young_gpa": {
+    "value": 3.25,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)",
+    "range": "2.4 to 4.1"
+   },
+   "elongation_pct": {
+    "value": 200.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/polymer-properties-d_1222.html (search excerpt)"
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.55,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "polyethylene": {
+   "density": {
+    "value": 960.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "young_gpa": {
+    "value": 0.8,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "mohs": {
+    "value": 2.25,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)",
+    "range": "2 to 2.5"
+   },
+   "elongation_pct": {
+    "value": 60.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/polymer-properties-d_1222.html (search excerpt)",
+    "range": "20 to 100"
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.55,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "rubber": {
+   "density": {
+    "value": 920.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)",
+    "range": "910 to 930"
+   },
+   "young_gpa": {
+    "value": 0.055,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)",
+    "range": "0.01 to 0.1"
+   },
+   "mohs": {
+    "value": 1,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 500,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.82,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "ice": {
+   "density": {
+    "value": 917.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "mohs": {
+    "value": 1.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "young_gpa": {
+    "value": 9,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 0.1,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "brittle",
+   "bounce": {
+    "value": 0.3,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "cork": {
+   "density": {
+    "value": 225.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)",
+    "range": "200 to 250"
+   },
+   "mohs": {
+    "value": 0.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "young_gpa": {
+    "value": 0.02,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "bone": {
+   "density": {
+    "value": 1850.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)",
+    "range": "1700 to 2000"
+   },
+   "young_gpa": {
+    "value": 18.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "mohs": {
+    "value": 3.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 2,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "fibrous",
+   "bounce": {
+    "value": 0.45,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "diamond": {
+   "density": {
+    "value": 3250.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)",
+    "range": "3000 to 3500"
+   },
+   "mohs": {
+    "value": 10.0,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Mohs_scale (search excerpt)"
+   },
+   "young_gpa": {
+    "value": 1220.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)"
+   },
+   "elongation_pct": {
+    "value": 0.05,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "brittle",
+   "bounce": {
+    "value": 0.7,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "cloth": {
+   "density": {
+    "value": 80.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "young_gpa": {
+    "value": 160.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/young-modulus-d_417.html (scraped)",
+    "range": "80 to 240"
+   },
+   "mohs": {
+    "value": 1.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 10,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.1,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "leather": {
+   "density": {
+    "value": 860.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/density-solids-d_1265.html (scraped)"
+   },
+   "mohs": {
+    "value": 2,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "young_gpa": {
+    "value": 0.1,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 40,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.3,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "skin": {
+   "density": {
+    "value": 1100,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "mohs": {
+    "value": 1.2,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "young_gpa": {
+    "value": 0.0001,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 60,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.15,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "hair": {
+   "density": {
+    "value": 1300,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "mohs": {
+    "value": 2.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "young_gpa": {
+    "value": 3.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "elongation_pct": {
+    "value": 45,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "breaks": "ductile",
+   "bounce": {
+    "value": 0.2,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  }
+ },
+ "liquids": {
+  "water": {
+   "density": {
+    "value": 998.2,
+    "confidence": "stated by source",
+    "source": "https://www.sfu.ca/phys/demos/demoindex/fluids/fl2b/density.html (search excerpt)"
+   },
+   "viscosity_mpas": {
+    "value": 1.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/dynamic-absolute-kinematic-viscosity-d_412.html (search excerpt)"
+   },
+   "surface_mnm": {
+    "value": 72.8,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Surface_tension (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 1,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "sea_water": {
+   "density": {
+    "value": 1030.0,
+    "confidence": "stated by source",
+    "source": "https://www.sfu.ca/phys/demos/demoindex/fluids/fl2b/density.html (search excerpt)"
+   },
+   "viscosity_mpas": {
+    "value": 1.2,
+    "confidence": "stated by source",
+    "source": "https://www.axflow.com/support/engineering-toolbox/viscosity-in-the-food--beverage-industry/ (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 1.0,
+    "confidence": "your judgement",
+    "source": "none"
+   },
+   "surface_mnm": {
+    "value": 73.5,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "blood": {
+   "density": {
+    "value": 1060.0,
+    "confidence": "stated by source",
+    "source": "https://hypertextbook.com/facts/2004/MichaelShmukler.shtml (search excerpt)"
+   },
+   "viscosity_mpas": {
+    "value": 4.0,
+    "confidence": "stated by source",
+    "source": "https://www.researchgate.net/publication/334072691_Plasma_and_Blood_Viscosity (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 1.0,
+    "confidence": "your judgement",
+    "source": "none"
+   },
+   "surface_mnm": {
+    "value": 56,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "milk": {
+   "density": {
+    "value": 1031.5,
+    "confidence": "stated by source",
+    "source": "https://www.sfu.ca/phys/demos/demoindex/fluids/fl2b/density.html (search excerpt)",
+    "range": "1028 to 1035"
+   },
+   "viscosity_mpas": {
+    "value": 1.75,
+    "confidence": "stated by source",
+    "source": "https://www.axflow.com/support/engineering-toolbox/viscosity-in-the-food--beverage-industry/ (search excerpt)",
+    "range": "1.5 to 2.0"
+   },
+   "mixes_with_water": {
+    "value": 1.0,
+    "confidence": "your judgement",
+    "source": "none"
+   },
+   "surface_mnm": {
+    "value": 47,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "olive_oil": {
+   "density": {
+    "value": 911.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/liquids-densities-d_743.html (search excerpt)"
+   },
+   "viscosity_mpas": {
+    "value": 80.0,
+    "confidence": "stated by source",
+    "source": "https://www.axflow.com/support/engineering-toolbox/viscosity-in-the-food--beverage-industry/ (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 0.0,
+    "confidence": "your judgement",
+    "source": "none"
+   },
+   "surface_mnm": {
+    "value": 32,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "vegetable_oil": {
+   "density": {
+    "value": 919.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/liquids-densities-d_743.html (search excerpt)"
+   },
+   "viscosity_mpas": {
+    "value": 60.0,
+    "confidence": "stated by source",
+    "source": "https://www.axflow.com/support/engineering-toolbox/viscosity-in-the-food--beverage-industry/ (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 0.0,
+    "confidence": "your judgement",
+    "source": "none"
+   },
+   "surface_mnm": {
+    "value": 33,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "honey": {
+   "viscosity_mpas": {
+    "value": 10000.0,
+    "confidence": "stated by source",
+    "source": "https://www.axflow.com/support/engineering-toolbox/viscosity-in-the-food--beverage-industry/ (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 1.0,
+    "confidence": "your judgement",
+    "source": "none"
+   },
+   "density": {
+    "value": 1420,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "surface_mnm": {
+    "value": 55,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "glycerine": {
+   "density": {
+    "value": 1260.0,
+    "confidence": "stated by source",
+    "source": "https://www.sfu.ca/phys/demos/demoindex/fluids/fl2b/density.html (search excerpt)"
+   },
+   "viscosity_mpas": {
+    "value": 1410.0,
+    "confidence": "stated by source",
+    "source": "https://www.axflow.com/support/engineering-toolbox/viscosity-in-the-food--beverage-industry/ (search excerpt)"
+   },
+   "surface_mnm": {
+    "value": 64.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/surface-tension-d_962.html (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 1.0,
+    "confidence": "your judgement",
+    "source": "none"
+   }
+  },
+  "mercury": {
+   "density": {
+    "value": 13550.0,
+    "confidence": "stated by source",
+    "source": "https://www.sfu.ca/phys/demos/demoindex/fluids/fl2b/density.html (search excerpt)"
+   },
+   "viscosity_mpas": {
+    "value": 1.53,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/absolute-viscosity-liquids-d_1259.html (search excerpt)"
+   },
+   "surface_mnm": {
+    "value": 486.5,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Surface_tension (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 0.0,
+    "confidence": "your judgement",
+    "source": "none"
+   }
+  },
+  "ethanol": {
+   "density": {
+    "value": 790.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/liquids-densities-d_743.html (search excerpt)"
+   },
+   "viscosity_mpas": {
+    "value": 1.2,
+    "confidence": "stated by source",
+    "source": "https://www.axflow.com/support/engineering-toolbox/viscosity-in-the-food--beverage-industry/ (search excerpt)"
+   },
+   "surface_mnm": {
+    "value": 22.27,
+    "confidence": "stated by source",
+    "source": "https://en.wikipedia.org/wiki/Surface_tension (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 1.0,
+    "confidence": "your judgement",
+    "source": "none"
+   }
+  },
+  "petrol": {
+   "density": {
+    "value": 737.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/liquids-densities-d_743.html (search excerpt)"
+   },
+   "viscosity_mpas": {
+    "value": 0.52,
+    "confidence": "your judgement",
+    "source": "https://www.engineeringtoolbox.com/kinematic-viscosity-d_397.html (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 0.0,
+    "confidence": "your judgement",
+    "source": "none"
+   },
+   "surface_mnm": {
+    "value": 22,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "paint": {
+   "density": {
+    "value": 1250,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "viscosity_mpas": {
+    "value": 200,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "surface_mnm": {
+    "value": 35,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "mixes_with_water": {
+    "value": 1,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "slime": {
+   "density": {
+    "value": 1020,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "viscosity_mpas": {
+    "value": 30000,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "surface_mnm": {
+    "value": 60,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "mixes_with_water": {
+    "value": 0,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "maple_syrup": {
+   "viscosity_mpas": {
+    "value": 120.0,
+    "confidence": "stated by source",
+    "source": "https://www.axflow.com/support/engineering-toolbox/viscosity-in-the-food--beverage-industry/ (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 1.0,
+    "confidence": "your judgement",
+    "source": "none"
+   },
+   "density": {
+    "value": 1320,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "surface_mnm": {
+    "value": 55,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "engine_oil": {
+   "density": {
+    "value": 910.0,
+    "confidence": "stated by source",
+    "source": "https://www.engineeringtoolbox.com/liquids-densities-d_743.html (search excerpt)"
+   },
+   "mixes_with_water": {
+    "value": 0.0,
+    "confidence": "your judgement",
+    "source": "none"
+   },
+   "viscosity_mpas": {
+    "value": 200,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "surface_mnm": {
+    "value": 31,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  },
+  "lava": {
+   "density": {
+    "value": 2700,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "viscosity_mpas": {
+    "value": 100000,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "surface_mnm": {
+    "value": 370,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   },
+   "mixes_with_water": {
+    "value": 0,
+    "confidence": "from memory, not looked up",
+    "source": ""
+   }
+  }
+ }
+}

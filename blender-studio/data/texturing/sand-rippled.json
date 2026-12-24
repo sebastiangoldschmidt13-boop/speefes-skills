@@ -1,0 +1,23 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "sand-rippled",
+  "generator": "sand",
+  "seed": 91,
+  "size": 1024,
+  "tiles_per_metre": 1.0,
+  "relief_mm": 8.0,
+  "metallic": 0.0,
+  "params": {
+    "colour": [
+      0.8,
+      0.68,
+      0.48
+    ],
+    "ripples": 7,
+    "ripple_strength": 0.7,
+    "grains": 300,
+    "roughness": 0.9
+  },
+  "purpose": "Wind-rippled sand.",
+  "basis": "house choice, to be judged by eye"
+}

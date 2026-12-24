@@ -1,0 +1,13 @@
+{
+  "schema": "bs.chain.v1",
+  "id": "fingers-blocky",
+  "note": "Block fingers and a thumb beyond a blocky hand (the hand bone is the whole mitten). Two joints each.",
+  "basis": "house choice, to be judged by eye",
+  "parents": ["hand.L", "hand.R"],
+  "chains": [
+    {"name": "index", "start_along": 1.0, "across": -0.62, "segments": [0.4, 0.35], "width": 0.52},
+    {"name": "middle", "start_along": 1.0, "across": 0.0, "segments": [0.45, 0.4], "width": 0.52},
+    {"name": "ring", "start_along": 1.0, "across": 0.62, "segments": [0.4, 0.35], "width": 0.52},
+    {"name": "thumb", "start_along": 0.35, "across": -1.0, "splay_deg": -35, "segments": [0.35, 0.3], "width": 0.55}
+  ]
+}

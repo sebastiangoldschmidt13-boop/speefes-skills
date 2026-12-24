@@ -1,0 +1,10 @@
+{
+  "schema": "bs.shader.v1",
+  "id": "emissive-glow",
+  "kind": "glow",
+  "colour": null,
+  "strength": 0.6,
+  "purpose": "The surface gives off its own colour, on top of the material or of a base look.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "colour null means the material's base colour or texture; three numbers give one fixed colour. Strength is relative to the light reference. Eevee draws no halo around it by itself and the stage renderer adds no bloom. Use --objects or --material to light up only some parts."
+}

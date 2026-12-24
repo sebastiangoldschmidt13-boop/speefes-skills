@@ -1,0 +1,177 @@
+{
+  "schema": "bs.film-stages.v1",
+  "basis": "our own stages and gates; Blender Studio's public pages name departments but give few criteria (see lessons.json), so these gates are house rules",
+  "stages": [
+    {
+      "id": "idea",
+      "title": "Idea and script",
+      "makes": [
+        "script (.fountain or plain text)"
+      ],
+      "done_when": "the story fits the length and the owner said yes to it",
+      "commands": [],
+      "lesson_topics": [
+        "story"
+      ]
+    },
+    {
+      "id": "breakdown",
+      "title": "Script breakdown",
+      "makes": [
+        "breakdown.json",
+        "shot_list.md"
+      ],
+      "done_when": "check reports no error and no unread beat; the owner has seen the shot list",
+      "commands": [
+        "python -m bfs.script parse <script>",
+        "python -m bfs.script check <breakdown>",
+        "python -m bfs.script compile <breakdown> --out-dir projects\\<CODE>\\script\\compiled_v001"
+      ],
+      "lesson_topics": [
+        "story"
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Characters, looks and sets",
+      "makes": [
+        "characters",
+        "look",
+        "props",
+        "set"
+      ],
+      "done_when": "every character in the cast has a .blend that walks, and a face if it must act",
+      "commands": [
+        "python -m bfs.models list",
+        "python -m bfs blender run bfs/blender/rig_model.py -- --model <file> --out <blend>",
+        "python -m bfs.look list",
+        "python -m bfs blender run bfs/blender/build_prop.py -- --kind all"
+      ],
+      "lesson_topics": [
+        "look",
+        "layout"
+      ]
+    },
+    {
+      "id": "animatic",
+      "title": "Animatic from the shot list",
+      "makes": [
+        "animatic video"
+      ],
+      "done_when": "the cut plays in order at its real lengths and the story is clear without finished pictures",
+      "commands": [
+        "python -m bfs.film animatic <CODE> --out renders\\<CODE>_animatic_v001.mp4"
+      ],
+      "lesson_topics": [
+        "story",
+        "pipeline"
+      ]
+    },
+    {
+      "id": "animation",
+      "title": "Animation and acting",
+      "makes": [
+        "animation plans",
+        "anim .blend per shot"
+      ],
+      "done_when": "the poses read in the silhouette check and the feet do not slide badly",
+      "commands": [
+        "python -m bfs blender run bfs/blender/animate.py -- --blend <char> --plan <animation.json> --out <anim.blend> --clip-out <clip.json>",
+        "python -m bfs blender run bfs/blender/apply_mood.py -- --blend <char> --plan <mood.json> --base <clip.json> --out <anim.blend>",
+        "python -m bfs blender run bfs/blender/apply_shader.py -- --blend <anim> --look silhouette --out <check.blend>"
+      ],
+      "lesson_topics": [
+        "animation"
+      ]
+    },
+    {
+      "id": "camera-light",
+      "title": "Camera, light and look",
+      "makes": [
+        "stage shot per shot"
+      ],
+      "done_when": "each shot says one thing; a preview frame shows the subject clearly",
+      "commands": [
+        "python -m bfs.look build --look <look> --blend main:<target> --mood <mood> --code <CODE> --out-dir <dir>",
+        "python -m bfs blender run stage/blender/stage_apply.py -- --shot <stage.json> --out renders\\<shot>_render_v001"
+      ],
+      "lesson_topics": [
+        "camera",
+        "look"
+      ]
+    },
+    {
+      "id": "effects",
+      "title": "Effects and screen marks",
+      "makes": [
+        "emotes",
+        "overlays"
+      ],
+      "done_when": "effects help the beat and never hide the face",
+      "commands": [
+        "python -m bfs blender run bfs/blender/add_emotes.py -- --blend <anim> --plan <mood.json> --out <blend>",
+        "python -m bfs.overlay apply --frames <render> --out <renders\\..._fx_v001> --effect speed-lines:1:24"
+      ],
+      "lesson_topics": [
+        "effects"
+      ]
+    },
+    {
+      "id": "sound",
+      "title": "Voice, sound and music",
+      "makes": [
+        "voice lines",
+        "mouth curves",
+        "effects and ambience"
+      ],
+      "done_when": "every line is heard clearly; mouths move with their lines",
+      "commands": [
+        "python -m voicelab speak --backend sapi --text <line> --out <wav>",
+        "python -m voicelab mouth <wav> --out <curve.json>"
+      ],
+      "lesson_topics": [
+        "pipeline"
+      ]
+    },
+    {
+      "id": "render",
+      "title": "Final render",
+      "makes": [
+        "frames per shot"
+      ],
+      "done_when": "no black or missing frame; the quality gate passes",
+      "commands": [
+        "python -m bfs.qa <anim.blend> --render <render folder>"
+      ],
+      "lesson_topics": [
+        "render"
+      ]
+    },
+    {
+      "id": "edit",
+      "title": "Edit and sound mix",
+      "makes": [
+        "the cut"
+      ],
+      "done_when": "the owner watched the whole cut",
+      "commands": [],
+      "lesson_topics": [
+        "pipeline"
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery files",
+      "makes": [
+        "platform videos"
+      ],
+      "done_when": "the delivery checks pass; nothing is posted without a yes",
+      "commands": [
+        "python -m bfs.deliver list"
+      ],
+      "lesson_topics": [
+        "pipeline"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "bs.grades.v1",
+  "grades": {
+    "natural-neutral": {
+      "intent": "Colour as it would look to the eye. The grade disappears and the light does the work.",
+      "contrast": "medium, gentle filmic curve",
+      "saturation": "natural, no push",
+      "highlights": "soft roll-off, no clipping",
+      "shadows": "open enough to see detail",
+      "colour_bias": "none; whites stay white",
+      "suits_styles": ["cinematic-realistic", "documentary-handheld", "news-clean"],
+      "caution": "Neutral is not the same as flat: keep some contrast so the picture does not look washed out."
+    },
+    "warm-golden": {
+      "intent": "A warm, inviting, sunlit feeling: late afternoon, memory, comfort.",
+      "contrast": "medium to soft",
+      "saturation": "slightly raised in oranges and yellows",
+      "highlights": "creamy and warm",
+      "shadows": "warm brown, not black",
+      "colour_bias": "warm toward amber; keep skin from turning orange",
+      "suits_styles": ["epic-warm-golden", "documentary-warm", "western-dust"],
+      "caution": "If every shot is warm the warmth stops meaning anything; cut against it with a neutral shot."
+    },
+    "cool-tense": {
+      "intent": "Cold, uneasy, quiet. Tension, night, technology, distance.",
+      "contrast": "medium to high",
+      "saturation": "restrained",
+      "highlights": "slightly cool and hard",
+      "shadows": "deep and blue-tinted, not crushed",
+      "colour_bias": "cool toward blue; keep a small warm light in the frame so skin stays alive",
+      "suits_styles": ["thriller-cool-blue", "sci-fi-cool", "horror-dim"],
+      "caution": "Blue skin looks ill: protect the skin tone and let the shadows carry the blue."
+    },
+    "clean-bright": {
+      "intent": "Fresh, friendly and clear. Products, comedy, kids, anything that should feel easy.",
+      "contrast": "low to medium",
+      "saturation": "lively but not neon",
+      "highlights": "bright and clean, close to white without clipping",
+      "shadows": "light and shallow",
+      "colour_bias": "neutral to a little warm",
+      "suits_styles": ["commercial-bright", "sitcom-flat-bright", "roblox-bright-kid", "voxel-minecraft-bright"],
+      "caution": "High key hides mistakes in light but also hides depth: check that forms still read."
+    },
+    "low-key-moody": {
+      "intent": "Mostly dark with a few controlled pools of light. Mystery, danger, intimacy.",
+      "contrast": "high",
+      "saturation": "low to medium",
+      "highlights": "small and sharp, only where the light hits",
+      "shadows": "deep, with just enough detail to read the shape",
+      "colour_bias": "mild; the light supplies the colour",
+      "suits_styles": ["noir-low-key", "horror-dim", "fantasy-ember"],
+      "caution": "Check on a bright screen and a dark screen: very dark frames can turn to mud on a phone in daylight."
+    },
+    "neon-night": {
+      "intent": "A night city saturated with coloured light: cool and warm sources fighting across faces.",
+      "contrast": "high",
+      "saturation": "high in the light colours, low in the neutrals",
+      "highlights": "glowing, with bloom on the sources",
+      "shadows": "very dark, close to black but not clipped",
+      "colour_bias": "two opposing hues, one cool and one warm, on opposite sides of the face",
+      "suits_styles": ["music-video-neon", "sci-fi-cool"],
+      "caution": "Bright saturated colour clips easily: watch the loudest colour channel and keep skin readable."
+    },
+    "faded-vintage": {
+      "intent": "An aged print or old video: memory, nostalgia, a period feel.",
+      "contrast": "low, lifted blacks",
+      "saturation": "reduced and a little uneven",
+      "highlights": "soft and slightly warm, with mild glow",
+      "shadows": "lifted and slightly tinted, never fully black",
+      "colour_bias": "a warm or green-yellow cast in the highlights; the exact cast is the owner's choice",
+      "suits_styles": ["vintage-film-grain", "documentary-handheld"],
+      "caution": "Grain and fade are an effect on the finished frame; keep the original render so the look can be removed or changed."
+    },
+    "soft-pastel": {
+      "intent": "Light, airy and gentle: dreams, soft cartoons, calm moments.",
+      "contrast": "low",
+      "saturation": "reduced, with pale tints",
+      "highlights": "glowing with a soft bloom",
+      "shadows": "lifted and tinted a soft hue, not grey",
+      "colour_bias": "a pale warm or cool wash chosen per scene",
+      "suits_styles": ["dream-soft-focus", "toon-soft", "anime-cel-soft"],
+      "caution": "Low contrast can lose outlines and silhouettes; keep the main subject readable."
+    }
+  },
+  "notes": {
+    "words_only": "Grades are described in words, not code or numbers. The numbers (curves, lift, gamma, gain) belong to whichever tool applies the grade, and the owner decides the taste.",
+    "styles": "suits_styles lists styles that fit the intent and is checked against data\\styles by check_data.py. A style may suit more than one grade, and the owner may choose any grade for any style.",
+    "stage": "The stage code does not read this file yet."
+  },
+  "sources": [
+    {"field": "grades.*", "basis": "unverified", "ref": "House descriptions written 2026-11-29 by S3 of common colour-grade intents: no source read. They describe habits of craft (warm for comfort, cool for tension) that are conventions and not rules; the owner's eye decides."}
+  ]
+}

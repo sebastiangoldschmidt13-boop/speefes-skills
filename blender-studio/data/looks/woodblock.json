@@ -1,0 +1,37 @@
+{
+  "schema": "bs.look.v1",
+  "id": "woodblock",
+  "title": "Woodblock print",
+  "note": "flat colour, bold line, paper background, held on threes",
+  "mood": {
+    "express": 1.0,
+    "hold": 3
+  },
+  "face": {
+    "eye_shape": "square",
+    "iris_shape": "square",
+    "pupil_shape": "square",
+    "pupil_size": 0.5,
+    "highlight": false,
+    "glow": false,
+    "mouth_shape": "square"
+  },
+  "hair": {
+    "preset": "stiff-blocky",
+    "wind": "none"
+  },
+  "shading": "flat-pixel",
+  "outline": "outline-black",
+  "shot": {
+    "view_transform": "Standard",
+    "world": {
+      "colour": [
+        0.72,
+        0.62,
+        0.42
+      ],
+      "strength": 9.0
+    }
+  },
+  "basis": "house choice, to be judged by eye"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "wink",
+  "title": "Wink",
+  "mood": "happy",
+  "use_for": "a friendly wink",
+  "face": {
+    "lid_L": 1.0,
+    "lid_R": 0.05,
+    "lower_lid_R": 0.3,
+    "smile": 0.75,
+    "brow_raise_R": 0.035
+  },
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

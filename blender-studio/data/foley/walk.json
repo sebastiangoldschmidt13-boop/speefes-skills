@@ -1,0 +1,14 @@
+{
+  "schema": "bs.foley-profile.v1",
+  "id": "walk",
+  "name": "Walk",
+  "basis": "house choice; no source read. Checked only on the 48-frame walk-in-place shot MINE_SC01_SH010 and on synthetic motion in sfxlab/tests/test_foley.py.",
+  "settings": {
+    "lift_fraction": 0.5,
+    "min_lift_m": 0.02,
+    "min_step_gap_s": 0.2,
+    "step_gain_min": 0.5,
+    "step_speed_ref_mps": 1.5,
+    "swing_threshold_mps": 3.0
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema": "bs.rig.v1",
+  "id": "humanoid-blocky",
+  "name": "Blocky humanoid (also the standard bone set of the r15 and stylized bases)",
+  "kind": "humanoid",
+  "units": "m",
+  "orientation": {
+    "forward": "-Y",
+    "left": "+X",
+    "up": "+Z"
+  },
+  "source": {
+    "bones_and_parents": "bfs/blender/charlib.py BONE_ORDER and PARENT, read with ast, not retyped",
+    "builder": "bfs/blender/build_character.py (kind blocky)",
+    "library_files": "library/characters/CHR-001_blocky-base_v00N.blend"
+  },
+  "bones": [
+    {
+      "name": "root",
+      "parent": null
+    },
+    {
+      "name": "hips",
+      "parent": "root"
+    },
+    {
+      "name": "spine",
+      "parent": "hips"
+    },
+    {
+      "name": "chest",
+      "parent": "spine"
+    },
+    {
+      "name": "neck",
+      "parent": "chest"
+    },
+    {
+      "name": "head",
+      "parent": "neck"
+    },
+    {
+      "name": "jaw",
+      "parent": "head"
+    },
+    {
+      "name": "shoulder.L",
+      "parent": "chest"
+    },
+    {
+      "name": "upper_arm.L",
+      "parent": "shoulder.L"
+    },
+    {
+      "name": "forearm.L",
+      "parent": "upper_arm.L"
+    },
+    {
+      "name": "hand.L",
+      "parent": "forearm.L"
+    },
+    {
+      "name": "shoulder.R",
+      "parent": "chest"
+    },
+    {
+      "name": "upper_arm.R",
+      "parent": "shoulder.R"
+    },
+    {
+      "name": "forearm.R",
+      "parent": "upper_arm.R"
+    },
+    {
+      "name": "hand.R",
+      "parent": "forearm.R"
+    },
+    {
+      "name": "thigh.L",
+      "parent": "hips"
+    },
+    {
+      "name": "shin.L",
+      "parent": "thigh.L"
+    },
+    {
+      "name": "foot.L",
+      "parent": "shin.L"
+    },
+    {
+      "name": "thigh.R",
+      "parent": "hips"
+    },
+    {
+      "name": "shin.R",
+      "parent": "thigh.R"
+    },
+    {
+      "name": "foot.R",
+      "parent": "shin.R"
+    }
+  ],
+  "limits": {},
+  "limits_note": "none in the source: bfs/blender/charlib.make_armature adds no LIMIT_ROTATION or IK limit to any bone, so this template records none rather than inventing some. bfs rigcheck reports the knee and elbow limits as absent.",
+  "hinge_bones": {
+    "knees": ["shin.L", "shin.R"],
+    "elbows": ["forearm.L", "forearm.R"]
+  },
+  "contact_bones": [
+    "foot.L",
+    "foot.R"
+  ],
+  "contact_rule": {
+    "ground_z_m": 0.0,
+    "rest_pose_tolerance_m": 0.02,
+    "basis": "bfs/rigcheck.py FEET_TOLERANCE_M: lowest vertex weighted to each foot bone, rest pose",
+    "walk_stance_rule": "not checked: charlib.make_walk is an FK swing, it does not plant the feet (the quadruped template does)"
+  },
+  "clips": [
+    "idle-breathe",
+    "idle-weight-shift",
+    "nod-yes",
+    "shrug",
+    "turn-head-left",
+    "walk-cycle",
+    "wave-hand"
+  ],
+  "clip_defs": {
+    "idle-breathe": {
+      "kind": "data-file",
+      "path": "data/animations/idle-breathe.json",
+      "schema": "bs.anim-clip.v1"
+    },
+    "idle-weight-shift": {
+      "kind": "data-file",
+      "path": "data/animations/idle-weight-shift.json",
+      "schema": "bs.anim-clip.v1"
+    },
+    "nod-yes": {
+      "kind": "data-file",
+      "path": "data/animations/nod-yes.json",
+      "schema": "bs.anim-clip.v1"
+    },
+    "shrug": {
+      "kind": "data-file",
+      "path": "data/animations/shrug.json",
+      "schema": "bs.anim-clip.v1"
+    },
+    "turn-head-left": {
+      "kind": "data-file",
+      "path": "data/animations/turn-head-left.json",
+      "schema": "bs.anim-clip.v1"
+    },
+    "walk-cycle": {
+      "kind": "data-file",
+      "path": "data/animations/walk-cycle.json",
+      "schema": "bs.anim-clip.v1"
+    },
+    "wave-hand": {
+      "kind": "data-file",
+      "path": "data/animations/wave-hand.json",
+      "schema": "bs.anim-clip.v1"
+    }
+  },
+  "baked_actions": [
+    "{character-id}_walk"
+  ],
+  "baked_actions_note": "charlib.make_walk bakes one action named {CHR id}_walk (48 frames, 24 fps) into every character file",
+  "walk_constants": {
+    "thigh_swing_deg": 28.0,
+    "shin_flex_deg": 38.0,
+    "foot_follow": 0.6,
+    "upper_arm_swing_deg": 22.0,
+    "forearm_base_deg": 10.0,
+    "forearm_extra_deg": 16.0,
+    "hips_bob_m": 0.012,
+    "hips_turn_deg": 4.0,
+    "chest_turn_deg": 5.0,
+    "head_turn_deg": 2.0
+  },
+  "shape_keys": [
+    "blink",
+    "mouth_open"
+  ],
+  "shape_keys_note": "blink on every boxy base with eyes; mouth_open only on the blocky base built with the strip jaw (the default)"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "bs.cine-recipe.v1",
+  "id": "anime-shock",
+  "title": "Anime shock",
+  "use_for": "a reveal that hits",
+  "shot": {
+    "cine_move": "snap-zoom",
+    "rig": "stylised-key"
+  },
+  "basis": "house choice, to be judged by eye"
+}

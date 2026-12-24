@@ -1,0 +1,13 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "calm-closed",
+  "title": "Calm, eyes closed",
+  "mood": "calm",
+  "use_for": "peace, remembering, a breath before action",
+  "face": {
+    "lid": 1.0,
+    "smile": 0.25,
+    "brow_raise": 0.012
+  },
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

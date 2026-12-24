@@ -1,0 +1,21 @@
+{
+  "schema": "bs.style.v1",
+  "id": "documentary-handheld",
+  "name": "Documentary handheld",
+  "tier": "realistic",
+  "lens_mm": 35,
+  "shot_default": "MS",
+  "lighting_rig": "documentary-soft",
+  "colour_intent": "Neutral and slightly desaturated, available-light feel. Big soft sources, low contrast between key and fill.",
+  "grade_notes": "Flat, honest grade with gentle contrast. Handheld shake is a camera animation that the stage tool does not apply yet: no handheld movement exists in presets\\cameras.json, so until S2 adds one the shot is static or a slow push-in. Do not rely on camera motion to hide foot slide (Realism-Facts).",
+  "motion": {"walk_cycle_frames": 26, "blink_interval_s": [3, 5]},
+  "physics_preset": "world-realistic",
+  "audio": {"dialogue_lufs": -23, "music_lufs": -29, "delivery_target": "broadcast-ebu-r128"},
+  "sources": [
+    {"field": "lens_mm", "basis": "unverified", "ref": "House choice: 35 mm, a moderate wide for observational work."},
+    {"field": "motion.walk_cycle_frames", "basis": "secondary", "ref": "2880 / 26 = 110.8 steps per minute; inside the 100 to 120 band in vault Research/Realism-Facts (secondary)."},
+    {"field": "motion.blink_interval_s", "basis": "secondary", "ref": "Vault Research/Realism-Facts: about 17 per minute at rest, 26 in conversation; intervals 2 to 10 s. Range 3 to 5 s is the addendum default."},
+    {"field": "audio.dialogue_lufs", "basis": "sourced", "ref": "EBU R128 read 2026-11-29 at tech.ebu.ch/docs/r/r128.pdf: programme loudness target -23.0 LUFS, plus or minus 1.0 LU where the target is not practically attainable; true peak at most -1 dBTP."},
+    {"field": "audio.music_lufs", "basis": "unverified", "ref": "House value: music bed 6 LU under the programme target."}
+  ]
+}

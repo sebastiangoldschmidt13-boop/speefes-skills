@@ -1,0 +1,48 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "happy",
+  "title": "Happy",
+  "feeling": "glad, light",
+  "posture": {
+    "head": {
+      "rot_x_deg": -4
+    },
+    "chest": {
+      "rot_x_deg": -4
+    },
+    "upper_arm": {
+      "out_deg": 6
+    },
+    "forearm": {
+      "rot_x_deg": -8
+    }
+  },
+  "motion": {
+    "tempo": 1.15,
+    "amplitude": {
+      "arms": 1.35,
+      "legs": 1.1,
+      "torso": 1.3,
+      "bob": 1.8
+    },
+    "sway_deg": 3.0,
+    "sway_hz": 1.0
+  },
+  "face": {
+    "blinks_per_min": 20,
+    "mouth": 0.35,
+    "brow_raise": 0.04,
+    "brow_inner_up_deg": 4,
+    "glow": 1.2,
+    "wander": 0.25,
+    "saccade_s": 1.4,
+    "pupil": 1.2,
+    "smile": 0.8
+  },
+  "stage": {
+    "angle": "eye-level",
+    "lighting_rig": "commercial-high-key",
+    "grade": "clean-bright"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

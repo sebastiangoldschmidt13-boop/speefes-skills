@@ -1,0 +1,33 @@
+{
+  "schema": "bs.physics.v1",
+  "id": "world-stylised",
+  "gravity_mps2": 9.81,
+  "rigid": {
+    "mass_kg": 1.0,
+    "friction": 0.4,
+    "bounce": 0.35,
+    "linear_damping": 0.1,
+    "angular_damping": 0.2,
+    "collision_margin_m": 0.04,
+    "collision_shape": "BOX"
+  },
+  "cloth": {
+    "quality_steps": 5,
+    "mass_kg_per_vertex": 0.15,
+    "tension_stiffness": 5,
+    "compression_stiffness": 5,
+    "shear_stiffness": 5,
+    "bending_stiffness": 0.05,
+    "tension_damping": 0,
+    "compression_damping": 0,
+    "shear_damping": 0,
+    "air_damping": 1.0
+  },
+  "notes": "The default world for stylised-tier styles. Gravity stays at 9.81 so the world still reads as ours; stylisation comes from bouncier, lighter objects and soft cloth. For a floaty or snappy jump, change the animation timing, not scene gravity. Cloth is Blender's Silk preset, which is light and soft.",
+  "sources": [
+    {"field": "gravity_mps2", "basis": "blender-default", "ref": "Blender 5.2 scene gravity (0, 0, -9.81), read 2026-11-29."},
+    {"field": "rigid.collision_margin_m", "basis": "blender-default", "ref": "Blender 5.2 rigid body default 0.04, read 2026-11-29."},
+    {"field": "rigid.*", "basis": "unverified", "ref": "Friction 0.4, bounce 0.35, mass and damping are house values chosen for a lively stylised feel; none was sourced."},
+    {"field": "cloth.*", "basis": "blender-default", "ref": "Blender 5.2 presets\\cloth\\Silk.py (read 2026-11-29): quality 5, mass 0.150, stiffness 5, bending 0.05, damping 0, air damping 1. Using Silk for stylised cloth is a house choice."}
+  ]
+}

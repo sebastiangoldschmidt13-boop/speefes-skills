@@ -1,0 +1,80 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "arcade-hit-recoil",
+ "name": "Arcade hit recoil",
+ "duration_s": 0.5,
+ "fps": 24,
+ "loop": false,
+ "frames": 12,
+ "bones_used": [
+  "chest",
+  "head"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "arcade motion set, keyed by hand from the arcade motion rules; judge by eye and by the proof frames",
+ "purpose": "A sharp knock back, the head lags and rights itself. Use on a hit or a shove.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "chest",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   2,
+   "chest",
+   "rot_x_deg",
+   -11.0
+  ],
+  [
+   6,
+   "chest",
+   "rot_x_deg",
+   3.0
+  ],
+  [
+   9,
+   "chest",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   0,
+   "head",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   3,
+   "head",
+   "rot_x_deg",
+   -9.0
+  ],
+  [
+   8,
+   "head",
+   "rot_x_deg",
+   2.0
+  ],
+  [
+   9,
+   "head",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   12,
+   "chest",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   12,
+   "head",
+   "rot_x_deg",
+   0.0
+  ]
+ ]
+}

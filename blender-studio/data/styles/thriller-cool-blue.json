@@ -1,0 +1,51 @@
+{
+  "schema": "bs.style.v1",
+  "id": "thriller-cool-blue",
+  "name": "Thriller cool blue",
+  "tier": "realistic",
+  "lens_mm": 50,
+  "shot_default": "MCU",
+  "lighting_rig": "thriller-cool-blue",
+  "colour_intent": "Cold blue shadows and pale skin, with one hard cool key. Tension comes from hard edges and dark space around the subject.",
+  "grade_notes": "Cool shadows, neutral to slightly cool mids, deep but not crushed blacks, restrained saturation. A touch of warm in a practical light keeps skin alive. No heavy teal-and-orange push. Taste decisions belong to the owner.",
+  "motion": {
+    "walk_cycle_frames": 28,
+    "blink_interval_s": [
+      4,
+      7
+    ]
+  },
+  "physics_preset": "world-realistic",
+  "audio": {
+    "dialogue_lufs": -27,
+    "music_lufs": -33,
+    "delivery_target": "streaming-netflix-dialog-gated"
+  },
+  "sources": [
+    {
+      "field": "lens_mm",
+      "basis": "unverified",
+      "ref": "House choice: 50 mm gives a natural perspective for tight, tense coverage. Not read from a source."
+    },
+    {
+      "field": "motion.walk_cycle_frames",
+      "basis": "secondary",
+      "ref": "Frames per full two-step cycle at 24 fps: steps per minute = 2880 / frames, so 28 gives 102.9 steps per minute. Inside the 100 to 120 band in vault Research/Realism-Facts (secondary: gait tables via a search digest), the same basis as cinematic-realistic.json."
+    },
+    {
+      "field": "motion.blink_interval_s",
+      "basis": "unverified",
+      "ref": "House value: a longer blink interval reads as a fixed, tense stare. Inside the 2 to 10 s range in Realism-Facts."
+    },
+    {
+      "field": "audio.dialogue_lufs",
+      "basis": "sourced",
+      "ref": "Netflix sound mix specification, read 2026-11-29 at studiopartner.netflix.net/studio/branded-sound-mix-spec-and-best-practices: -27 LKFS, plus or minus 2 LU, dialog-gated; true peak at most -2 dBTP."
+    },
+    {
+      "field": "audio.music_lufs",
+      "basis": "unverified",
+      "ref": "House value: music bed 6 LU under the delivery target. No source read."
+    }
+  ]
+}

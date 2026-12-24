@@ -1,0 +1,33 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "skin-warm",
+  "generator": "skin",
+  "seed": 71,
+  "size": 1024,
+  "tiles_per_metre": 4.0,
+  "relief_mm": 0.4,
+  "metallic": 0.0,
+  "params": {
+    "colour": [
+      0.78,
+      0.58,
+      0.47
+    ],
+    "colour_red": [
+      0.74,
+      0.43,
+      0.38
+    ],
+    "colour_yellow": [
+      0.82,
+      0.64,
+      0.44
+    ],
+    "mottling": 0.45,
+    "pores": 90,
+    "freckles": 0.0,
+    "roughness": 0.48
+  },
+  "purpose": "Skin with pores, fine creases and colour mottling. No subsurface scattering here.",
+  "basis": "house choice, to be judged by eye"
+}

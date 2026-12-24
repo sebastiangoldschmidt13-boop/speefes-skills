@@ -1,0 +1,54 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "shy",
+  "title": "Shy",
+  "feeling": "wants to be small",
+  "posture": {
+    "head": {
+      "rot_x_deg": 11,
+      "rot_z_deg": 14
+    },
+    "chest": {
+      "rot_x_deg": 6
+    },
+    "shoulder": {
+      "rot_x_deg": -6,
+      "out_deg": 6
+    },
+    "upper_arm": {
+      "rot_x_deg": -14,
+      "out_deg": -5
+    },
+    "forearm": {
+      "rot_x_deg": -34
+    }
+  },
+  "motion": {
+    "tempo": 0.8,
+    "amplitude": {
+      "arms": 0.4,
+      "legs": 0.75,
+      "torso": 0.6,
+      "bob": 0.5
+    },
+    "sway_deg": 2.0,
+    "sway_hz": 0.4
+  },
+  "face": {
+    "blinks_per_min": 30,
+    "lid": 0.22,
+    "brow_inner_up_deg": 14,
+    "look_x": 0.5,
+    "look_y": -0.65,
+    "wander": 0.4,
+    "saccade_s": 0.9,
+    "pupil": 1.1,
+    "smile": 0.15
+  },
+  "stage": {
+    "angle": "high-angle",
+    "lighting_rig": "soft-wrap",
+    "grade": "soft-pastel"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

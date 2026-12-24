@@ -1,0 +1,15 @@
+{
+  "schema": "bs.grades.v1",
+  "basis": "house grades inspired by measuring a cinematic reference's colour per place; to be judged by eye",
+  "grades": {
+    "night-blue": {"title": "Night blue", "use_for": "quiet night rooms, sad or tense setups", "contrast": 1.08, "brightness": -0.01, "saturation": 1.05, "shadows": [-0.05, -0.01, 0.12], "highlights": [0.06, 0.02, -0.04], "bloom": 0.35, "vignette": 0.45, "grain": 8, "fringe": 1},
+    "teal-fight": {"title": "Teal fight", "use_for": "fights and chases in the dark", "contrast": 1.18, "brightness": -0.02, "saturation": 1.12, "shadows": [-0.1, 0.06, 0.08], "mids": [-0.03, 0.01, 0.02], "highlights": [0.08, 0.02, -0.06], "bloom": 0.5, "vignette": 0.55, "grain": 10, "fringe": 2},
+    "arena-warm": {"title": "Warm arena", "use_for": "a showdown under hard light", "contrast": 1.15, "saturation": 1.08, "shadows": [0.0, -0.01, 0.04], "highlights": [0.12, 0.05, -0.1], "bloom": 0.3, "vignette": 0.5, "grain": 8},
+    "red-room": {"title": "Red room", "use_for": "danger, a countdown, a trap", "contrast": 1.1, "saturation": 1.2, "shadows": [0.07, -0.04, 0.06], "highlights": [0.1, -0.02, 0.0], "bloom": 0.45, "vignette": 0.55, "grain": 9, "fringe": 1},
+    "green-hall": {"title": "Green hall", "use_for": "a crowd or an institution", "contrast": 1.05, "saturation": 1.0, "shadows": [-0.04, 0.05, 0.02], "highlights": [0.08, 0.03, -0.05], "bloom": 0.25, "vignette": 0.35, "grain": 6},
+    "security-cam": {"title": "Security camera", "use_for": "a surveillance insert", "contrast": 1.35, "gamma": 1.15, "bw": true, "scanlines": 0.7, "grain": 22, "vignette": 0.7},
+    "crisp": {"title": "Crisp finish", "use_for": "a sharp picture: a little glow on lights, no grain, no colour fringe", "contrast": 1.05, "saturation": 1.02, "bloom": 0.28, "vignette": 0.25},
+    "clean": {"title": "Clean finish", "use_for": "any shot that only needs a soft polish", "contrast": 1.04, "saturation": 1.04, "bloom": 0.2, "vignette": 0.25, "grain": 4},
+    "storm-lift": {"title": "Storm night, shadows kept", "use_for": "dark costumes in a night room: black cloth keeps its detail", "contrast": 1.0, "saturation": 1.02, "brightness": 0.012, "bloom": 0.28, "vignette": 0.25}
+  }
+}

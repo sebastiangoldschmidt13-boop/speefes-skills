@@ -1,0 +1,21 @@
+{
+  "schema": "bs.style.v1",
+  "id": "game-grounded",
+  "name": "Game grounded (Roblox proportion)",
+  "tier": "stylised",
+  "lens_mm": 35,
+  "shot_default": "MS",
+  "lighting_rig": "stylised-key",
+  "colour_intent": "Clean, saturated but physically plausible colour; believable materials on Roblox-proportion characters (1 stud = 0.28 m, an approximation built here, not a Roblox asset).",
+  "grade_notes": "Daylight rig with a strong top key. Short legs mean a faster cadence than a human: scale step length by leg length. Foot-slide limits scale with leg length (frameworks/animation-quality-bar.md).",
+  "motion": {"walk_cycle_frames": 22, "blink_interval_s": [3, 5]},
+  "physics_preset": "world-realistic",
+  "audio": {"dialogue_lufs": -14, "music_lufs": -20, "delivery_target": "web-youtube"},
+  "sources": [
+    {"field": "lens_mm", "basis": "unverified", "ref": "House choice: 35 mm."},
+    {"field": "motion.walk_cycle_frames", "basis": "unverified", "ref": "House value for short-legged proportions: 2880 / 22 = 130.9 steps per minute. The realistic-tier gait band does not apply; scale by leg length and check by eye."},
+    {"field": "motion.blink_interval_s", "basis": "unverified", "ref": "Addendum default range, kept for a character that blinks."},
+    {"field": "audio.dialogue_lufs", "basis": "secondary", "ref": "Soundplate streaming loudness table (read 2026-11-29): YouTube -14 LUFS, true peak -1.0 dB. A mastering company's page, not the platform's own."},
+    {"field": "audio.music_lufs", "basis": "unverified", "ref": "House value: music bed 6 LU under the platform target."}
+  ]
+}

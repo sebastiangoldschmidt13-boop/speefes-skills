@@ -1,0 +1,18 @@
+{
+  "schema": "bs.wind.v1",
+  "id": "calm",
+  "strength": 5.0,
+  "gust": 0.2,
+  "period_s": 4.0,
+  "noise": 0.2,
+  "sway_deg": 2.0,
+  "direction": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "purpose": "Almost still air.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "Blows toward +Y (behind a character facing -Y), so a cape is pushed away from the body. Strength is Blender's force-field strength, not metres per second.",
+  "measured": "A 0.5 x 0.6 m silk test cape (0.15 kg per vertex) on a walking chest: storm at strength 200 pushed its free cloth 6.8 cm downwind on average; 800 pushed 19.6 cm (2026-11-29)."
+}

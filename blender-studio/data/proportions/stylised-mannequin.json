@@ -1,0 +1,68 @@
+{
+  "schema": "bs.proportions.v1",
+  "id": "stylised-mannequin",
+  "archetype": "humanoid",
+  "reference_height_m": 1.79589,
+  "hip_height": 0.50334,
+  "trunk_joints": {
+    "spine": [
+      0.0,
+      -0.0187,
+      0.07254
+    ],
+    "chest": [
+      0.0,
+      -0.02697,
+      0.13928
+    ],
+    "neck": [
+      0.0,
+      -0.02156,
+      0.31906
+    ],
+    "head": [
+      0.0,
+      -0.03932,
+      0.37964
+    ],
+    "head_top": [
+      0.0,
+      -0.03932,
+      0.47723
+    ],
+    "shoulder.L": [
+      0.00901,
+      -0.06083,
+      0.29292
+    ],
+    "upper_arm.L": [
+      0.09612,
+      -0.01403,
+      0.28284
+    ],
+    "thigh.L": [
+      0.04823,
+      -0.02106,
+      0.03056
+    ]
+  },
+  "segments": {
+    "upper_arm": 0.14199,
+    "forearm": 0.12935,
+    "hand": 0.03945,
+    "thigh": 0.26397,
+    "shin": 0.22354,
+    "foot": 0.09331
+  },
+  "tolerance": 0.02,
+  "basis": "measured from library/characters/CHR-003_stylized-base_v001.blend at rest by bfs/blender/rig_proportions.py (2026-11-29): our stylised human mannequin (Rigify human metarig positions)",
+  "sources": [
+    {
+      "fields": [
+        "*"
+      ],
+      "basis": "measured",
+      "ref": "library/characters/CHR-003_stylized-base_v001.blend"
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 |---|---|---|
 | `game-beat-edit.webp`, parts of `hero.webp` | Minecraft clips by Xbox MENA, XboxBR and XBOX México, from Wikimedia Commons. Cut, coloured and edited. The page of each clip is named in `skills/game-beat-edit/examples/plan.good.json` | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | `synthwave-lyric-edit.webp`, parts of `hero.webp` | SuperTuxKart gameplay by kimden STK. Restyled | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `banner.png`, `social-preview.png`, `avatar.png`, `blender-*`, `rea-image-grade.jpg` | renders of own 3D models in Blender, own text and marks | see [LICENSE](LICENSE) |
 | all others | own renders or recordings | see [LICENSE](LICENSE) |
 
 ## Games

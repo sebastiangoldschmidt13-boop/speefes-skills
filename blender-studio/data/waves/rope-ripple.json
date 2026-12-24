@@ -1,0 +1,11 @@
+{
+  "schema": "bs.wave.v1",
+  "id": "rope-ripple",
+  "amp_deg": 10.0,
+  "freq_hz": 2.0,
+  "wavelength_bones": 5.0,
+  "growth": 0.3,
+  "axis": "x",
+  "purpose": "A ripple running along a rope or cable.",
+  "basis": "house choice, to be judged by eye"
+}

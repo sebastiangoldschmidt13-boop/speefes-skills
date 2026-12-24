@@ -1,0 +1,19 @@
+{
+  "schema": "bs.composition.v1",
+  "thirds_x": [0.333, 0.667],
+  "headroom_frac": [0.08, 0.12],
+  "eyeline_height_frac": 0.36,
+  "rules": ["180-degree line", "lead room", "screen direction"],
+  "notes": {
+    "thirds_x": "Vertical thirds lines as fractions of frame width.",
+    "headroom_frac": "Gap between the top of the head and the top of the frame, as a fraction of frame height, for a medium shot or closer.",
+    "eyeline_height_frac": "Value as given by the addendum. Which frame edge it is measured from is defined by the S2 thirds_offset code; confirm there before relying on it.",
+    "rules": "Names only. The measurable check for each is in frameworks/shot-grammar.md."
+  },
+  "sources": [
+    {"field": "thirds_x", "basis": "unverified", "ref": "Rule of thirds, 1/3 and 2/3; value from the addendum."},
+    {"field": "headroom_frac", "basis": "unverified", "ref": "Addendum value; a house convention, not read from a source."},
+    {"field": "eyeline_height_frac", "basis": "unverified", "ref": "Addendum value; a house convention."},
+    {"field": "rules", "basis": "unverified", "ref": "Named conventions of continuity editing; not a numeric field."}
+  ]
+}

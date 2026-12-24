@@ -1,0 +1,11 @@
+{
+  "schema": "bs.cine-recipe.v1",
+  "id": "realisation",
+  "title": "Realisation",
+  "use_for": "the penny drops",
+  "shot": {
+    "cine_move": "dolly-zoom",
+    "rig": "cinematic-three-point"
+  },
+  "basis": "house choice, to be judged by eye"
+}

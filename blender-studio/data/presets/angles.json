@@ -1,0 +1,32 @@
+{
+  "schema": "bs.angles.v1",
+  "convention": "Azimuth 0 = camera in front of the subject (the -Y side); positive azimuth swings toward +X, the screen-right of a front camera. Elevation is degrees above the aim point's level: negative = camera below looking up. roll_deg rotates the camera about its own view axis (positive = the horizon appears to tilt clockwise in frame). The camera always keeps looking at the aim point.",
+  "angles": {
+    "eye-level": {
+      "azimuth_deg": 0, "elevation_deg": 0, "roll_deg": 0,
+      "basis": "house choice, to be judged by eye",
+      "note": "The neutral default: the camera at the level of the framed part, square on."
+    },
+    "low-angle": {
+      "azimuth_deg": 0, "elevation_deg": -15, "roll_deg": 0,
+      "basis": "house choice, to be judged by eye",
+      "note": "Camera below the subject looking up. Reads as power or threat. 15 degrees is a clear but not extreme tilt."
+    },
+    "high-angle": {
+      "azimuth_deg": 0, "elevation_deg": 25, "roll_deg": 0,
+      "basis": "house choice, to be judged by eye",
+      "note": "Camera above the subject looking down. Reads as smallness or vulnerability. The subject's top is nearer the lens, so the fill reading changes."
+    },
+    "three-quarter": {
+      "azimuth_deg": 35, "elevation_deg": 0, "roll_deg": 0,
+      "basis": "house choice, to be judged by eye",
+      "note": "Camera turned 35 degrees off the subject's front toward +X. A shape-revealing default for faces. Use a negative azimuth in the shot's camera block for the other side."
+    },
+    "dutch-small": {
+      "azimuth_deg": 0, "elevation_deg": 0, "roll_deg": 2,
+      "basis": "house choice, to be judged by eye",
+      "note": "A very small horizon tilt of 2 degrees. Meant to feel slightly off without looking like a mistake; larger tilts are a separate decision."
+    }
+  },
+  "default": "eye-level"
+}

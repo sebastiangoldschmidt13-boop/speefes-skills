@@ -1,0 +1,13 @@
+{
+  "schema": "bs.material.v1",
+  "id": "wet-skin",
+  "roughness": 0.45,
+  "metallic": 0.0,
+  "specular": 0.6,
+  "coat": 0.1,
+  "transmission": 0.0,
+  "ior": 1.0,
+  "purpose": "Skin with a slight sheen (wet or sweaty), not oily.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "Values for the Principled BSDF inputs of any material (Roughness, Metallic, Specular IOR Level, Coat Weight, Transmission Weight, IOR). Reflections need an environment: the stage world is a flat colour and no HDRI is shipped, so a metal reflects only what the world shows."
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "bs.light-fx.v1",
+  "id": "torch-flicker",
+  "title": "Restless torch",
+  "kind": "flicker",
+  "basis": "house choice, to be judged by eye",
+  "amount": 0.55,
+  "hz": 5.0,
+  "light": "key"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "bs.efx.v1",
+  "id": "impact-flash-screen",
+  "kind": "vfx",
+  "description": "A very short bright flash: a camera-facing plane with a radial falloff that jumps to full brightness and fades in about a tenth of a second.",
+  "duration_s": 0.12,
+  "trigger": "impact",
+  "build": "mesh",
+  "seed": 5,
+  "fps": 24,
+  "still": {"t_s": 0.03, "camera": {"distance_m": 2.0, "target_z_m": 0.9}},
+  "emitter": null,
+  "particles": {
+    "count": 0,
+    "emit_window_s": 0.0,
+    "lifetime_s": 0.0,
+    "lifetime_random": 0.0,
+    "velocity_mps": [0.0, 0.0],
+    "size_m": [0.0, 0.0],
+    "gravity_mps2": 0.0,
+    "drag": 0.0,
+    "stretch": 1.0,
+    "align_to_velocity": false
+  },
+  "look": {"colour": [1.0, 0.97, 0.9], "emission_strength": 5.0, "alpha": 1.0, "soft_edge": false},
+  "mesh": {"shape": "radial-plane", "size_m": [1.2, 1.2], "points": 0, "outer_m": 0.0, "inner_m": 0.0, "planes": 1, "peak_t_s": 0.02, "fall_tau_s": 0.03},
+  "paired_sfx": "flash-crack",
+  "paired_sfx_seconds": null,
+  "paired_sfx_seed": 1,
+  "paired_sfx_fit": "good: flash-crack is a short bright crack made for this effect",
+  "sources": "house choice",
+  "notes": "A billboard plane in the scene, not a compositor glare or a real screen-space flash. Eevee draws no bloom in Blender 5.2. Every number is a house choice."
+}

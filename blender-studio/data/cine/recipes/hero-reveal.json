@@ -1,0 +1,14 @@
+{
+  "schema": "bs.cine-recipe.v1",
+  "id": "hero-reveal",
+  "title": "Hero reveal",
+  "use_for": "the moment a character takes charge",
+  "shot": {
+    "cine_move": "hero-rise",
+    "rig": "golden-hour-warm",
+    "focus": {
+      "fstop": 2.8
+    }
+  },
+  "basis": "house choice, to be judged by eye"
+}

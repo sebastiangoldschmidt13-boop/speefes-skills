@@ -1,0 +1,11 @@
+{
+  "schema": "bs.jiggle.v1",
+  "id": "cloth-heavy",
+  "freq_hz": 1.2,
+  "zeta": 0.45,
+  "gain": 0.6,
+  "limit_deg": 12,
+  "purpose": "Heavy fabric: a coat hem, a cape bottom. Slow, little overshoot.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "A damped spring on a rotation (degrees). Not a measured material: no real fabric or flesh was read. Zeta below 1 means overshoot. Stable at 24 fps for freq_hz up to 6 (bfs.physics)."
+}

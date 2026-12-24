@@ -1,0 +1,51 @@
+{
+  "schema": "bs.style.v1",
+  "id": "western-dust",
+  "name": "Western dust",
+  "tier": "realistic",
+  "lens_mm": 50,
+  "shot_default": "WS",
+  "lighting_rig": "golden-hour-warm",
+  "colour_intent": "Hard low sun, dry earth tones, sand and tan with squinting contrast. Wide landscapes with a small figure, cut with tight close-ups.",
+  "grade_notes": "Warm, dusty mids, strong sun highlights, hard shadows with some haze lifting the blacks. Desaturate greens toward ochre. Taste decisions belong to the owner.",
+  "motion": {
+    "walk_cycle_frames": 30,
+    "blink_interval_s": [
+      4,
+      8
+    ]
+  },
+  "physics_preset": "world-realistic",
+  "audio": {
+    "dialogue_lufs": -27,
+    "music_lufs": -33,
+    "delivery_target": "streaming-netflix-dialog-gated"
+  },
+  "sources": [
+    {
+      "field": "lens_mm",
+      "basis": "unverified",
+      "ref": "House choice: 50 mm is a neutral lens that works for wide landscape and tight cuts alike. Not read from a source."
+    },
+    {
+      "field": "motion.walk_cycle_frames",
+      "basis": "unverified",
+      "ref": "House value: 2880 / 30 = 96.0 steps per minute. No source read. A slow, heavy walk; 96 steps per minute is below the 100 to 120 band recorded in Realism-Facts, but inside the checker's 80 to 120 band."
+    },
+    {
+      "field": "motion.blink_interval_s",
+      "basis": "unverified",
+      "ref": "House value: slow blinking reads as a calm, squinting gaze in harsh sun. Inside the 2 to 10 s range in Realism-Facts."
+    },
+    {
+      "field": "audio.dialogue_lufs",
+      "basis": "sourced",
+      "ref": "Netflix sound mix specification, read 2026-11-29 at studiopartner.netflix.net/studio/branded-sound-mix-spec-and-best-practices: -27 LKFS, plus or minus 2 LU, dialog-gated; true peak at most -2 dBTP."
+    },
+    {
+      "field": "audio.music_lufs",
+      "basis": "unverified",
+      "ref": "House value: music bed 6 LU under the delivery target. No source read."
+    }
+  ]
+}

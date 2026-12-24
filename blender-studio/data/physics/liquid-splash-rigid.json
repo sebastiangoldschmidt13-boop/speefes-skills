@@ -1,0 +1,24 @@
+{
+  "schema": "bs.physics.v1",
+  "id": "liquid-splash-rigid",
+  "gravity_mps2": 9.81,
+  "rigid": {
+    "mass_kg": 0.002,
+    "friction": 0.1,
+    "bounce": 0.25,
+    "linear_damping": 0.05,
+    "angular_damping": 0.1,
+    "collision_margin_m": 0.002,
+    "collision_shape": "SPHERE",
+    "droplet_radius_m": 0.01,
+    "droplet_count": 120,
+    "launch_speed_mps": 3.0,
+    "launch_cone_deg": 40
+  },
+  "cloth": {},
+  "notes": "A proxy, not a fluid simulation. A splash, a spill or a spray is faked as 120 small sphere rigid bodies launched from the impact point in a cone. It reads as liquid at a distance and for a few frames; it has no surface tension, no pooling and no foam. For a real liquid shot use Blender's own fluid system and treat this file as the fast fallback. All values are house values chosen to look lively; none was measured or sourced. mass_kg is per droplet. Droplets should be removed or faded about one second after landing (24 frames at 24 fps) so they do not pile up. A drop falling 1 m lands after about 0.45 s (t = sqrt(2 h / g), see falling-body.json), which is a check on the timing of the animated impact.",
+  "sources": [
+    {"field": "gravity_mps2", "basis": "blender-default", "ref": "Blender 5.2 scene gravity (0, 0, -9.81), read 2026-11-29."},
+    {"field": "rigid.*", "basis": "unverified", "ref": "House values for a splash proxy: droplet mass 0.002 kg, friction 0.1, bounce 0.25, damping 0.05 and 0.1, margin 0.002 m, radius 0.01 m, 120 droplets, launch speed 3 m/s, cone 40 degrees. The enum name SPHERE was confirmed to exist in Blender 5.2's RigidBodyObject.collision_shape (listed headless 2026-11-29); the numbers were not tested in a simulation."}
+  ]
+}

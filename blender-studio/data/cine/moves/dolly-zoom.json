@@ -1,0 +1,18 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "dolly-zoom",
+  "title": "Dolly zoom",
+  "use_for": "sudden dread or a realisation",
+  "keys": [
+    {
+      "t": 0,
+      "distance": 1.0
+    },
+    {
+      "t": 1,
+      "distance": 1.9
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "keep_size": true
+}

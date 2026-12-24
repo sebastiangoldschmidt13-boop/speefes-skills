@@ -1,0 +1,21 @@
+{
+  "schema": "bs.style.v1",
+  "id": "sci-fi-cool",
+  "name": "Sci-fi cool",
+  "tier": "realistic",
+  "lens_mm": 35,
+  "shot_default": "MS",
+  "lighting_rig": "sci-fi-cool",
+  "colour_intent": "Cool blue-white key from artificial sources with a warm fill for contrast. Clean surfaces, practical glows.",
+  "grade_notes": "Cool shadows, restrained saturation, a little bloom on emissive sources. Keep the warm fill small so the scene still reads cool.",
+  "motion": {"walk_cycle_frames": 26, "blink_interval_s": [4, 7]},
+  "physics_preset": "world-realistic",
+  "audio": {"dialogue_lufs": -27, "music_lufs": -31, "delivery_target": "streaming-netflix-dialog-gated"},
+  "sources": [
+    {"field": "lens_mm", "basis": "unverified", "ref": "House choice: 35 mm."},
+    {"field": "motion.walk_cycle_frames", "basis": "secondary", "ref": "2880 / 26 = 110.8 steps per minute; inside the 100 to 120 band in vault Research/Realism-Facts (secondary)."},
+    {"field": "motion.blink_interval_s", "basis": "unverified", "ref": "House choice: slower, composed blinking. Stays inside the 2 to 10 s range in Realism-Facts."},
+    {"field": "audio.dialogue_lufs", "basis": "sourced", "ref": "Netflix sound mix specification, read 2026-11-29: -27 LKFS plus or minus 2 LU, dialog-gated; true peak at most -2 dBTP."},
+    {"field": "audio.music_lufs", "basis": "unverified", "ref": "House value: music bed 4 LU under the dialogue target."}
+  ]
+}

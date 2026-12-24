@@ -1,0 +1,16 @@
+{
+  "schema": "bs.jiggle-spec.v1",
+  "note": "Minecraft walk: the L hand lags its upper arm swing at a third of the swing (house choice, to be judged by eye)",
+  "driver": {
+    "bone": "upper_arm.L",
+    "axis": "x"
+  },
+  "targets": [
+    {
+      "bone": "hand.L",
+      "axis": "x",
+      "preset": "cloth-light",
+      "gain": 0.35
+    }
+  ]
+}

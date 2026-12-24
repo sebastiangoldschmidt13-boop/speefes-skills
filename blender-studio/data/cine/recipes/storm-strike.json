@@ -1,0 +1,17 @@
+{
+  "schema": "bs.cine-recipe.v1",
+  "id": "storm-strike",
+  "title": "Storm strike",
+  "use_for": "a turn for the worse in bad weather",
+  "shot": {
+    "cine_move": "dutch-roll",
+    "rig": "thriller-cool-blue",
+    "light_fx": [
+      {
+        "id": "lightning",
+        "at_s": 0.8
+      }
+    ]
+  },
+  "basis": "house choice, to be judged by eye"
+}

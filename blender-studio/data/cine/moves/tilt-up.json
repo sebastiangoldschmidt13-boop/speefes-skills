@@ -1,0 +1,17 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "tilt-up",
+  "title": "Tilt up from the feet",
+  "use_for": "introducing a character",
+  "keys": [
+    {
+      "t": 0,
+      "height": -0.55
+    },
+    {
+      "t": 1,
+      "height": 0.0
+    }
+  ],
+  "basis": "house choice, to be judged by eye"
+}

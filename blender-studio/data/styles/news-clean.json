@@ -1,0 +1,51 @@
+{
+  "schema": "bs.style.v1",
+  "id": "news-clean",
+  "name": "News clean",
+  "tier": "realistic",
+  "lens_mm": 50,
+  "shot_default": "MCU",
+  "lighting_rig": "soft-wrap",
+  "colour_intent": "Neutral, clean, accurate colour with soft even key light on a presenter. Nothing distracts from the face and the words.",
+  "grade_notes": "Neutral whites, accurate skin, moderate contrast, low saturation push. Clean broadcast-safe look. Taste decisions belong to the owner.",
+  "motion": {
+    "walk_cycle_frames": 28,
+    "blink_interval_s": [
+      3,
+      5
+    ]
+  },
+  "physics_preset": "world-realistic",
+  "audio": {
+    "dialogue_lufs": -23,
+    "music_lufs": -29,
+    "delivery_target": "broadcast-ebu-r128"
+  },
+  "sources": [
+    {
+      "field": "lens_mm",
+      "basis": "unverified",
+      "ref": "House choice: 50 mm for a presenter at a natural distance. Not read from a source."
+    },
+    {
+      "field": "motion.walk_cycle_frames",
+      "basis": "secondary",
+      "ref": "Frames per full two-step cycle at 24 fps: steps per minute = 2880 / frames, so 28 gives 102.9 steps per minute. Inside the 100 to 120 band in vault Research/Realism-Facts (secondary: gait tables via a search digest), the same basis as cinematic-realistic.json."
+    },
+    {
+      "field": "motion.blink_interval_s",
+      "basis": "secondary",
+      "ref": "Vault Research/Realism-Facts: about 17 blinks a minute at rest (Bentivoglio 1997, via search digest), intervals 2 to 10 s. The range 3 to 5 s is the addendum default, as in cinematic-realistic.json."
+    },
+    {
+      "field": "audio.dialogue_lufs",
+      "basis": "sourced",
+      "ref": "data\\frameworks\\sound-mix.md records EBU R128 (PDF read 2026-11-29): -23.0 LUFS programme loudness, true peak at most -1 dBTP. Taken from that record; not re-read in this pass."
+    },
+    {
+      "field": "audio.music_lufs",
+      "basis": "unverified",
+      "ref": "House value: music bed 6 LU under the delivery target. No source read."
+    }
+  ]
+}

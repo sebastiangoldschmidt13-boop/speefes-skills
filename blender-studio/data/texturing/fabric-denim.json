@@ -1,0 +1,28 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "fabric-denim",
+  "generator": "fabric",
+  "seed": 52,
+  "size": 1024,
+  "tiles_per_metre": 4.0,
+  "relief_mm": 0.8,
+  "metallic": 0.0,
+  "params": {
+    "colour_warp": [
+      0.17,
+      0.28,
+      0.46
+    ],
+    "colour_weft": [
+      0.4,
+      0.49,
+      0.62
+    ],
+    "threads": 96,
+    "weave": "twill",
+    "fibre": 0.6,
+    "roughness": 0.86
+  },
+  "purpose": "Blue twill with the diagonal rib.",
+  "basis": "house choice, to be judged by eye"
+}

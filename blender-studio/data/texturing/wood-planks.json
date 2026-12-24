@@ -1,0 +1,30 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "wood-planks",
+  "generator": "wood",
+  "seed": 12,
+  "size": 1024,
+  "tiles_per_metre": 1.0,
+  "relief_mm": 2.0,
+  "metallic": 0.0,
+  "params": {
+    "colour_light": [
+      0.66,
+      0.46,
+      0.27
+    ],
+    "colour_dark": [
+      0.36,
+      0.21,
+      0.11
+    ],
+    "rings": 24,
+    "warp": 0.65,
+    "knots": 3,
+    "planks": 6,
+    "pore_strength": 0.45,
+    "roughness": 0.52
+  },
+  "purpose": "Six boards per tile with grooves, for floors, walls and crates.",
+  "basis": "house choice, to be judged by eye"
+}

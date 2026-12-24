@@ -1,0 +1,29 @@
+{
+  "schema": "bs.physics.v1",
+  "id": "cloth-heavy-coat",
+  "gravity_mps2": 9.81,
+  "rigid": {},
+  "cloth": {
+    "quality_steps": 12,
+    "mass_kg_per_vertex": 1.0,
+    "tension_stiffness": 40,
+    "compression_stiffness": 40,
+    "shear_stiffness": 40,
+    "bending_stiffness": 10,
+    "tension_damping": 25,
+    "compression_damping": 25,
+    "shear_damping": 25,
+    "air_damping": 1.0,
+    "collider_friction": 5.0,
+    "self_friction": 5.0,
+    "collision_distance_m": 0.015
+  },
+  "notes": "Cloth has no bounce value: Blender cloth has no restitution setting, so none is invented here. Friction is the collider's cloth friction and the cloth's self friction (Blender defaults, not tuned for a coat). Heavy fabric: a long wool or denim coat, a cloak. The numbers are Blender 5.2's Denim preset, used as the nearest heavy preset. The choice of Denim to stand for a coat is a house judgement. Blender's Leather preset is the stiffer alternative (quality 15, mass 0.4, stiffness 80, bending 150, damping 25, air 1) and is not used here. Heavy cloth should start moving late, swing slowly and settle slowly; check it by eye against a reference clip.",
+  "sources": [
+    {"field": "gravity_mps2", "basis": "blender-default", "ref": "Blender 5.2 scene gravity (0, 0, -9.81), read 2026-11-29."},
+    {"field": "cloth.collider_friction", "basis": "blender-default", "ref": "Blender 5.2 headless: a new Collision modifier reports cloth_friction 5.0 (read 2026-11-29)."},
+    {"field": "cloth.self_friction", "basis": "blender-default", "ref": "Blender 5.2 headless: Cloth collision self_friction 5.0 (read 2026-11-29)."},
+    {"field": "cloth.collision_distance_m", "basis": "blender-default", "ref": "Blender 5.2 headless: Cloth collision distance_min 0.015 (read 2026-11-29)."},
+    {"field": "cloth.*", "basis": "blender-default", "ref": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\presets\\cloth\\Denim.py (read 2026-11-29): quality 12, mass 1, stiffness 40, bending 10, damping 25, air damping 1. That Denim suits a heavy coat is unverified."}
+  ]
+}

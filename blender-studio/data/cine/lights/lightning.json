@@ -1,0 +1,15 @@
+{
+  "schema": "bs.light-fx.v1",
+  "id": "lightning",
+  "title": "Lightning strike",
+  "kind": "flash",
+  "basis": "house choice, to be judged by eye",
+  "amount": 14.0,
+  "length_s": 0.5,
+  "colour": [
+    0.75,
+    0.82,
+    1.0
+  ],
+  "light": "all"
+}

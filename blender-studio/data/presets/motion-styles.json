@@ -1,0 +1,36 @@
+{
+  "schema": "bs.motion-styles.v1",
+  "fps_basis": 24,
+  "convention": "A motion style says how the camera behaves ON TOP of the shot's movement preset (cameras.json movements). Offsets are in the camera's own axes (x right, y up, z back toward the viewer) in centimetres; rotations are small angles about those axes in degrees. Time is (frame - first_frame) / fps. Noise is deterministic for a given seed. Hard limits kept by stage/motion.py: steady drift at most 1 cm per second; handheld-subtle at most 1 cm and 0.3 degrees.",
+  "styles": {
+    "locked": {
+      "allow_movement": false,
+      "drift_cm_per_s": 0.0, "noise_cm": 0.0, "noise_deg": 0.0,
+      "basis": "house choice, to be judged by eye",
+      "note": "No camera movement at all. The shot's movement preset is ignored (and reported), so a locked shot is a tripod on a stone floor."
+    },
+    "smooth": {
+      "allow_movement": true, "ease": "in-out",
+      "drift_cm_per_s": 0.0, "noise_cm": 0.0, "noise_deg": 0.0,
+      "basis": "house choice, to be judged by eye",
+      "note": "The shot's movement runs with an ease-in-out curve (smoothstep) and nothing else: no jitter, no drift."
+    },
+    "steady": {
+      "allow_movement": true,
+      "drift_cm_per_s": 0.5, "drift_max_cm_per_s": 1.0, "drift_direction_camera": [1.0, 0.0, 0.0],
+      "noise_cm": 0.0, "noise_deg": 0.0,
+      "basis": "house choice, to be judged by eye",
+      "note": "A very slow float sideways, 0.5 cm per second, never more than 1 cm per second. Keeps a still frame from feeling frozen."
+    },
+    "handheld-subtle": {
+      "allow_movement": true,
+      "drift_cm_per_s": 0.0,
+      "noise_cm": 1.0, "noise_deg": 0.3, "noise_hz": [0.4, 2.5], "noise_terms": 3,
+      "basis": "house choice, to be judged by eye",
+      "note": "Bounded smooth noise on all three position axes and all three rotation axes: the camera never moves more than 1 cm from its place or turns more than 0.3 degrees from its aim. Each channel is a sum of three sines between 0.4 and 2.5 Hz with weights that add to 1, so the bound holds by construction. Seeded, so a shot repeats exactly."
+    }
+  },
+  "sources": [
+    {"field": "styles.*", "basis": "house choice, to be judged by eye", "ref": "The limits (1 cm per second, 1 cm, 0.3 degrees) are the orchestrator's brief of 2026-11-29; the drift rate, frequencies and directions are guesses to be judged by eye."}
+  ]
+}

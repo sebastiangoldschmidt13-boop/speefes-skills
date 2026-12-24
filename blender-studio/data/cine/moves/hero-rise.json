@@ -1,0 +1,21 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "hero-rise",
+  "title": "Low rising hero shot",
+  "use_for": "a character standing up for themselves",
+  "keys": [
+    {
+      "t": 0,
+      "elevation": -10,
+      "distance": 1.15,
+      "height": -0.12
+    },
+    {
+      "t": 1,
+      "elevation": -8,
+      "distance": 0.95
+    }
+  ],
+  "basis": "house choice, to be judged by eye",
+  "ease": "out"
+}

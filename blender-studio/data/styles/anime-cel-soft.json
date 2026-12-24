@@ -1,0 +1,51 @@
+{
+  "schema": "bs.style.v1",
+  "id": "anime-cel-soft",
+  "name": "Anime cel soft",
+  "tier": "stylised",
+  "lens_mm": 50,
+  "shot_default": "MS",
+  "lighting_rig": "soft-wrap",
+  "colour_intent": "Flat cel colour with a soft two-step shadow, clean outlines and bright, slightly pastel backgrounds. Large expressive eyes read as the focus of a close-up.",
+  "grade_notes": "Two or three flat tone steps per surface, thin consistent outlines, a soft shadow colour that is a shifted hue and not just darker, light bloom on highlights. Original anime characters and studio styles are not copied: the style is a general cel look. Taste decisions belong to the owner.",
+  "motion": {
+    "walk_cycle_frames": 24,
+    "blink_interval_s": [
+      3,
+      6
+    ]
+  },
+  "physics_preset": "world-stylised",
+  "audio": {
+    "dialogue_lufs": -14,
+    "music_lufs": -22,
+    "delivery_target": "web-youtube"
+  },
+  "sources": [
+    {
+      "field": "lens_mm",
+      "basis": "unverified",
+      "ref": "House choice: 50 mm to keep proportions undistorted in a flat cel look. Not read from a source."
+    },
+    {
+      "field": "motion.walk_cycle_frames",
+      "basis": "unverified",
+      "ref": "House value: 2880 / 24 = 120.0 steps per minute. No source read. Stylised tier: the realistic gait band does not apply."
+    },
+    {
+      "field": "motion.blink_interval_s",
+      "basis": "unverified",
+      "ref": "House value: a slightly slower, deliberate blink for cel characters. Inside the 2 to 10 s range in Realism-Facts."
+    },
+    {
+      "field": "audio.dialogue_lufs",
+      "basis": "secondary",
+      "ref": "Soundplate streaming loudness table (read 2026-11-29): YouTube -14 LUFS, true peak -1.0 dB. A mastering company's page, not the platform's own."
+    },
+    {
+      "field": "audio.music_lufs",
+      "basis": "unverified",
+      "ref": "House value: music bed 8 LU under the delivery target. No source read."
+    }
+  ]
+}

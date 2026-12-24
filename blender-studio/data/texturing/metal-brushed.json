@@ -1,0 +1,22 @@
+{
+  "schema": "bs.texture.v1",
+  "id": "metal-brushed",
+  "generator": "brushed_metal",
+  "seed": 41,
+  "size": 1024,
+  "tiles_per_metre": 2.0,
+  "relief_mm": 0.03,
+  "metallic": 1.0,
+  "params": {
+    "colour": [
+      0.66,
+      0.67,
+      0.69
+    ],
+    "lines": 220,
+    "roughness": 0.34,
+    "roughness_variation": 0.12
+  },
+  "purpose": "Brushed steel or aluminium, streaks along U.",
+  "basis": "house choice, to be judged by eye"
+}

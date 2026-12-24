@@ -1,0 +1,18 @@
+{
+  "name": "speefes-blender-studio",
+  "version": "1.0.0",
+  "description": "107 skills and their Python code for scenes, characters, animation, rigs, textures and films in Blender.",
+  "author": {
+    "name": "Speefe"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "blender",
+    "3d",
+    "animation",
+    "rigging",
+    "texturing",
+    "materials",
+    "film"
+  ]
+}

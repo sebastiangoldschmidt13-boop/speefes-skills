@@ -1,0 +1,54 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "sit",
+  "title": "Sit (on a seat half a leg high)",
+  "bones": {
+    "thigh.L": [
+      -88,
+      -3,
+      0
+    ],
+    "shin.L": [
+      88,
+      0,
+      0
+    ],
+    "thigh.R": [
+      -88,
+      3,
+      0
+    ],
+    "shin.R": [
+      88,
+      0,
+      0
+    ],
+    "upper_arm.L": [
+      -25,
+      35,
+      0
+    ],
+    "upper_arm.R": [
+      -25,
+      -35,
+      0
+    ],
+    "forearm.L": [
+      -35,
+      0,
+      0
+    ],
+    "forearm.R": [
+      -35,
+      0,
+      0
+    ],
+    "chest": [
+      3,
+      0,
+      0
+    ]
+  },
+  "hips_drop_legs": 0.46,
+  "basis": "house pose made for this studio's A-pose rigs; to be judged by eye"
+}

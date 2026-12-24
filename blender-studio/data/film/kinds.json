@@ -1,0 +1,88 @@
+{
+  "schema": "bs.film-kinds.v1",
+  "basis": "house choices; lessons are cited by id from lessons.json",
+  "kinds": [
+    {
+      "id": "short",
+      "title": "Short film",
+      "look": "film",
+      "delivery": "youtube-1080p",
+      "fps": 24,
+      "engine": "EEVEE",
+      "notes": [
+        "Build the animatic first.",
+        "EEVEE on one PC is enough."
+      ]
+    },
+    {
+      "id": "anime",
+      "title": "Anime episode or scene",
+      "look": "anime-action",
+      "delivery": "youtube-1080p",
+      "fps": 24,
+      "engine": "EEVEE",
+      "notes": [
+        "Hold poses on twos or threes.",
+        "Effects and marks in 2D; flat colour and line.",
+        "Background art first, then match the character to it."
+      ]
+    },
+    {
+      "id": "series",
+      "title": "Series of episodes",
+      "look": "cartoon",
+      "delivery": "youtube-1080p",
+      "fps": 24,
+      "engine": "EEVEE",
+      "notes": [
+        "Reuse sets, poses and looks across episodes.",
+        "Keep one shot list per episode."
+      ]
+    },
+    {
+      "id": "minecraft",
+      "title": "Minecraft animation",
+      "look": "blocky",
+      "delivery": "youtube-1080p",
+      "fps": 24,
+      "engine": "EEVEE",
+      "notes": [
+        "main:minecraft is the owner's character."
+      ]
+    },
+    {
+      "id": "roblox",
+      "title": "Roblox video",
+      "look": "blocky",
+      "delivery": "youtube-1080p",
+      "fps": 24,
+      "engine": "EEVEE",
+      "notes": [
+        "main:roblox is the measured R15.",
+        "Nothing is uploaded to Roblox without a yes."
+      ]
+    },
+    {
+      "id": "vertical",
+      "title": "Short vertical video",
+      "look": "cartoon",
+      "delivery": "shorts-vertical",
+      "fps": 24,
+      "engine": "EEVEE",
+      "notes": [
+        "Frame close; keep the safe zone clear."
+      ]
+    },
+    {
+      "id": "music-video",
+      "title": "Music video",
+      "look": "anime-action",
+      "delivery": "youtube-1080p",
+      "fps": 24,
+      "engine": "EEVEE",
+      "notes": [
+        "Cut on the beat; use only music the owner has the right to use."
+      ]
+    }
+  ]
+}

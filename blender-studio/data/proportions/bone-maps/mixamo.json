@@ -1,0 +1,21 @@
+{
+  "schema": "bs.bonemap.v1",
+  "id": "mixamo",
+  "note": "Mixamo humanoid names. Hand ends at the middle finger's first joint, foot at the toe base, head at HeadTop_End.",
+  "basis": "names read from https://huggingface.co/datasets/tanish434/Mixamo-Animations-Characters/blob/main/animation_bones.json (2026-11-29); not run on a real Mixamo file here",
+  "map": {
+    "hips": "mixamorig:Hips", "spine": "mixamorig:Spine", "chest": "mixamorig:Spine2", "neck": "mixamorig:Neck",
+    "head": "mixamorig:Head",
+    "shoulder.L": "mixamorig:LeftShoulder", "upper_arm.L": "mixamorig:LeftArm", "forearm.L": "mixamorig:LeftForeArm",
+    "hand.L": "mixamorig:LeftHand",
+    "shoulder.R": "mixamorig:RightShoulder", "upper_arm.R": "mixamorig:RightArm",
+    "forearm.R": "mixamorig:RightForeArm", "hand.R": "mixamorig:RightHand",
+    "thigh.L": "mixamorig:LeftUpLeg", "shin.L": "mixamorig:LeftLeg", "foot.L": "mixamorig:LeftFoot",
+    "thigh.R": "mixamorig:RightUpLeg", "shin.R": "mixamorig:RightLeg", "foot.R": "mixamorig:RightFoot"
+  },
+  "tail_from": {
+    "head": "mixamorig:HeadTop_End",
+    "hand.L": "mixamorig:LeftHandMiddle1", "hand.R": "mixamorig:RightHandMiddle1",
+    "foot.L": "mixamorig:LeftToeBase", "foot.R": "mixamorig:RightToeBase"
+  }
+}

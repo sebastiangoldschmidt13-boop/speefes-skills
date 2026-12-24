@@ -1,0 +1,51 @@
+{
+  "schema": "bs.style.v1",
+  "id": "voxel-minecraft-bright",
+  "name": "Voxel Minecraft bright",
+  "tier": "stylised",
+  "lens_mm": 35,
+  "shot_default": "MS",
+  "lighting_rig": "commercial-high-key",
+  "colour_intent": "A bright midday voxel world: clean saturated block colours, clear sky, soft readable shadows. Cheerful and easy to read on a phone.",
+  "grade_notes": "Nearest-neighbour textures, high key light so block faces stay clearly separated, saturated primaries kept slightly below clipping. A brighter, friendlier cousin of minecraft-blocky. Original Minecraft assets are not used; characters and blocks are built here. Taste decisions belong to the owner.",
+  "motion": {
+    "walk_cycle_frames": 20,
+    "blink_interval_s": [
+      4,
+      8
+    ]
+  },
+  "physics_preset": "world-stylised",
+  "audio": {
+    "dialogue_lufs": -14,
+    "music_lufs": -20,
+    "delivery_target": "web-youtube"
+  },
+  "sources": [
+    {
+      "field": "lens_mm",
+      "basis": "unverified",
+      "ref": "House choice: 35 mm for a slightly wider, more cinematic view of a block world than minecraft-blocky's 50 mm."
+    },
+    {
+      "field": "motion.walk_cycle_frames",
+      "basis": "unverified",
+      "ref": "House value: 2880 / 20 = 144.0 steps per minute. No source read. Stylised tier: the realistic gait band does not apply. Blocky legs swing in short, stiff steps."
+    },
+    {
+      "field": "motion.blink_interval_s",
+      "basis": "unverified",
+      "ref": "House value. Blocky heads may not blink at all; if the face has no eyelids the blink is skipped."
+    },
+    {
+      "field": "audio.dialogue_lufs",
+      "basis": "secondary",
+      "ref": "Soundplate streaming loudness table (read 2026-11-29): YouTube -14 LUFS, true peak -1.0 dB. A mastering company's page, not the platform's own."
+    },
+    {
+      "field": "audio.music_lufs",
+      "basis": "unverified",
+      "ref": "House value: music bed 6 LU under the delivery target. No source read."
+    }
+  ]
+}

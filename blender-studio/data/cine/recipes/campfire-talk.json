@@ -1,0 +1,20 @@
+{
+  "schema": "bs.cine-recipe.v1",
+  "id": "campfire-talk",
+  "title": "Campfire talk",
+  "use_for": "a quiet talk at night",
+  "shot": {
+    "cine_move": {
+      "id": "orbit-left",
+      "amount": 0.4
+    },
+    "rig": "ember-firelight",
+    "light_fx": [
+      "campfire-flicker"
+    ],
+    "focus": {
+      "fstop": 2.0
+    }
+  },
+  "basis": "house choice, to be judged by eye"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "bs.light-fx.v1",
+  "id": "turn-red",
+  "title": "Turn the key light red",
+  "kind": "colour",
+  "basis": "house choice, to be judged by eye",
+  "colour": [
+    1.0,
+    0.18,
+    0.12
+  ],
+  "length_s": 1.0,
+  "light": "key"
+}

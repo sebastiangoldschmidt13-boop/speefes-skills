@@ -1,0 +1,83 @@
+{
+ "schema": "bs.cast.v1",
+ "name": "crowd2",
+ "skin": [
+  232,
+  188,
+  150
+ ],
+ "hair": {
+  "style": "side",
+  "colour": [
+   196,
+   148,
+   78
+  ]
+ },
+ "eyes": {
+  "iris": [
+   60,
+   104,
+   168
+  ],
+  "closed": false
+ },
+ "outfit": {
+  "style": "hoodie",
+  "main": [
+   148,
+   112,
+   78
+  ],
+  "second": [
+   98,
+   72,
+   52
+  ],
+  "accent": [
+   226,
+   208,
+   170
+  ],
+  "trousers": [
+   60,
+   66,
+   84
+  ],
+  "boots": [
+   66,
+   46,
+   34
+  ]
+ },
+ "details": [
+  "hood",
+  "pockets",
+  "cuffs",
+  "soles",
+  "belt"
+ ],
+ "accessories": [],
+ "face": {
+  "eye_top": 20,
+  "eye_h": 6,
+  "eye_w": 8,
+  "eye_gap": 6,
+  "iris": 0.45,
+  "eye_off": 0,
+  "nose_w": 6,
+  "freckles": 0,
+  "brow_lift": 0.032,
+  "brow_thick": 0.04,
+  "brow_len": 1.1,
+  "brow_tilt": 3.5,
+  "brow_uneven": -0.007,
+  "mouth_row": 0.138,
+  "mouth_width": 0.37,
+  "mouth_tilt": 1.6,
+  "mouth_shape": "square",
+  "pupil": 0.4
+ },
+ "style": "blocky",
+ "forehead": "small"
+}

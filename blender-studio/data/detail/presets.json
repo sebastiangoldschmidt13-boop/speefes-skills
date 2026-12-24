@@ -1,0 +1,14 @@
+{
+  "schema": "bs.detail.presets.v1",
+  "note": "Surface detail presets for bfs.detail. A material is matched by keywords in its name (longest keyword wins). cell = feature size in texels of a 256 px field; colour_amp = how far the colour may swing (mean stays 1); bump = bump strength; tolerance = the most the average colour may move (checked). Our own values.",
+  "presets": {
+    "cloth-weave": {"kind": "weave", "keywords": ["cloth", "fabric", "shirt", "pants", "coat", "tunic", "robe", "hoodie", "sweater", "jacket", "cotton", "canvas", "wool", "sash", "cape", "scarf", "hood", "headband"], "cell": 8, "colour_amp": 0.08, "bump": 0.25, "tolerance": 0.03},
+    "leather-grain": {"kind": "grain", "keywords": ["leather", "belt", "boot", "shoe", "backpack", "bag", "strap", "glove"], "cell": 10, "colour_amp": 0.10, "bump": 0.45, "tolerance": 0.03},
+    "metal-brushed": {"kind": "brushed", "keywords": ["metal", "steel", "iron", "brass", "silver", "sword", "blade", "armour", "armor"], "cell": 4, "colour_amp": 0.05, "bump": 0.10, "tolerance": 0.02},
+    "metal-scratched": {"kind": "scratch", "keywords": ["scratched", "dented", "rusty-metal"], "cell": 4, "colour_amp": 0.06, "bump": 0.12, "tolerance": 0.02},
+    "wood-grain": {"kind": "wood", "keywords": ["wood", "plank", "oak", "crate", "table", "chair", "door", "pine"], "cell": 12, "colour_amp": 0.12, "bump": 0.30, "tolerance": 0.03},
+    "stone": {"kind": "stone", "keywords": ["stone", "rock", "brick", "concrete", "marble", "slate"], "cell": 10, "colour_amp": 0.10, "bump": 0.40, "tolerance": 0.03},
+    "dirt-wear": {"kind": "dirt", "keywords": ["dirt", "mud", "grime", "grit", "dust"], "cell": 8, "colour_amp": 0.10, "bump": 0.15, "tolerance": 0.03},
+    "skin-fine": {"kind": "skin", "keywords": ["skin"], "cell": 3, "colour_amp": 0.03, "bump": 0.06, "tolerance": 0.02}
+  }
+}

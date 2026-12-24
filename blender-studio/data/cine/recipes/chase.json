@@ -1,0 +1,12 @@
+{
+  "schema": "bs.cine-recipe.v1",
+  "id": "chase",
+  "title": "Chase",
+  "use_for": "running from something",
+  "shot": {
+    "cine_move": "handheld-panic",
+    "rig": "thriller-cool-blue",
+    "motion_blur": true
+  },
+  "basis": "house choice, to be judged by eye"
+}

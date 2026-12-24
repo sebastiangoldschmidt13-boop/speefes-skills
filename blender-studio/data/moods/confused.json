@@ -1,0 +1,52 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "confused",
+  "title": "Confused",
+  "feeling": "that makes no sense",
+  "posture": {
+    "head": {
+      "rot_x_deg": 3,
+      "rot_y_deg": -15
+    },
+    "chest": {
+      "rot_x_deg": 2
+    },
+    "shoulder": {
+      "out_deg": 10
+    },
+    "upper_arm": {
+      "rot_x_deg": -6,
+      "out_deg": 14
+    },
+    "forearm": {
+      "rot_x_deg": -45
+    }
+  },
+  "motion": {
+    "tempo": 0.8,
+    "amplitude": {
+      "arms": 0.5,
+      "legs": 0.8,
+      "torso": 0.8,
+      "bob": 0.6
+    },
+    "look_deg": 14.0,
+    "look_period_s": 1.8
+  },
+  "face": {
+    "blinks_per_min": 24,
+    "mouth": 0.18,
+    "brow_raise": 0.05,
+    "brow_inner_up_deg": -8,
+    "look_y": 0.5,
+    "wander": 0.7,
+    "saccade_s": 0.7,
+    "pupil": 1.1,
+    "smile": -0.2
+  },
+  "stage": {
+    "angle": "three-quarter",
+    "grade": "natural-neutral"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

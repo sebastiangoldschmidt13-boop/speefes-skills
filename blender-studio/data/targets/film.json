@@ -1,0 +1,25 @@
+{
+  "schema": "bs.target.v1",
+  "id": "film",
+  "name": "Film (Blender file plus PNG frames)",
+  "kind": "film",
+  "notes": "A saved .blend copy and a PNG frame sequence of the character in a proxy camera and light set. The framing is a proxy for evidence, not a shot. The source library file is never saved over. A real shot goes through the stage tools.",
+  "file_format": {
+    "primary": {"value": "blend+png", "status": "house", "basis": "Task brief 2026-11-29: Blender .blend plus frame PNG sequence."},
+    "optional": {"value": [], "status": "house", "basis": "The MP4 comes from the edit step, not from this export."}
+  },
+  "scale": {
+    "metres_per_unit": {"value": 1.0, "status": "house", "basis": "CONTRACT.md: units are metres, 1 Blender unit = 1 m."},
+    "up_axis": {"value": "Z", "status": "house", "basis": "Blender is Z-up; the .blend is not converted."}
+  },
+  "triangle_budget_per_mesh": {"value": null, "status": "not-applicable", "basis": "An offline render has no real-time triangle cap."},
+  "texture_max_px": {"value": null, "status": "not-applicable", "basis": "An offline render has no real-time texture cap."},
+  "max_bone_influences": {"value": null, "status": "not-applicable", "basis": "No bone-influence rule for an offline render."},
+  "height_range_target_units": {"value": null, "status": "not-applicable", "basis": "No height rule for film."},
+  "video": {
+    "resolution": {"value": [1920, 1080], "status": "house", "basis": "CONTRACT.md: project default --res 1920x1080."},
+    "fps": {"value": 24, "status": "house", "basis": "CONTRACT.md: project default --fps 24."},
+    "frame_format": {"value": "PNG", "status": "house", "basis": "Task brief; file names frame_NNNN.png per CONTRACT.md render naming."},
+    "max_frames": {"value": 12, "status": "house", "basis": "House cap so that the evidence run stays short on a 14 GB free disk; the frame step is chosen to fit it."}
+  }
+}

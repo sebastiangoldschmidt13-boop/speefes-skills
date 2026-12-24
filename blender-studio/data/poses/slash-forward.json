@@ -1,0 +1,64 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "slash-forward",
+  "title": "Slash that ends with the blade forward",
+  "bones": {
+    "upper_arm.R": [
+      -75,
+      -20,
+      35
+    ],
+    "forearm.R": [
+      -10,
+      0,
+      0
+    ],
+    "upper_arm.L": [
+      20,
+      -30,
+      0
+    ],
+    "forearm.L": [
+      -30,
+      0,
+      0
+    ],
+    "chest": [
+      14,
+      0,
+      26
+    ],
+    "thigh.L": [
+      -40,
+      -4,
+      0
+    ],
+    "shin.L": [
+      42,
+      0,
+      0
+    ],
+    "thigh.R": [
+      28,
+      6,
+      0
+    ],
+    "shin.R": [
+      10,
+      0,
+      0
+    ],
+    "head": [
+      -8,
+      0,
+      -14
+    ],
+    "hand.R": [
+      105,
+      0,
+      0
+    ]
+  },
+  "hips_drop_legs": 0.14,
+  "basis": "house pose for a held blade, made from the pose 'strike'; to be judged by eye"
+}

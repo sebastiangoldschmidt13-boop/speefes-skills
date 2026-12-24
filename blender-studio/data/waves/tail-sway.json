@@ -1,0 +1,11 @@
+{
+  "schema": "bs.wave.v1",
+  "id": "tail-sway",
+  "amp_deg": 20.0,
+  "freq_hz": 0.8,
+  "wavelength_bones": 6.0,
+  "growth": 0.7,
+  "axis": "z",
+  "purpose": "A tail swaying side to side.",
+  "basis": "house choice, to be judged by eye"
+}

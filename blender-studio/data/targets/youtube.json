@@ -1,0 +1,27 @@
+{
+  "schema": "bs.target.v1",
+  "id": "youtube",
+  "name": "YouTube (MP4 delivery)",
+  "kind": "video",
+  "notes": "A delivery target for the finished edit, not for a character. export_character refuses it with a clear message. Nothing is uploaded; posting needs the owner's yes.",
+  "file_format": {
+    "primary": {"value": "mp4", "status": "verified", "source": "YouTube Help, recommended upload encoding settings (support.google.com/youtube/answer/1722171, read 2026-11-29): container MP4, moov atom at the front (Fast Start)."},
+    "optional": {"value": [], "status": "house", "basis": "None."}
+  },
+  "scale": {
+    "metres_per_unit": {"value": null, "status": "not-applicable", "basis": "A video has no model scale."},
+    "up_axis": {"value": null, "status": "not-applicable", "basis": "A video has no model axes."}
+  },
+  "triangle_budget_per_mesh": {"value": null, "status": "not-applicable", "basis": "A video has no meshes."},
+  "texture_max_px": {"value": null, "status": "not-applicable", "basis": "A video has no textures."},
+  "max_bone_influences": {"value": null, "status": "not-applicable", "basis": "A video has no rig."},
+  "height_range_target_units": {"value": null, "status": "not-applicable", "basis": "A video has no character height."},
+  "video": {
+    "video_codec": {"value": "h264", "status": "verified", "source": "Same YouTube Help page: H.264, High Profile, progressive scan, CABAC, 4:2:0 chroma subsampling."},
+    "audio_codec": {"value": "aac", "status": "verified", "source": "Same page: AAC-LC (or Opus, or Eclipsa Audio), 48 kHz sample rate."},
+    "audio_sample_rate_hz": {"value": 48000, "status": "verified", "source": "Same page: 48 kHz."},
+    "resolution": {"value": [1920, 1080], "status": "house", "basis": "House choice 1920x1080 (1280x720 is the allowed fallback). The page lists bitrates for 1080p and 720p and gives no single required size."},
+    "resolution_fallback": {"value": [1280, 720], "status": "house", "basis": "House fallback for a quick preview."},
+    "loudness_lufs_integrated": {"value": -14.0, "status": "unverified", "basis": "House target for streaming. The YouTube Help page read on 2026-11-29 states no loudness figure, so -14 LUFS integrated is a widely quoted number that was not confirmed from a source."}
+  }
+}

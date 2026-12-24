@@ -1,0 +1,192 @@
+{
+ "schema": "bs.standards.v1",
+ "basis": "The owner's rules as given in 2026-11 sessions, each with the tool that checks it. 'auto' rules run in python -m bfs.standard check; 'eyes' rules need a person or a verifier agent (bfs.verify packs).",
+ "rules": [
+  {
+   "id": "built-in-blender",
+   "area": "set",
+   "kind": "auto",
+   "check": "realcheck.making",
+   "rule": "Everything seen is a real 3D model made in Blender: thickness, soft edges, texture; no flat stand-ins."
+  },
+  {
+   "id": "nothing-inside-or-floating",
+   "area": "set",
+   "kind": "auto",
+   "check": "realcheck.position",
+   "rule": "Nothing is inside anything and nothing floats."
+  },
+  {
+   "id": "body-natural",
+   "area": "character",
+   "kind": "auto",
+   "check": "animguard",
+   "rule": "No limb inside the body or head, knees and elbows bend the right way, no pops or sliding, on every frame."
+  },
+  {
+   "id": "joints-closed",
+   "area": "character",
+   "kind": "auto",
+   "check": "nogap.joints",
+   "rule": "No see-through gaps at bent joints."
+  },
+  {
+   "id": "angles-and-places",
+   "area": "set",
+   "kind": "auto",
+   "check": "angles",
+   "needs": "angles job",
+   "rule": "Objects and both characters are turned, placed and sized as the reference shows them."
+  },
+  {
+   "id": "held-things",
+   "area": "character",
+   "kind": "auto",
+   "check": "hold",
+   "needs": "held prop",
+   "rule": "A held object sits in the palm, touches the hand and goes into nothing."
+  },
+  {
+   "id": "animation-craft",
+   "area": "animation",
+   "kind": "auto",
+   "check": "craft",
+   "rule": "Strikes wind up and hold where they land; nothing stays frozen for more than 3 seconds."
+  },
+  {
+   "id": "matter-tools",
+   "area": "physics",
+   "kind": "auto",
+   "check": "matter.tools",
+   "rule": "Bending, liquids and weights follow the real-life material table."
+  },
+  {
+   "id": "matter-scene",
+   "area": "physics",
+   "kind": "auto",
+   "check": "matter.scene",
+   "needs": "material tags on the set",
+   "rule": "Tagged objects float, sink, bend, break and weigh as their material really would."
+  },
+  {
+   "id": "video-clean",
+   "area": "video",
+   "kind": "auto",
+   "check": "review",
+   "rule": "No glitches, fireflies, flicker, camera bugs, false cuts, blocked views, focus faults or encode faults."
+  },
+  {
+   "id": "cut-rhythm",
+   "area": "film",
+   "kind": "auto",
+   "check": "rhythm",
+   "rule": "No shot under 0.35 s, no long still shot, no black or white stretch over 0.5 s, no jump cut."
+  },
+  {
+   "id": "sound",
+   "area": "sound",
+   "kind": "auto",
+   "check": "review.sound",
+   "rule": "The film has our own sound at about -14 LUFS, peaks under -1 dB, no silent gaps unless meant."
+  },
+  {
+   "id": "look-matches",
+   "area": "video",
+   "kind": "auto",
+   "check": "style",
+   "needs": "reference",
+   "rule": "Brightness, colour, warmth, haze, blur, grain and glow match the reference or the chosen style."
+  },
+  {
+   "id": "style-consistent",
+   "area": "video",
+   "kind": "auto",
+   "check": "style.shots",
+   "rule": "No shot's look jumps away from its neighbours without reason."
+  },
+  {
+   "id": "screens-and-textures",
+   "area": "set",
+   "kind": "eyes",
+   "check": "verify:surface",
+   "rule": "Screens, signs and surfaces show content and detail like the reference's, in our own design."
+  },
+  {
+   "id": "same-shape",
+   "area": "set",
+   "kind": "eyes",
+   "check": "verify:shape",
+   "rule": "Every object and character is the same kind of thing with the same shape and proportions as the reference's."
+  },
+  {
+   "id": "same-angle",
+   "area": "set",
+   "kind": "eyes",
+   "check": "verify:angle",
+   "rule": "Every object and character is turned and tilted as the reference shows it."
+  },
+  {
+   "id": "same-place",
+   "area": "set",
+   "kind": "eyes",
+   "check": "verify:place",
+   "rule": "Every object and character sits at the same place and size in the picture."
+  },
+  {
+   "id": "same-blur-and-fog",
+   "area": "video",
+   "kind": "eyes",
+   "check": "verify:blur_fog",
+   "rule": "Focus, blur and haze match the reference."
+  },
+  {
+   "id": "no-seams",
+   "area": "set",
+   "kind": "eyes",
+   "check": "verify:clean",
+   "rule": "No gaps, seams, flat stand-ins, floating, clipping or stretched parts can be seen."
+  },
+  {
+   "id": "steady",
+   "area": "video",
+   "kind": "eyes",
+   "check": "verify:steady",
+   "rule": "Nothing slides, pops or drifts across the shot unless the reference moves the same way."
+  },
+  {
+   "id": "lighting",
+   "area": "video",
+   "kind": "eyes",
+   "check": "verify:light",
+   "rule": "Light direction, colour, glow and shadows look like the reference."
+  },
+  {
+   "id": "high-end",
+   "area": "video",
+   "kind": "eyes",
+   "check": "verify:handmade",
+   "rule": "Looks deliberately made, seamless and high end, not AI-made or generic."
+  },
+  {
+   "id": "our-own",
+   "area": "video",
+   "kind": "eyes",
+   "check": "verify:our_own",
+   "rule": "No copied characters, uniforms, symbols, numbers, text, logos, footage or audio."
+  },
+  {
+   "id": "owner-look",
+   "area": "character",
+   "kind": "eyes",
+   "check": "owner",
+   "rule": "The owner's characters are never changed or made more realistic unasked."
+  },
+  {
+   "id": "publishing",
+   "area": "video",
+   "kind": "eyes",
+   "check": "owner",
+   "rule": "Nothing is uploaded or published without the owner's yes."
+  }
+ ]
+}

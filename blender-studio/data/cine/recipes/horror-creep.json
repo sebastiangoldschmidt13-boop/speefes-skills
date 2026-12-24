@@ -1,0 +1,17 @@
+{
+  "schema": "bs.cine-recipe.v1",
+  "id": "horror-creep",
+  "title": "Creeping dread",
+  "use_for": "something is behind you",
+  "shot": {
+    "cine_move": "push-in",
+    "rig": "horror-dim",
+    "light_fx": [
+      "torch-flicker"
+    ],
+    "focus": {
+      "fstop": 2.0
+    }
+  },
+  "basis": "house choice, to be judged by eye"
+}

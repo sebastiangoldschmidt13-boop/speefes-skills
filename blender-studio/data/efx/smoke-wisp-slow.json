@@ -1,0 +1,33 @@
+{
+  "schema": "bs.efx.v1",
+  "id": "smoke-wisp-slow",
+  "kind": "efx",
+  "description": "A thin, slow column of grey smoke that drifts upward from a small source, growing as it rises.",
+  "duration_s": 3.0,
+  "trigger": "ambient source start",
+  "build": "particles",
+  "seed": 37,
+  "fps": 24,
+  "still": {"t_s": 2.0, "camera": {"distance_m": 3.6, "target_z_m": 0.8}},
+  "emitter": {"shape": "disc", "radius_m": 0.04, "height_m": 0.0, "z_m": 0.02},
+  "particles": {
+    "count": 30,
+    "emit_window_s": 1.2,
+    "lifetime_s": 2.5,
+    "lifetime_random": 0.3,
+    "velocity_mps": [0.15, 0.35],
+    "size_m": [0.1, 0.25],
+    "gravity_mps2": -0.3,
+    "drag": 0.5,
+    "stretch": 1.0,
+    "align_to_velocity": false
+  },
+  "look": {"colour": [0.55, 0.55, 0.55], "emission_strength": 0.0, "alpha": 0.35, "soft_edge": true},
+  "mesh": null,
+  "paired_sfx": "smoke-soft",
+  "paired_sfx_seconds": null,
+  "paired_sfx_seed": 1,
+  "paired_sfx_fit": "good: smoke-soft is a low slow breath-like noise made for this effect",
+  "sources": "house choice",
+  "notes": "Negative gravity_mps2 means buoyancy (the particle is pushed up). Every number is a house choice. A sprite particle is not a smoke simulation: there is no turbulence, no density and no lighting inside the cloud."
+}

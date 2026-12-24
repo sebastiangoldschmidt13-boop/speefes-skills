@@ -1,0 +1,18 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "hold-forward",
+  "title": "Hold something in front",
+  "bones": {
+    "upper_arm.R": [
+      -35,
+      -30,
+      15
+    ],
+    "forearm.R": [
+      -70,
+      0,
+      0
+    ]
+  },
+  "basis": "house pose made for this studio's A-pose rigs; to be judged by eye"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "bs.cine-recipe.v1",
+  "id": "power-up",
+  "title": "Power up",
+  "use_for": "a character gathers strength",
+  "shot": {
+    "cine_move": "low-angle-push",
+    "rig": "neon-night",
+    "light_fx": [
+      "alarm-pulse"
+    ]
+  },
+  "basis": "house choice, to be judged by eye"
+}

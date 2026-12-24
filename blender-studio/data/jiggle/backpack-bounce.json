@@ -1,0 +1,11 @@
+{
+  "schema": "bs.jiggle.v1",
+  "id": "backpack-bounce",
+  "freq_hz": 2.0,
+  "zeta": 0.4,
+  "gain": 0.7,
+  "limit_deg": 8,
+  "purpose": "A pack or bag on the back: a slow bounce with a small lag.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "A damped spring on a rotation (degrees). Not a measured material: no real fabric or flesh was read. Zeta below 1 means overshoot. Stable at 24 fps for freq_hz up to 6 (bfs.physics)."
+}

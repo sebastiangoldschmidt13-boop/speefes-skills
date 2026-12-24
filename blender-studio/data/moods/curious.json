@@ -1,0 +1,46 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "curious",
+  "title": "Curious",
+  "feeling": "what is that?",
+  "posture": {
+    "head": {
+      "rot_x_deg": -3,
+      "rot_y_deg": 12
+    },
+    "chest": {
+      "rot_x_deg": 7
+    },
+    "spine": {
+      "rot_x_deg": 3
+    },
+    "forearm": {
+      "rot_x_deg": -14
+    }
+  },
+  "motion": {
+    "tempo": 0.85,
+    "amplitude": {
+      "arms": 0.7,
+      "legs": 0.85,
+      "torso": 1.0,
+      "bob": 0.8
+    },
+    "look_deg": 18.0,
+    "look_period_s": 2.4
+  },
+  "face": {
+    "blinks_per_min": 9,
+    "brow_raise": 0.07,
+    "brow_inner_up_deg": 8,
+    "wander": 0.8,
+    "saccade_s": 0.8,
+    "pupil": 1.25,
+    "smile": 0.1
+  },
+  "stage": {
+    "angle": "three-quarter",
+    "grade": "natural-neutral"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}

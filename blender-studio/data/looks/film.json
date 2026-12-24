@@ -1,0 +1,30 @@
+{
+  "schema": "bs.look.v1",
+  "id": "film",
+  "title": "Cinematic film",
+  "note": "measured acting, a camera that moves",
+  "mood": {
+    "express": 0.9,
+    "hold": 1
+  },
+  "face": {
+    "eye_shape": "square",
+    "iris_shape": "round",
+    "pupil_shape": "round",
+    "pupil_size": 0.45,
+    "highlight": true,
+    "glow": false,
+    "mouth_shape": "soft"
+  },
+  "hair": {
+    "preset": "realistic-long",
+    "wind": "breeze"
+  },
+  "shading": null,
+  "outline": null,
+  "shot": {
+    "cine": "hero-reveal",
+    "motion_blur": true
+  },
+  "basis": "house choice, to be judged by eye"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "bs.jiggle-spec.v1",
+  "note": "blocky base: the hair tuft follows the head nod (house choice, to be judged by eye)",
+  "driver": {
+    "bone": "head",
+    "axis": "x"
+  },
+  "targets": [
+    {
+      "bone": "hair_tuft",
+      "axis": "x",
+      "preset": "hair-stiff-tuft",
+      "gain": 1.0
+    }
+  ]
+}

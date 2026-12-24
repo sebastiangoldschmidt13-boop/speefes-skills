@@ -1,0 +1,12 @@
+{
+  "schema": "bs.foley-profile.v1",
+  "id": "run",
+  "name": "Run",
+  "basis": "house choice; no source read and not tried on a real run cycle. Footfalls may be closer together and harder; arm swings of a run should stay below the swoosh threshold.",
+  "settings": {
+    "min_step_gap_s": 0.15,
+    "step_gain_min": 0.65,
+    "step_speed_ref_mps": 2.5,
+    "swing_threshold_mps": 4.5
+  }
+}

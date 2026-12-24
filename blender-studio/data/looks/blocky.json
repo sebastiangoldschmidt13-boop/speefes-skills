@@ -1,0 +1,29 @@
+{
+  "schema": "bs.look.v1",
+  "id": "blocky",
+  "title": "Blocky game",
+  "note": "pixel faces, stiff hair, flat colour",
+  "mood": {
+    "express": 1.0,
+    "hold": 1
+  },
+  "face": {
+    "eye_shape": "square",
+    "iris_shape": "square",
+    "pupil_shape": "square",
+    "pupil_size": 0.5,
+    "highlight": false,
+    "glow": false,
+    "mouth_shape": "square"
+  },
+  "hair": {
+    "preset": "stiff-blocky",
+    "wind": "none"
+  },
+  "shading": "flat-pixel",
+  "outline": null,
+  "shot": {
+    "view_transform": "Standard"
+  },
+  "basis": "house choice, to be judged by eye"
+}

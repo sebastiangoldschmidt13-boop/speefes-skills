@@ -1,0 +1,23 @@
+{
+  "schema": "bs.pose.v1",
+  "id": "arms-out",
+  "title": "Arms out wide",
+  "bones": {
+    "upper_arm.L": [
+      0,
+      -45,
+      0
+    ],
+    "upper_arm.R": [
+      0,
+      45,
+      0
+    ],
+    "chest": [
+      -4,
+      0,
+      0
+    ]
+  },
+  "basis": "house pose made for this studio's A-pose rigs; to be judged by eye"
+}

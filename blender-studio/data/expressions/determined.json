@@ -1,0 +1,16 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "determined",
+  "title": "Determined",
+  "mood": "determined",
+  "use_for": "set on it",
+  "face": {
+    "lid": 0.18,
+    "lid_tilt": 8,
+    "brow_raise": -0.022,
+    "brow_inner_up_deg": -13,
+    "smile": -0.15,
+    "pupil": 0.92
+  },
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

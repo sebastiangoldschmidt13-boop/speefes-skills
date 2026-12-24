@@ -1,0 +1,174 @@
+{
+ "schema": "bs.cinematic-quality.v1",
+ "basis": "read from a measured reference and the owner's feedback of 2026-11-30 (crisp, seamless cuts, effects on target, real music); to be judged by eye",
+ "checklist": [
+  {
+   "id": "depth",
+   "rule": "the subject is sharp: f/4 to f/5 on a blocky head, the background only softly out of focus"
+  },
+  {
+   "id": "moving-camera",
+   "rule": "every shot has a smooth, eased camera path that is already moving when the shot starts"
+  },
+  {
+   "id": "key-rim",
+   "rule": "a key plus a coloured rim light separates the character from the background"
+  },
+  {
+   "id": "colour-story",
+   "rule": "one colour story per place; the grade changes when the place or the stakes change"
+  },
+  {
+   "id": "never-empty",
+   "rule": "the background has depth: set pieces, practical lamps or windows, haze"
+  },
+  {
+   "id": "one-idea",
+   "rule": "one readable pose, look or object per shot; the story object gets its own close-up"
+  },
+  {
+   "id": "effects-light",
+   "rule": "effects start and end on real anchors (the blade, the floor), light the scene and never cover the face"
+  },
+  {
+   "id": "beat",
+   "rule": "cuts are planned transitions (cut on action, push, whip, flash, match) that land on the music; no random cuts"
+  },
+  {
+   "id": "finish",
+   "rule": "crisp 1920x1080: a little bloom and vignette, no grain and no colour fringe"
+  },
+  {
+   "id": "sound",
+   "rule": "composed music on real instrument samples with timed sound effects, in stereo, a silence before the biggest hit"
+  },
+  {
+   "id": "framing",
+   "rule": "the camera sees only the built scene: no empty void, backs of walls or things in the lens"
+  },
+  {
+   "id": "eyes",
+   "rule": "pupils about a third of the iris, white, colour and pupil move as one eye, timed blinks"
+  },
+  {
+   "id": "preview",
+   "rule": "a motion preview with sound is watched before a video is called done"
+  },
+  {
+   "id": "built-in-blender",
+   "rule": "everything in the frame is a real model built in Blender: people are rigged library characters, objects have thickness, nothing is a flat picture standing in for a thing"
+  },
+  {
+    "id": "reviewed-video",
+    "rule": "a finished video is reviewed for camera, render, glitch, file and sound faults (python -m bfs.review) and its findings are fixed or said, before anyone is shown it"
+  }
+ ],
+ "roles": {
+  "setup": {
+   "sizes": [
+    "WS",
+    "CU"
+   ],
+   "camera": [
+    "slow-push",
+    "hand-held-push"
+   ],
+   "fstop": 4.0,
+   "moods": [
+    "sad",
+    "calm",
+    "determined"
+   ]
+  },
+  "key-object": {
+   "sizes": [
+    "CU",
+    "MS"
+   ],
+   "camera": [
+    "push-in"
+   ],
+   "fstop": 4.0,
+   "moods": []
+  },
+  "drop": {
+   "sizes": [
+    "MS"
+   ],
+   "camera": [
+    "low-angle-push",
+    "snap-zoom"
+   ],
+   "fstop": 4.0,
+   "poses": [
+    "guard",
+    "arms-out"
+   ]
+  },
+  "action": {
+   "sizes": [
+    "MCU",
+    "MS"
+   ],
+   "camera": [
+    "hand-held-push",
+    "whip-pan"
+   ],
+   "fstop": 4.0,
+   "poses": [
+    "wind-up",
+    "strike",
+    "punch-right"
+   ]
+  },
+  "stop": {
+   "sizes": [
+    "ECU"
+   ],
+   "camera": [
+    "slow-push"
+   ],
+   "fstop": 5.0,
+   "moods": [
+    "determined",
+    "angry"
+   ]
+  },
+  "hit": {
+   "sizes": [
+    "MCU",
+    "MS"
+   ],
+   "camera": [
+    "hit-zoom",
+    "impact-shake"
+   ],
+   "fstop": 4.0,
+   "effects": [
+    "sparks",
+    "flash",
+    "lightning"
+   ]
+  },
+  "payoff": {
+   "sizes": [
+    "WS"
+   ],
+   "camera": [
+    "slow-push",
+    "crane-up"
+   ],
+   "fstop": 4.0,
+   "effects": [
+    "dust",
+    "sparks"
+   ]
+  }
+ },
+ "not_yet": [
+  "hand-keyed acting and fight choreography (poses switch with easing only)",
+  "cloth that creases and detailed outfits and faces",
+  "large detailed sets and crowds",
+  "recorded or composed music (ours is a synth bed)"
+ ]
+}

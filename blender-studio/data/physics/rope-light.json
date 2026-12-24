@@ -1,0 +1,25 @@
+{
+  "schema": "bs.physics.v1",
+  "id": "rope-light",
+  "gravity_mps2": 9.81,
+  "rigid": {
+    "mass_kg": 0.05,
+    "friction": 0.7,
+    "bounce": 0.05,
+    "linear_damping": 0.1,
+    "angular_damping": 0.3,
+    "collision_margin_m": 0.005,
+    "collision_shape": "CAPSULE",
+    "segment_length_m": 0.05,
+    "segment_count": 40,
+    "joint_type": "GENERIC",
+    "joint_angle_limit_deg": 35
+  },
+  "cloth": {},
+  "notes": "A proxy, not a rope simulation. A light rope, string, cable or chain is built as a line of short capsule rigid bodies (40 segments of 5 cm is a 2 m rope) joined by Generic rigid body constraints with limited rotation. Every value except the Blender enum names is a house value chosen to be stable and to look like a light rope; none was measured or sourced. mass_kg is per segment. Collision margin is kept small (5 mm) so segments do not float off the surface. If a rope must hold weight, raise the mass and the solver iterations, and shorten the segments. If the joints jitter, lower the segment count or raise the damping. A pinned end is a Fixed constraint to an Empty. For a thick or stiff rope use more mass and a smaller joint_angle_limit_deg.",
+  "sources": [
+    {"field": "gravity_mps2", "basis": "blender-default", "ref": "Blender 5.2 scene gravity (0, 0, -9.81), read 2026-11-29."},
+    {"field": "rigid.collision_margin_m", "basis": "unverified", "ref": "House value of 0.005 m for thin segments. Blender's rigid body default is 0.04 (read 2026-11-29); that is too large for a 1 cm thick segment."},
+    {"field": "rigid.*", "basis": "unverified", "ref": "House values for a light rope proxy: segment mass 0.05 kg, friction 0.7, bounce 0.05, damping 0.1 and 0.3, segment length 0.05 m, 40 segments, 35 degree joint limit. The enum names CAPSULE and GENERIC were confirmed to exist by listing Blender 5.2's RigidBodyObject.collision_shape and RigidBodyConstraint.type enums headless on 2026-11-29; the numbers were not tested in a simulation."}
+  ]
+}

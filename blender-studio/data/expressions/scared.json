@@ -1,0 +1,17 @@
+{
+  "schema": "bs.expression.v1",
+  "id": "scared",
+  "title": "Scared",
+  "mood": "scared",
+  "use_for": "fear",
+  "face": {
+    "lid": 0.0,
+    "brow_raise": 0.065,
+    "brow_inner_up_deg": 18,
+    "mouth": 0.35,
+    "smile": -0.55,
+    "pupil": 0.76,
+    "look_x": 0.35
+  },
+  "basis": "house choice for a blocky face with lids, brows, pupils and a drawn mouth; judged by eye"
+}

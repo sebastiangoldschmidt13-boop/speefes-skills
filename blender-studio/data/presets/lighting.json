@@ -1,0 +1,577 @@
+{
+  "schema": "bs.lighting.v1",
+  "reference_key_w": 1000,
+  "reference_distance_m": 3.0,
+  "kelvin": {
+    "tungsten": 3200,
+    "warm-practical": 2700,
+    "daylight": 5600,
+    "overcast": 6500,
+    "golden-hour": 3500,
+    "cool-led": 7500,
+    "moonlight": 4100
+  },
+  "rigs": {
+    "cinematic-three-point": {
+      "key": {
+        "azimuth_deg": 40,
+        "elevation_deg": 35,
+        "distance_m": 3.0,
+        "size_m": 1.2,
+        "kelvin": "daylight",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -50,
+        "elevation_deg": 10,
+        "distance_m": 3.5,
+        "size_m": 2.0,
+        "kelvin": "daylight",
+        "relative": 0.25
+      },
+      "rim": {
+        "azimuth_deg": 150,
+        "elevation_deg": 25,
+        "distance_m": 3.0,
+        "size_m": 0.6,
+        "kelvin": "daylight",
+        "relative": 0.6
+      }
+    },
+    "documentary-soft": {
+      "key": {
+        "azimuth_deg": 55,
+        "elevation_deg": 25,
+        "distance_m": 3.5,
+        "size_m": 2.0,
+        "kelvin": "daylight",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -45,
+        "elevation_deg": 15,
+        "distance_m": 4.0,
+        "size_m": 2.5,
+        "kelvin": "daylight",
+        "relative": 0.5
+      },
+      "rim": {
+        "azimuth_deg": 150,
+        "elevation_deg": 20,
+        "distance_m": 3.5,
+        "size_m": 1.0,
+        "kelvin": "daylight",
+        "relative": 0.2
+      }
+    },
+    "noir-low-key": {
+      "key": {
+        "azimuth_deg": 70,
+        "elevation_deg": 40,
+        "distance_m": 3.0,
+        "size_m": 0.4,
+        "kelvin": "daylight",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -60,
+        "elevation_deg": 5,
+        "distance_m": 4.0,
+        "size_m": 2.0,
+        "kelvin": "daylight",
+        "relative": 0.04
+      },
+      "rim": {
+        "azimuth_deg": 160,
+        "elevation_deg": 35,
+        "distance_m": 3.0,
+        "size_m": 0.4,
+        "kelvin": "daylight",
+        "relative": 0.7
+      }
+    },
+    "golden-hour-warm": {
+      "key": {
+        "azimuth_deg": 80,
+        "elevation_deg": 12,
+        "distance_m": 4.0,
+        "size_m": 1.5,
+        "kelvin": "golden-hour",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -40,
+        "elevation_deg": 20,
+        "distance_m": 4.0,
+        "size_m": 3.0,
+        "kelvin": "overcast",
+        "relative": 0.3
+      },
+      "rim": {
+        "azimuth_deg": 170,
+        "elevation_deg": 18,
+        "distance_m": 4.0,
+        "size_m": 0.8,
+        "kelvin": "golden-hour",
+        "relative": 0.9
+      }
+    },
+    "sci-fi-cool": {
+      "key": {
+        "azimuth_deg": 35,
+        "elevation_deg": 30,
+        "distance_m": 3.0,
+        "size_m": 0.8,
+        "kelvin": "cool-led",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -60,
+        "elevation_deg": 8,
+        "distance_m": 3.5,
+        "size_m": 1.5,
+        "kelvin": "tungsten",
+        "relative": 0.2
+      },
+      "rim": {
+        "azimuth_deg": 155,
+        "elevation_deg": 25,
+        "distance_m": 3.0,
+        "size_m": 0.5,
+        "kelvin": "cool-led",
+        "relative": 0.8
+      }
+    },
+    "horror-dim": {
+      "key": {
+        "azimuth_deg": 20,
+        "elevation_deg": 8,
+        "distance_m": 3.0,
+        "size_m": 0.3,
+        "kelvin": "warm-practical",
+        "relative": 0.35
+      },
+      "fill": {
+        "azimuth_deg": -70,
+        "elevation_deg": 5,
+        "distance_m": 4.0,
+        "size_m": 2.0,
+        "kelvin": "moonlight",
+        "relative": 0.05
+      },
+      "rim": {
+        "azimuth_deg": 165,
+        "elevation_deg": 15,
+        "distance_m": 3.0,
+        "size_m": 0.3,
+        "kelvin": "moonlight",
+        "relative": 0.25
+      }
+    },
+    "commercial-high-key": {
+      "key": {
+        "azimuth_deg": 30,
+        "elevation_deg": 40,
+        "distance_m": 3.0,
+        "size_m": 2.0,
+        "kelvin": "daylight",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -40,
+        "elevation_deg": 20,
+        "distance_m": 3.5,
+        "size_m": 2.5,
+        "kelvin": "daylight",
+        "relative": 0.7
+      },
+      "rim": {
+        "azimuth_deg": 150,
+        "elevation_deg": 30,
+        "distance_m": 3.0,
+        "size_m": 1.0,
+        "kelvin": "daylight",
+        "relative": 0.5
+      }
+    },
+    "stylised-key": {
+      "key": {
+        "azimuth_deg": 45,
+        "elevation_deg": 50,
+        "distance_m": 3.0,
+        "size_m": 1.5,
+        "kelvin": "daylight",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -45,
+        "elevation_deg": 30,
+        "distance_m": 3.5,
+        "size_m": 2.0,
+        "kelvin": "daylight",
+        "relative": 0.6
+      },
+      "rim": {
+        "azimuth_deg": 150,
+        "elevation_deg": 30,
+        "distance_m": 3.0,
+        "size_m": 0.8,
+        "kelvin": "daylight",
+        "relative": 0.4
+      }
+    },
+    "soft-wrap": {
+      "key": {
+        "azimuth_deg": 30,
+        "elevation_deg": 45,
+        "distance_m": 3.5,
+        "size_m": 2.5,
+        "kelvin": "daylight",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -30,
+        "elevation_deg": 30,
+        "distance_m": 3.5,
+        "size_m": 2.5,
+        "kelvin": "daylight",
+        "relative": 0.8
+      },
+      "rim": {
+        "azimuth_deg": 150,
+        "elevation_deg": 35,
+        "distance_m": 3.0,
+        "size_m": 1.2,
+        "kelvin": "daylight",
+        "relative": 0.4
+      }
+    },
+    "thriller-cool-blue": {
+      "key": {
+        "azimuth_deg": 60,
+        "elevation_deg": 30,
+        "distance_m": 3.0,
+        "size_m": 0.6,
+        "kelvin": "cool-led",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -50,
+        "elevation_deg": 8,
+        "distance_m": 4.0,
+        "size_m": 2.0,
+        "kelvin": "moonlight",
+        "relative": 0.12
+      },
+      "rim": {
+        "azimuth_deg": 155,
+        "elevation_deg": 28,
+        "distance_m": 3.0,
+        "size_m": 0.5,
+        "kelvin": "cool-led",
+        "relative": 0.7
+      }
+    },
+    "ember-firelight": {
+      "key": {
+        "azimuth_deg": 35,
+        "elevation_deg": 5,
+        "distance_m": 2.5,
+        "size_m": 0.5,
+        "kelvin": "warm-practical",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -60,
+        "elevation_deg": 10,
+        "distance_m": 4.0,
+        "size_m": 2.0,
+        "kelvin": "moonlight",
+        "relative": 0.12
+      },
+      "rim": {
+        "azimuth_deg": 160,
+        "elevation_deg": 20,
+        "distance_m": 3.0,
+        "size_m": 0.6,
+        "kelvin": "warm-practical",
+        "relative": 0.5
+      }
+    },
+    "neon-night": {
+      "key": {
+        "azimuth_deg": 50,
+        "elevation_deg": 20,
+        "distance_m": 3.0,
+        "size_m": 0.8,
+        "kelvin": "cool-led",
+        "relative": 1.0
+      },
+      "fill": {
+        "azimuth_deg": -55,
+        "elevation_deg": 10,
+        "distance_m": 3.5,
+        "size_m": 1.5,
+        "kelvin": "warm-practical",
+        "relative": 0.55
+      },
+      "rim": {
+        "azimuth_deg": 150,
+        "elevation_deg": 25,
+        "distance_m": 3.0,
+        "size_m": 0.6,
+        "kelvin": "cool-led",
+        "relative": 0.9
+      }
+    },
+    "cine-night-blue": {
+      "key": {
+        "azimuth_deg": 40,
+        "elevation_deg": 28,
+        "distance_m": 3.0,
+        "size_m": 0.5,
+        "kelvin": "cool-led",
+        "relative": 1.0,
+        "colour": [
+          0.55,
+          0.7,
+          1.0
+        ]
+      },
+      "fill": {
+        "azimuth_deg": -70,
+        "elevation_deg": 5,
+        "distance_m": 4.0,
+        "size_m": 2.5,
+        "kelvin": "cool-led",
+        "relative": 0.06,
+        "colour": [
+          0.35,
+          0.2,
+          0.9
+        ]
+      },
+      "rim": {
+        "azimuth_deg": 150,
+        "elevation_deg": 30,
+        "distance_m": 2.6,
+        "size_m": 0.35,
+        "kelvin": "cool-led",
+        "relative": 0.95,
+        "colour": [
+          0.1,
+          0.55,
+          1.0
+        ]
+      }
+    },
+    "cine-teal-fight": {
+      "key": {
+        "azimuth_deg": 55,
+        "elevation_deg": 35,
+        "distance_m": 3.0,
+        "size_m": 0.4,
+        "kelvin": "cool-led",
+        "relative": 1.0,
+        "colour": [
+          0.75,
+          0.95,
+          1.0
+        ]
+      },
+      "fill": {
+        "azimuth_deg": -60,
+        "elevation_deg": 0,
+        "distance_m": 4.0,
+        "size_m": 2.0,
+        "kelvin": "cool-led",
+        "relative": 0.05,
+        "colour": [
+          0.0,
+          0.45,
+          0.4
+        ]
+      },
+      "rim": {
+        "azimuth_deg": -145,
+        "elevation_deg": 25,
+        "distance_m": 2.5,
+        "size_m": 0.3,
+        "kelvin": "cool-led",
+        "relative": 0.97,
+        "colour": [
+          0.0,
+          0.85,
+          0.75
+        ]
+      }
+    },
+    "cine-red-room": {
+      "key": {
+        "azimuth_deg": 25,
+        "elevation_deg": 20,
+        "distance_m": 3.0,
+        "size_m": 0.8,
+        "kelvin": "warm-practical",
+        "relative": 1.0,
+        "colour": [
+          1.0,
+          0.35,
+          0.28
+        ]
+      },
+      "fill": {
+        "azimuth_deg": -70,
+        "elevation_deg": 10,
+        "distance_m": 4.0,
+        "size_m": 2.0,
+        "kelvin": "warm-practical",
+        "relative": 0.2,
+        "colour": [
+          0.5,
+          0.05,
+          0.35
+        ]
+      },
+      "rim": {
+        "azimuth_deg": 160,
+        "elevation_deg": 35,
+        "distance_m": 2.8,
+        "size_m": 0.4,
+        "kelvin": "cool-led",
+        "relative": 0.95,
+        "colour": [
+          0.65,
+          0.15,
+          1.0
+        ]
+      }
+    },
+    "cine-arena-warm": {
+      "key": {
+        "azimuth_deg": 65,
+        "elevation_deg": 45,
+        "distance_m": 3.0,
+        "size_m": 0.3,
+        "kelvin": "golden-hour",
+        "relative": 1.0,
+        "colour": [
+          1.0,
+          0.78,
+          0.42
+        ]
+      },
+      "fill": {
+        "azimuth_deg": -50,
+        "elevation_deg": 5,
+        "distance_m": 4.5,
+        "size_m": 2.5,
+        "kelvin": "daylight",
+        "relative": 0.04
+      },
+      "rim": {
+        "azimuth_deg": 165,
+        "elevation_deg": 30,
+        "distance_m": 3.0,
+        "size_m": 0.4,
+        "kelvin": "cool-led",
+        "relative": 0.9,
+        "colour": [
+          0.35,
+          0.6,
+          1.0
+        ]
+      }
+    }
+  },
+  "notes": {
+    "power_rule": "energy_w = reference_key_w * relative * (distance_m / reference_distance_m) ** 2. relative is intensity relative to the key, so a dim scene uses a key below 1.0 (horror-dim) rather than dropping lights.",
+    "ratio_rule": "Key to fill ratio in stops = log2(key_relative / fill_relative). cinematic-three-point is 2.0 stops (4:1); noir-low-key is 4.6 stops (25:1); commercial-high-key is 0.5 stops.",
+    "azimuth": "Degrees around the subject from the camera axis; 0 is behind the camera, positive and negative are opposite sides; 150 to 170 is behind the subject (rim).",
+    "cool-led": "Added kelvin entry for sci-fi-cool. Not in the addendum.",
+    "moonlight": "Added kelvin entry for horror-dim. Not in the addendum.",
+    "added_2026_11_29_rigs": "thriller-cool-blue, ember-firelight and neon-night were added on 2026-11-29 by S3. They use only the existing kelvin names. Coloured light (a magenta or cyan neon) is a colour choice, not a colour temperature: this file only sets the white point, and the stage code or the owner sets any tint. The stage code does not read these three rigs yet; it falls back to its built-in rigs when a rig id is unknown to it."
+  },
+  "sources": [
+    {
+      "field": "reference_key_w",
+      "basis": "unverified",
+      "ref": "Addendum value; a scale for the Blender lights, not a physical measurement."
+    },
+    {
+      "field": "reference_distance_m",
+      "basis": "unverified",
+      "ref": "Addendum value."
+    },
+    {
+      "field": "kelvin.*",
+      "basis": "unverified",
+      "ref": "Default for any kelvin value not listed below: no source read."
+    },
+    {
+      "field": "kelvin.tungsten",
+      "basis": "sourced",
+      "ref": "data\\research\\camera-light.md section 5 (H1), Wikipedia Color temperature, read 2026-11-29: tungsten appears white at 3200 K as a film white-balance point, not a lamp rating."
+    },
+    {
+      "field": "kelvin.overcast",
+      "basis": "sourced",
+      "ref": "data\\research\\camera-light.md section 5: table row 6,500 K, daylight, overcast. Other charts disagree (8,000 K in one, 6,500 to 7,000 K in another)."
+    },
+    {
+      "field": "kelvin.daylight",
+      "basis": "unverified",
+      "ref": "Wikipedia Color temperature gives daylight as 5,500 K (film standard) to 6,500 K (data\\research\\camera-light.md section 5). That supports a value in the range; the exact 5600 K is not on the page, so the number itself is unverified."
+    },
+    {
+      "field": "kelvin.warm-practical",
+      "basis": "unverified",
+      "ref": "2700 K not on any page read. Nearest sourced rows: standard incandescent 2,400 K and soft white incandescent 2,550 K."
+    },
+    {
+      "field": "kelvin.golden-hour",
+      "basis": "unverified",
+      "ref": "3500 K has no source. The page read only says golden hour is lower, warmer, than daylight; no number (H1 open question 4). The nearest sourced figure is 1,850 K for sunset or sunrise, which is a lower, redder light than golden hour."
+    },
+    {
+      "field": "kelvin.cool-led",
+      "basis": "unverified",
+      "ref": "S3 addition with a house value of 7500 K."
+    },
+    {
+      "field": "kelvin.moonlight",
+      "basis": "unverified",
+      "ref": "S3 addition with a house value of 4100 K."
+    },
+    {
+      "field": "rigs.cinematic-three-point.fill.relative",
+      "basis": "secondary",
+      "ref": "0.25 is a 4:1 key to fill ratio. Wikipedia Three-point lighting (sourced) says fill is often up to half the key; study-guide snippets give 2:1, 4:1 and 8:1 in common use (secondary). 4:1 is inside that range."
+    },
+    {
+      "field": "rigs.cinematic-three-point.*",
+      "basis": "unverified",
+      "ref": "Addendum values. Angles, sizes and the rim ratio 0.6 have no source: H1 found no rim to key ratio (open question 5)."
+    },
+    {
+      "field": "rigs.thriller-cool-blue.*",
+      "basis": "unverified",
+      "ref": "S3 house design added 2026-11-29: a cool, hard key (0.6 m) with a near-black fill (0.12, a key to fill ratio of about 8.3:1, 3.1 stops) and a cool rim. Craft convention to be tuned by eye; nothing was measured or sourced."
+    },
+    {
+      "field": "rigs.ember-firelight.*",
+      "basis": "unverified",
+      "ref": "S3 house design added 2026-11-29: a low warm key (5 degrees up, 2.5 m) standing in for a fire or lantern, with a faint moonlight fill (0.12) and a warm rim. Craft convention; the flicker of a real fire is an animation job, not a value here."
+    },
+    {
+      "field": "rigs.neon-night.*",
+      "basis": "unverified",
+      "ref": "S3 house design added 2026-11-29: a cool key, a warm fill at 0.55 and a strong cool rim (0.9), so two colour temperatures fight. Craft convention for a music-video night look; the neon tint itself is not stored here."
+    },
+    {
+      "field": "rigs.*",
+      "basis": "unverified",
+      "ref": "The eight S3 rigs written first (every rig except cinematic-three-point and the three listed above) are house designs in the same shape. Angles, sizes and ratios are craft conventions to be tuned by eye on a real shot; none was measured or sourced. noir-low-key (25:1) lies beyond the 2:1 to 8:1 range seen, horror-dim (7:1) is inside it, and commercial-high-key and soft-wrap use a fill above half the key, which the sourced page calls often up to half; these are deliberate style choices."
+    }
+  ]
+}

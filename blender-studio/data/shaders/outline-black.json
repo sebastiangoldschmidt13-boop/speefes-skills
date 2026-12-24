@@ -1,0 +1,10 @@
+{
+  "schema": "bs.shader.v1",
+  "id": "outline-black",
+  "kind": "outline",
+  "colour": [0.0, 0.0, 0.0],
+  "thickness_frac": 0.004,
+  "purpose": "A dark line around the silhouette of any mesh (inverted hull).",
+  "basis": "house choice, to be judged by eye",
+  "notes": "thickness_frac is a fraction of the largest dimension of the outlined objects together, so it scales with the model; --thickness gives metres instead. It is a Solidify modifier with flipped normals and a back-face-culled material. A single-sided open sheet gets little or no line."
+}

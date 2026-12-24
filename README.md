@@ -1,8 +1,25 @@
-<p align="center"><img src="results/hero.webp" width="100%" alt="Moving cover: short pieces of films made with the skills"></p>
+<p align="center"><img src="results/banner.png" width="100%" alt="Speefe's Skills: video and Blender skills for Claude Code"></p>
 
 # Speefe's Skills
 
-22 skills for [Claude Code](https://code.claude.com) that plan, make and check videos and thumbnails on your own computer. You say what you want, Claude writes a plan file, a tool checks it, renders it and measures the result.
+Skills for [Claude Code](https://code.claude.com) that make videos, thumbnails and 3D work. You say what you want, Claude plans it, a tool builds it and checks the result.
+
+| Pack | What you make | Where |
+|---|---|---|
+| **Video** (22 skills) | Shorts, lyric edits, explainers, promos, thumbnails | [the list below](#game-videos) |
+| **Blender Studio** (107 skills) | scenes, characters, animation, rigs, textures, 3D films, game exports | [blender-studio/](blender-studio/README.md) |
+
+## Made with it
+
+<p>
+<img src="results/blender-film.webp" width="200" alt="A short creepy film of a hallway made in Blender">
+<img src="results/hero.webp" width="640" alt="Moving cover: short pieces of films made with the video skills">
+</p>
+<img src="results/blender-props.jpg" width="100%" alt="Three 3D props: a doughnut pistol, a lightning revolver and a trench knife">
+
+With **rea-image**, put a reference's colours on your own render and get a `.cube` LUT with it. Before and after:
+
+<img src="results/rea-image-grade.jpg" width="100%" alt="The same hallway before and after a warm grade">
 
 ## Set it up with one message
 
@@ -12,24 +29,19 @@ Copy this, paste it into Claude Code, done:
 Set up Speefe's Skills for me from https://github.com/sebastiangoldschmidt13-boop/speefes-skills
 
 1. Run: claude plugin marketplace add sebastiangoldschmidt13-boop/speefes-skills
-2. Run: claude plugin install speefes-skills@speefes-skills
-3. Check if Python 3.11 or newer and ffmpeg are installed. Tell me what is missing and ask me before you install anything.
+2. Ask me if I want the video pack, the Blender pack or both. Then run for each one I pick:
+   claude plugin install speefes-skills@speefes-skills
+   claude plugin install speefes-blender-studio@speefes-skills
+3. Check if Python 3.11 or newer and ffmpeg are installed (and Blender 5 for the Blender pack). Tell me what is missing and ask me before you install anything.
 4. Read the README of the repository. Install the Python packages from its requirements.txt after I say yes.
-5. Show me the list of skills with one line each and ask me which video I want to make first.
+5. Show me the list of skills with one line each and ask me what I want to make first.
 
 Use the skills as they are. Their licence does not allow changed copies.
 ```
 
-Or type it yourself in Claude Code:
+If this is useful, press **Star**: that is how other people find it. More is added here over time. [What you need](#what-you-need) is further down.
 
-```
-/plugin marketplace add sebastiangoldschmidt13-boop/speefes-skills
-/plugin install speefes-skills@speefes-skills
-```
-
-This is the one home of all these skills. More will be added here over time: press **Watch** or **Star** to find them again. [What you need](#what-you-need) is further down.
-
-[Game videos](#game-videos) · [3D films](#3d-films) · [Music and lyric edits](#music-and-lyric-edits) · [Explainers and promos](#explainers-and-promos) · [Thumbnails and images](#thumbnails-and-images) · [Tools behind it](#tools-behind-it)
+[Blender Studio](blender-studio/README.md) · [Game videos](#game-videos) · [3D films](#3d-films) · [Music and lyric edits](#music-and-lyric-edits) · [Explainers and promos](#explainers-and-promos) · [Thumbnails and images](#thumbnails-and-images) · [Tools behind it](#tools-behind-it)
 
 ## Game videos
 
@@ -187,7 +199,7 @@ Builds a Minecraft thumbnail from placed, lit and rendered blocks and figures, w
 
 ### [rea-image](skills/rea-image/SKILL.md)
 
-Takes a still picture apart: layers, light, colours, and how it was probably made.
+Takes a still picture apart: layers, light, colours, words, and how it was probably made. Grades your own picture to match a reference and writes a `.cube` LUT.
 
 <img src="results/rea-image.jpg" width="560" alt="Result of rea-image">
 

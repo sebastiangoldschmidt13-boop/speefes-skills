@@ -1,0 +1,30 @@
+{
+  "schema": "bs.look.v1",
+  "id": "anime-action",
+  "title": "Anime action",
+  "note": "big feelings on twos, two-tone, outline, snap zoom",
+  "mood": {
+    "express": 1.45,
+    "hold": 2
+  },
+  "face": {
+    "eye_shape": "oval",
+    "iris_shape": "oval",
+    "pupil_shape": "oval",
+    "pupil_size": 0.55,
+    "highlight": true,
+    "glow": false,
+    "mouth_shape": "soft"
+  },
+  "hair": {
+    "preset": "anime-flowing",
+    "wind": "gusty"
+  },
+  "shading": "toon-2band",
+  "outline": "outline-black",
+  "shot": {
+    "cine": "anime-shock",
+    "view_transform": "Standard"
+  },
+  "basis": "house choice, to be judged by eye"
+}

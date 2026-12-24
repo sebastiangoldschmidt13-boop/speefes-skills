@@ -1,0 +1,34 @@
+{
+  "schema": "bs.bonemap.v1",
+  "id": "roblox-r15",
+  "note": "Roblox R15 names. R15 has one torso part above the waist and no clavicle or neck bone: the chest turns are added to UpperTorso and the neck turns to Head. The root is HumanoidRootPart.",
+  "basis": "names and joints read from characterR15.rbxm of the Roblox Studio installed on this PC (bfs.rbxm) and run on the library rig built from it",
+  "map": {
+    "hips": "LowerTorso",
+    "spine": "UpperTorso",
+    "head": "Head",
+    "upper_arm.L": "LeftUpperArm",
+    "forearm.L": "LeftLowerArm",
+    "hand.L": "LeftHand",
+    "upper_arm.R": "RightUpperArm",
+    "forearm.R": "RightLowerArm",
+    "hand.R": "RightHand",
+    "thigh.L": "LeftUpperLeg",
+    "shin.L": "LeftLowerLeg",
+    "foot.L": "LeftFoot",
+    "thigh.R": "RightUpperLeg",
+    "shin.R": "RightLowerLeg",
+    "foot.R": "RightFoot",
+    "root": "HumanoidRootPart"
+  },
+  "merge": {
+    "UpperTorso": [
+      "spine",
+      "chest"
+    ],
+    "Head": [
+      "neck",
+      "head"
+    ]
+  }
+}

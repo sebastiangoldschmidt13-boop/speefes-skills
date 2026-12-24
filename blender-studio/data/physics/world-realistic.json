@@ -1,0 +1,32 @@
+{
+  "schema": "bs.physics.v1",
+  "id": "world-realistic",
+  "gravity_mps2": 9.81,
+  "rigid": {
+    "mass_kg": 1.0,
+    "friction": 0.5,
+    "bounce": 0.0,
+    "linear_damping": 0.04,
+    "angular_damping": 0.1,
+    "collision_margin_m": 0.04,
+    "collision_shape": "CONVEX_HULL"
+  },
+  "cloth": {
+    "quality_steps": 5,
+    "mass_kg_per_vertex": 0.3,
+    "tension_stiffness": 15,
+    "compression_stiffness": 15,
+    "shear_stiffness": 15,
+    "bending_stiffness": 0.5,
+    "tension_damping": 5,
+    "compression_damping": 5,
+    "shear_damping": 5,
+    "air_damping": 1.0
+  },
+  "notes": "The default world for realistic-tier styles: real gravity, Blender's own rigid defaults and the Cotton cloth preset. A shot overrides it per object with falling-body, cloth-heavy-coat, hair-short or prop-rigid-box.",
+  "sources": [
+    {"field": "gravity_mps2", "basis": "blender-default", "ref": "Blender 5.2 scene gravity (0, 0, -9.81), read 2026-11-29."},
+    {"field": "rigid.*", "basis": "blender-default", "ref": "Blender 5.2 rigid body defaults, read 2026-11-29 (same as falling-body)."},
+    {"field": "cloth.*", "basis": "blender-default", "ref": "Blender 5.2 presets\\cloth\\Cotton.py, read 2026-11-29."}
+  ]
+}

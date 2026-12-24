@@ -1,0 +1,68 @@
+{
+  "schema": "bs.proportions.v1",
+  "id": "minecraft-blocky",
+  "archetype": "humanoid",
+  "reference_height_m": 1.8,
+  "hip_height": 0.375,
+  "trunk_joints": {
+    "spine": [
+      0.0,
+      0.0,
+      0.125
+    ],
+    "chest": [
+      0.0,
+      0.0,
+      0.25
+    ],
+    "neck": [
+      0.0,
+      0.0,
+      0.375
+    ],
+    "head": [
+      0.0,
+      0.0,
+      0.40625
+    ],
+    "head_top": [
+      0.0,
+      0.0,
+      0.625
+    ],
+    "shoulder.L": [
+      0.0625,
+      0.0,
+      0.3125
+    ],
+    "upper_arm.L": [
+      0.1875,
+      0.0,
+      0.3125
+    ],
+    "thigh.L": [
+      0.0625,
+      0.0,
+      0.0
+    ]
+  },
+  "segments": {
+    "upper_arm": 0.15625,
+    "forearm": 0.15625,
+    "hand": 0.0625,
+    "thigh": 0.15625,
+    "shin": 0.15625,
+    "foot": 0.13244
+  },
+  "tolerance": 0.02,
+  "basis": "measured from library/characters/CHR-001_blocky-base_v005.blend at rest by bfs/blender/rig_proportions.py (2026-11-29): Minecraft-proportion blocks (32 units of 0.05625 m = 1.8 m)",
+  "sources": [
+    {
+      "fields": [
+        "*"
+      ],
+      "basis": "measured",
+      "ref": "library/characters/CHR-001_blocky-base_v005.blend"
+    }
+  ]
+}

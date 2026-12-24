@@ -1,0 +1,85 @@
+{
+ "schema": "bs.cast.v1",
+ "name": "rival",
+ "skin": [
+  206,
+  156,
+  122
+ ],
+ "hair": {
+  "style": "fringe",
+  "colour": [
+   218,
+   222,
+   236
+  ]
+ },
+ "eyes": {
+  "iris": [
+   96,
+   70,
+   215
+  ],
+  "closed": false
+ },
+ "outfit": {
+  "style": "suit",
+  "main": [
+   34,
+   30,
+   52
+  ],
+  "second": [
+   222,
+   224,
+   232
+  ],
+  "accent": [
+   118,
+   72,
+   206
+  ],
+  "trousers": [
+   26,
+   24,
+   38
+  ],
+  "boots": [
+   20,
+   18,
+   26
+  ]
+ },
+ "details": [
+  "collar",
+  "lapels",
+  "buttons",
+  "belt",
+  "cuffs",
+  "soles",
+  "badge"
+ ],
+ "accessories": [],
+ "face": {
+  "eye_top": 20,
+  "eye_h": 6,
+  "eye_w": 7,
+  "eye_gap": 7,
+  "iris": 0.55,
+  "eye_off": 0,
+  "nose_w": 4,
+  "freckles": 0,
+  "brow_lift": 0.022,
+  "brow_thick": 0.036,
+  "brow_len": 1.28,
+  "brow_tilt": 7.0,
+  "brow_uneven": 0.008,
+  "mouth_row": 0.135,
+  "mouth_width": 0.25,
+  "mouth_tilt": 2.2,
+  "mouth_shape": "soft",
+  "pupil": 0.31
+ },
+ "style": "blocky",
+ "forehead": "small"
+}

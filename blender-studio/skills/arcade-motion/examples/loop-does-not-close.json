@@ -1,0 +1,37 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "bad-loop",
+ "name": "Bad loop",
+ "duration_s": 1.0,
+ "fps": 24,
+ "loop": true,
+ "frames": 24,
+ "bones_used": [
+  "hips"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "example, fails on purpose",
+ "purpose": "example",
+ "units": "metres",
+ "keyframe_format": "[frame, bone, channel, value]",
+ "keyframes": [
+  [
+   0,
+   "hips",
+   "loc_z_m",
+   0.0
+  ],
+  [
+   12,
+   "hips",
+   "loc_z_m",
+   0.05
+  ],
+  [
+   24,
+   "hips",
+   "loc_z_m",
+   0.03
+  ]
+ ]
+}

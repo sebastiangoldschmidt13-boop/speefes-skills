@@ -1,0 +1,30 @@
+{
+  "schema": "bs.look.v1",
+  "id": "cartoon",
+  "title": "Cartoon",
+  "note": "big feelings on twos, round eyes, bouncy hair, flat shading and lines",
+  "mood": {
+    "express": 1.35,
+    "hold": 2
+  },
+  "face": {
+    "eye_shape": "oval",
+    "iris_shape": "round",
+    "pupil_shape": "round",
+    "pupil_size": 0.55,
+    "highlight": true,
+    "glow": false,
+    "mouth_shape": "soft"
+  },
+  "hair": {
+    "preset": "cartoon-bouncy",
+    "wind": "calm"
+  },
+  "shading": "toon-3band",
+  "outline": "outline-black",
+  "shot": {
+    "rig": "commercial-high-key",
+    "view_transform": "Standard"
+  },
+  "basis": "house choice, to be judged by eye"
+}

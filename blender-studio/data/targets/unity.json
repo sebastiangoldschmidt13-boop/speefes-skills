@@ -1,0 +1,25 @@
+{
+  "schema": "bs.target.v1",
+  "id": "unity",
+  "name": "Unity",
+  "kind": "character",
+  "notes": "Local export for a Unity import. Nothing is uploaded or imported by this build. Unity does not set a triangle cap, so the budget below is a house number.",
+  "file_format": {
+    "primary": {"value": "glb", "status": "house", "basis": "House choice. glTF binary carries mesh, skin, animation and an embedded texture in one file. Unity needs a glTF importer package for it (not checked here)."},
+    "optional": {"value": ["fbx"], "status": "house", "basis": "FBX is Unity's native model format; written only when requested."}
+  },
+  "scale": {
+    "metres_per_unit": {"value": 1.0, "status": "verified", "source": "Unity manual, FBX Importer Model tab (read 2026-11-29 at docs.unity.com/en-us/engine/current/manual/assets-and-media/asset-types/models/importing/fbximporter-model): \"Unity's physics system expects 1 m in the game world to be 1 unit in the imported file.\""},
+    "up_axis": {"value": "Y", "status": "unverified", "basis": "glTF is Y-up by specification and Unity is Y-up; the Unity side was not read this session."}
+  },
+  "triangle_budget_per_mesh": {"value": 50000, "status": "unverified", "basis": "House budget for a hero character. Unity has no hard cap. The Unity manual only says a 16-bit index mesh larger than 64k vertices is split into chunks of fewer than 64k vertices, which is a vertex fact and not a triangle cap."},
+  "texture_max_px": {"value": 4096, "status": "unverified", "basis": "House limit. Unity's per-platform texture Max Size was not read this session."},
+  "height_range_target_units": {"value": null, "status": "not-applicable", "basis": "No character height rule is claimed for Unity; the metre height is reported only."},
+  "max_bone_influences": {"value": 4, "status": "unverified", "basis": "House limit and the glTF exporter default (export_influence_nb = 4). Unity's skin weight setting was not read."},
+  "fbx_options": {
+    "apply_scale_options": {"value": "FBX_SCALE_UNITS", "status": "unverified", "basis": "Blender 5.2 enum value read from the running Blender; that it is the right choice for Unity was not verified."},
+    "add_leaf_bones": {"value": false, "status": "unverified", "basis": "House choice (no extra end bones)."},
+    "axis_forward": {"value": "-Z", "status": "unverified", "basis": "Blender 5.2 exporter default, read from the running Blender."},
+    "axis_up": {"value": "Y", "status": "unverified", "basis": "Blender 5.2 exporter default, read from the running Blender."}
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "bs.look.v1",
+  "id": "horror",
+  "title": "Horror",
+  "note": "slit pupils that glow, gusting wind, a creeping camera",
+  "mood": {
+    "express": 1.1,
+    "hold": 1
+  },
+  "face": {
+    "eye_shape": "square",
+    "iris_shape": "round",
+    "pupil_shape": "slit",
+    "pupil_size": 0.6,
+    "highlight": false,
+    "glow": true,
+    "mouth_shape": "square"
+  },
+  "hair": {
+    "preset": "realistic-long",
+    "wind": "gusty"
+  },
+  "shading": null,
+  "outline": null,
+  "shot": {
+    "cine": "horror-creep",
+    "glow_halo": true,
+    "world": {
+      "colour": [
+        0.012,
+        0.016,
+        0.04
+      ],
+      "strength": 1.0
+    }
+  },
+  "basis": "house choice, to be judged by eye"
+}

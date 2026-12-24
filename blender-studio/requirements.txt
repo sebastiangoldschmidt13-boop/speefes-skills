@@ -1,0 +1,9 @@
+# pip install -r requirements.txt
+# Blender brings its own bpy and mathutils.
+numpy
+scipy
+pillow
+opencv-python
+soundfile
+# only for the face checks, install it yourself if you want them:
+# mediapipe

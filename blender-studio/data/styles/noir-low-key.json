@@ -1,0 +1,21 @@
+{
+  "schema": "bs.style.v1",
+  "id": "noir-low-key",
+  "name": "Noir low key",
+  "tier": "realistic",
+  "lens_mm": 50,
+  "shot_default": "MCU",
+  "lighting_rig": "noir-low-key",
+  "colour_intent": "Near monochrome, warm tungsten highlights over deep shadow. Large areas of the frame fall to black.",
+  "grade_notes": "High contrast, crushed but not clipped blacks (check the clipped-pixel fraction in frameworks/lighting-craft.md). Hard small key, almost no fill: 25 to 1 in the rig, about 4.6 stops.",
+  "motion": {"walk_cycle_frames": 30, "blink_interval_s": [4, 6]},
+  "physics_preset": "world-realistic",
+  "audio": {"dialogue_lufs": -27, "music_lufs": -33, "delivery_target": "streaming-netflix-dialog-gated"},
+  "sources": [
+    {"field": "lens_mm", "basis": "unverified", "ref": "House choice: 50 mm for close, flattering framing."},
+    {"field": "motion.walk_cycle_frames", "basis": "secondary", "ref": "2880 / 30 = 96 steps per minute, a slow deliberate walk. Inside the plausible 80 to 120 range in vault Research/Realism-Facts (secondary); the slower pace is a house choice."},
+    {"field": "motion.blink_interval_s", "basis": "unverified", "ref": "House choice: slower blinking for a still, guarded character. Stays inside the 2 to 10 s range in Realism-Facts."},
+    {"field": "audio.dialogue_lufs", "basis": "sourced", "ref": "Netflix sound mix specification, read 2026-11-29: -27 LKFS plus or minus 2 LU, dialog-gated; true peak at most -2 dBTP."},
+    {"field": "audio.music_lufs", "basis": "unverified", "ref": "House value: music bed 6 LU under the dialogue target."}
+  ]
+}

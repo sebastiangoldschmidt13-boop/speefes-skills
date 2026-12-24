@@ -1,0 +1,13 @@
+{
+  "schema": "bs.bonemap.v1",
+  "id": "standard",
+  "note": "Our own bone names (CHR-001, CHR-002, CHR-003).",
+  "basis": "read from bfs/blender/charlib.py BONE_ORDER",
+  "map": {
+    "hips": "hips", "spine": "spine", "chest": "chest", "neck": "neck", "head": "head",
+    "shoulder.L": "shoulder.L", "upper_arm.L": "upper_arm.L", "forearm.L": "forearm.L", "hand.L": "hand.L",
+    "shoulder.R": "shoulder.R", "upper_arm.R": "upper_arm.R", "forearm.R": "forearm.R", "hand.R": "hand.R",
+    "thigh.L": "thigh.L", "shin.L": "shin.L", "foot.L": "foot.L",
+    "thigh.R": "thigh.R", "shin.R": "shin.R", "foot.R": "foot.R"
+  }
+}

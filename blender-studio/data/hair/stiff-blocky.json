@@ -1,0 +1,16 @@
+{
+  "schema": "bs.hair.v1",
+  "id": "stiff-blocky",
+  "title": "Stiff blocky locks",
+  "note": "barely moves, for pixel characters",
+  "freq_hz": 3.5,
+  "zeta": 0.5,
+  "gravity": 0.35,
+  "inertia": 1.0,
+  "wind": 8,
+  "limit_deg": 15,
+  "hold": 1,
+  "length": 0.2,
+  "segments": 1,
+  "basis": "house choice, to be judged by eye"
+}

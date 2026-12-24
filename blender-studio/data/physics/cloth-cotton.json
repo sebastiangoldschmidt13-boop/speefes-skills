@@ -1,0 +1,29 @@
+{
+  "schema": "bs.physics.v1",
+  "id": "cloth-cotton",
+  "gravity_mps2": 9.81,
+  "rigid": {},
+  "cloth": {
+    "quality_steps": 5,
+    "mass_kg_per_vertex": 0.3,
+    "tension_stiffness": 15,
+    "compression_stiffness": 15,
+    "shear_stiffness": 15,
+    "bending_stiffness": 0.5,
+    "tension_damping": 5,
+    "compression_damping": 5,
+    "shear_damping": 5,
+    "air_damping": 1.0,
+    "collider_friction": 5.0,
+    "self_friction": 5.0,
+    "collision_distance_m": 0.015
+  },
+  "notes": "Cloth has no bounce value: Blender cloth has no restitution setting, so none is invented here (the object's collision damping, default 0.1, lives on the collider). Friction is the collider's cloth friction and the cloth's self friction. Light everyday fabric such as a shirt or a hoodie. Values are Blender 5.2's own Cotton preset, so they are known to simulate stably, not measured from real cotton. Blender's cloth mass is per vertex, so total garment mass depends on mesh density. Pin the collar, waist band or shoulders with a vertex group, and run the simulation from a relaxed pose before the shot starts.",
+  "sources": [
+    {"field": "gravity_mps2", "basis": "blender-default", "ref": "Blender 5.2 scene gravity (0, 0, -9.81), read 2026-11-29."},
+    {"field": "cloth.collider_friction", "basis": "blender-default", "ref": "Blender 5.2 headless: a new Collision modifier reports cloth_friction 5.0, damping 0.1 (read 2026-11-29)."},
+    {"field": "cloth.self_friction", "basis": "blender-default", "ref": "Blender 5.2 headless: a new Cloth modifier's collision settings report self_friction 5.0 (self collision is off by default), read 2026-11-29."},
+    {"field": "cloth.collision_distance_m", "basis": "blender-default", "ref": "Blender 5.2 headless: Cloth collision distance_min 0.015 (read 2026-11-29)."},
+    {"field": "cloth.*", "basis": "blender-default", "ref": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\presets\\cloth\\Cotton.py (read 2026-11-29): quality 5, mass 0.300, tension, compression and shear stiffness 15, bending 0.500, tension, compression and shear damping 5, air damping 1.000."}
+  ]
+}

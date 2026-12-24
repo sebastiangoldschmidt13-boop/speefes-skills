@@ -1,0 +1,99 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "arcade-anticipate-shot",
+ "name": "Arcade anticipation before a shot",
+ "duration_s": 0.75,
+ "fps": 24,
+ "loop": false,
+ "frames": 18,
+ "bones_used": [
+  "chest",
+  "hips",
+  "upper_arm.R"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "arcade motion set, keyed by hand from the arcade motion rules; judge by eye and by the proof frames",
+ "purpose": "Lean back and raise the right arm, snap forward on the shot, recoil, settle.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "chest",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   6,
+   "chest",
+   "rot_x_deg",
+   -8.0
+  ],
+  [
+   11,
+   "chest",
+   "rot_x_deg",
+   12.0
+  ],
+  [
+   14,
+   "chest",
+   "rot_x_deg",
+   4.0
+  ],
+  [
+   18,
+   "chest",
+   "rot_x_deg",
+   0.0
+  ],
+  [
+   0,
+   "upper_arm.R",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   6,
+   "upper_arm.R",
+   "rot_y_deg",
+   28.0
+  ],
+  [
+   11,
+   "upper_arm.R",
+   "rot_y_deg",
+   10.0
+  ],
+  [
+   18,
+   "upper_arm.R",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   0,
+   "hips",
+   "loc_z_m",
+   0.0
+  ],
+  [
+   6,
+   "hips",
+   "loc_z_m",
+   -0.02
+  ],
+  [
+   11,
+   "hips",
+   "loc_z_m",
+   0.0
+  ],
+  [
+   18,
+   "hips",
+   "loc_z_m",
+   0.0
+  ]
+ ]
+}

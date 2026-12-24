@@ -1,0 +1,175 @@
+{
+ "schema": "bs.anim-clip.v1",
+ "id": "idle-weight-shift",
+ "name": "Idle weight shift",
+ "duration_s": 6.0,
+ "fps": 24,
+ "loop": true,
+ "frames": 144,
+ "bones_used": [
+  "hips"
+ ],
+ "minimal_movement": 1.0,
+ "basis": "house choice, to be judged by eye",
+ "purpose": "Hips only, very small: 0.8 degrees of roll and 5 mm of slide each way.",
+ "units": "degrees about armature axes (rot_*), metres (loc_*); character faces -Y, left side +X",
+ "keyframe_format": "[frame, bone, channel, value]; frames are 0 based clip frames",
+ "keyframes": [
+  [
+   0,
+   "hips",
+   "loc_x_m",
+   0.0
+  ],
+  [
+   12,
+   "hips",
+   "loc_x_m",
+   0.0025
+  ],
+  [
+   24,
+   "hips",
+   "loc_x_m",
+   0.00433
+  ],
+  [
+   36,
+   "hips",
+   "loc_x_m",
+   0.005
+  ],
+  [
+   48,
+   "hips",
+   "loc_x_m",
+   0.00433
+  ],
+  [
+   60,
+   "hips",
+   "loc_x_m",
+   0.0025
+  ],
+  [
+   72,
+   "hips",
+   "loc_x_m",
+   0.0
+  ],
+  [
+   84,
+   "hips",
+   "loc_x_m",
+   -0.0025
+  ],
+  [
+   96,
+   "hips",
+   "loc_x_m",
+   -0.00433
+  ],
+  [
+   108,
+   "hips",
+   "loc_x_m",
+   -0.005
+  ],
+  [
+   120,
+   "hips",
+   "loc_x_m",
+   -0.00433
+  ],
+  [
+   132,
+   "hips",
+   "loc_x_m",
+   -0.0025
+  ],
+  [
+   144,
+   "hips",
+   "loc_x_m",
+   -0.0
+  ],
+  [
+   0,
+   "hips",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   12,
+   "hips",
+   "rot_y_deg",
+   0.4
+  ],
+  [
+   24,
+   "hips",
+   "rot_y_deg",
+   0.69282
+  ],
+  [
+   36,
+   "hips",
+   "rot_y_deg",
+   0.8
+  ],
+  [
+   48,
+   "hips",
+   "rot_y_deg",
+   0.69282
+  ],
+  [
+   60,
+   "hips",
+   "rot_y_deg",
+   0.4
+  ],
+  [
+   72,
+   "hips",
+   "rot_y_deg",
+   0.0
+  ],
+  [
+   84,
+   "hips",
+   "rot_y_deg",
+   -0.4
+  ],
+  [
+   96,
+   "hips",
+   "rot_y_deg",
+   -0.69282
+  ],
+  [
+   108,
+   "hips",
+   "rot_y_deg",
+   -0.8
+  ],
+  [
+   120,
+   "hips",
+   "rot_y_deg",
+   -0.69282
+  ],
+  [
+   132,
+   "hips",
+   "rot_y_deg",
+   -0.4
+  ],
+  [
+   144,
+   "hips",
+   "rot_y_deg",
+   -0.0
+  ]
+ ]
+}

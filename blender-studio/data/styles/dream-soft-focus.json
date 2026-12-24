@@ -1,0 +1,51 @@
+{
+  "schema": "bs.style.v1",
+  "id": "dream-soft-focus",
+  "name": "Dream soft focus",
+  "tier": "stylised",
+  "lens_mm": 85,
+  "shot_default": "MCU",
+  "lighting_rig": "soft-wrap",
+  "colour_intent": "Pastel, hazy and luminous: soft light wrapping the subject, glowing highlights and gently desaturated colour, with a floating, slow quality.",
+  "grade_notes": "Strong highlight bloom, low contrast, lifted blacks, a pale warm or cool wash, shallow depth of field. Slow, floaty movement is an animation choice. Taste decisions belong to the owner.",
+  "motion": {
+    "walk_cycle_frames": 36,
+    "blink_interval_s": [
+      4,
+      8
+    ]
+  },
+  "physics_preset": "world-stylised",
+  "audio": {
+    "dialogue_lufs": -14,
+    "music_lufs": -22,
+    "delivery_target": "web-youtube"
+  },
+  "sources": [
+    {
+      "field": "lens_mm",
+      "basis": "unverified",
+      "ref": "House choice: 85 mm for shallow depth of field and a gently compressed background. Not read from a source."
+    },
+    {
+      "field": "motion.walk_cycle_frames",
+      "basis": "unverified",
+      "ref": "House value: 2880 / 36 = 80.0 steps per minute. No source read. Stylised tier: the realistic gait band does not apply. 2880 / 36 gives 80 steps per minute, a slow, floating walk."
+    },
+    {
+      "field": "motion.blink_interval_s",
+      "basis": "unverified",
+      "ref": "House value: slow blinking reads as dreamy and calm. Inside the 2 to 10 s range in Realism-Facts."
+    },
+    {
+      "field": "audio.dialogue_lufs",
+      "basis": "secondary",
+      "ref": "Soundplate streaming loudness table (read 2026-11-29): YouTube -14 LUFS, true peak -1.0 dB. A mastering company's page, not the platform's own."
+    },
+    {
+      "field": "audio.music_lufs",
+      "basis": "unverified",
+      "ref": "House value: music bed 8 LU under the delivery target. No source read."
+    }
+  ]
+}

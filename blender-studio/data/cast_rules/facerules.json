@@ -1,0 +1,141 @@
+{
+ "schema": "bs.facerules.v1",
+ "rules": [
+  {
+   "id": "hairline",
+   "what": "Visible hairline (top of the forehead) above the chin",
+   "measure": "share of face height F from chin",
+   "min": 0.85,
+   "max": 1.0,
+   "source": "https://thevirtualinstructor.com/facialproportions.html places the hairline at the top edge of the face square; the 0.85 lower bound is our judgement",
+   "confidence": "your judgement"
+  },
+  {
+   "id": "forehead_height",
+   "what": "Forehead height, hairline to brow",
+   "measure": "share of face height F",
+   "min": 0.25,
+   "max": 0.4,
+   "source": "https://tips.clip-studio.com/en-us/articles/12033 gives hairline-brow-nose-chin as equal thirds (1:1:1), so one third = 0.333",
+   "confidence": "stated by source"
+  },
+  {
+   "id": "eye_row",
+   "what": "Eye centre height above the chin",
+   "measure": "share of face height F from chin; on the 8-row face, eyes on rows 3 and 4 (0-based) centre at 0.5",
+   "min": 0.36,
+   "max": 0.58,
+   "source": "https://thevirtualinstructor.com/facialproportions.html puts the eye line at the middle of the face; the thirds rule in https://tips.clip-studio.com/en-us/articles/12033 would put it nearer 0.67, so the range is a compromise. Our current eyes on rows 5 and 6 (1-based) sit near 0.375",
+   "confidence": "stated by source"
+  },
+  {
+   "id": "eye_height",
+   "what": "Eye height (2 pixels is the current style)",
+   "measure": "share of face height F; 1 pixel = 0.125",
+   "min": 0.125,
+   "max": 0.25,
+   "source": "our judgement: 1 to 2 pixels on the 8-pixel face; https://blockskinlab.com/blog/how-to-add-eyes-to-minecraft-skin/ suggests one-pixel eyes for simple readable faces",
+   "confidence": "your judgement"
+  },
+  {
+   "id": "eye_width",
+   "what": "Width of one eye",
+   "measure": "share of head width W",
+   "min": 0.15,
+   "max": 0.25,
+   "source": "https://thevirtualinstructor.com/facialproportions.html: the eye line is five eye-widths wide; 2 of 8 pixels = 0.25 is the top of the range",
+   "confidence": "stated by source"
+  },
+  {
+   "id": "eye_spacing",
+   "what": "Gap between the two inner eye edges",
+   "measure": "share of head width W",
+   "min": 0.15,
+   "max": 0.25,
+   "source": "https://thevirtualinstructor.com/facialproportions.html: five-eye rule, the gap between the eyes is one eye width",
+   "confidence": "stated by source"
+  },
+  {
+   "id": "brow_gap",
+   "what": "Gap between the top of the eye and the brow",
+   "measure": "share of face height F; 0 to 1 pixel",
+   "min": 0.0,
+   "max": 0.125,
+   "source": "no source found; brow line aligns with the tops of the ears in https://thevirtualinstructor.com/facialproportions.html, the gap is our judgement",
+   "confidence": "your judgement"
+  },
+  {
+   "id": "mouth_row",
+   "what": "Mouth row above the chin (pixel row 6 of 8, 0-based, is about 1.3 pixels above the chin)",
+   "measure": "share of face height F from chin",
+   "min": 0.12,
+   "max": 0.22,
+   "source": "https://thevirtualinstructor.com/facialproportions.html: the mouth line is one third of the way from the nose line down to the chin, and the nose sits midway between the eye line and the chin; derived value 0.167",
+   "confidence": "common practice"
+  },
+  {
+   "id": "fringe_bottom_above_eyes",
+   "what": "Lowest point of the fringe, must stay above the eye band",
+   "measure": "share of face height F from chin (F = 1 is the top of the face, 8 pixel rows; 1 pixel = 0.125 F; eye band top edge is 0.5 when the eyes are on rows 4-5, 0-based from the top)",
+   "min": 0.5,
+   "max": 0.7,
+   "source": "our judgement from the render and bfs/groom.py BROW = 1.585 m, which equals about 0.49 of face height; the upper bound is our judgement",
+   "confidence": "your judgement"
+  },
+  {
+   "id": "hair_top_volume",
+   "what": "Hair volume above the crown (outer layer thickness at the top)",
+   "measure": "share of head height H (chin to crown); 1 pixel = 0.125 of head width",
+   "min": 0.03,
+   "max": 0.2,
+   "source": "our judgement: 0.5 to 1.6 pixels of volume above the crown; no sourced number found",
+   "confidence": "your judgement"
+  },
+  {
+   "id": "hair_spike_length",
+   "what": "Longest single spike above the crown",
+   "measure": "share of head height H above the crown",
+   "min": 0.0,
+   "max": 0.25,
+   "source": "our judgement; bfs/groom.py spiky style currently allows 0.17 to 0.22 m, about 0.36 to 0.46 of H, which is above this limit",
+   "confidence": "your judgement"
+  },
+  {
+   "id": "side_volume",
+   "what": "Hair volume past the skull on each side",
+   "measure": "share of head width W",
+   "min": 0.0625,
+   "max": 0.25,
+   "source": "our judgement: 0.5 to 2 pixels past the skull; no sourced number found",
+   "confidence": "your judgement"
+  },
+  {
+   "id": "back_volume",
+   "what": "Hair volume past the skull at the back",
+   "measure": "share of head width W (block depth is the same)",
+   "min": 0.0625,
+   "max": 0.25,
+   "source": "our judgement: as side volume; no sourced number found",
+   "confidence": "your judgement"
+  },
+  {
+   "id": "fringe_forehead_coverage",
+   "what": "Share of forehead rows covered by fringe",
+   "measure": "share of the forehead rows (the top 3 of 8 face rows) covered by hair, 0 to 1",
+   "min": 0.33,
+   "max": 0.67,
+   "source": "our judgement: keep at least one forehead row visible, cover at most two of three; no sourced number found",
+   "confidence": "your judgement"
+  },
+  {
+   "id": "hair_side_asymmetry",
+   "what": "Difference in side volume between left and right",
+   "measure": "share of head width W, absolute difference",
+   "min": 0.0,
+   "max": 0.125,
+   "source": "our judgement from the asymmetry definition in https://quizlet.com/323082661/milady-chapter-14-principles-of-hair-design-flash-cards/ (unequal visual weight); 0 to 1 pixel",
+   "confidence": "your judgement"
+  }
+ ],
+ "basis": "Researched by a Haiku agent 2026-11-30 (projects\\CAST\\research\\hair_face_research_v001.md); most hair numbers are judgement and say so. The eye row minimum is lowered to 0.36 because this studio paints blocky eyes one row below the face's middle, nearer the owner's own character."
+}

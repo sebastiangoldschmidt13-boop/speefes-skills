@@ -1,0 +1,21 @@
+{
+  "schema": "bs.style.v1",
+  "id": "epic-warm-golden",
+  "name": "Epic warm golden",
+  "tier": "realistic",
+  "lens_mm": 24,
+  "shot_default": "WS",
+  "lighting_rig": "golden-hour-warm",
+  "colour_intent": "Low warm sun, long shadows, cooler shade fill for contrast. Heroic scale: the subject small in a big landscape or low and large against sky.",
+  "grade_notes": "Warm highlights, cooler shadows, soft roll-off. A low camera helps. Keep skin from turning orange: check the skin patch by eye.",
+  "motion": {"walk_cycle_frames": 28, "blink_interval_s": [3, 5]},
+  "physics_preset": "world-realistic",
+  "audio": {"dialogue_lufs": -27, "music_lufs": -31, "delivery_target": "streaming-netflix-dialog-gated"},
+  "sources": [
+    {"field": "lens_mm", "basis": "unverified", "ref": "House choice: 24 mm for scale and depth."},
+    {"field": "motion.walk_cycle_frames", "basis": "secondary", "ref": "2880 / 28 = 102.9 steps per minute; inside the 100 to 120 band in vault Research/Realism-Facts (secondary). The slightly slower, weightier pace is a house choice."},
+    {"field": "motion.blink_interval_s", "basis": "secondary", "ref": "Vault Research/Realism-Facts: about 17 per minute at rest; range 3 to 5 s is the addendum default."},
+    {"field": "audio.dialogue_lufs", "basis": "sourced", "ref": "Netflix sound mix specification, read 2026-11-29: -27 LKFS plus or minus 2 LU, dialog-gated; true peak at most -2 dBTP."},
+    {"field": "audio.music_lufs", "basis": "unverified", "ref": "House value: music louder than other cinematic styles, 4 LU under the dialogue target, for an epic score."}
+  ]
+}

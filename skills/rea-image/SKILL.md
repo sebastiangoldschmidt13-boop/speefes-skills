@@ -1,11 +1,11 @@
 ---
 name: rea-image
-description: "Take a still picture apart: layers, light, colours, composition, text, how it was probably made, and a recipe to remake the style with own content. Compare an own thumbnail with a reference or with a measured style, and write a starting plan for mc-thumbnail. Use for how was this made, reverse a thumbnail, why does this thumbnail work, Minecraft thumbnails."
+description: "Take a still picture apart: layers, light, colours, composition, text (read by machine), grade its colours onto an own picture with a .cube LUT, how it was probably made, and a recipe to remake the style with own content. Compare an own thumbnail with a reference or with a measured style, and write a starting plan for mc-thumbnail. Use for how was this made, reverse a thumbnail, why does this thumbnail work, Minecraft thumbnails."
 license: "Speefe Reel Style Pack Licence: all rights reserved, no changes, no sharing, see LICENSE"
 metadata:
   category: support
   pack: reel-style-pack
-  updated: 2026-12-23
+  updated: 2026-12-24
 ---
 
 # Picture teardown (rea-image)
@@ -41,8 +41,9 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 5. `python tools/rea_image.py apply OUT/name`. It writes `report.md`, `report.html` and `recipe.json`. Check that no sentence contradicts the picture.
 6. Minecraft: `python tools/rea_image.py mc OUT/name plan.json --words "OWN WORDS"`. Read the notes, change the plan, then go on with `mc-thumbnail`.
 7. Own finished picture: `python tools/rea_image.py compare MINE style --subject x,y,w,h`. Instead of `style`: a report folder, a picture file (add `--ref-subject`) or your own `style.json`. Fix the two biggest gaps, run again.
-8. Several references: `python tools/rea_image.py style OUT` writes what they share.
-9. Tell the owner what is measured, what you judged and what is unknown.
+8. Want the reference's colours on your own render: `python tools/rea_image.py grade MINE REF OUT` (`--strength 0..1`). You get `graded.png`, `before-after.jpg` and `grade.cube` for Blender, DaVinci Resolve or an editor.
+9. Several references: `python tools/rea_image.py style OUT` writes what they share.
+10. Tell the owner what is measured, what you judged and what is unknown.
 
 ## Three kinds of statement
 
@@ -60,6 +61,7 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 | `sheet.jpg` | boxes, cut-out, grey, edges, palette, the picture at 320, 168 and 96 px |
 | `report.md`, `report.html` | verdict, content, layers, light, colour, composition, text, how it was made, what not to copy, recipe |
 | `recipe.json` | the recipe for a program |
+| `graded.png`, `grade.cube`, `before-after.jpg` | from `grade` |
 | `plan.json` | from `mc`: a plan for `mc_thumb.py`, already run through its `check` |
 
 ## Honest use
@@ -68,7 +70,7 @@ Copy the style only. No skins, characters, logos, names, words or the exact layo
 
 ## Files
 
-- `tools/rea_image.py`: look, apply, mc, compare, style.
+- `tools/rea_image.py`: look, apply, mc, compare, style, grade.
 - `tools/test_rea_image.py`: tests with pictures made by code.
 - `references/how-it-was-made.md`: how to judge, with easily confused cases.
 - `references/style-of-12.md`: measured style of 12 Minecraft thumbnails. `references/style.json`: the same numbers for `compare`.
@@ -76,8 +78,9 @@ Copy the style only. No skins, characters, logos, names, words or the exact layo
 
 ## Limits
 
-- It cannot name objects or read words. There is no text recognition: text is found as boxes of white or yellow letters only.
-- Without a given box the subject guess is often wrong (about 6 of 12 on the references), so `compare` leaves subject numbers out.
+- It cannot name objects. Words are read with `rapidocr-onnxruntime` when it is installed; check them. The text boxes and text area numbers still come from white or yellow letters only.
+- The subject guess overlaps the reviewed box well enough on 10 of 12 references (mean overlap 0.55). The method was chosen on those 12, so expect less on new pictures; `compare` still leaves subject numbers out without a box.
+- `grade` moves colour and tone only. It cannot add light, depth or shapes, and a reference with very different content gives odd colours: lower `--strength`.
 - The cut-out leaks into a background of a similar colour and joins two figures with the gap between them.
 - Player labels are only looked for bottom right, and one round arrow at the right edge. They were found on all 10 labelled references at 640 px wide; at 320 px a small duration label is often missed.
 - Camera, light and tools are judged, not measured. The vanishing point is mostly not found in block pictures.

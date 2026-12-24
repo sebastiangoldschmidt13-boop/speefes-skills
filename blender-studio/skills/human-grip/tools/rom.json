@@ -1,0 +1,8 @@
+{
+ "about": "Active range of motion of a healthy adult in degrees, used as hard walls. Finger joints 0 = straight. Sources differ by 10-20 degrees; the values here are inside the published means.",
+ "finger": {"mcp": [-15, 90], "pip": [0, 105], "dip": [0, 70], "abd": {"index": [-16, 8], "middle": [-8, 8], "ring": [-6, 12], "pinky": [-8, 20]}, "dip_from_pip": [0.4, 0.8]},
+ "thumb": {"cmc_flex": [-25, 25], "cmc_abd": [-30, 35], "cmc_roll": [-20, 35], "mcp": [-10, 55], "ip": [-10, 70]},
+ "wrist": {"flex": [-70, 73], "side_thumb": 20, "side_little": 33}, "forearm": {"pronation": 75, "supination": 82}, "elbow": [0, 143],
+ "comfort": {"wrist_flex": 35, "wrist_side": 15},
+ "sources": ["https://eatonhand.com/clf/clf218.htm", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4372184/table/tbl3", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6558380/table/T3", "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"]
+}

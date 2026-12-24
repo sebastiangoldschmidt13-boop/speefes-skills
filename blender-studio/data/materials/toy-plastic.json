@@ -1,0 +1,13 @@
+{
+  "schema": "bs.material.v1",
+  "id": "toy-plastic",
+  "roughness": 0.32,
+  "metallic": 0.0,
+  "specular": 0.55,
+  "coat": 0.35,
+  "transmission": 0.0,
+  "ior": 1.46,
+  "purpose": "Soft glossy toy plastic for characters, so rim light and lamps show on them.",
+  "basis": "house choice, to be judged by eye",
+  "notes": "Values for the Principled BSDF inputs; image textures keep their colours."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "bs.physics.v1",
+  "id": "prop-rigid-box",
+  "gravity_mps2": 9.81,
+  "rigid": {
+    "mass_kg": 5.0,
+    "friction": 0.62,
+    "bounce": 0.1,
+    "linear_damping": 0.04,
+    "angular_damping": 0.1,
+    "collision_margin_m": 0.04,
+    "collision_shape": "BOX"
+  },
+  "cloth": {},
+  "notes": "A wooden crate or a sturdy box on a hard floor. Friction 0.62 is a wooden crate on concrete from a coefficient table seen through a search excerpt; the primary table was not opened. Mass and bounce are house values for a crate of about 0.4 m: change them to the prop's real mass. Use the BOX collision shape so the margin does not float the box off the floor.",
+  "sources": [
+    {"field": "gravity_mps2", "basis": "blender-default", "ref": "Blender 5.2 scene gravity (0, 0, -9.81), read 2026-11-29."},
+    {"field": "rigid.friction", "basis": "secondary", "ref": "Search excerpt of a coefficient-of-friction table: a wooden crate pushed over a concrete floor with coefficient 0.62 (scribd.com/document/80198162/Coefficient-of-Friction). Primary table not opened."},
+    {"field": "rigid.mass_kg", "basis": "unverified", "ref": "House value for a wooden crate."},
+    {"field": "rigid.bounce", "basis": "unverified", "ref": "House value; wood on concrete restitution was not sourced. Blender's default is 0.0."},
+    {"field": "rigid.linear_damping", "basis": "blender-default", "ref": "Blender 5.2 rigid body default 0.04 (read 2026-11-29)."},
+    {"field": "rigid.angular_damping", "basis": "blender-default", "ref": "Blender 5.2 rigid body default 0.1 (read 2026-11-29)."},
+    {"field": "rigid.collision_margin_m", "basis": "blender-default", "ref": "Blender 5.2 rigid body default 0.04 (read 2026-11-29)."}
+  ]
+}

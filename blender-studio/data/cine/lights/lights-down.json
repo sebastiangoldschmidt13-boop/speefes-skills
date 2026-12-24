@@ -1,0 +1,9 @@
+{
+  "schema": "bs.light-fx.v1",
+  "id": "lights-down",
+  "title": "Fade the lights down",
+  "kind": "fade-out",
+  "basis": "house choice, to be judged by eye",
+  "length_s": 1.5,
+  "light": "all"
+}

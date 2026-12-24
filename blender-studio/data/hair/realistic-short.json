@@ -1,0 +1,16 @@
+{
+  "schema": "bs.hair.v1",
+  "id": "realistic-short",
+  "title": "Realistic short hair",
+  "note": "settles quickly, hangs under gravity",
+  "freq_hz": 2.6,
+  "zeta": 0.55,
+  "gravity": 0.85,
+  "inertia": 2.0,
+  "wind": 16,
+  "limit_deg": 30,
+  "hold": 1,
+  "length": 0.22,
+  "segments": 2,
+  "basis": "house choice, to be judged by eye"
+}

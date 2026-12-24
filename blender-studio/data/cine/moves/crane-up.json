@@ -1,0 +1,20 @@
+{
+  "schema": "bs.camera-move.v1",
+  "id": "crane-up",
+  "title": "Crane up",
+  "use_for": "leaving a scene or showing scale",
+  "keys": [
+    {
+      "t": 0,
+      "elevation": -5,
+      "height": -0.1
+    },
+    {
+      "t": 1,
+      "elevation": 30,
+      "distance": 1.35,
+      "height": 0.1
+    }
+  ],
+  "basis": "house choice, to be judged by eye"
+}

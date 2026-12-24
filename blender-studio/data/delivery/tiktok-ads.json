@@ -1,0 +1,67 @@
+{
+  "schema": "bs.delivery.v1",
+  "id": "tiktok-ads",
+  "title": "TikTok in-feed ad, vertical",
+  "render": {
+    "resolution": [
+      1080,
+      1920
+    ],
+    "quality": "final",
+    "bit_depth": 8
+  },
+  "video": {
+    "container": "mp4",
+    "codec": "libx264",
+    "profile": "high",
+    "pix_fmt": "yuv420p",
+    "speed": "slow",
+    "bitrate": "12M",
+    "maxrate": "16M",
+    "bufsize": "24M",
+    "bframes": 2,
+    "gop_seconds": 0.5,
+    "faststart": true
+  },
+  "audio": {
+    "codec": "aac",
+    "rate": 48000,
+    "channels": 2,
+    "bitrate": "192k",
+    "loudness_lufs": -14.0,
+    "true_peak_dbtp": -1.0
+  },
+  "limits": {
+    "max_seconds": {
+      "value": 600,
+      "level": "fail",
+      "basis": "official: TikTok in-feed ads help, up to 10 minutes"
+    },
+    "max_bytes": {
+      "value": 500000000,
+      "level": "fail",
+      "basis": "official: TikTok in-feed ads help, 500 MB"
+    },
+    "min_bitrate": {
+      "value": 516000,
+      "level": "fail",
+      "basis": "official: TikTok in-feed ads help, at least 516 kbps"
+    },
+    "min_width": {
+      "value": 540,
+      "level": "warn",
+      "basis": "official recommendation: at least 540x960"
+    },
+    "min_height": {
+      "value": 960,
+      "level": "warn",
+      "basis": "official recommendation: at least 540x960"
+    }
+  },
+  "basis": {
+    "format": "Official: ads.tiktok.com in-feed auction ads, vault note Video-Editing/Platform-Profiles (read 2026-11-11, corrected 2026-11-13). 1080x1920 is a house choice inside it.",
+    "loudness": "House: -14 LUFS +/-2, true peak at most -1 dBTP; no platform page read gives a target.",
+    "bitrate": "House.",
+    "safe_zone": "Not verified for TikTok, so none is stored."
+  }
+}

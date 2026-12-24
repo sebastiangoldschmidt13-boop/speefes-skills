@@ -1,0 +1,47 @@
+{
+  "schema": "bs.mood.v1",
+  "id": "surprised",
+  "title": "Surprised",
+  "feeling": "did not see that coming",
+  "posture": {
+    "head": {
+      "rot_x_deg": -7
+    },
+    "chest": {
+      "rot_x_deg": -7
+    },
+    "shoulder": {
+      "out_deg": 8
+    },
+    "upper_arm": {
+      "rot_x_deg": -10,
+      "out_deg": 28
+    },
+    "forearm": {
+      "rot_x_deg": -35
+    }
+  },
+  "motion": {
+    "tempo": 0.7,
+    "amplitude": {
+      "arms": 0.25,
+      "legs": 0.6,
+      "torso": 0.4,
+      "bob": 0.4
+    }
+  },
+  "face": {
+    "blinks_per_min": 2,
+    "mouth": 1.0,
+    "brow_raise": 0.18,
+    "wander": 0.05,
+    "saccade_s": 3.0,
+    "pupil": 0.65,
+    "smile": 0.0
+  },
+  "stage": {
+    "angle": "eye-level",
+    "grade": "clean-bright"
+  },
+  "basis": "house choice from common animation practice, not from a study; to be judged by eye"
+}
