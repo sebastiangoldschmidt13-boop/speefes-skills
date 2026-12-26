@@ -17,7 +17,8 @@ import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.expanduser('~'); FF = shutil.which('ffmpeg') or 'ffmpeg'; W, T = 1080, 1920; GAP = .07; EARLY = .08; CAP = .12
 COL = dict(w=(255, 255, 255), y=(255, 216, 61), r=(255, 76, 76), g=(104, 232, 104), a=(84, 226, 240), p=(206, 122, 255), o=(255, 158, 54))
 GRAPHICS = ('text', 'card', 'key', 'timer', 'chat', 'toast', 'bar', 'stamp', 'mark', 'board', 'died', 'flash', 'iris'); SOUNDS = ('whoosh', 'cut', 'pop', 'click', 'tick', 'key', 'chime', 'boom', 'stamp', 'riser', 'swell', 'place', 'step', 'dig', 'pass', 'cards', 'shutter')
-GRAPHICS = (*GRAPHICS, 'label', 'inset', 'no')
+GRAPHICS = (*GRAPHICS, 'label', 'inset', 'no', 'item', 'tooltip', 'ruler', 'level', 'note', 'versus'); SOUNDS = (*SOUNDS, 'suck', 'drop', 'heart', 'ding', 'rumble', 'halt', 'sparkle')
+STORY = ('impact', 'freeze', 'slide', 'fringe', 'dim', 'puff', 'confetti', 'lines', 'spot', 'gray')      # what story.py does to a shot
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 words_of = lambda s: [w for w in s.split() if norm(w)]
 
@@ -197,7 +198,7 @@ def check(P, film=True):
     try: A = shots(P, O, end)
     except ValueError as e: return o + [('FAIL', 'shots', str(e))]
     if A[0]['_t'] > 0: add('FAIL', 'shot 1', 'must start at 0')
-    if any(k in s for s in A for k in ('impact', 'freeze', 'slide', 'fringe', 'dim', 'puff', 'confetti', 'lines')) or P.get('host') or P.get('mode') == 'story' or any(g.get('kind') in ('label', 'inset', 'no') for g in P.get('graphics', [])): o += story().check(sys.modules[__name__], P, O, A, end)
+    if any(k in s for s in A for k in STORY) or P.get('host') or P.get('mode') == 'story' or any(g.get('kind') in story().KINDS for g in P.get('graphics', [])): o += story().check(sys.modules[__name__], P, O, A, end)
     whips = sum(bool(s.get('whip')) for s in A); flash = sum(bool(s.get('flash') or s.get('zoom') or s.get('burst')) for s in A)
     if whips > max(3, len(A) // 8): add('WARN', 'whips', f'{whips} are too many. Keep them for a new place')
     if whips + flash > max(4, len(A) * .3): add('WARN', 'transitions', f'{whips + flash} of {len(A)} cuts. Hard cuts carry a Short')
@@ -379,7 +380,11 @@ def mc_sound(P, O, A, end, folder, R):
     E = [(s['_t'], 'whoosh', .9) for i, s in enumerate(A) if i and s.get('whip')] + [(s['_t'] - .02, 'pop', 1.2) for s in A if s.get('burst')]; other = []
     if P.get('auto_sounds'):
         E += [(s['_t'] + h, 'boom', .8) for s in A for h in s.get('shake', [])] + [(span(P, g, O, end)[0] + .03, 'pop', .8) for g in P.get('graphics', []) if g['kind'] in ('text', 'card') and not g.get('quiet')]
+    if P.get('sound_design', False): E += story().design(sys.modules[__name__], P, O, A, end)
     E += [(moment(P, s['at'], O) + s.get('after', 0), s['sound'], s.get('gain', 1)) for s in P.get('sounds', [])]
+    for t, d in story().hushes(sys.modules[__name__], P, O, A):            # a short hole in the game's own sound right before a hit makes the hit bigger
+        a, b = max(0, round((t - d) * SR)), min(n, round(t * SR)); k = min(b - a, SR // 25)
+        if b > a: q = np.full(b - a, .06); q[:k] = np.linspace(1, .06, k); mix[:, a:b] *= q
     for t, name, g in E:
         if name in MC_SOUNDS or name in ('pop', 'whoosh'):
             x, lead = mc_effect(name)
@@ -455,7 +460,7 @@ def back(P, lit=False):
 
 def graphic(P, g, u, sec, font):
     """RGBA picture of a graphic, u seconds after it came."""
-    if g['kind'] in ('label', 'inset', 'no'): return story().graphic(sys.modules[__name__], P, g, font)
+    if g['kind'] in story().KINDS: return story().graphic(sys.modules[__name__], P, g, font, u)
     k = g['kind']; c = COL.get(g.get('color', 'y'), COL['y']); z = g.get('size', 1.); L = lambda s, h, q=COL['w']: letters(s, round(h * z), q, font)
     if k == 'text': return stackpic([L(s, 92, c) for s in str(g['text']).split('\n')], 0, lambda w, h: np.zeros((int(h), int(w), 4), np.uint8))
     if k == 'card': return stackpic([L(s, 54, c if i == 0 else COL['w']) for i, s in enumerate(str(g['text']).split('\n'))], 34, back(P))
@@ -497,7 +502,7 @@ def paint(P, im, t, G, C, font):
             yy, xx = np.ogrid[:T, :W]; e = min(1, u / .25, (b - t) / .25); r = 1400 + (g.get('radius', 260) - 1400) * e * e * (3 - 2 * e); im[(xx - g.get('x', .5) * W) ** 2 + (yy - g.get('y', .4) * T) ** 2 > r * r] = 0; continue
         if k == 'text' and mc and '\n' not in str(g['text']): mc_text(P, im, g, u, b - a); continue
         if k == 'died': im[:] = (im * .55 + np.array([110, 0, 0]) * .45).astype(np.uint8)
-        live = k in ('timer', 'bar', 'key', 'board'); key = round(u * P.get('fps', 30)) if live else 0
+        live = k in ('timer', 'bar', 'key', 'board', 'note', 'ruler'); key = round(u * P.get('fps', 30)) if live else 0
         if key not in cache: cache[key] = graphic(P, g, u, b - a, font)
         s = 1 + .4 * max(0, 1 - u / .07) if k == 'stamp' else 1 if g.get('still') else min(1, .25 + u / .13 * .87) if u < .13 else 1 + .12 * max(0, 1 - (u - .13) / .1); al = min(1, (b - t) / .08) if b - a > .3 else 1
         q = cache[key]; fit = min(1., W * .92 / q.shape[1]); lay(im, q, g.get('x', .5) * W, g.get('y', {'chat': .8, 'toast': .12, 'died': .42}.get(k, .24)) * T, s * fit, al)
@@ -579,7 +584,7 @@ def picture(P, O, A, end, out, font):
         for j, im in enumerate(src):
             if half: im = np.concatenate([im, next(other)], 1); im[:, W // 2 - 2:W // 2 + 2] = 235
             t = (a + j) / fps; im = grade(im, s, j / fps, (b - a) / fps, prev if s.get('whip') else None)
-            if any(k in s for k in ('impact', 'freeze', 'slide', 'fringe', 'dim', 'puff', 'confetti', 'lines')): im = story().shot(im, s, j / fps, prev)
+            if any(k in s for k in STORY): im = story().shot(im, s, j / fps, prev)
             if band is not None: im[T - bh:] = next(band)
             if j == b - a - 1: keep = im.copy()
             if who: im = who.paint(im, t)
@@ -674,9 +679,12 @@ def smooth(film, cuts=()):
 
 def own(P):
     """The user's own voice (tools/own_voice.py, set up once per PC). Slower lines are drawn together a little, never more than 'tempo' (1.18)."""
-    home = os.environ.get('OWN_VOICE', HOME + '/dev/voice'); py = next((x for x in (home + '/env/Scripts/python.exe', home + '/env/bin/python') if os.path.exists(x)), None); tool = next((x for x in (os.path.join(os.path.dirname(os.path.abspath(__file__)), 'own_voice.py'), home + '/my_voice.py') if os.path.exists(x)), None)
-    if not py or not tool: raise OSError('no own voice on this PC: see "Own voice" in references/cut-format.md')
-    d = rel(P, P.get('voice', 'voice')); raw = d + '_own'; os.makedirs(d, exist_ok=True); os.makedirs(raw, exist_ok=True); j = os.path.join(raw, 'lines.json'); json.dump([dict(say=l.get('read', l['say']), feel=l.get('feel', 'normal')) for l in P['lines']], open(j, 'w', encoding='utf-8')); r = subprocess.run([py, tool, j, raw], env={**os.environ, 'OWN_VOICE': home, 'PYTHONIOENCODING': 'utf-8'}).returncode
+    home = os.environ.get('OWN_VOICE', HOME + '/dev/voice'); pys = [x for x in (home + '/env_gpu/Scripts/python.exe', home + '/env/Scripts/python.exe', home + '/env/bin/python') if os.path.exists(x)]; tool = next((x for x in (os.path.join(os.path.dirname(os.path.abspath(__file__)), 'own_voice.py'), home + '/my_voice.py') if os.path.exists(x)), None)
+    if not pys or not tool: raise OSError('no own voice on this PC: see "Own voice" in references/cut-format.md')
+    d = rel(P, P.get('voice', 'voice')); raw = d + '_own'; os.makedirs(d, exist_ok=True); os.makedirs(raw, exist_ok=True); j = os.path.join(raw, 'lines.json'); json.dump([dict(say=l.get('read', l['say']), feel=l.get('feel', 'normal')) for l in P['lines']], open(j, 'w', encoding='utf-8'))
+    for py in pys:      # the graphics card first; it stops half way: the next one goes on with the line that is missing
+        r = subprocess.run([py, tool, j, raw], env={**os.environ, 'OWN_VOICE': home, 'PYTHONIOENCODING': 'utf-8'}).returncode
+        if not r: break
     return r or draw(P)
 
 

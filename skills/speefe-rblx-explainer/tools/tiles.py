@@ -7,10 +7,10 @@ for geometry) puts the strips into one upright picture. Neighbouring strips over
 measured, which catches a capture that shows an old frame.
 """
 # Copyright (c) 2026 Speefe. All rights reserved. No changes, no sharing: see LICENSE.
-import functools, math
+import functools, math, os
 import numpy as np
 
-N, OVER = 4, 40          # strips per picture, pixels two neighbours share
+N, OVER = int(os.environ.get('SPEEFE_STRIPS', 4)), 40          # strips per picture, pixels two neighbours share
 
 
 def pitch(deg):

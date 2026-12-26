@@ -142,6 +142,7 @@ local function camera()
 	c.CameraType = Enum.CameraType.Scriptable
 	c.FieldOfView = DATA.fov
 	c.CFrame = CFrame.new(k[1], k[2], k[3], k[4], k[5], k[6], k[7], k[8], k[9], k[10], k[11], k[12])
+	c.Focus = c.CFrame * CFrame.new(0, 0, -20) -- Studio (December 2026) turns its edit camera to the focus point
 	return "ok"
 end
 

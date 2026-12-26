@@ -29,6 +29,7 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 |---|---|---|
 | Is everything there? Set up | `tools/mc_scene.py doctor`, `setup --shaders --whisper` | first time on a computer. **ask first**: `setup` downloads about 6 GB |
 | Topic, facts, script, shots, review | `../video-style-studio/references/explainer-method.md` | the part for the step you are at |
+| Which kind of script, skeleton, check | `tools/script_types.py`, `references/script-types.md`: twelve kinds, from power ladder to detective | always, before the script |
 | Hook variants | skill `viral-video-script` | when the first line is weak |
 | Prove a number, film a scene | `tools/mc_scene.py` run, events, prove (real Minecraft with Flashback, Iris, Sodium, Complementary) | always |
 | What the mods can do (actions, stand-ins, cameras) and their licences | `references/mods.md` | before you write a scene plan |
@@ -50,10 +51,10 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 2. `python tools/mc_scene.py doctor`. Something missing: `references/real-game.md`. Then ask the owner the three things below.
 3. Topic: pitch five, the owner picks. `../video-style-studio/references/explainer-method.md`, part 1.
 4. Facts: list every claim. For each number write a small scene, `python tools/mc_scene.py run TEST.json SCENES --record`, then `prove SCENES/<name> health@land health@end`. Always with a control. What the game does not confirm is not said.
-5. Script into `lines` of the cut file (copy `examples/real.cut.json`, fields in `../video-style-studio/references/cut-format.md`). `python ../video-style-studio/tools/voice_cut.py text CUT.json` until there is no FAIL. The owner reads it before you film.
+5. Kind first: `python tools/script_types.py pick`, then `new TYPE CUT.json`. Script into `lines` of the cut file (example `examples/real.cut.json`, fields in `../video-style-studio/references/cut-format.md`). `python tools/script_types.py check CUT.json` and `python ../video-style-studio/tools/voice_cut.py text CUT.json` until there is no FAIL. The owner reads it before you film.
 6. Shot list: one row per sentence, what is seen, what is built, which scene. Then one scene plan per place (copy `examples/real.scene.json`, notes in `references/real-game.md`). `python tools/mc_scene.py check PLAN.json`.
 7. `python tools/mc_scene.py run PLAN.json SCENES --preview`. Open every sheet. Fix, repeat. A changed scene is filmed again by itself.
-8. `python tools/mc_scene.py run PLAN.json SCENES --export`, in the background, once.
+8. Voice and shots first, then `python tools/mc_scene.py run PLAN.json SCENES --export --cut CUT.json`, in the background, once: it films only the cameras and moments the cut shows. Without `--cut` it films everything.
 9. Voice: `voice_cut.py say`, or the owner's files. Then `voice_cut.py check CUT.json` and `voice_cut.py make CUT.json OUT.mp4`. Every cut, caption, graphic and sound hangs on a spoken word.
 10. Review: part 7 of the method. Look at frame 0, at `OUT_cuts.jpg` and at each WARN second. Then `video-qc-check`. Hand over the film with title, description, tags, what was proved and what was not.
 
@@ -97,6 +98,7 @@ Details on colour, comparing, sound, rights and saving tokens: `../video-style-s
 ## Files
 
 - `tools/mc_scene.py`: doctor, setup, check, run, events, prove, stop, status. `tools/test_mc_scene.py`.
+- `tools/script_types.py`, `test_script_types.py`, `references/script-types.md`, `script-types.json`: the kinds of script.
 - `tools/mc_pack.py`: folder with commands to a small mod. `tools/test_mc_pack.py`.
 - `references/story-format.md`, `why-it-spreads.md`, `add-to-the-game.md`, `examples/hold-it-in/`: story style.
 - `references/real-game.md`: what must be installed, one scene from start to end, faults. `references/mods.md`: what the mods can do, who made them, their terms.

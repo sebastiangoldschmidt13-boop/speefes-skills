@@ -1,0 +1,81 @@
+{
+ "about": "Twelve shapes a Minecraft Short can have. Shapes, not scripts: every sentence, set and idea is our own. 'seen' = views of the videos of one studied account that had this shape (2026-12-23, public numbers, few videos each: a hint, no proof). 'weight' = how often we start with it; own numbers change it.",
+ "types": {
+  "power-ladder": {
+   "in_a_line": "One small action gets stronger step by step until it is absurd.",
+   "seen": [544200, 8559], "weight": 5, "words": [60, 95], "ending": "top", "turn": false, "steps": 4,
+   "beats": [["weak", 15, "Do the thing in the normal way. It is a let-down, on purpose."], ["rule", 15, "The exact condition for the next step, with a number the game measured."], ["better", 20, "Step two and three, each with its own number, each one visibly bigger."], ["mix", 25, "Two things from the normal game together make step four."], ["top", 25, "The absurd one. The last word is the hit. No question, no outro."]],
+   "shape": ["If you ___, you get a pretty weak ___.", "Do it ___ and it gets to ___.", "Add ___, and now ___.", "And we are not done.", "Congratulations, you turned a ___ into a ___."],
+   "picture": "Test lawn from the side for step one to three, the beautiful world from step four on. The same camera for each step, so that the size is seen.",
+   "devices": ["level", "timer", "item", "impact on the last two steps", "gray on the very last hit"], "sound": "ding climbs with each level, suck before each hit, drop only at the top"},
+  "too-strong": {
+   "in_a_line": "I made something great and have to take it out again.",
+   "seen": [398900, 59600, 51400], "weight": 5, "words": [80, 125], "ending": "choice", "turn": true, "steps": 0,
+   "beats": [["confession", 12, "What I added, and that it may have to go."], ["why", 15, "What was missing in the normal game."], ["it works", 23, "It runs. The best moment of the film so far."], ["problem", 25, "The one normal habit that makes it unfair or breaks something."], ["two versions", 15, "The strong one next to the fair one."], ["choice", 10, "Which one stays?"]],
+   "shape": ["I just added ___, but I have to delete it.", "Normally ___.", "So I made ___.", "Then I ___.", "This one is fair. This one is fun. Which one stays?"],
+   "picture": "First picture: the strongest moment. The two versions side by side in one split.", "devices": ["split", "freeze at the problem", "versus", "tooltip"], "sound": "halt at the problem, music of the game back at the fix"},
+  "detective": {
+   "in_a_line": "Something terrible happens for no reason, the first suspect is innocent.",
+   "seen": [158900], "weight": 4, "words": [80, 120], "ending": "tip", "turn": true, "steps": 0,
+   "beats": [["loss", 12, "What I lost, already visible."], ["wrong suspect", 20, "What everybody would blame, and the test that clears it."], ["clue", 25, "The one thing in the picture nobody looked at."], ["culprit", 25, "It is a normal block or habit. Shown with a control."], ["rule", 18, "What to do from now on, in five words."]],
+   "shape": ["Something keeps ___ and it is not ___.", "I blamed the ___.", "So I took it away. Still ___.", "Then I saw this.", "It was the ___ the whole time."],
+   "picture": "A darker place, near cameras, the culprit is in frame one already, unmarked.", "devices": ["spot on the clue", "note with the measured numbers", "item crossed out for the innocent one", "mark"], "sound": "heart under the search, swell on the clue, chime on the answer"},
+  "what-if": {
+   "in_a_line": "A useless thing of the normal game gets three new powers, and a price that keeps it fair.",
+   "seen": [52200, 44500, 28300], "weight": 4, "words": [90, 130], "ending": "question", "turn": true, "steps": 3,
+   "beats": [["what if", 10, "The question, with the new thing already happening."], ["useless", 17, "Why nobody uses it today. One fact with a source or a test."], ["power one", 18, "Small and clever."], ["power two", 18, "Looks useless, then turns out strong."], ["power three", 17, "For the enemy, not for me."], ["price", 10, "To keep it fair: what it costs."], ["ask", 10, "Should the game have this?"]],
+   "shape": ["What if you could ___ a ___?", "Right now ___ is good for nothing.", "First, ___.", "Which sounds useless, until ___.", "To keep it fair, ___.", "Should this be in the game?"],
+   "picture": "Every power really runs as a datapack in the game. Say 'I added', never that the game has it.", "devices": ["item", "tooltip per power", "ruler", "level"], "sound": "pop per tooltip, ding per power"},
+  "ugly-bug": {
+   "in_a_line": "A small thing that annoys every player, a first fix that fails, a clever second one.",
+   "seen": [39300], "weight": 3, "words": [80, 120], "ending": "tip", "turn": true, "steps": 0,
+   "beats": [["annoying", 17, "You know this. Seen in the first second."], ["cause", 18, "Why the game does it, shown on the test lawn."], ["bad fix", 20, "What everybody tries. It costs more than it helps."], ["idea", 20, "Another block of the game already solves this."], ["fixed", 25, "The same place, now right. Same camera as at the start."]],
+   "shape": ["You ___, and this ugly ___ shows up.", "The problem is, ___.", "You could ___, but then ___.", "Then I remembered ___.", "Same spot. No ___."],
+   "picture": "First and last picture from the same camera.", "devices": ["ruler", "spot", "split before and after", "mark"], "sound": "stamp on the failure, chime on the fix"},
+  "cheap-saves-big": {
+   "in_a_line": "One cheap thing saves the big thing everybody fears to lose.",
+   "seen": [], "weight": 4, "words": [60, 90], "ending": "choice", "turn": true, "steps": 0, "own": "creeper-water, One diamond saves your stack: our own best shape so far",
+   "beats": [["loss", 20, "Without it: the full damage, counted."], ["cheap", 15, "The thing, its price."], ["same again", 35, "The same attack at the same place."], ["count", 15, "Not one ___ missing. The number."], ["ask", 15, "One word answer."]],
+   "shape": ["This ___ saves your whole ___.", "Without it: ___.", "Same ___, but now with ___.", "Not even the ___ is gone.", "___ or ___?"],
+   "picture": "Twice the same cameras: loss and saved.", "devices": ["bar", "item", "label", "impact on the loss only"], "sound": "boom on the loss, near silence on the save"},
+  "wrong-belief": {
+   "in_a_line": "Everybody says this. The game does that.",
+   "seen": [39700], "weight": 3, "words": [65, 100], "ending": "question", "turn": true, "steps": 0,
+   "beats": [["belief", 15, "The sentence everybody knows, as if it were true."], ["test", 30, "Both ways next to each other, same start."], ["result", 25, "The number. It surprises."], ["why", 15, "One reason."], ["use", 15, "What to do instead."]],
+   "shape": ["Everybody tells you to ___.", "So I tested both.", "___ got ___. ___ got ___.", "Because ___.", "What did you believe?"],
+   "picture": "A race or a count from one camera that sees both.", "devices": ["versus", "board", "timer", "split"], "sound": "tick with the count, stamp on the loser"},
+  "how-big": {
+   "in_a_line": "One thing grows until something breaks.",
+   "seen": [8294], "weight": 2, "words": [65, 100], "ending": "top", "turn": false, "steps": 4,
+   "beats": [["small", 15, "Harmless and a bit cute."], ["counter", 15, "What makes it grow, one rule."], ["trouble", 25, "It takes the first thing I care about."], ["run", 25, "I try to get away or to stop it."], ["end", 20, "What is left. A wide picture."]],
+   "shape": ["This ___ grows every time ___.", "At ___ it is cute.", "At ___ it takes my ___.", "At ___ I ran.", "This is what is left."],
+   "picture": "The same wide camera again and again, a small figure for the size.", "devices": ["timer or level always in view", "ruler", "gray at the end"], "sound": "rumble grows, heart when running"},
+  "companion": {
+   "in_a_line": "A mob that learns to trust you, with one rule you must not break.",
+   "seen": [20500], "weight": 3, "words": [85, 120], "ending": "rule", "turn": true, "steps": 3,
+   "beats": [["alone", 15, "What is sad or useless without him."], ["meet", 15, "He has a name and a look."], ["trust", 35, "Three steps: each unlocks a bigger favour."], ["home", 15, "Where he lives, one loving detail."], ["rule", 20, "There is one rule. I broke it."]],
+   "shape": ["I gave my ___ a friend.", "His name is ___.", "Feed him once, he ___.", "Feed him ten times, he ___.", "There is just one rule. Never ___."],
+   "picture": "Near faces, warm light, then one cold picture at the rule.", "devices": ["level as trust", "chat for his words", "dim at the rule"], "sound": "ding per trust step, halt at the rule"},
+  "real-life-move": {
+   "in_a_line": "An everyday human habit now exists in the game, with every silly detail.",
+   "seen": [273000, 173800], "weight": 4, "words": [55, 95], "ending": "top", "turn": false, "steps": 3,
+   "beats": [["habit", 20, "The habit in the first second. No explanation needed."], ["controls", 15, "One button or one block does it."], ["use", 25, "What it is good for in the game."], ["misuse", 25, "What it does at the worst time."], ["top", 15, "The biggest version."]],
+   "shape": ["I taught Minecraft how to ___.", "Hold ___ to ___.", "Which is great, until ___.", "Never ___ next to a ___."],
+   "picture": "The figure big in the frame, face visible.", "devices": ["key", "level", "impact on the top"], "sound": "real game sounds, one own signature sound for the habit",
+   "careful": "Habits of everybody (sneeze, yawn, clap, hiccup). No figures, dances, names or songs that belong to somebody."},
+  "viewer-asks": {
+   "in_a_line": "A real comment under our video becomes the film.",
+   "seen": [82700, 59600, 21800], "weight": 3, "words": [60, 105], "ending": "question", "turn": true, "steps": 0,
+   "beats": [["comment", 15, "The comment as a chat plate, name covered."], ["try", 25, "The first try goes wrong."], ["fix", 25, "What was in the way."], ["result", 25, "It works, bigger than asked."], ["next", 10, "What should be next?"]],
+   "shape": ["You asked for ___.", "First try: ___.", "The problem was ___.", "Now ___.", "What next?"],
+   "picture": "The comment stays on screen while the first try fails.", "devices": ["chat", "freeze", "mark"], "sound": "tick on the comment, halt on the failure",
+   "careful": "Only with a real comment from comments.json. Never invent one."},
+  "machine-explains": {
+   "in_a_line": "How a real thing outside the game works (AI, code), built out of blocks.",
+   "seen": [], "weight": 2, "words": [75, 110], "ending": "question", "turn": true, "steps": 3,
+   "beats": [["claim", 15, "What it does that people do not expect."], ["parts", 35, "Three things of the game stand for three parts, one at a time."], ["mistake", 25, "Where it goes wrong, seen in the machine."], ["so", 25, "What that means for the viewer."]],
+   "shape": ["This villager guesses the next word.", "Every chest is ___.", "He never knows. He guesses.", "So when it ___, that is why."],
+   "picture": "The machine really runs with redstone, items or villagers.", "devices": ["item", "note", "level"], "sound": "game sounds of the machine, ding per part",
+   "careful": "Two good sources for the real thing, in facts.md. At most one a day."}
+ }
+}

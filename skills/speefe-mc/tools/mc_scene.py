@@ -4,7 +4,7 @@ Commands:
   doctor                         game engine, Java, Flashback, shaders, ffmpeg, whisper: what is there and what to do about the rest
   setup [--shaders] [--whisper]  let the engine fetch what is missing (it downloads: ask the owner first)
   check PLAN.json                waits that never end, cameras without a subject, times outside the scene, names used twice
-  run PLAN.json SCENES [--preview | --record | --export] [--keep-open]   film it, then put clips and log into SCENES/<plan name>/
+  run PLAN.json SCENES [--preview | --record | --export [--cut CUT.json]] [--keep-open]   film it, then put clips and log into SCENES/<plan name>/
   events SCENES/NAME             what happened and when, from the log the game wrote
   prove SCENES/NAME health@start health@end   values of the player at logged moments: the proof for a fact
   stop, status                   close the game; is it open?
@@ -106,6 +106,34 @@ def fetch(P, scenes, clips=True):
     return dst, n
 
 
+def trim(P, cut, scenes, spare=12):
+    """Only the cameras and moments CUT.json shows, with 'spare' ticks on both sides. Every second of a clip costs the game several seconds.
+    A camera that moves over its whole length, or is cut by clip seconds instead of game moments, keeps its start."""
+    d = next(q for q in (os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'video-style-studio', 'tools'), os.path.expanduser('~/.claude/skills/video-style-studio/tools')) if os.path.isdir(q)); sys.path.insert(0, d); import voice_cut as V
+    C = V.load(cut); f = os.path.join(scenes, P['name']); G = log(f); use = {}; whole = set()
+    json.dump(P['cameras'], open(os.path.join(f, 'cameras_used.json'), 'w', encoding='utf-8'))      # the times are counted from the full cameras
+    V.scene_log = lambda _, src: (os.path.join(f, src.split('/')[1] + '.mp4'), G, f)
+    O, _, sec = V.timing(C); A = V.shots(C, O, sec + C.get('tail', .35)); R = [(q[0], q[1]) for q in G['player']['rows']]; cams = {c['name']: c for c in P['cameras']}
+    def see(src, at, long, speed=1.):
+        if src == 'room' or src.split('/')[0] != P['name']: return
+        n = src.split('/')[1]
+        if n not in cams: raise ValueError(f'the cut shows {src}, the plan has no such camera')
+        a = V.clip_time(C, src, at); first = next((r for t, r in R if t == cams[n]['from']), R[0][1] + cams[n]['from'] - R[0][0]); tick = lambda x: min(R, key=lambda q: abs(q[1] - (first + (x - .1) * 20)))[0]
+        u = use.setdefault(n, [10 ** 9, 0]); u[0] = min(u[0], tick(a)); u[1] = max(u[1], tick(a + long * speed))
+        if isinstance(at, (int, float)): whole.add(n)
+    for s in A:
+        for src, at in ((s['clip'], s.get('from', 0)), (s.get('band'), s.get('from', 0)), ((s.get('split') or {}).get('clip'), (s.get('split') or {}).get('from', 0))):
+            if src: see(src, at, s['_e'] - s['_t'], s.get('speed', 1.))
+    for g in C.get('graphics', []):
+        if g.get('clip'): see(g['clip'], g.get('from', 0), g.get('dur', 2))
+    o = []
+    for c in P['cameras']:
+        if c['name'] not in use: continue
+        a, b = use[c['name']]; a = c['from'] if c['name'] in whole or set(c) - {'name', 'from', 'to', 'pos', 'look', 'rot', 'fov', 'width', 'height', 'keys', 'pov', 'guiScale', 'hud'} else max(c['from'], a - spare); o.append({**c, 'from': a, 'to': min(c['to'], b + spare)})
+    L = lambda q: sum(c['to'] - c['from'] for c in q) / 20
+    print(f'only what the cut shows: {len(o)} of {len(P["cameras"])} cameras, {L(o):.0f} of {L(P["cameras"]):.0f} s'); return {**P, 'cameras': o}
+
+
 def doctor():
     r = call('doctor', quiet=True); t = (r.stdout + r.stderr).strip(); print(t); e = engine(); print('engine:', e); sh = glob.glob(e + '/run/shaderpacks/*') + glob.glob(e + '/**/shaderpacks/*.zip', recursive=True); print('shaders:', os.path.basename(sh[0]) if sh else 'none. mc_scene.py setup --shaders'); print('own skins:', ', '.join(sorted(os.path.basename(f) for f in glob.glob(e + '/skins/*.png') + glob.glob(e + '/run/skins/*.png'))) or 'none found: give a 64x64 PNG in "looks"'); return r.returncode
 
@@ -124,7 +152,7 @@ def value(G, q):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest='c', required=True); s.add_parser('doctor'); s.add_parser('stop'); s.add_parser('status'); q = s.add_parser('setup'); q.add_argument('--shaders', action='store_true'); q.add_argument('--whisper', action='store_true'); q = s.add_parser('check'); q.add_argument('plan'); q = s.add_parser('run'); q.add_argument('plan'); q.add_argument('scenes'); g = q.add_mutually_exclusive_group(); [g.add_argument('--' + x, action='store_true') for x in ('preview', 'record', 'export')]; q.add_argument('--keep-open', action='store_true'); q = s.add_parser('events'); q.add_argument('folder'); q = s.add_parser('prove'); q.add_argument('folder'); q.add_argument('what', nargs='+'); a = p.parse_args(argv)
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest='c', required=True); s.add_parser('doctor'); s.add_parser('stop'); s.add_parser('status'); q = s.add_parser('setup'); q.add_argument('--shaders', action='store_true'); q.add_argument('--whisper', action='store_true'); q = s.add_parser('check'); q.add_argument('plan'); q = s.add_parser('run'); q.add_argument('plan'); q.add_argument('scenes'); g = q.add_mutually_exclusive_group(); [g.add_argument('--' + x, action='store_true') for x in ('preview', 'record', 'export')]; q.add_argument('--keep-open', action='store_true'); q.add_argument('--cut'); q = s.add_parser('events'); q.add_argument('folder'); q = s.add_parser('prove'); q.add_argument('folder'); q.add_argument('what', nargs='+'); a = p.parse_args(argv)
     try:
         if a.c == 'doctor': return doctor()
         if a.c in ('stop', 'status'): return call(a.c).returncode
@@ -138,7 +166,12 @@ def main(argv=None):
             print('the scene has changed since it was filmed: filming it first')
             if call('run', os.path.abspath(a.plan), '--record').returncode: print('ERROR the game did not finish this scene, see above'); return 2
             json.dump(core, open(mark, 'w', encoding='utf-8'))
-        r = call('run', os.path.abspath(a.plan), *[f'--{x}' for x in ('preview', 'record', 'export') if getattr(a, x)], *(['--keep-open'] if a.keep_open else []))
+        plan = os.path.abspath(a.plan)
+        if a.export and a.cut:
+            fetch(P, a.scenes, False)          # the log of the recording that is there now: a scene filmed a moment ago has none in SCENES yet
+            P = trim(P, a.cut, a.scenes); plan = os.path.splitext(plan)[0] + '.trim.json'; json.dump(P, open(plan, 'w', encoding='utf-8'))
+            for c in glob.glob(os.path.join(a.scenes, P['name'], '*.mp4')): os.remove(c)          # clips of an older, longer export would be read with the new times
+        r = call('run', plan, *[f'--{x}' for x in ('preview', 'record', 'export') if getattr(a, x)], *(['--keep-open'] if a.keep_open else []))
         if r.returncode: print('ERROR the game did not finish this scene, see above'); return 2
         if not (a.preview or a.export): json.dump(core, open(mark, 'w', encoding='utf-8'))
         d, n = fetch(P, a.scenes, not (a.preview or a.record)); print(f'{d}: {n} clips'); return 0

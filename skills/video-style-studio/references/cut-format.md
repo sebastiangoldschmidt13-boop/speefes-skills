@@ -38,7 +38,7 @@ Films are spoken in the owner's own voice, with accent and way of speaking. It r
 
 1. Once: the owner records 30 seconds to 2 minutes of plain talking: alone, quiet room, no music, phone 20 cm away, in the language of the films.
 2. Once: a Python environment in `~/dev/voice/env` with `chatterbox-tts==0.1.7` and `setuptools<81`, and in `~/dev/voice/model` six files of `ResembleAI/chatterbox` (MIT): `ve.pt`, `s3gen.pt`, `t3_mtl23ls_v3.safetensors`, `conds.pt`, `grapheme_mtl_merged_expanded_v1.json`, `Cangjie5_TC.json`. About 5.5 GB together: ask before the download.
-3. `python tools/own_voice.py learn RECORDING` cuts, cleans and lifts a dull recording. It puts the liveliest stretch first (`refL.wav`): the model only hears the first 6 to 10 seconds, and a calm start makes a flat voice.
+3. `python tools/own_voice.py learn RECORDING` cuts, cleans and lifts a dull recording. It puts the liveliest stretch first (`refL.wav`): the model only hears the first 6 to 10 seconds, and a calm start makes a flat voice. Long pauses are cut to 0.32 s. Then speak four lines with two or three other starting stretches and keep the one with the best likeness and melody: the first pick was not the best one in our test.
 4. Per film: `python tools/voice_cut.py say CUT.json own`. Each line gets four takes. Takes with a wrong word go out, then the one stays that is most like the owner in tone and pitch AND moves like the owner. Give each line a `feel`: `calm`, `normal`, `hype`, `shock` or `dry`, and end loud lines with "!". The melody of the take is then stretched to that feeling (`feeling.py`), only as far as every word stays clear. Lines that read `HEARD ...` must be listened to; write the word as it sounds in `read`.
 5. `python tools/voice_cut.py say CUT.json draw` only fits the pace again: `letters` a second (18.5), never faster than `tempo` (1.18).
 
@@ -78,11 +78,21 @@ Rules: only the voice of a person who said yes. The recording, `refAB.wav` and t
 | `board` | `title`, `rows` `[["Ana", "120"], ...]`, `every` |
 | `died` | `text` |
 | `flash`, `iris` | `strength`; `radius` |
+| `item` | `item`: file name of an item or block (`iron_sword`, `carved_pumpkin`), shown in an inventory slot; `no` crosses it out; `text` under it. Show it when its name is said |
+| `versus` | `items`: two of them against each other |
+| `tooltip` | `title`, `text`: the plate the game shows for an item |
+| `level` | `n`, `of`, `text`: step on a ladder, green to red |
+| `ruler` | `text`, `wide` (0 to 1): a bracket that grows between two things, with the measured distance |
+| `note` | `text` (lines), `mark` (number of the line, from 0, that is marked yellow), `source`. For measured numbers or a passage of a named source |
 
 A card that repeats the spoken words gives a WARN.
 
 ## sounds
 `sound`: whoosh, cut, pop, click, tick, key, chime, boom, stamp, riser, swell, place, step, dig, pass, cards, shutter; `game:block.slime_block.fall` plays the sound from the owner's Minecraft; or a file. `gain`, `after`. Shots and graphics bring their own sounds.
+
+New since 2026-12-25: `suck` (air before a hit, ends on its moment), `drop` (the floor falls away: once a film), `heart`, `ding` (one step higher each time), `rumble`, `halt` (a tape stops: at the problem), `sparkle`.
+
+`"sound_design": true` places them by itself: every impact gets `suck` before it, a short hole in the game's own sound and a hit after it, the last impact also `drop`; levels climb with `ding`; a number that falls ticks faster; a bar that falls to a quarter or less brings `heart`; `freeze` brings `halt`; `spot` brings `swell`. Leave `auto_sounds` off then. A graphic with `quiet` stays silent. Shot field `hush: 0.4` makes the hole at that second without an impact.
 
 ## Words
 With whisper.cpp on the computer (`WHISPER_CLI`, `WHISPER_MODEL`, or found by itself) each word is timed from the real voice. Without it the time is shared out by the length of the words: fine for cuts, rough for a hit on one word.
@@ -109,5 +119,7 @@ Put the music lower with `music.db`, single sounds with `gain`. For a film from 
 | `puff` | `[[second, x, y, size]]`: dust ring where feet land, x y as shares of the picture. Take the second from the scene log and the place from the frame |
 | `confetti` | `[[second, x, y]]`: paper for the winner |
 | `lines` | `[from, to]`: speed lines from the edge, `lines_at` is the free middle |
+| `spot` | `[x, y, radius]`: all dark but this place. `spot_at` `[from, to]` |
+| `gray` | second at which the colour goes out: only at the biggest hit of the film |
 | `shake`, `punch` | `[second]`: jolt, short zoom |
 | `game:` sounds in `roblox` | `game:jump`, `land`, `steps`, `up`, `explode`, `ouch`, `splash`, `fall`, read from the installed player, never copied |

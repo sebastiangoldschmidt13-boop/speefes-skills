@@ -25,15 +25,22 @@ class _NoBrake:          # the official code for V3 has no such brake; the old o
 if _A: _A.AlignmentStreamAnalyzer = _NoBrake
 
 
+def device():
+    """The graphics card when this Python can use it and 4.5 GB are free on it (OWN_VOICE_DEVICE=cpu or cuda decides by hand)."""
+    d = os.environ.get('OWN_VOICE_DEVICE')
+    if d: return d
+    return 'cuda' if torch.cuda.is_available() and torch.cuda.mem_get_info()[0] > 4.5e9 else 'cpu'
+
+
 def load(folder=HERE + '/model'):
     """Chatterbox Multilingual V3. The released package only names V2, the network is the same."""
     old = X.load_safetensors; X.load_safetensors = lambda p, **k: old(Path(folder) / 't3_mtl23ls_v3.safetensors', **k)
-    try: return X.ChatterboxMultilingualTTS.from_local(folder, 'cpu')
+    try: return X.ChatterboxMultilingualTTS.from_local(folder, device())
     finally: X.load_safetensors = old
 
 
 def say(m, text, seed=1, exaggeration=.5, cfg=.5, temperature=.7):
-    torch.manual_seed(seed); np.random.seed(seed); w = m.generate(text, language_id='en', exaggeration=exaggeration, cfg_weight=cfg, temperature=temperature, repetition_penalty=1.2).squeeze().numpy(); return w[:max(1, len(w) - m.sr // 25)]
+    torch.manual_seed(seed); np.random.seed(seed); w = m.generate(text, language_id='en', exaggeration=exaggeration, cfg_weight=cfg, temperature=temperature, repetition_penalty=1.2).squeeze().cpu().numpy(); return w[:max(1, len(w) - m.sr // 25)]
 
 
 def alike(m, wav, sr, ref):
@@ -73,21 +80,37 @@ def learn(src):
     print(f'{len(x) / 24000:.1f} s learned, tone {[round(float(v), 1) for v in g]} dB -> {HERE}/refAB.wav' + ('' if len(x) > 20 * 24000 else '   WARN: short, 30 s and more sound closer')); return x
 
 
-def lively_first(x, sr=24000):
-    """The model only hears the first 6 to 10 seconds of a reference, so the liveliest stretch goes there. A calm start makes a flat voice."""
-    from feeling import melody, move
-    n = sr // 100; e = np.sqrt((x[:len(x) // n * n].reshape(-1, n) ** 2).mean(1)); q = e < np.percentile(e, 95) * .06; G = [0.]; i = 0
+def pauses(x, sr=24000):
+    """Quiet 10 ms pieces, and the places to cut: the middle of every pause of 0.12 s or more."""
+    n = sr // 100; e = np.sqrt((x[:len(x) // n * n].reshape(-1, n) ** 2).mean(1)); q = e < np.percentile(e, 95) * .08; R = []; i = 0
     while i < len(q):
         j = i
         while j < len(q) and q[j] == q[i]: j += 1
-        if q[i] and j - i >= 12: G.append((i + j) / 200)
+        if q[i] and j - i >= 12: R.append((i, j))
         i = j
-    G.append(len(x) / sr); C = []
+    return q, R
+
+
+def tight(x, sr=24000, most=.32):
+    """Long pauses cut down, so the model does not learn to wait."""
+    n = sr // 100; keep = np.ones(len(x), bool)
+    for i, j in pauses(x, sr)[1]:
+        k = int((j - i) / 2 - most * 50); m = (i + j) // 2
+        if k > 0: keep[(m - k) * n:(m + k) * n] = False
+    return x[keep]
+
+
+def lively_first(x, sr=24000):
+    """The model only hears the first 6 to 10 seconds of a reference, so the liveliest stretch goes there: much melody, few pauses (under 30 percent).
+    This is a good first pick, not always the best: with one speaker on 2026-12-24 another stretch from a full sentence gave more likeness (0.81
+    against 0.78) and more melody (2.5 against 1.9 semitones). So try two or three stretches on the same lines and seeds before you settle."""
+    from feeling import melody, move
+    q, R = pauses(x, sr); G = [0.] + [(i + j) / 200 for i, j in R] + [len(x) / sr]; C = []
     for a in G:
         for b in G:
-            if 8 <= b - a <= 12: f, p = melody(x[int(a * sr):int((a + 6) * sr)], sr); C.append((move(f, p) if p else 0, a, b))
+            if 7 <= b - a <= 12: f, p = melody(x[int(a * sr):int((a + 6) * sr)], sr); C.append((q[int(a * 100):int(b * 100)].mean() < .3, move(f, p) if p else 0, a, b))
     if not C: return x
-    _, a, b = max(C); a, b = int(a * sr), int(b * sr); return np.concatenate([x[a:b], x[b:], x[:a]])
+    a, b = max(C)[2:]; a, b = int(a * sr), int(b * sr); return np.concatenate([tight(y, sr) for y in (x[a:b], x[b:], x[:a]) if len(y) > sr])
 
 
 def tilt(x, sr=24000):
@@ -137,6 +160,11 @@ def stretch(w, sr, want, text, wrong, was):
     return best[1], best[2]
 
 
+def good(t, want):
+    """No wrong word, at least as close to the owner as finished films are (0.82 to 0.88), lively enough for its feeling, and not rushed."""
+    return t[0] == 0 and t[8] >= .84 and t[7] >= want * .9 and 11 <= t[6] <= 23
+
+
 def make(lines, out, takes=4, m=None):
     """Several takes per line. A line is a text or {"say": text, "feel": calm normal hype shock dry}. Kept: no wrong word first, then the take that sounds like you
     AND moves like you. Its melody is then stretched to the movement of the feeling (feeling.py)."""
@@ -147,9 +175,10 @@ def make(lines, out, takes=4, m=None):
         if i <= len(done) and done[i - 1]['line'] == text and os.path.exists(f'{out}/{i:02}.wav') and len(R) == i - 1: R.append(done[i - 1]); continue      # goes on after a stop
         for k in range(takes + 4):
             if k >= takes and any(t[0] == 0 for t in T): break
+            if k >= 2 and any(good(t, want) for t in T): break          # two takes heard, one of them needs nothing: no third and fourth
             ex, cfg = S[k % len(S)]; w = say(m, text, 100 * i + k + 7, ex, cfg, .8); a = np.where(np.abs(w) > .02)[0]
             if not len(a): continue
-            w = w[max(0, a[0] - m.sr // 20):a[-1] + m.sr // 8]; g = heard(w, m.sr); n = len(text) / (len(w) / m.sr); f, p = melody(w, m.sr); q = move(f, p) if p else 0.; T.append((misses(text, g), -alike(m, w, m.sr, ref) + .3 * abs(np.log2(max(p, 40) / own)) + .3 * max(0, np.log2(14 / n)) + (.1 if n > 23 else 0) + .07 * max(0, want - q), k, w, g, round(p), round(n, 1), round(q, 2)))
+            w = w[max(0, a[0] - m.sr // 20):a[-1] + m.sr // 8]; g = heard(w, m.sr); n = len(text) / (len(w) / m.sr); f, p = melody(w, m.sr); q = move(f, p) if p else 0.; al = alike(m, w, m.sr, ref); T.append((misses(text, g), -al + .3 * abs(np.log2(max(p, 40) / own)) + .3 * max(0, np.log2(14 / n)) + (.1 if n > 23 else 0) + .07 * max(0, want - q), k, w, g, round(p), round(n, 1), round(q, 2), al))
         b = min(T, key=lambda t: t[:2]); y, g2 = stretch(b[3], m.sr, want, text, b[0], b[4]); f, p = melody(y, m.sr)
         sf.write(f'{out}/{i:02}.wav', y, m.sr); sf.write(f'{out}/{i:02}_plain.wav', b[3], m.sr); R.append(dict(line=text, feel=feel, heard=g2, wrong_words=misses(text, g2), like_you=round(alike(m, y.astype(np.float32), m.sr, ref), 3), pitch=b[5], moves=[b[7], round(move(f, p), 2) if p else 0], letters_per_second=b[6], take=b[2], takes=len(T), seconds=round(len(y) / m.sr, 2))); print(f'{i:02}', R[-1], flush=True); json.dump(R, open(out + '/report.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print('your own pitch', round(own)); return R

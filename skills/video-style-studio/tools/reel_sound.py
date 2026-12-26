@@ -179,6 +179,19 @@ def fx(name, v, i, length=None):
     if name == 'boom':
         n = N(1.1); b = D.drive(thump(105, 41, .045, .75, 1.1), 1.6); c = np.stack([D.filt(D.noise(n, r), 'bp', 1900 - 1200 * soft, .6) * D.decay(n, .07) for _ in range(2)]); w = D.stereo(D.norm(modes(142 * j(.05), (1, 1.59, 2.14, 2.65), .22, (1, .6, .4, .25), .0025, 1.1, .4)))  # a drum skin: heard on a phone, where the low end is not
         return D.norm(D.stereo(D.norm(b)) + w * .5 + c * .22)
+    if name == 'suck':                                                    # air pulled in before a hit: ends hard, the hit follows
+        n = N(length or .5); u = np.linspace(0, 1, n); return D.norm(np.stack([D.sweep(D.noise(n, r), 'bp', 260 * 14 ** u, 1.1) for _ in range(2)]) * u ** 3.2 * D.fade(np.ones(n), 0, .004))
+    if name == 'drop':                                                    # the floor falls away: a low tone that sinks, for the biggest moment only
+        n = N(1.5); return D.stereo(D.norm(D.drive(D.sine(D.glide(n, 92, 31, .32)) * D.decay(n, 1.3) * D.attack(n, .004), 1.5)))
+    if name == 'heart': o = np.zeros(N(1.7)); [D.place(o, thump(f, 40, .03, .17, .3) * g, t) for t, f, g in ((0, 72, 1), (.2, 60, .7), (.86, 74, 1), (1.05, 61, .7))]; return q(D.norm(o))
+    if name == 'ding':                                                    # one step higher each time it is used: the ladder is heard
+        f = NOTE([72, 76, 79, 84, 88, 91, 96][min(i, 6)]); return D.stereo(D.fade(D.norm(modes(f, BAR, .7, (1, .3, .1), .0008, 1., .1)), .001, .1))
+    if name == 'rumble':                                                  # something huge moves
+        n = N(length or 2.2); u = np.linspace(0, 1, n); return D.norm(np.stack([D.filt(D.noise(n, r), 'lp', 130, .8) * (1 + .5 * np.sin(2 * np.pi * (7.5 + k) * u * n / D.SR)) for k in (0, .7)]) * np.sin(np.pi * u) ** .7)
+    if name == 'halt':                                                    # a tape that stops: "but there was one problem"
+        n = N(.55); u = np.linspace(0, 1, n); x = D.saw(330 * (1 - u) ** 1.7 + 22) + .6 * D.saw(495 * (1 - u) ** 1.7 + 33); return q(D.norm(D.filt(x, 'lp', 1500) * (1 - u) ** .5))
+    if name == 'sparkle':
+        o = np.zeros((2, N(1.1))); [D.place(o, D.pan(modes(NOTE([84, 88, 91, 96, 100][int(r.integers(5))]) * j(.004), GLASS, .3, (1, .4, .2, .1, .05), .0004, .35) * (1 - .06 * k), r.uniform(-.7, .7)), k * .055 * j(.3)) for k in range(11)]; return D.norm(o)
     if name == 'riser': n = N(length or 1.3); u = np.linspace(0, 1, n); return D.norm(np.stack([D.sweep(D.noise(n, r), 'bp', 300 * 12 ** u, 1.6) for _ in range(2)]) * u ** 2.2 * D.fade(np.ones(n), 0, .03))
     if name == 'swell': n = N(1.4); u = np.linspace(0, 1, n); return D.norm(np.stack([D.sweep(D.noise(n, r), 'lp', 500 + 1700 * np.sin(np.pi * u) ** 2 * (1.2 - soft), .7) for _ in range(2)]) * np.sin(np.pi * u) ** 1.5)
     if name in ('tick', 'key'):
@@ -351,8 +364,8 @@ def effects(C):
     ir = D.space(*VOICES[C['voice']]['room'], seed=9); o = D.reverb(D.filt(o, 'hp', 35), ir, -19 if C['voice'] != 'block' else -18 if GAME.get('used') else -13, 350, 7500)[:, :n]; return D.fade(o, .001, .05)
 
 
-PEAK = {'whoosh': .55, 'riser': 0, 'pass': .3}                           # share of the sound that comes before the cut, so its loudest point lands on it
-LOUD = {'whoosh': .34, 'cut': .34, 'pass': .34, 'boom': .62, 'riser': .22, 'swell': .16, 'tick': .20, 'key': .13, 'click': .34, 'pop': .26, 'clink': .24, 'needle': .30, 'shutter': .36, 'buzz': .20, 'page': .28, 'tear': .30, 'cards': .30, 'stamp': .46, 'film': .20, 'grain': .13, 'beat': .5, 'chime': .26, 'step': .16, 'dig': .28, 'place': .24, 'cry': .2, 'ambience': .1, 'motor': .13}
+PEAK = {'suck': 1., 'whoosh': .55, 'riser': 0, 'pass': .3}                           # share of the sound that comes before the cut, so its loudest point lands on it
+LOUD = {'suck': .26, 'drop': .60, 'heart': .42, 'ding': .20, 'rumble': .34, 'halt': .24, 'sparkle': .14, 'whoosh': .34, 'cut': .34, 'pass': .34, 'boom': .62, 'riser': .22, 'swell': .16, 'tick': .20, 'key': .13, 'click': .34, 'pop': .26, 'clink': .24, 'needle': .30, 'shutter': .36, 'buzz': .20, 'page': .28, 'tear': .30, 'cards': .30, 'stamp': .46, 'film': .20, 'grain': .13, 'beat': .5, 'chime': .26, 'step': .16, 'dig': .28, 'place': .24, 'cry': .2, 'ambience': .1, 'motor': .13}
 
 
 def true_peak(x):

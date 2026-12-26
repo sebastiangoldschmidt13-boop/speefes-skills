@@ -15,7 +15,7 @@ FONT = 'FredokaOne'
 BODY = dict(Head=((0, 4.5, 0), (2, 1, 1)), Torso=((0, 3, 0), (2, 2, 1)), RArm=((1.5, 3, 0), (1, 2, 1)), LArm=((-1.5, 3, 0), (1, 2, 1)), RLeg=((.5, 1, 0), (1, 2, 1)), LLeg=((-.5, 1, 0), (1, 2, 1)))
 JOINT = dict(Head=(0, 4, 0), RArm=(1.5, 3.5, 0), LArm=(-1.5, 3.5, 0), RLeg=(.5, 2, 0), LLeg=(-.5, 2, 0))
 STILL = dict(RArm=(0, 0), LArm=(0, 0), RLeg=(0, 0), LLeg=(0, 0), Head=(0, 0), lean=0., drop=0.)
-DOES = ('walk', 'jump', 'wave', 'point', 'cheer', 'dance', 'sit', 'hold', 'idle', 'punch', 'oof', 'turn', 'look', 'sleep', 'think', 'type')
+DOES = ('walk', 'jump', 'wave', 'point', 'cheer', 'dance', 'sit', 'hold', 'idle', 'punch', 'oof', 'turn', 'look', 'sleep', 'think', 'type', 'talk', 'present')
 EASE = lambda u: u * u * (3 - 2 * u)
 
 
@@ -41,6 +41,8 @@ def pose(do, t, since, speed=0., arg=None):
     if do == 'punch': u = (since % .5) / .5; p['RArm'] = (95 * (EASE(u / .35) if u < .35 else 1 - EASE((u - .35) / .65)), 0); p['lean'] = -6 * (u < .5)
     if do == 'think': p.update(RArm=(140, -22), Head=(10, 12 * s(since * 1.6)))
     if do == 'type': p.update(RArm=(70 + 9 * s(since * 21), -8), LArm=(70 + 9 * s(since * 19 + 1), -8), Head=(14, 0))
+    if do == 'talk': b = since * 3.3; p.update(RArm=(52 + 26 * s(b), 6 + 9 * s(b * .7)), LArm=(30 - 24 * s(b * .8 + 1), 6), Head=(4 * s(b * 1.6), 9 * s(b * .45)), lean=-2 + 2 * s(b * .5), drop=.07 * abs(s(b)))
+    if do == 'present': b = since * 3.3; u = min(1, since / .25); p.update(LArm=(150 * u + 8 * s(b), 6 + 22 * u), RArm=(24 + 14 * s(b * .8), 6), Head=(-9 * u + 3 * s(b * 1.5), -16 * u), lean=-1.5, drop=.05 * abs(s(b)))
     if do == 'jump': p.update(RArm=(172, 5), LArm=(172, 5), RLeg=(-14, 0), LLeg=(16, 0))
     return p
 

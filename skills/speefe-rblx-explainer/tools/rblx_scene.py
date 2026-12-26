@@ -7,6 +7,7 @@ Commands:
   sketch PLAN.json OUT [--each 4 | --film]   a picture sheet, or whole clips, drawn by Blender without Studio
   run PLAN.json OUT [--preview] [--camera NAME] [--height 1920]   film in Studio: OUT/<camera>.mp4, OUT/log.json, OUT/<camera>_sheet.jpg
   prove TEST.luau OUT.json [--seconds 5]   start the game, run the test on the server, keep what it printed and returned
+  close                               close Studio when only the stud world is open in it
   clear                               take the stage out of the place again
 
 Studio draws every frame by itself, one after the other, so a clip never drops a frame. The window is wide and low, so
@@ -55,6 +56,29 @@ def pack(S, f, eye, look):
 def cam(eye, look, strip): return {'cam': [*eye, *np.ravel(st.look_at(eye, look) @ tl.pitch(strip['pitch']))], 'fov': strip['fov']}
 
 
+TITLES = os.path.join(HOME, 'titles.json')  # window titles under which the stud world was seen, for the program that keeps it out of sight
+def unhide(sure=False, back=False):
+    """A minimized Studio draws nothing. Restore the window without taking the keyboard from the owner.
+    SPEEFE_HIDDEN=1: put it outside of the screen, there it goes on drawing. sure: the stud world has just answered. back: into sight again."""
+    if os.name != 'nt': return
+    import ctypes; from ctypes import wintypes; U = ctypes.windll.user32; found = []; away = os.environ.get('SPEEFE_HIDDEN') == '1'
+    def each(h, _):
+        n = ctypes.create_unicode_buffer(300); U.GetWindowTextW(h, n, 300)
+        if n.value.endswith('Roblox Studio') and U.IsWindowVisible(h): p = wintypes.DWORD(); U.GetWindowThreadProcessId(h, ctypes.byref(p)); found.append((h, p.value, n.value))
+        return True
+    U.EnumWindows(ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)(each), 0); known = read_titles()
+    if sure and len({p for _, p, _ in found}) == 1 and found[0][2] not in known: known.append(found[0][2]); os.makedirs(os.path.dirname(TITLES), exist_ok=True); json.dump(known, open(TITLES, 'w', encoding='utf-8'), ensure_ascii=False)
+    for h, _, t in found:
+        r = wintypes.RECT(); U.GetWindowRect(h, ctypes.byref(r)); mine = t in known
+        if back:
+            if mine and r.left < -9000: U.SetWindowPos(h, 0, 60, 60, 1700, 960, 0x0004 | 0x0010)
+        elif away and mine and (U.IsIconic(h) or U.IsZoomed(h) or r.left > -9000): U.ShowWindow(h, 4); U.SetWindowPos(h, 1, -12000, 100, 1900, 1060, 0x0010); time.sleep(2)
+        elif U.IsIconic(h) and (mine or len(found) == 1): U.ShowWindow(h, 4); time.sleep(2)
+def read_titles():
+    try: return json.load(open(TITLES, encoding='utf-8'))
+    except (OSError, ValueError): return []
+
+
 class Camera:
     """Takes finished pictures of the stage: several captures a frame, checked against each other."""
     def __init__(s, X, width, height): s.X, s.W, s.H, s.n, s.size, s.again = X, width, height, 0, None, 0
@@ -63,9 +87,13 @@ class Camera:
 
     def capture(s):
         from PIL import Image
-        _, im = s.X.tool('screen_capture', 60, capture_id=f'S_{os.getpid()}_{s.n}', datamodel_type='Edit', studio_id=s.X.id); s.n += 1
-        if not im: raise OSError('Studio sent no picture')
-        q = np.asarray(Image.open(io.BytesIO(im[0])).convert('RGB'))
+        for turn in range(4):
+            _, im = s.X.tool('screen_capture', 60, capture_id=f'S_{os.getpid()}_{s.n}', datamodel_type='Edit', studio_id=s.X.id); s.n += 1
+            if not im: raise OSError('Studio sent no picture')
+            q = np.asarray(Image.open(io.BytesIO(im[0])).convert('RGB'))
+            if q[::8, ::8].std() > 8: break  # an empty view of Studio has about 2, the stud world 40 to 70
+            unhide(); time.sleep(1 + turn)
+        else: raise OSError('Studio draws nothing: its window is minimized or the screen is locked')
         if s.size and q.shape != s.size: raise OSError(f'the Studio window changed while filming: {s.size} became {q.shape}. Leave it alone and run again')
         s.size = q.shape; return q
 
@@ -81,14 +109,21 @@ class Camera:
         raise OSError(f'the strips of a picture do not fit together (difference {worst:.1f}). Something moved in Studio: leave its window alone and run again')
 
 
+def ours(S, x):
+    """The stud world, by its file name or, when the owner saved it to Roblox under another name, by the marker inside. Only looks."""
+    if 'speefe_stud_world' in json.dumps(x): return True
+    try: return S.tool('execute_luau', 20, code='local m = workspace:FindFirstChild("SpeefeStudWorld") return tostring(m ~= nil and m:IsA("BoolValue"))', datamodel_type='Edit', studio_id=x['id'])[0].strip().strip('"') == 'true'
+    except (OSError, ValueError, RuntimeError): return False
+
+
 def connect(say=True):
-    S = Studio(); L = []
+    S = Studio(); L = []; mine = []
     for _ in range(8):                                          # Studio reports itself a few seconds after the first question, and is deaf while it loads
         try: L = json.loads(S.tool('list_roblox_studios')[0]).get('studios', [])
         except (OSError, ValueError, RuntimeError): L = []
-        if any('speefe_stud_world' in json.dumps(x) for x in L) or not running(): break
+        mine = [x for x in L if ours(S, x)]
+        if mine or not running(): break
         time.sleep(2)
-    mine = [x for x in L if 'speefe_stud_world' in json.dumps(x)]
     if mine: S.id = mine[0]['id']; return S, L
     S.close(); return None, L
 
@@ -113,12 +148,29 @@ def open_world(path):
     S, L = connect()
     if S: S.close(); print('the stud world is open'); return 0
     # started through the desktop, not as a child: Studio refuses the network when it inherits a shell's certificate settings
-    if os.name == 'nt': subprocess.Popen(['explorer.exe', os.path.normpath(path)])
+    cloud = os.path.join(HOME, 'cloud.json')                   # the owner's private copy on Roblox: {"place": id, "universe": id}
+    if os.name == 'nt' and os.path.exists(cloud) and path == WORLD: c = json.load(open(cloud)); subprocess.Popen(['explorer.exe', f"roblox-studio:1+launchmode:edit+task:EditPlace+placeId:{int(c['place'])}+universeId:{int(c['universe'])}"])
+    elif os.name == 'nt': subprocess.Popen(['explorer.exe', os.path.normpath(path)])
     else: subprocess.Popen(['open', path])
     for _ in range(40):
         time.sleep(3); S, L = connect()
         if S: S.close(); print('the stud world is open'); return 0
     raise OSError(HELP)
+
+
+def close_world():
+    """Close Studio, but only when the stud world is the one thing open in it. The world is a stage and is not changed by a film, so nothing is saved."""
+    if not running(): print('Studio is not open'); return 0
+    S, L = connect()
+    if not S: print('left open: Studio shows another place'); return 1
+    if len(L) != 1: S.close(); unhide(back=True); print('left open: another place is open too'); return 1
+    try: S.tool('execute_luau', 60, code=code({'do': 'clear'}), datamodel_type='Edit', studio_id=S.id)
+    finally: S.close()
+    if os.name == 'nt':
+        P = [q for q in subprocess.run(['tasklist', '/FI', 'IMAGENAME eq RobloxStudioBeta.exe', '/FO', 'CSV', '/NH'], capture_output=True, text=True, errors='replace').stdout.splitlines() if 'RobloxStudioBeta' in q]
+        if len(P) != 1: unhide(back=True); print('left open: more than one Studio runs'); return 1
+        subprocess.run(['taskkill', '/F', '/PID', P[0].split('","')[1]], capture_output=True)
+    print('closed'); return 0
 
 
 def doctor():
@@ -145,7 +197,7 @@ def run(P, out, a):
     os.makedirs(out, exist_ok=True); X = ready(); t0 = time.time(); people, props = things(P, S); n = 0; seam = []
     W, H = round(a.height * 9 / 16 / 2) * 2, a.height
     try:
-        Z = Camera(X, W, H); vp = Z.lua({'do': 'build', 'people': people, 'props': props, 'time': P.get('time', '14:00') + ':00', 'map': P['map']}).replace('"', ' ').split()[-2:]; print(f'window {vp[0]} x {vp[1]} points, pictures {W} x {H}', flush=True)
+        unhide(sure=True); Z = Camera(X, W, H); vp = Z.lua({'do': 'build', 'people': people, 'props': props, 'time': P.get('time', '14:00') + ':00', 'map': P['map']}).replace('"', ' ').split()[-2:]; print(f'window {vp[0]} x {vp[1]} points, pictures {W} x {H}', flush=True)
         for c in P['cameras']:
             if a.camera and c['name'] not in a.camera.split(','): continue
             V, fr, _ = S.shots(c); idx = range(len(V)) if not a.preview else [round((len(V) - 1) * (j + .5) / a.each) for j in range(a.each)]; pics = []; enc = None; F = os.path.join(out, c['name'] + '.mp4'); dens = []
@@ -212,10 +264,11 @@ def prove(test, out, sec, side='Server'):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest='c', required=True); s.add_parser('doctor'); s.add_parser('clear'); q = s.add_parser('open'); q.add_argument('world', nargs='?', default=WORLD); q = s.add_parser('check'); q.add_argument('plan'); q = s.add_parser('sketch'); q.add_argument('plan'); q.add_argument('out'); q.add_argument('--each', type=int, default=4); q.add_argument('--film', action='store_true')
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest='c', required=True); s.add_parser('doctor'); s.add_parser('close'); s.add_parser('clear'); q = s.add_parser('open'); q.add_argument('world', nargs='?', default=WORLD); q = s.add_parser('check'); q.add_argument('plan'); q = s.add_parser('sketch'); q.add_argument('plan'); q.add_argument('out'); q.add_argument('--each', type=int, default=4); q.add_argument('--film', action='store_true')
     q = s.add_parser('run'); q.add_argument('plan'); q.add_argument('out'); q.add_argument('--preview', action='store_true'); q.add_argument('--camera'); q.add_argument('--height', type=int, default=1920); q.add_argument('--each', type=int, default=8); q.add_argument('--still', action='store_true'); q = s.add_parser('prove'); q.add_argument('test'); q.add_argument('out'); q.add_argument('--seconds', type=float, default=5); q.add_argument('--side', default='Server', choices=['Server', 'Client']); a = p.parse_args(argv)
     try:
         if a.c == 'doctor': return doctor()
+        if a.c == 'close': return close_world()
         if a.c == 'open': return open_world(os.path.abspath(a.world))
         if a.c == 'prove': return prove(a.test, a.out, a.seconds, a.side)
         if a.c == 'clear': X = ready(); print(X.tool('execute_luau', 60, code=code({'do': 'clear'}), datamodel_type='Edit', studio_id=X.id)[0]); X.close(); return 0

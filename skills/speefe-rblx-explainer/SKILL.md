@@ -76,7 +76,7 @@ Two or three hue families, one accent for one thing. A clear lightness change at
 
 ## Files
 
-- `tools/rblx_scene.py`: doctor, open, check, sketch, run, prove, clear.
+- `tools/rblx_scene.py`: doctor, open, close, check, sketch, run, prove, clear.
 - `tools/stud_maps.py`, `backend.luau`, `backend_client.luau`: the world and its game logic.
 - `tools/stage.py`: people, props, devices and cameras, frame by frame. `studio_stage.luau`: draws them in Studio. `tiles.py`: sharp tall pictures from Studio's wide window. `mcp_studio.py`: the wire. `sketch_blender.py`: the stand-in.
 - `tools/test_rblx.py`.
@@ -85,7 +85,9 @@ Two or three hue families, one accent for one thing. A clear lightness change at
 
 ## Limits
 
-- **Run in real Studio on 2026-12-23** (Windows 11): 8 cameras of the race film (1002 pictures, about one hour) on one map, the back end test in play mode (21 checks passed), the walk and jump race with the player's own R15 character and the speed measurement. No record of a Studio run for: filming on the other maps, real avatars by name. The camera check warns that some labels are cut off at the edge: open the sheets.
+- **Run in real Studio on 2026-12-23** (Windows 11): 8 cameras of the race film (1002 pictures, about one hour) on one map, the back end test in play mode (21 checks passed), the walk and jump race with the player's own R15 character and the speed measurement. On 2026-12-26 a whole film with a real avatar on the baseplate: 20 cameras, 936 pictures, 26 minutes. No record of a Studio run for filming on the other maps. The camera check warns that some labels are cut off at the edge: open the sheets.
+- A minimized Studio draws nothing. `run` brings the window back by itself, and stops when the picture stays empty. With `SPEEFE_HIDDEN=1` the window works outside of the screen (Windows). `SPEEFE_STRIPS=3` films faster, 4 is sharper.
+- `close` ends Studio only when the stud world is the one thing open in it. Work in other places is never closed.
 - The place file is a stage. It is never published and never one of the owner's games.
 - `sketch --film` clips are drawn by Blender. Do not call them Roblox footage.
 - Roblox's name, logo and looks have their own rules. Read the current brand and community guidelines before advertising with a film.
