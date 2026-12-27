@@ -5,7 +5,7 @@ license: "Speefe Reel Style Pack Licence: all rights reserved, no changes, no sh
 metadata:
   category: explainer
   pack: reel-style-pack
-  updated: 2026-12-26
+  updated: 2026-12-27
 ---
 
 # Roblox explainer Short
@@ -52,7 +52,7 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 7. `python tools/rblx_scene.py run PLAN.json SCENES/<name> --preview`. Open every sheet. **Is it the right avatar?** Is the face seen, is every text whole, does something move in the first picture? Fix, repeat.
 8. `python tools/rblx_scene.py run PLAN.json SCENES/<name>`, in the background, once per scene. A missing camera alone: `--camera a,b`.
 9. Voice: `voice_cut.py say`, or the owner's files. Then `voice_cut.py check CUT.json` and `voice_cut.py make CUT.json OUT.mp4`. First shot `"open": true`, captions `"pop": true`, `"music": {"on": false}`. Pictures, panels, arrows and counters only where they show something.
-10. Review: part 7 of the method. Look at frame 0, at `OUT_cuts.jpg` and at each WARN second. Then `video-qc-check`. Hand over the film with title, description, tags, what was proved and what was not.
+10. Review your own film with `references/final-review.md`: avatar, every sign, letters, light, facts. Repair and look again, twice at most, then hold it. Also frame 0, `OUT_cuts.jpg` and each WARN second. Then `video-qc-check`. Hand over the film with title, description, tags, what was proved and what was not.
 
 ## Before the first film: ask once, in one message
 
@@ -64,7 +64,8 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 
 - No number and no "always" or "never" without a fact that is written down with its proof. Film a control next to every test.
 - Preview small, open every sheet, then export once. Never use a full export to find out whether a camera works.
-- Fix every fault you know of before the owner sees anything.
+- Fix every fault you know of before the owner sees anything. A film that did not pass `references/final-review.md` is never booked, also not in an automatic run.
+- What the viewer has to type stands in the picture, letter by letter.
 - Never copy another creator's script, set, skin, voice or title. No promise of views or money.
 - Nobody but the owner posts or says post.
 - **Every picture comes out of Roblox Studio.** When Studio is not signed in or does not answer, the film waits. `sketch` (Blender) is a draft for your own eyes, never a shot of the film.
@@ -94,7 +95,7 @@ Two or three hue families, one accent for one thing. A clear lightness change at
 - `tools/anims.py`: emotes and gestures of the real avatar.
 - `tools/stage.py`: people, crowds, props, devices, effects and cameras, frame by frame. `studio_stage.luau`: draws them in Studio, with light and moods. `tiles.py`: sharp tall pictures from Studio's wide window. `mcp_studio.py`: the wire. `sketch_blender.py`: the draft.
 - `tools/stud_maps.py`, `backend.luau`, `backend_client.luau`: the world and its game logic. `tools/test_rblx.py`.
-- `references/what-gets-views.md`, `how-its-filmed.md`, `scene-plan.md`.
+- `references/what-gets-views.md`, `how-its-filmed.md`, `scene-plan.md`, `final-review.md`.
 - `examples/`: avatar, ladder, studio, a race with its cut, a test script for play mode, a broken plan.
 
 ## Limits

@@ -89,7 +89,7 @@ def check(P):
         if steps < t['steps']: add('FAIL', 'ladder', f'{steps} steps found, {t["steps"]} wanted: small, bigger, absurd')
     e = S[-1]; q = e.endswith('?') or (len(S) > 1 and S[-2].endswith('?'))
     if t['ending'] in ('question', 'choice') and not q: add('FAIL', 'ending', 'ends with a question that has a real answer. Such endings had about twice the comments per view in the study')
-    if t['ending'] == 'choice' and q and not re.search(r'\b(or|which|versus)\b', (S[-2] + ' ' + e).lower() if len(S) > 1 else e.lower()): add('FAIL', 'ending', 'give two things to choose from')
+    if t['ending'] == 'choice' and q and not re.search(r'\b(or|which|versus)\b', (S[-2] + ' ' + e).lower() if len(S) > 1 else e.lower()): add('FAIL', 'ending', 'the last question must name two things with the word "or" between them, like: Twelve golems or twenty?')
     if t['ending'] == 'top' and e.endswith('?'): add('WARN', 'ending', 'ends on the biggest picture, not on a question')
     if re.search(r'what do you (guys )?think|let me know|comment (below|what)|subscribe|like and', ' '.join(S[-2:]).lower()): add('FAIL', 'ending', 'an empty call. Ask about the thing itself')
     long = [i + 1 for i, w in enumerate(W) if len(w) > 14]
