@@ -20,7 +20,7 @@ import numpy as np
 import anims, stage as st, stud_maps as sm, tiles as tl
 from mcp_studio import Studio, server
 
-H = os.path.dirname(os.path.abspath(__file__)); FF = shutil.which('ffmpeg') or 'C:/ai_engine/tools/ffmpeg.exe'; HOME = os.path.join(os.path.expanduser('~'), 'speefe-rblx'); WORLD = os.path.join(HOME, 'speefe_stud_world.rbxlx')
+H = os.path.dirname(os.path.abspath(__file__)); FF = shutil.which('ffmpeg') or 'ffmpeg'; HOME = os.path.join(os.path.expanduser('~'), 'speefe-rblx'); WORLD = os.path.join(HOME, 'speefe_stud_world.rbxlx')
 SHAPE = {'Bar': 'Block'}; SEAM = 9.   # mean difference of two strips where they overlap; a stale capture is far above it
 
 
