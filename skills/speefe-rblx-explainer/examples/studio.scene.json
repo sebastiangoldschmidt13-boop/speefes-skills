@@ -1,0 +1,28 @@
+{"name": "studio", "map": "baseplate", "at": "open", "length": 7, "mood": "studio",
+ "people": [
+  {"id": "host", "at": [0, 0, 2.3], "yaw": 0, "pose": "sit", "look": {"skin": "yellow", "shirt": "red", "pants": "dark"}},
+  {"id": "guest", "at": [8, 0, 0], "yaw": 0, "pose": "sway", "look": {"skin": "yellow", "shirt": "teal", "pants": "black"}}
+ ],
+ "actions": [
+  {"who": "host", "t": 1.0, "do": "type", "take": 1.5},
+  {"who": "guest", "t": 0.4, "do": "explain", "take": 1.6},
+  {"who": "guest", "t": 2.2, "do": "cross", "take": 0.8},
+  {"who": "guest", "t": 3.2, "do": "facepalm", "take": 0.8},
+  {"who": "guest", "t": 4.2, "do": "laugh", "take": 0.8},
+  {"who": "guest", "t": 5.2, "do": "clap", "take": 0.8},
+  {"who": "guest", "t": 6.1, "do": "float"}
+ ],
+ "visuals": [
+  {"type": "desk", "id": "table", "at": [0, 0, 0]},
+  {"type": "screen", "id": "tv", "at": [-10, 0, 6], "turn": -12, "size": [9, 6], "rows": [[0.5, "WALK: 16"], [1.2, "JUMP: 7.2"], [1.9, "GRAVITY: 196", "yellow"]]},
+  {"type": "door", "id": "gate", "at": [16, 0, 8], "text": "VIP ONLY", "state": [[2.0, "red"], [4.0, "lime"]]},
+  {"type": "chest", "id": "loot", "at": [-8, 0, -4], "turn": 0, "open": 2.5},
+  {"type": "podium", "id": "win", "at": [0, 0, 16]},
+  {"type": "crowd", "id": "fans", "at": [60, 0, 0], "n": 12, "cols": 6, "gap": 5, "do": "clap", "t": 0.2, "every": 0.15, "leave": 4.5, "lose": 5}
+ ],
+ "cameras": [
+  {"name": "set", "from": 0, "to": 3, "frame": {"who": ["host", "guest"], "angle": 0, "height": 12}},
+  {"name": "guest", "from": 3, "to": 6, "frame": {"who": "guest", "size": "medium", "angle": 0, "height": 6}},
+  {"name": "fans", "from": 2, "to": 7, "frame": {"who": "fans", "angle": 0, "height": 25}}
+ ]
+}

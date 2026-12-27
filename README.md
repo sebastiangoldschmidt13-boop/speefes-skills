@@ -57,7 +57,7 @@ Films a finished Minecraft Short in the real game, either a fact with its proof 
 
 ### [speefe-rblx-explainer](skills/speefe-rblx-explainer/SKILL.md)
 
-Films a finished Roblox Short in the real Roblox Studio, on stud maps with a working back end.
+Films a finished Roblox Short in the real Roblox Studio: your own avatar with Roblox animations, crowds, props and effects, on stud maps with a working back end.
 
 <img src="results/speefe-rblx-explainer.webp" width="260" alt="Result of speefe-rblx-explainer">
 

@@ -17,10 +17,10 @@ Exit code 0: fine. 1: a FAIL. 2: a file, a program or Studio is missing.
 # Copyright (c) 2026 Speefe. All rights reserved. No changes, no sharing: see LICENSE.
 import argparse, io, json, math, os, shutil, subprocess, sys, tempfile, time
 import numpy as np
-import stage as st, stud_maps as sm, tiles as tl
+import anims, stage as st, stud_maps as sm, tiles as tl
 from mcp_studio import Studio, server
 
-H = os.path.dirname(os.path.abspath(__file__)); FF = shutil.which('ffmpeg') or 'ffmpeg'; HOME = os.path.join(os.path.expanduser('~'), 'speefe-rblx'); WORLD = os.path.join(HOME, 'speefe_stud_world.rbxlx')
+H = os.path.dirname(os.path.abspath(__file__)); FF = shutil.which('ffmpeg') or 'C:/ai_engine/tools/ffmpeg.exe'; HOME = os.path.join(os.path.expanduser('~'), 'speefe-rblx'); WORLD = os.path.join(HOME, 'speefe_stud_world.rbxlx')
 SHAPE = {'Bar': 'Block'}; SEAM = 9.   # mean difference of two strips where they overlap; a stale capture is far above it
 
 
@@ -28,7 +28,8 @@ def lua(v):
     """A Python value as a Luau table."""
     if v is None: return 'nil'
     if isinstance(v, bool): return 'true' if v else 'false'
-    if isinstance(v, (int, float, np.floating, np.integer)): return f'{float(v):.8g}'
+    if isinstance(v, (int, np.integer)): return str(int(v))          # whole: a rounded user or animation number is somebody else's
+    if isinstance(v, (float, np.floating)): return f'{float(v):.8g}'
     if isinstance(v, str): return '"' + ''.join(c if c.isprintable() and c not in '"\\' else ''.join(f'\\{b:03}' for b in c.encode()) for c in v) + '"'
     if isinstance(v, dict): return '{' + ','.join(f'[{lua(str(k))}]={lua(x)}' for k, x in v.items() if x is not None) + '}'
     return '{' + ','.join(lua(x) for x in v) + '}'
@@ -42,15 +43,17 @@ def code(data):
 
 def things(P, S):
     o = []
-    for k, p in S.people.items(): L = p.d.get('look', {}); o.append(dict(id=k, user=p.d.get('user'), scale=p.d.get('scale', 1), face=L.get('face'), skin=st.col(L.get('skin', 'yellow')), shirt=st.col(L.get('shirt', 'blue')), pants=st.col(L.get('pants', 'lime'))))
+    for k, p in S.people.items(): L = p.d.get('look', {}); o.append(dict(id=k, user=p.d.get('user'), **(dict(tracks=anims.tracks({n for T in S.real for n, _, _ in T[k][2]})) if p.mix else {}), scale=p.d.get('scale', 1), face=L.get('face'), skin=st.col(L.get('skin', 'yellow')), shirt=st.col(L.get('shirt', 'blue')), pants=st.col(L.get('pants', 'lime'))))
     return o, [dict(id=d['id'], shape=SHAPE.get(d.get('shape', 'Block'), d.get('shape', 'Block')), size=d.get('size', [2, 2, 2]), col=st.col(d.get('color', 'white')), mat=d.get('material', 'SmoothPlastic'), alpha=d.get('alpha', 0), text=d.get('text'), font=d.get('font')) for d in S.props]
 
 
-def pack(S, f, eye, look):
+def pack(S, f, eye, look, hide=None):
     """Where everything is at a frame. The camera comes with every strip (see tiles.py)."""
     at = {}
-    for n, v in S.frame(f, eye).items(): at[n] = [] if v is None else [*v[0], *np.ravel(v[1]), *([] if '/' in n else [*v[2], v[3]])]
-    return {'at': at}
+    for n, v in S.frame(f, eye, hide).items(): at[n] = [] if v is None else [*v[0], *np.ravel(v[1]), *([] if '/' in n else [*v[2], v[3]])]
+    real = {k: dict(root=[*(p if k != hide else p + [0, -3000, 0]), *np.ravel(R)], mix=M) for k, (p, R, M) in S.real[f].items()}
+    for k in real: [at.pop(n) for n in [n for n in at if n.startswith(k + '/')]]
+    return {'at': at, **({'real': real} if real else {})}
 
 
 def cam(eye, look, strip): return {'cam': [*eye, *np.ravel(st.look_at(eye, look) @ tl.pitch(strip['pitch']))], 'fov': strip['fov']}
@@ -81,14 +84,19 @@ def read_titles():
 
 class Camera:
     """Takes finished pictures of the stage: several captures a frame, checked against each other."""
-    def __init__(s, X, width, height): s.X, s.W, s.H, s.n, s.size, s.again = X, width, height, 0, None, 0
+    def __init__(s, X, width, height): s.X, s.W, s.H, s.n, s.size, s.again, s.late = X, width, height, 0, None, 0, 0
 
     def lua(s, data): return s.X.tool('execute_luau', 120, code=code(data), datamodel_type='Edit', studio_id=s.X.id)[0]
 
     def capture(s):
         from PIL import Image
         for turn in range(4):
-            _, im = s.X.tool('screen_capture', 60, capture_id=f'S_{os.getpid()}_{s.n}', datamodel_type='Edit', studio_id=s.X.id); s.n += 1
+            for late in range(20):          # a graphics card with other work draws late: ask again for up to some minutes, nothing on the stage moves meanwhile
+                try: _, im = s.X.tool('screen_capture', 60, capture_id=f'S_{os.getpid()}_{s.n}', datamodel_type='Edit', studio_id=s.X.id); break
+                except (RuntimeError, TimeoutError) as e:
+                    if late == 19 or not running(): raise
+                    s.late += 1; print(f'  Studio is late ({str(e)[:60]}), again', flush=True) if late in (0, 5, 10) else None; time.sleep(3); s.n += 1
+            s.n += 1
             if not im: raise OSError('Studio sent no picture')
             q = np.asarray(Image.open(io.BytesIO(im[0])).convert('RGB'))
             if q[::8, ::8].std() > 8: break  # an empty view of Studio has about 2, the stud world 40 to 70
@@ -197,12 +205,12 @@ def run(P, out, a):
     os.makedirs(out, exist_ok=True); X = ready(); t0 = time.time(); people, props = things(P, S); n = 0; seam = []
     W, H = round(a.height * 9 / 16 / 2) * 2, a.height
     try:
-        unhide(sure=True); Z = Camera(X, W, H); vp = Z.lua({'do': 'build', 'people': people, 'props': props, 'time': P.get('time', '14:00') + ':00', 'map': P['map']}).replace('"', ' ').split()[-2:]; print(f'window {vp[0]} x {vp[1]} points, pictures {W} x {H}', flush=True)
+        unhide(sure=True); Z = Camera(X, W, H); vp = Z.lua({'do': 'build', 'people': people, 'props': props, 'time': P.get('time', '14:00') + ':00', 'map': P['map'], 'mood': P.get('mood') if P.get('mood') != 'day' else None, 'own': 'time' in P, 'sun': P.get('sun')}).replace('"', ' ').split()[-2:]; print(f'window {vp[0]} x {vp[1]} points, pictures {W} x {H}', flush=True)
         for c in P['cameras']:
             if a.camera and c['name'] not in a.camera.split(','): continue
             V, fr, _ = S.shots(c); idx = range(len(V)) if not a.preview else [round((len(V) - 1) * (j + .5) / a.each) for j in range(a.each)]; pics = []; enc = None; F = os.path.join(out, c['name'] + '.mp4'); dens = []
             for k, i in enumerate(idx):
-                eye, look, fov, _roll = V[i]; q, worst, d = Z.picture(pack(S, fr[i], eye, look), eye, look, fov); n += 1; seam.append(worst); dens.append(d); im = Image.fromarray(q)
+                eye, look, fov, _roll = V[i]; q, worst, d = Z.picture(pack(S, fr[i], eye, look, S.hidden(c)), eye, look, fov); n += 1; seam.append(worst); dens.append(d); im = Image.fromarray(q)
                 if a.preview or k % max(1, len(V) // 8) == 0: pics.append(im.resize((540, 960), Image.LANCZOS))
                 if a.still: im.save(os.path.join(out, f"{c['name']}_{i:04}.png"))
                 if not a.preview:
@@ -215,10 +223,12 @@ def run(P, out, a):
         try: X.tool('execute_luau', 60, code=code({'do': 'clear'}), datamodel_type='Edit', studio_id=X.id)
         except Exception as e: print('WARN | stage | was not taken down:', e)
         X.close()
-    log(P, S, out); print(f'{n} pictures in {time.time() - t0:.0f} s, capture {Z.size[1]} x {Z.size[0]}, seam difference mean {np.mean(seam):.2f}, worst {max(seam):.2f}, {Z.again} taken again'); return 0
+    log(P, S, out); print(f'{n} pictures in {time.time() - t0:.0f} s, capture {Z.size[1]} x {Z.size[0]}, seam difference mean {np.mean(seam):.2f}, worst {max(seam):.2f}, {Z.again} taken again, {Z.late} times late'); return 0
 
 
-def log(P, S, out): json.dump({'kind': 'roblox', 'fps': S.fps, 'length': P['length'], 'events': [{'name': k, 't': v} for k, v in sorted(S.events.items(), key=lambda x: (x[1] is None, x[1]))], 'cameras': {c['name']: c.get('from', 0) for c in P['cameras']}}, open(os.path.join(out, 'log.json'), 'w'), indent=1)
+def log(P, S, out):
+    Q = st.screens(S, P['cameras'])
+    json.dump({**({'screens': Q} if Q else {}), 'kind': 'roblox', 'fps': S.fps, 'length': P['length'], 'events': [{'name': k, 't': v} for k, v in sorted(S.events.items(), key=lambda x: (x[1] is None, x[1]))], 'cameras': {c['name']: c.get('from', 0) for c in P['cameras']}}, open(os.path.join(out, 'log.json'), 'w'), indent=1)
 
 
 def sketch(P, out, each, w=360, film=False):
@@ -233,7 +243,7 @@ def sketch(P, out, each, w=360, film=False):
     fr = []; n = 0; many = []
     for c in P['cameras']:
         V, g, _ = S.shots(c); n += 1; I = range(len(V)) if film else [round((len(V) - 1) * (j + .5) / each) for j in range(each)]; many.append(len(I))
-        for i in I: e, l, fov, ro = V[i]; fr.append(dict(eye=L(e), R=M(st.look_at(e, l, ro)), fov=fov, at={k: v and [L(v[0]), M(v[1]), L(v[2])] for k, v in S.frame(g[i], e).items()}))
+        for i in I: e, l, fov, ro = V[i]; fr.append(dict(eye=L(e), R=M(st.look_at(e, l, ro)), fov=fov, at={k: v and [L(v[0]), M(v[1]), L(v[2])] for k, v in S.frame(g[i], e, S.hidden(c)).items()}))
     with tempfile.TemporaryDirectory() as tmp:
         json.dump(dict(map=[dict(shape=p['shape'], col=list(p['col']), mat=p['mat'], studs=bool(p['studs']), alpha=p['alpha'], pos=L(p['pos']), R=M(p['R']), size=L(p['size']), text=p['text']) for p in S.map.parts], things=T, frames=fr), open(os.path.join(tmp, 'bake.json'), 'w')); stud_png(os.path.join(tmp, 'stud.png'))
         q = subprocess.run([B[0], '-b', '--factory-startup', '--python-exit-code', '1', '-P', os.path.join(H, 'sketch_blender.py'), '--', os.path.join(tmp, 'bake.json'), tmp, str(w), str(w * 16 // 9), os.path.join(tmp, 'stud.png')], capture_output=True, text=True, errors='replace')

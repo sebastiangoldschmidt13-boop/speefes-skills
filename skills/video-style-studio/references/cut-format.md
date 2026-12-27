@@ -62,6 +62,12 @@ Rules: only the voice of a person who said yes. The recording, `refAB.wav` and t
 | `shake`, `punch` | seconds after the cut |
 | `caption_y` | caption height (0 to 1) for this shot only, when a face sits where the words are |
 | `band` | a second clip whose lower strip is laid in, for the hot bar and hearts |
+| `crop` | `[x, y, zoom]`: a tighter fixed framing out of the same clip, x y = its middle as shares, zoom 1 to 1.8. One filmed clip gives two or three looks. With `split` only the left view; `band` stays whole |
+| `crop_to` | second `[x, y, zoom]`, reached with a smooth move over the whole shot. Without `crop` it starts at the full picture |
+| `open` | true: the first 0.25 s come out of a zoom blur, with a whoosh. Only the first shot, or a shot that starts with a new line (else WARN) |
+| `dissolve` | 0.1 to 0.25 s: crossfade from the last picture of the shot before |
+| `glitch` | true: 3 frames of split colour and shifted bands at the cut. Two within a second are a FAIL |
+| `blurfill` | true: the wide (16:9) clip in full width in the middle over its own blurred copy. Or a picture file instead: `"blurfill": "map.png"`, then leave `clip` out. Captions move to `caption_y` 0.72 |
 
 ## graphics
 `kind`, `at`, `dur` or `until`, `x` and `y` (0 to 1), `size`, `color` (w y r g a p o), `quiet` for no sound, `still` for no pop.
@@ -87,6 +93,25 @@ Rules: only the voice of a person who said yes. The recording, `refAB.wav` and t
 
 A card that repeats the spoken words gives a WARN.
 
+## picture graphics
+Same `at`, `dur`, `until`, `x`, `y`, `size`, `quiet` as above. Every picture and clip, here and in `blurfill`, is the film maker's own capture: no third-party pictures, thumbnails, memes or logos go in. A clip is held in memory for as long as it is shown (about 4 MB a frame at panel size), so keep it to a few seconds.
+
+| Kind | Fields |
+|---|---|
+| `image` | `file`: png, jpg, webp, gif, mp4, webm, beside the cut file. GIF and clips play and loop (a GIF keeps its own frame times), a clip's sound is not used. `wide`: share of the picture width (0.7), made smaller if too tall. `enter`: `pop` (default), `drop`, `rise`, `left`, `right`, `none`: 0.3 s with overshoot, a small swing and blur on the 2 fastest frames. `exit`: `fade` (default), `pop`, `up`. `frame`: `plain` (default), `card` (`title` and `text` under the picture, `color` for the title), `browser` (`title` in the bar), `phone`. `tilt` in degrees. `float`: false stops the tiny idle movement |
+| `panel` | `file`: slides in over the lower part (`side`: `top` for the upper) as a split screen with a thin line, slides out again. `share` 0.4 to 0.6 (0.5). `fit`: `cover` (default, edges cut off) or `contain` (whole picture over its blurred copy). `x`, `y`, `size` do nothing. Captions lie over it: give the shot a `caption_y` outside the panel |
+| `pill` | `text`, `icon`: `dot`, `tick`, `lock`, `star`; `color` (text, white), with `color` the icon too (yellow without). Default place 0.22, 0.11 |
+| `point` | `x`, `y`: where the tip of the red arrow lands. `from`: degrees it comes from, 0 right, 90 above, 180 left, 270 below (45). `curve`: true for a bent one. Flies in, then nudges |
+| `ringmark` | `x`, `y`, `rx`, `ry` (both as shares of the width): an ellipse drawn by hand in 0.4 s, `color` (r) |
+| `forbid` | red see-through no-sign at `x`, `y`; `size` |
+| `count` | counts from `start` (0) to `end`, `unit` behind the number, `digits`, `take` seconds, `text` on a dark pill under it, `color` |
+| `emoji` | `text`: an emoji, drawn with the Segoe UI Emoji font of this PC; without the font a WARN and nothing. Joined emoji come apart |
+| `steps` | `items`, `now` (counted from 1): a row of pills at the top, the current one lit |
+
+`check`: FAIL for a missing file or an unknown `enter`, `exit`, `frame` name. WARN when one of these covers the caption line, or lies over another graphic for more than 0.3 s (`point`, `ringmark`, `forbid` may lie on things). Keep important things out of the lowest 18 % and the right 12 % below the middle.
+
+A `point` in a `spot` shot is not darkened: graphics lie over the shot's effects.
+
 ## sounds
 `sound`: whoosh, cut, pop, click, tick, key, chime, boom, stamp, riser, swell, place, step, dig, pass, cards, shutter; `game:block.slime_block.fall` plays the sound from the owner's Minecraft; or a file. `gain`, `after`. Shots and graphics bring their own sounds.
 
@@ -94,11 +119,19 @@ New since 2026-12-25: `suck` (air before a hit, ends on its moment), `drop` (the
 
 `"sound_design": true` places them by itself: every impact gets `suck` before it, a short hole in the game's own sound and a hit after it, the last impact also `drop`; levels climb with `ding`; a number that falls ticks faster; a bar that falls to a quarter or less brings `heart`; `freeze` brings `halt`; `spot` brings `swell`. Leave `auto_sounds` off then. A graphic with `quiet` stays silent. Shot field `hush: 0.4` makes the hole at that second without an impact.
 
+Picture graphics and `open` bring their own sounds: whoosh for what flies in (`panel`, `point`, `image` with drop, rise, left, right), pop for the rest, ticks while a `count` runs. `quiet` and `enter: none` stay silent. `sparkle` is never placed by itself.
+
 ## Words
 With whisper.cpp on the computer (`WHISPER_CLI`, `WHISPER_MODEL`, or found by itself) each word is timed from the real voice. Without it the time is shared out by the length of the words: fine for cuts, rough for a hit on one word.
 
 ## captions
 `size`, `y` (middle of the line, 0 to 1), `words` (3), `keys` (word to colour), `caps`: true for capitals as in a Minecraft film, `on`: false. A shot's `caption_y` wins over `y`.
+
+| Field | Meaning |
+|---|---|
+| `pop` | true: the words grow from 0.7 to 1 within 2 frames |
+| `box` | true: a dark box behind the line (default false) |
+| `sing` | true: the word being spoken is brighter and larger than the rest of its line (in a `minecraft` film only brighter) |
 
 ## A `minecraft` film
 

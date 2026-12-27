@@ -64,6 +64,7 @@ for i, F in enumerate(B['frames']):
     e, R, fov = F['eye'], F['R'], F['fov']; cam.matrix_world = Matrix.Translation(Y @ Vector(e)) @ (Y @ Matrix(R)).to_4x4(); cam.data.angle_y = math.radians(fov)
     for n, o in D.items():
         q = F['at'].get(n); o.hide_render = q is None
+        for x in eyes.get(n, []): x.hide_render = q is None
         if q is None: continue
         if n in base: k = min(q[2][0] / max(.1, base[n].x), q[2][1] / max(.1, base[n].y)); o.matrix_world = Matrix.Translation(Y @ Vector(q[0])) @ (Y @ Matrix(q[1])).to_4x4() @ Matrix.Diagonal((k, k, k, 1))
         elif n in eyes:

@@ -14,11 +14,12 @@ Exit code 0: fine. 1: a FAIL. 2: a file, a program or a skill is missing.
 import argparse, difflib, functools, glob, json, math, os, re, shutil, subprocess, sys, tempfile, wave, zipfile
 import numpy as np
 
-H = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.expanduser('~'); FF = shutil.which('ffmpeg') or 'ffmpeg'; W, T = 1080, 1920; GAP = .07; EARLY = .08; CAP = .12
+H = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.expanduser('~'); FF = shutil.which('ffmpeg') or 'ffmpeg'; W, T = 1080, 1920; H_ = T; GAP = .07; EARLY = .08; CAP = .12
 COL = dict(w=(255, 255, 255), y=(255, 216, 61), r=(255, 76, 76), g=(104, 232, 104), a=(84, 226, 240), p=(206, 122, 255), o=(255, 158, 54))
 GRAPHICS = ('text', 'card', 'key', 'timer', 'chat', 'toast', 'bar', 'stamp', 'mark', 'board', 'died', 'flash', 'iris'); SOUNDS = ('whoosh', 'cut', 'pop', 'click', 'tick', 'key', 'chime', 'boom', 'stamp', 'riser', 'swell', 'place', 'step', 'dig', 'pass', 'cards', 'shutter')
 GRAPHICS = (*GRAPHICS, 'label', 'inset', 'no', 'item', 'tooltip', 'ruler', 'level', 'note', 'versus'); SOUNDS = (*SOUNDS, 'suck', 'drop', 'heart', 'ding', 'rumble', 'halt', 'sparkle')
 STORY = ('impact', 'freeze', 'slide', 'fringe', 'dim', 'puff', 'confetti', 'lines', 'spot', 'gray')      # what story.py does to a shot
+NEW = ('image', 'panel', 'pill', 'point', 'ringmark', 'forbid', 'count', 'emoji', 'steps'); GRAPHICS = (*GRAPHICS, *NEW); SHOT_NEW = {'crop', 'crop_to', 'open', 'dissolve', 'glitch', 'blurfill'}      # what overlay.py does
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 words_of = lambda s: [w for w in s.split() if norm(w)]
 
@@ -32,6 +33,10 @@ def skill(name, module):
             if d not in sys.path: sys.path.insert(0, d)
             return __import__(module)
     raise OSError(f'the skill {name} is not installed: {module}.py is missing')
+
+
+def overlay():
+    sys.path.insert(0, H); import overlay as m; return m
 
 
 # ---------- the script
@@ -181,7 +186,9 @@ def matrix(f):
 
 def shots(P, O, end):
     A = []
-    for s in P['shots']: t = moment(P, s['at'], O); A.append({**s, '_t': max(0., t - EARLY) if t > 0 else 0.})
+    for s in P['shots']:
+        t = moment(P, s['at'], O); pic = {'clip': 'room', 'push': .04} if isinstance(s.get('blurfill'), str) else {}      # a picture needs no clip and must not stand still
+        A.append({**pic, **({'caption_y': .72} if s.get('blurfill') else {}), **s, '_t': max(0., t - EARLY) if t > 0 else 0.})
     for a, b in zip(A, A[1:] + [{'_t': end}]): a['_e'] = b['_t']
     return A
 
@@ -214,7 +221,7 @@ def check(P, film=True):
                 if need > L + .12: add('FAIL', n, f'needs {need:.2f} s of {src}, which has {L:.2f} s')
                 if s.get('speed', 1) < 1 and fps * s['speed'] < P.get('fps', 30) * .95: add('WARN', n, f'slow motion from {fps:.0f} pictures a second will stutter')
         except (OSError, ValueError) as e: add('FAIL', n, str(e))
-        if i and A[i - 1]['clip'] == s['clip'] and isinstance(s.get('from', 0), (int, float)) and s.get('from', 0) == A[i - 1].get('from', 0): add('WARN', n, 'shows the same moment as the shot before')
+        if i and A[i - 1]['clip'] == s['clip'] and isinstance(s.get('from', 0), (int, float)) and s.get('from', 0) == A[i - 1].get('from', 0) and s.get('crop') == A[i - 1].get('crop'): add('WARN', n, 'shows the same moment as the shot before')
     for i, g in enumerate(P.get('graphics', [])):
         n = f'graphic {i + 1}'
         if g.get('kind') not in GRAPHICS: add('FAIL', n, 'kind must be one of ' + ', '.join(GRAPHICS)); continue
@@ -227,6 +234,7 @@ def check(P, film=True):
         try: moment(P, s['at'], O)
         except ValueError as e: add('FAIL', f'sound {i + 1}', str(e))
         if s['sound'] not in SOUNDS and not (is_mc(P) and s['sound'] in MC_SOUNDS) and not s['sound'].startswith('game:') and not os.path.exists(rel(P, s['sound'])): add('FAIL', f'sound {i + 1}', f"{s['sound']} is no file and none of " + ', '.join(SOUNDS))
+    if any(SHOT_NEW & s.keys() for s in A) or any(g.get('kind') in NEW for g in P.get('graphics', [])): o += overlay().check(sys.modules[__name__], P, O, S, A, end)
     keys = {norm(k) for q in P.get('captions', {}).get('keys', {}) for k in q.split()}; miss = [k for k in keys if k not in {norm(w[0]) for w in O}]
     if miss: add('WARN', 'captions', 'key words that nobody says: ' + ', '.join(sorted(miss)))
     return o
@@ -283,7 +291,11 @@ def mc_captions(P, O, end):
         a = max(0., g[0][1] - MC_CAP) if i else 0.; b = G[i + 1][0][1] - MC_CAP if i + 1 < len(G) else min(end, g[-1][2] + .6)
         ws = tuple((re.sub(r'^["\']+|[.,:;?!"]+$', '', w[0]).upper(), MC_COL.get(keys.get(norm(w[0]), 'w'), MC_COL['w'])) for w in g); px = c.get('size', 7); q = mc_words(ws, px)
         if q.shape[1] > 1000: q = mc_words(ws, max(1, px - 2))
-        o.append((a, b, q))
+        if not c.get('sing'): o.append((a, b, q, a) if c.get('pop') or c.get('box') else (a, b, q)); continue
+        T_ = [a, *(max(a, w[1] - .05) for w in g[1:]), b]
+        for n_ in range(len(g)):
+            d = tuple((s, col if m == n_ else tuple(v * 3 // 5 for v in col)) for m, (s, col) in enumerate(ws))
+            if T_[n_ + 1] > T_[n_]: o.append((T_[n_], T_[n_ + 1], mc_words(d, px if q.shape[1] <= 1000 else max(1, px - 2)), a))
     return o
 
 
@@ -380,6 +392,7 @@ def mc_sound(P, O, A, end, folder, R):
     E = [(s['_t'], 'whoosh', .9) for i, s in enumerate(A) if i and s.get('whip')] + [(s['_t'] - .02, 'pop', 1.2) for s in A if s.get('burst')]; other = []
     if P.get('auto_sounds'):
         E += [(s['_t'] + h, 'boom', .8) for s in A for h in s.get('shake', [])] + [(span(P, g, O, end)[0] + .03, 'pop', .8) for g in P.get('graphics', []) if g['kind'] in ('text', 'card') and not g.get('quiet')]
+    if any(s.get('open') for s in A) or any(g.get('kind') in NEW for g in P.get('graphics', [])): E += overlay().sounds(sys.modules[__name__], P, O, A, end)
     if P.get('sound_design', False): E += story().design(sys.modules[__name__], P, O, A, end)
     E += [(moment(P, s['at'], O) + s.get('after', 0), s['sound'], s.get('gain', 1)) for s in P.get('sounds', [])]
     for t, d in story().hushes(sys.modules[__name__], P, O, A):            # a short hole in the game's own sound right before a hit makes the hit bigger
@@ -491,12 +504,17 @@ def paint(P, im, t, G, C, font):
     own = next((y for a, b, y in P.get('_capy', []) if a <= t < b), None)      # a shot with its own caption height
     if own is not None: y0 = own * T
     if mc:
-        for a, b, q in C:
-            if a <= t < b: y = P.get('captions', {}).get('y') if own is None else own; over(im, q, (W - q.shape[1]) // 4 * 2, MC_TOP if y is None else round(y * T - q.shape[0] / 2)); break
+        for a, b, q, *line in C:
+            if a <= t < b:
+                y = P.get('captions', {}).get('y') if own is None else own
+                if line: overlay().mc_caption(sys.modules[__name__], P, im, t, line[0], q, y)
+                else: over(im, q, (W - q.shape[1]) // 4 * 2, MC_TOP if y is None else round(y * T - q.shape[0] / 2))
+                break
         C = []
     for a, b, g, cache in G:
         if not a <= t < b: continue
         u = t - a; k = g['kind']
+        if k in NEW: overlay().draw(sys.modules[__name__], P, im, g, u, b - a, cache, font); continue
         if k == 'flash': f = max(0, 1 - u / max(.05, b - a)) * g.get('strength', .85); im[:] = (im * (1 - f) + 255 * f).astype(np.uint8); continue
         if k == 'iris':
             yy, xx = np.ogrid[:T, :W]; e = min(1, u / .25, (b - t) / .25); r = 1400 + (g.get('radius', 260) - 1400) * e * e * (3 - 2 * e); im[(xx - g.get('x', .5) * W) ** 2 + (yy - g.get('y', .4) * T) ** 2 > r * r] = 0; continue
@@ -506,8 +524,9 @@ def paint(P, im, t, G, C, font):
         if key not in cache: cache[key] = graphic(P, g, u, b - a, font)
         s = 1 + .4 * max(0, 1 - u / .07) if k == 'stamp' else 1 if g.get('still') else min(1, .25 + u / .13 * .87) if u < .13 else 1 + .12 * max(0, 1 - (u - .13) / .1); al = min(1, (b - t) / .08) if b - a > .3 else 1
         q = cache[key]; fit = min(1., W * .92 / q.shape[1]); lay(im, q, g.get('x', .5) * W, g.get('y', {'chat': .8, 'toast': .12, 'died': .42}.get(k, .24)) * T, s * fit, al)
-    for a, b, ws in C:
+    for a, b, ws, *starts in C:
         if a <= t < b:
+            if starts: overlay().caption(sys.modules[__name__], P, im, t, a, ws, starts[0], y0); break
             tot = sum(q.shape[1] for q in ws) + 26 * (len(ws) - 1); k = min(1, W * .9 / tot) * (1 + .1 * max(0, 1 - (t - a) / .09)); x = W / 2 - tot * k / 2
             for q in ws: lay(im, q, x + q.shape[1] * k / 2, y0, k); x += (q.shape[1] + 26) * k
             break
@@ -519,8 +538,9 @@ def captions(P, O, font):
     while i < len(O):
         j = i + 1
         while j < len(O) and j - i < n and O[j][3] == O[i][3] and not re.search(r'[,.!?]$', O[j - 1][0]) and sum(len(w[0]) for w in O[i:j + 1]) + j - i <= 17 and O[j][1] - O[j - 1][2] < .35: j += 1
-        o.append((O[i][1], O[j - 1][2], [letters(re.sub(r'[,.]+$', '', w[0]).upper() if c.get('caps') else re.sub(r'[,.]+$', '', w[0]), size, COL.get(keys.get(norm(w[0]), 'w'), COL['w']), font) for w in O[i:j]])); i = j
-    return [(max(0, a - CAP), (o[k + 1][0] - CAP) if k + 1 < len(o) and o[k + 1][0] - b < .4 else b + .15, ws) for k, (a, b, ws) in enumerate(o)]
+        o.append((O[i][1], O[j - 1][2], [letters(re.sub(r'[,.]+$', '', w[0]).upper() if c.get('caps') else re.sub(r'[,.]+$', '', w[0]), size, COL.get(keys.get(norm(w[0]), 'w'), COL['w']), font) for w in O[i:j]], [w[1] for w in O[i:j]])); i = j
+    live = any(c.get(x) for x in ('pop', 'box', 'sing'))
+    return [(max(0, a - CAP), (o[k + 1][0] - CAP) if k + 1 < len(o) and o[k + 1][0] - b < .4 else b + .15, ws, *([st] if live else [])) for k, (a, b, ws, st) in enumerate(o)]
 
 
 # ---------- the picture
@@ -580,12 +600,15 @@ def picture(P, O, A, end, out, font):
     for i, s in enumerate(A):
         a, b = n0, N if i == len(A) - 1 else min(N - 1, round(s['_e'] * fps) + late); n0 = b; s = {**s, '_mc': mc, '_whip_next': i + 1 < len(A) and bool(A[i + 1].get('whip'))}; dark = s['clip'] == 'room'; f, at = (None, 0.) if dark else (scene_log(P, s['clip'])[0], clip_time(P, s['clip'], s.get('from', 0))); v = s.get('speed', 1.); half = s.get('split'); z = dict(w=W // 2, h=T, look=s.get('grade')) if half else dict(look=s.get('grade')); src = story().room(b - a, a / fps, fps, z.get('w', W), T, s.get('tint', (70, 230, 170))) if dark else frames(f, at, b - a, fps, v, **z); band = None
         if half: other = frames(scene_log(P, half['clip'])[0], clip_time(P, half['clip'], half.get('from', 0)), b - a, fps, v, **z)
+        if s.get('blurfill'): src = overlay().blurfill(sys.modules[__name__], P, s, f, at, b - a, fps, v, z.get('w', W), T, z.get('look'))
+        elif (s.get('crop') or s.get('crop_to')) and not dark: src = overlay().cropped(sys.modules[__name__], s, f, at, b - a, fps, v, z.get('w', W), T, z.get('look'))
         if s.get('band'): bf, _, _ = scene_log(P, s['band']); bh = round(T * .32); band = frames(bf, clip_time(P, s['band'], s.get('from', 0)), b - a, fps, v, 'iw/2:ih*0.16:iw/4:ih*0.84', W, bh)
         for j, im in enumerate(src):
             if half: im = np.concatenate([im, next(other)], 1); im[:, W // 2 - 2:W // 2 + 2] = 235
             t = (a + j) / fps; im = grade(im, s, j / fps, (b - a) / fps, prev if s.get('whip') else None)
             if any(k in s for k in STORY): im = story().shot(im, s, j / fps, prev)
             if band is not None: im[T - bh:] = next(band)
+            if s.get('open') or s.get('dissolve') or s.get('glitch'): im = overlay().cut(sys.modules[__name__], im, s, j, fps, prev)
             if j == b - a - 1: keep = im.copy()
             if who: im = who.paint(im, t)
             im = paint(P, im, t, G, C, font); enc.stdin.write(im.tobytes())
@@ -617,6 +640,7 @@ def sound(P, O, S, A, end, folder):
         if s.get('burst'): add(s['_t'], 'pop', 1.)
         [add(s['_t'] + h, 'boom', .8) for h in s.get('shake', [])]
     for g in P.get('graphics', []): k = {'text': 'pop', 'card': 'pop', 'mark': 'chime' if g.get('ok', True) else 'stamp', 'stamp': 'stamp', 'toast': 'chime', 'key': 'key', 'chat': 'tick', 'board': 'cards', 'died': 'boom'}.get(g['kind']); k and not g.get('quiet') and add(span(P, g, O, end)[0] + .03, k, .8)
+    if any(s.get('open') for s in A) or any(g.get('kind') in NEW for g in P.get('graphics', [])): [add(t, n_, g) for t, n_, g in overlay().sounds(sys.modules[__name__], P, O, A, end)]
     files = []
     for s in P.get('sounds', []):
         t = moment(P, s['at'], O) + s.get('after', 0)
@@ -648,7 +672,7 @@ def make(P, out):
         q = subprocess.run([FF, '-v', 'error', '-y', '-i', v, '-i', m, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', *af, '-ar', '48000', '-movflags', '+faststart', out], capture_output=True, text=True)
         if q.returncode: raise OSError(q.stderr[-300:])
     if mc: lu, tp = measure(out)
-    fx = [[round(s['_t'] - .15, 3), round(s['_t'] + .15, 3), 'whip' if s.get('whip') else 'cut'] for s in A[1:]] + [[round(s['_t'] + h, 3), round(s['_t'] + h + .9, 3), 'shake'] for s in A for h in s.get('shake', [])]
+    fx = [[round(s['_t'] - .15, 3), round(s['_t'] + .15, 3), 'whip' if s.get('whip') else 'cut'] for s in A[1:]] + [[round(s['_t'] + h, 3), round(s['_t'] + h + .9, 3), 'shake'] for s in A for h in s.get('shake', [])] + [[round(s['_t'], 3), round(s['_t'] + .3, 3), 'open'] for s in A if s.get('open')]
     json.dump({'skip': fx}, open(os.path.splitext(out)[0] + '_fx.json', 'w'))       # what check_smooth.py of the Scene Engine must not take for faults
     from PIL import Image
     n = 8; h, w = first[0].shape[:2]; I = np.zeros((h * -(-len(first) // n), w * n, 3), np.uint8)

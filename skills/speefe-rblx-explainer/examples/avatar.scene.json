@@ -1,0 +1,230 @@
+{
+ "name": "avatar",
+ "map": "baseplate",
+ "at": "open",
+ "length": 9.6,
+ "mood": "day",
+ "people": [
+  {
+   "id": "me",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "user": 1
+  }
+ ],
+ "actions": [
+  {
+   "who": "me",
+   "t": 0.0,
+   "do": "explain"
+  },
+  {
+   "who": "me",
+   "t": 1.2,
+   "do": "cross"
+  },
+  {
+   "who": "me",
+   "t": 2.0,
+   "do": "shrug"
+  },
+  {
+   "who": "me",
+   "t": 3.0,
+   "do": "walk",
+   "to": [
+    10,
+    0,
+    -2
+   ],
+   "id": "go"
+  },
+  {
+   "who": "me",
+   "t": 4.4,
+   "do": "lookup"
+  },
+  {
+   "who": "me",
+   "t": 5.2,
+   "do": "facepalm"
+  },
+  {
+   "who": "me",
+   "t": 6.0,
+   "do": "shock"
+  },
+  {
+   "who": "me",
+   "t": 6.8,
+   "do": "cheer"
+  },
+  {
+   "who": "me",
+   "t": 7.8,
+   "do": "jump"
+  },
+  {
+   "who": "me",
+   "t": 8.6,
+   "do": "present"
+  }
+ ],
+ "visuals": [
+  {
+   "type": "ladder",
+   "id": "up",
+   "at": [
+    14,
+    0,
+    8
+   ],
+   "size": [
+    3,
+    3
+   ],
+   "steps": [
+    [
+     0.2,
+     1
+    ],
+    [
+     1.5,
+     4
+    ],
+    [
+     3.2,
+     9
+    ]
+   ]
+  },
+  {
+   "type": "crowd",
+   "id": "fans",
+   "at": [
+    -12,
+    0,
+    18
+   ],
+   "n": 10,
+   "cols": 5,
+   "gap": 3.4,
+   "do": "cheer",
+   "t": 0.4,
+   "leave": 5.0,
+   "lose": 6
+  },
+  {
+   "type": "boom",
+   "id": "b",
+   "at": [
+    14,
+    4,
+    8
+   ],
+   "t": 5.6
+  },
+  {
+   "type": "door",
+   "id": "d",
+   "at": [
+    -13,
+    0,
+    8
+   ],
+   "text": "VIP",
+   "color": "red",
+   "state": [
+    [
+     4.0,
+     "lime"
+    ]
+   ]
+  },
+  {
+   "type": "bubble",
+   "id": "say",
+   "follow": "me",
+   "text": "WAIT",
+   "t": 6.0,
+   "until": 7.0,
+   "up": 6.8
+  },
+  {
+   "type": "aura",
+   "id": "au",
+   "follow": "me",
+   "t": 7.4
+  }
+ ],
+ "cameras": [
+  {
+   "name": "talk",
+   "from": 0,
+   "to": 3,
+   "frame": {
+    "who": "me",
+    "size": [
+     "close",
+     "medium"
+    ],
+    "angle": 15,
+    "height": 4
+   },
+   "take": 0.3,
+   "snap": true,
+   "drift": 0.05
+  },
+  {
+   "name": "behind",
+   "from": 2.8,
+   "to": 5.4,
+   "chase": {
+    "who": "me",
+    "back": 12,
+    "up": 5,
+    "orbit": 50
+   }
+  },
+  {
+   "name": "wide",
+   "from": 0,
+   "to": 9.5,
+   "frame": {
+    "who": [
+     0,
+     3,
+     6
+    ],
+    "size": "wide",
+    "angle": 0,
+    "height": 8,
+    "around": "map"
+   }
+  },
+  {
+   "name": "front",
+   "from": 4.4,
+   "to": 9.5,
+   "frame": {
+    "who": "me",
+    "size": "full",
+    "angle": -20,
+    "height": 5
+   }
+  },
+  {
+   "name": "eyes",
+   "from": 3.0,
+   "to": 4.4,
+   "eyes": {
+    "who": "me"
+   }
+  }
+ ],
+ "sun": "front"
+}

@@ -1,0 +1,26 @@
+{"name": "ladder", "map": "baseplate", "at": "open", "length": 7, "time": "14:00",
+ "people": [{"id": "me", "at": [-2, 0, 0], "yaw": 0, "look": {"skin": "yellow", "shirt": "blue", "pants": "lime"}}],
+ "actions": [
+  {"who": "me", "t": 0.3, "do": "lookup", "take": 2.2},
+  {"who": "me", "t": 2.6, "do": "shock", "take": 1.0},
+  {"who": "me", "t": 3.7, "do": "run", "to": [-2, 0, 14]},
+  {"who": "me", "after": "me.run.arrive", "do": "shrug", "take": 0.6},
+  {"who": "me", "t": 5.4, "do": "lookup", "to": [3, 0, 0]}
+ ],
+ "visuals": [
+  {"type": "ladder", "id": "up", "at": [3, 0, 0], "size": [2, 2], "axis": "y", "steps": [[0.3, 1], [1.1, 2], [1.8, 5], [2.6, 10]]},
+  {"type": "ring", "id": "hit", "at": [3, 0, 0], "t": 2.6, "size": 9},
+  {"type": "sparks", "id": "spk", "at": [3, 10.5, 0], "t": 2.65},
+  {"type": "boom", "id": "bang", "at": [3, 11, 0], "t": 3.3},
+  {"type": "bubble", "id": "say", "follow": "me", "t": 2.8, "until": 3.6, "text": "TEN STUDS?!"},
+  {"type": "aura", "id": "glow", "follow": "me", "t": 3.7, "until": 5.6},
+  {"type": "trail", "id": "tail", "follow": "me", "t": 3.7},
+  {"type": "beam", "id": "goal", "at": [-2, 0, 14], "t": 3.8, "until": 5.1, "size": [4, 30]}
+ ],
+ "cameras": [
+  {"name": "wide", "from": 0, "to": 2.6, "frame": {"who": ["me", [5, 0, 0], [5, 8, 0], [1, 8, 0]], "angle": 0, "height": 10}, "drift": 0.06, "hand": 0.008},
+  {"name": "pull", "from": 2.6, "to": 3.7, "frame": {"who": "me", "size": ["close", "huge"], "angle": -20, "height": 8, "head": 6}, "take": 0.25, "snap": true},
+  {"name": "behind", "from": 3.7, "to": 5.2, "chase": {"who": "me", "back": 16, "up": 8, "orbit": 40}},
+  {"name": "mine", "from": 5.2, "to": 7, "eyes": {"who": "me"}}
+ ]
+}
