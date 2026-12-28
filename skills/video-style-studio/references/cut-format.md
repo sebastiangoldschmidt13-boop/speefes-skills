@@ -75,7 +75,7 @@ Rules: only the voice of a person who said yes. The recording, `refAB.wav` and t
 | Kind | Fields |
 |---|---|
 | `text`, `card` | `text`, new lines with `\n` |
-| `key` | `text`: a key that is pressed |
+| `key` | a key that is pressed: `text` ("SPACE") |
 | `bar` | `start`, `end`, `text`, `wait`, `take`: health, progress |
 | `timer` | `start`, `end`, `unit`, `digits`, `take` |
 | `mark` | `ok`: tick or cross |
@@ -108,7 +108,16 @@ Same `at`, `dur`, `until`, `x`, `y`, `size`, `quiet` as above. Every picture and
 | `emoji` | `text`: an emoji, drawn with the Segoe UI Emoji font of this PC; without the font a WARN and nothing. Joined emoji come apart |
 | `steps` | `items`, `now` (counted from 1): a row of pills at the top, the current one lit |
 
-`check`: FAIL for a missing file or an unknown `enter`, `exit`, `frame` name. WARN when one of these covers the caption line, or lies over another graphic for more than 0.3 s (`point`, `ringmark`, `forbid` may lie on things). Keep important things out of the lowest 18 % and the right 12 % below the middle.
+For a list film (`desk_film.py` of `speefe-rblx-explainer` places them by itself, except `stat`). Fields in bold are needed. All take `x`, `y` (middle), `size` (1), `quiet`, and stay 1.2 s without `dur` or `until`.
+
+| Kind | What | Fields and what they are without you |
+|---|---|---|
+| `chapters` | where are we: a row of numbers in a dark pill, the current one open with its name | **`items`**: the names. `now` (1): counted from 1, 0 opens none. `color` (a): the open one. `line` (none): a small line above, in capitals. `stay` (false): true is there at once, without slide and sound. `stays` (false): true does not fade out, so that the next one can take over. Place 0.5, 0.085 |
+| `big` | key words, big, no box | **`text`**: a word with a star in front is coloured: `"3 small *habits*"`. New lines with `\n`. `color` (y): the starred word, all others are white. Too long a line gets smaller. Place 0.5, 0.2 |
+| `stat` | a dark panel: what is counted, the number, a bar that fills | **`end`**. `start` (0). `text` (none): what is counted, shown in capitals. `unit` (none): behind the number. `digits` (0). `of` (none): the whole, shown as "/ 100"; the bar is full there, without it at the larger one of `start` and `end`. `take`: seconds it counts (1.2, at most 60 % of its time). `wide` (0.82): share of the picture width. `color`: number and bar; without it a yellow number, white while it counts, and a light blue bar. Place 0.5, 0.2 |
+| `recap` | a picture out of the film as a card with its number: comes up big, then flies into a row | **`file`**: a clip or picture beside the cut file. `from` (0.5): second in the clip. `n` (1) and `of` (3): which card of how many. `text` (none): its name. `color` (a): frame and number. `row` (0.2): height of the row. `hold` (0.55): seconds before it flies, the flight takes 0.28 s. `zoom` (1.25), `cx`, `cy` (0.5): the part of the picture that is shown. Comes up at 0.5, 0.42. Give all cards of a row the same `until` |
+
+`check`: FAIL for a missing file or an unknown `enter`, `exit`, `frame` name. WARN when one of these covers the caption line, or lies over another graphic for more than 0.3 s (`point`, `ringmark`, `forbid` may lie on things). `recap` moves, so nothing warns when it covers something. A `from` behind the end of the clip gives a black card, also without a warning. Keep important things out of the lowest 18 % and the right 12 % below the middle.
 
 A `point` in a `spot` shot is not darkened: graphics lie over the shot's effects.
 
@@ -119,7 +128,7 @@ New since 2026-12-25: `suck` (air before a hit, ends on its moment), `drop` (the
 
 `"sound_design": true` places them by itself: every impact gets `suck` before it, a short hole in the game's own sound and a hit after it, the last impact also `drop`; levels climb with `ding`; a number that falls ticks faster; a bar that falls to a quarter or less brings `heart`; `freeze` brings `halt`; `spot` brings `swell`. Leave `auto_sounds` off then. A graphic with `quiet` stays silent. Shot field `hush: 0.4` makes the hole at that second without an impact.
 
-Picture graphics and `open` bring their own sounds: whoosh for what flies in (`panel`, `point`, `image` with drop, rise, left, right), pop for the rest, ticks while a `count` runs. `quiet` and `enter: none` stay silent. `sparkle` is never placed by itself.
+Picture graphics and `open` bring their own sounds: whoosh for what flies in (`panel`, `point`, `image` with drop, rise, left, right), pop for the rest, ticks while a `count` or `stat` runs, a click for `chapters`, a pop for `key` (with the sound of a key press), a pop and a whoosh for `recap`. `quiet` and `enter: none` stay silent. `sparkle` is never placed by itself.
 
 ## Words
 With whisper.cpp on the computer (`WHISPER_CLI`, `WHISPER_MODEL`, or found by itself) each word is timed from the real voice. Without it the time is shared out by the length of the words: fine for cuts, rough for a hit on one word.

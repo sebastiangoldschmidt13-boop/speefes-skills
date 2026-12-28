@@ -4,7 +4,7 @@ Tool: `python tools/script_types.py list | show TYPE | pick DAILY_FOLDER | new T
 
 ## Where they come from
 
-The owner's wish (2026-12-25): more kinds of scripts, made like one creator makes them. Studied: 60 videos by their numbers, 29 by picture and sound, 25 by what is said. Shapes and habits only. Nothing of theirs is copied: no sentence, set, skin, mod, figure or title, and no "dap", moonwalk or snow angel films from us.
+The owner's wish (2026-12-25): more kinds of scripts, made like one big account makes them. Studied: 60 videos by their numbers, 29 by picture and sound, 25 by what is said. Shapes and habits only. Nothing of theirs is copied: no sentence, set, skin, mod, figure or title, and no "dap", moonwalk or snow angel films from us.
 
 | Seen in their films | Value | What we do |
 |---|---|---|

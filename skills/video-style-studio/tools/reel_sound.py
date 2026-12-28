@@ -218,6 +218,7 @@ def fx(name, v, i, length=None):
     if name == 'step': return q(D.norm(D.filt(D.noise(N(.12), r), 'bp', 700 * j(.2), .7) * D.decay(N(.12), .06) + grains(.12, 220, 2300, .5).sum(0)[:N(.12)] * .35))
     if name == 'dig': return q(D.norm(modes(410 * j(.08), (1, 1.62, 2.7, 4.4), .09, (1, .7, .5, .3), .0011, .3, .6) + np.pad(grains(.22, 150, 1700, .8).sum(0), (0, N(.3)))[:N(.3)] * .3))
     if name == 'place': return q(D.norm(modes((330, 392, 494, 294)[i % 4] * j(.03), (1, 2.1, 3.3), .11, (1, .4, .2), .0022, .25, .3) + D.filt(D.noise(N(.25), r), 'lp', 1500, .7) * D.decay(N(.25), .03) * .3))
+    if name in sfx_more.MORE: return sfx_more.MORE[name](i, length)
     raise ValueError('no sound called ' + name)
 
 
@@ -366,6 +367,7 @@ def effects(C):
 
 PEAK = {'suck': 1., 'whoosh': .55, 'riser': 0, 'pass': .3}                           # share of the sound that comes before the cut, so its loudest point lands on it
 LOUD = {'suck': .26, 'drop': .60, 'heart': .42, 'ding': .20, 'rumble': .34, 'halt': .24, 'sparkle': .14, 'whoosh': .34, 'cut': .34, 'pass': .34, 'boom': .62, 'riser': .22, 'swell': .16, 'tick': .20, 'key': .13, 'click': .34, 'pop': .26, 'clink': .24, 'needle': .30, 'shutter': .36, 'buzz': .20, 'page': .28, 'tear': .30, 'cards': .30, 'stamp': .46, 'film': .20, 'grain': .13, 'beat': .5, 'chime': .26, 'step': .16, 'dig': .28, 'place': .24, 'cry': .2, 'ambience': .1, 'motor': .13}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sfx_more; LOUD.update(sfx_more.LOUD); PEAK.update(sfx_more.PEAK)
 
 
 def true_peak(x):

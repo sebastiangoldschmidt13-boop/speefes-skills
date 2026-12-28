@@ -18,8 +18,9 @@ H = os.path.dirname(os.path.abspath(__file__)); HOME = os.path.expanduser('~'); 
 COL = dict(w=(255, 255, 255), y=(255, 216, 61), r=(255, 76, 76), g=(104, 232, 104), a=(84, 226, 240), p=(206, 122, 255), o=(255, 158, 54))
 GRAPHICS = ('text', 'card', 'key', 'timer', 'chat', 'toast', 'bar', 'stamp', 'mark', 'board', 'died', 'flash', 'iris'); SOUNDS = ('whoosh', 'cut', 'pop', 'click', 'tick', 'key', 'chime', 'boom', 'stamp', 'riser', 'swell', 'place', 'step', 'dig', 'pass', 'cards', 'shutter')
 GRAPHICS = (*GRAPHICS, 'label', 'inset', 'no', 'item', 'tooltip', 'ruler', 'level', 'note', 'versus'); SOUNDS = (*SOUNDS, 'suck', 'drop', 'heart', 'ding', 'rumble', 'halt', 'sparkle')
+sys.path.insert(0, H); import sfx_more; SOUNDS = (*SOUNDS, *sfx_more.MORE)
 STORY = ('impact', 'freeze', 'slide', 'fringe', 'dim', 'puff', 'confetti', 'lines', 'spot', 'gray')      # what story.py does to a shot
-NEW = ('image', 'panel', 'pill', 'point', 'ringmark', 'forbid', 'count', 'emoji', 'steps'); GRAPHICS = (*GRAPHICS, *NEW); SHOT_NEW = {'crop', 'crop_to', 'open', 'dissolve', 'glitch', 'blurfill'}      # what overlay.py does
+NEW = ('image', 'panel', 'pill', 'point', 'ringmark', 'forbid', 'count', 'emoji', 'steps', 'chapters', 'big', 'stat', 'recap', 'sticker', 'picture'); GRAPHICS = (*GRAPHICS, *NEW); SHOT_NEW = {'crop', 'crop_to', 'open', 'dissolve', 'glitch', 'blurfill'}      # what overlay.py does
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 words_of = lambda s: [w for w in s.split() if norm(w)]
 
@@ -233,6 +234,7 @@ def check(P, film=True):
     for i, s in enumerate(P.get('sounds', [])):
         try: moment(P, s['at'], O)
         except ValueError as e: add('FAIL', f'sound {i + 1}', str(e))
+        if not 0 < s.get('gain', 1) <= 3: add('FAIL', f'sound {i + 1}', f'gain {s["gain"]} is a factor, not decibels: 0.5 is half as loud, 1 is normal')
         if s['sound'] not in SOUNDS and not (is_mc(P) and s['sound'] in MC_SOUNDS) and not s['sound'].startswith('game:') and not os.path.exists(rel(P, s['sound'])): add('FAIL', f'sound {i + 1}', f"{s['sound']} is no file and none of " + ', '.join(SOUNDS))
     if any(SHOT_NEW & s.keys() for s in A) or any(g.get('kind') in NEW for g in P.get('graphics', [])): o += overlay().check(sys.modules[__name__], P, O, S, A, end)
     keys = {norm(k) for q in P.get('captions', {}).get('keys', {}) for k in q.split()}; miss = [k for k in keys if k not in {norm(w[0]) for w in O}]
@@ -394,16 +396,16 @@ def mc_sound(P, O, A, end, folder, R):
         E += [(s['_t'] + h, 'boom', .8) for s in A for h in s.get('shake', [])] + [(span(P, g, O, end)[0] + .03, 'pop', .8) for g in P.get('graphics', []) if g['kind'] in ('text', 'card') and not g.get('quiet')]
     if any(s.get('open') for s in A) or any(g.get('kind') in NEW for g in P.get('graphics', [])): E += overlay().sounds(sys.modules[__name__], P, O, A, end)
     if P.get('sound_design', False): E += story().design(sys.modules[__name__], P, O, A, end)
-    E += [(moment(P, s['at'], O) + s.get('after', 0), s['sound'], s.get('gain', 1)) for s in P.get('sounds', [])]
+    E += [(moment(P, s['at'], O) + s.get('after', 0), s['sound'], s.get('gain', 1), s.get('len')) for s in P.get('sounds', [])]
     for t, d in story().hushes(sys.modules[__name__], P, O, A):            # a short hole in the game's own sound right before a hit makes the hit bigger
         a, b = max(0, round((t - d) * SR)), min(n, round(t * SR)); k = min(b - a, SR // 25)
         if b > a: q = np.full(b - a, .06); q[:k] = np.linspace(1, .06, k); mix[:, a:b] *= q
-    for t, name, g in E:
+    for t, name, g, *ln in E:
         if name in MC_SOUNDS or name in ('pop', 'whoosh'):
             x, lead = mc_effect(name)
             if x is None: print('WARN |', name, '| not found in the installed game')
             else: put(x, t - lead, g)
-        elif name in SOUNDS or name.startswith('game:'): other.append(dict(t=round(max(0, t), 3), sound='place' if name.startswith('game:') else name, gain=g, pan=0, **({'game': name[5:]} if name.startswith('game:') else {})))
+        elif name in SOUNDS or name.startswith('game:'): other.append(dict(t=round(max(0, t), 3), sound='place' if name.startswith('game:') else name, gain=g, pan=0, len=ln[0] if ln else None, **({'game': name[5:]} if name.startswith('game:') else {})))
         else: put(pcm(rel(P, name)), t, g)
     mu = P.get('music', {}); v = mu.get('voice', 'block'); C = dict(style=v, voice=v, seconds=round(end, 3), bpm=mu.get('bpm') or R.VOICES[v]['bpm'], end_hit=round(max(0, end - 2.5), 3), loop=False, events=sorted(other, key=lambda e: e['t']), music_db=mu.get('db', -5), sfx_db=0)
     if other or (not mu.get('file') and mu.get('on', True)): R.load_dsp()
@@ -646,7 +648,7 @@ def sound(P, O, S, A, end, folder):
         t = moment(P, s['at'], O) + s.get('after', 0)
         if P.get('game') == 'roblox' and s['sound'][5:] in RBX and s['sound'].startswith('game:'): rbx_file(s['sound'][5:]) and files.append((t, rbx_file(s['sound'][5:]), s.get('gain', 1) * 2.))
         elif s['sound'].startswith('game:'): add(t, 'place', s.get('gain', 1), game=s['sound'][5:])
-        elif s['sound'] in SOUNDS: add(t, s['sound'], s.get('gain', 1))
+        elif s['sound'] in SOUNDS: add(t, s['sound'], s.get('gain', 1), len=s.get('len'))
         else: files.append((t, rel(P, s['sound']), s.get('gain', 1)))
     if P.get('game') == 'roblox' and P.get('auto_sounds'):
         files += [(t, rbx_file(k), g, L) for t, k, g, L in rbx_moves(P, A) if rbx_file(k)]; [add(s['_t'] + h, 'boom', .9) for s in A for h in s.get('impact', [])]; [add(s['_t'] + q[0], 'pop', 1.) for s in A for q in s.get('confetti', [])]

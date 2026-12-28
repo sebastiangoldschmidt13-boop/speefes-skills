@@ -211,6 +211,7 @@ end
 
 -- the light of a plan's "mood". day is not in the list: it leaves the place as it is
 local MOODS = {
+	vivid = { time = "13:20:00", ambient = { 138, 138, 160 }, outdoor = { 168, 170, 196 }, light = 2.5, tint = { 255, 252, 248 }, bright = 0.01, contrast = 0.14, saturation = 0.34, bloom = { 0.3, 24, 1.9 }, air = { 0.26, { 196, 224, 255 }, { 150, 190, 255 }, 1.1, 0 } },
 	sunset = { time = "17:40:00", ambient = { 95, 65, 75 }, outdoor = { 175, 115, 95 }, light = 2.2, tint = { 255, 216, 184 }, bright = 0, contrast = 0.08, saturation = 0.15, bloom = { 0.5, 24, 1.6 }, air = { 0.3, { 255, 180, 130 }, { 180, 90, 80 }, 1.5, 0.4 } },
 	night = { time = "00:00:00", ambient = { 55, 62, 100 }, outdoor = { 90, 100, 160 }, light = 1.5, tint = { 180, 192, 255 }, bright = 0, contrast = 0.1, saturation = -0.1, bloom = { 0.9, 32, 1.1 }, air = { 0.3, { 40, 50, 90 }, { 20, 22, 50 }, 1, 0 } },
 	studio = { time = "14:00:00", ambient = { 150, 150, 156 }, outdoor = { 172, 172, 178 }, light = 2, tint = { 255, 255, 255 }, bright = 0.03, contrast = 0.02, saturation = 0.05, bloom = { 0.25, 24, 2 }, air = { 0.35, { 228, 234, 244 }, { 228, 234, 244 }, 2.5, 0 } },
@@ -258,7 +259,26 @@ local function mood(m)
 	add("Atmosphere", { Density = m.air[1], Color = rgb(m.air[2]), Decay = rgb(m.air[3]), Haze = m.air[4], Glare = m.air[5] })
 end
 
+-- a plan's "floor": the plate of the map in another colour, and back
+local function floor(col)
+	local maps = workspace:FindFirstChild("Maps")
+	for _, p in maps and maps:GetDescendants() or {} do
+		if p:IsA("BasePart") and p.Name == "Baseplate" then
+			local was = p:GetAttribute("SpeefeFloor")
+			if was then
+				p.Color = was
+				p:SetAttribute("SpeefeFloor", nil)
+			end
+			if col and p:IsDescendantOf(maps:FindFirstChild(DATA.map)) then
+				p:SetAttribute("SpeefeFloor", p.Color)
+				p.Color = rgb(col)
+			end
+		end
+	end
+end
+
 local function clear()
+	floor(nil)
 	local old = workspace:FindFirstChild("SpeefeStage")
 	if old then old:Destroy() end
 	unmood()
@@ -279,6 +299,7 @@ local function build()
 		mood(m) -- keeps what was there before the time below is set
 		if not DATA.own then time = m.time end -- the plan's own "time" wins
 	end
+	if DATA.floor then floor(DATA.floor) end
 	Lighting.TimeOfDay = time
 	if DATA.sun then -- which side the sun stands on
 		if Lighting:GetAttribute("SpeefeMoodGeographicLatitude") == nil then Lighting:SetAttribute("SpeefeMoodGeographicLatitude", Lighting.GeographicLatitude) end

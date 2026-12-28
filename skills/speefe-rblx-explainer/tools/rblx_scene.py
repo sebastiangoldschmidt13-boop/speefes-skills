@@ -77,6 +77,17 @@ def unhide(sure=False, back=False):
             if mine and r.left < -9000: U.SetWindowPos(h, 0, 60, 60, 1700, 960, 0x0004 | 0x0010)
         elif away and mine and (U.IsIconic(h) or U.IsZoomed(h) or r.left > -9000): U.ShowWindow(h, 4); U.SetWindowPos(h, 1, -12000, 100, 1900, 1060, 0x0010); time.sleep(2)
         elif U.IsIconic(h) and (mine or len(found) == 1): U.ShowWindow(h, 4); time.sleep(2)
+def fit(Z):
+    """Unseen window: narrow and tall. Two strips give a sharp picture then, one capture takes 0.4 s. Wide and low (1900 x 1060) it was three strips of up to 2.2 s (measured 2026-12-28)."""
+    if os.name != 'nt' or os.environ.get('SPEEFE_HIDDEN') != '1': return
+    import ctypes; from ctypes import wintypes; U = ctypes.windll.user32; known = read_titles(); H = []
+    def each(h, _):
+        n = ctypes.create_unicode_buffer(300); U.GetWindowTextW(h, n, 300); n.value in known and U.IsWindowVisible(h) and H.append(h); return True
+    U.EnumWindows(ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)(each), 0); r = wintypes.RECT()
+    if len(H) != 1 or not U.GetWindowRect(H[0], ctypes.byref(r)) or r.left > -9000: return
+    for w in (1160, 1500, 1900):          # wider only when panels stand beside the view
+        U.SetWindowPos(H[0], 1, -12000, 100, w, 1400, 0x0010); time.sleep(2.5); Z.size = None; q = Z.capture(); Z.size = None
+        if q.shape[1] >= 1200: return
 def read_titles():
     try: return json.load(open(TITLES, encoding='utf-8'))
     except (OSError, ValueError): return []
@@ -84,7 +95,7 @@ def read_titles():
 
 class Camera:
     """Takes finished pictures of the stage: several captures a frame, checked against each other."""
-    def __init__(s, X, width, height): s.X, s.W, s.H, s.n, s.size, s.again, s.late = X, width, height, 0, None, 0, 0
+    def __init__(s, X, width, height): s.X, s.W, s.H, s.n, s.size, s.again, s.late, s.strips = X, width, height, 0, None, 0, 0, 0
 
     def lua(s, data): return s.X.tool('execute_luau', 120, code=code(data), datamodel_type='Edit', studio_id=s.X.id)[0]
 
@@ -107,7 +118,8 @@ class Camera:
 
     def picture(s, at, eye, look, fov):
         if not s.size: s.lua({'do': 'frame', **at, **cam(eye, look, {'pitch': 0, 'fov': 40})}); time.sleep(.5); s.capture()   # the first capture after a build can be an old one
-        L = tl.layout(float(fov), s.size[1], s.size[0], s.W, s.H, over=tl.OVER)
+        s.strips = s.strips or next((n for n in range(2, tl.N) if min(t['density'] for t in tl.layout(50., s.size[1], s.size[0], s.W, s.H, n=n, over=tl.OVER)) >= .95), tl.N)          # as few strips as a sharp picture needs
+        L = tl.layout(float(fov), s.size[1], s.size[0], s.W, s.H, n=s.strips, over=tl.OVER)
         for turn in range(4):
             caps = []
             for i, t in enumerate(L): s.lua({'do': 'frame' if not i else 'camera', **(at if not i else {}), **cam(eye, look, t)}); caps.append(s.capture())
@@ -205,7 +217,8 @@ def run(P, out, a):
     os.makedirs(out, exist_ok=True); X = ready(); t0 = time.time(); people, props = things(P, S); n = 0; seam = []
     W, H = round(a.height * 9 / 16 / 2) * 2, a.height
     try:
-        unhide(sure=True); Z = Camera(X, W, H); vp = Z.lua({'do': 'build', 'people': people, 'props': props, 'time': P.get('time', '14:00') + ':00', 'map': P['map'], 'mood': P.get('mood') if P.get('mood') != 'day' else None, 'own': 'time' in P, 'sun': P.get('sun')}).replace('"', ' ').split()[-2:]; print(f'window {vp[0]} x {vp[1]} points, pictures {W} x {H}', flush=True)
+        unhide(sure=True); Z = Camera(X, W, H); vp = Z.lua({'do': 'build', 'people': people, 'props': props, 'time': P.get('time', '14:00') + ':00', 'map': P['map'], 'mood': P.get('mood') if P.get('mood') != 'day' else None, 'own': 'time' in P, 'sun': P.get('sun'), 'floor': [int(v) for v in st.col(P['floor'])] if 'floor' in P else None}).replace('"', ' ').split()[-2:]; print(f'window {vp[0]} x {vp[1]} points, pictures {W} x {H}', flush=True)
+        fit(Z)
         for c in P['cameras']:
             if a.camera and c['name'] not in a.camera.split(','): continue
             V, fr, _ = S.shots(c); idx = range(len(V)) if not a.preview else [round((len(V) - 1) * (j + .5) / a.each) for j in range(a.each)]; pics = []; enc = None; F = os.path.join(out, c['name'] + '.mp4'); dens = []
@@ -223,7 +236,7 @@ def run(P, out, a):
         try: X.tool('execute_luau', 60, code=code({'do': 'clear'}), datamodel_type='Edit', studio_id=X.id)
         except Exception as e: print('WARN | stage | was not taken down:', e)
         X.close()
-    log(P, S, out); print(f'{n} pictures in {time.time() - t0:.0f} s, capture {Z.size[1]} x {Z.size[0]}, seam difference mean {np.mean(seam):.2f}, worst {max(seam):.2f}, {Z.again} taken again, {Z.late} times late'); return 0
+    log(P, S, out); print(f'{n} pictures in {time.time() - t0:.0f} s, {Z.strips} strips, capture {Z.size[1]} x {Z.size[0]}, seam difference mean {np.mean(seam):.2f}, worst {max(seam):.2f}, {Z.again} taken again, {Z.late} times late'); return 0
 
 
 def log(P, S, out):

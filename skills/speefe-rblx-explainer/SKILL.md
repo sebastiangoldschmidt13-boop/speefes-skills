@@ -5,7 +5,7 @@ license: "Speefe Reel Style Pack Licence: all rights reserved, no changes, no sh
 metadata:
   category: explainer
   pack: reel-style-pack
-  updated: 2026-12-27
+  updated: 2026-12-28
 ---
 
 # Roblox explainer Short
@@ -18,6 +18,7 @@ From an idea to a finished Short in the **real Roblox Studio**, with the owner's
 
 - A Roblox fact, tip, limit, trap, myth or dev trick, or a tool like an AI helper, explained in 15 to 60 seconds with a voice.
 - The owner says Roblox explainer, or wants the avatar, stud maps, noobs and obbies in a video.
+- A list of 2 to 5 tips, mistakes or habits, told from a desk: "Desk film" below.
 - Not for building or changing a real game: that is `roblox-studio-workflow`. Not for a trailer of the owner's game.
 
 ## Apps, tools and MCPs
@@ -54,6 +55,40 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 9. Voice: `voice_cut.py say`, or the owner's files. Then `voice_cut.py check CUT.json` and `voice_cut.py make CUT.json OUT.mp4`. First shot `"open": true`, captions `"pop": true`, `"music": {"on": false}`. Pictures, panels, arrows and counters only where they show something.
 10. Review your own film with `references/final-review.md`: avatar, every sign, letters, light, facts. Repair and look again, twice at most, then hold it. Also frame 0, `OUT_cuts.jpg` and each WARN second. Then `video-qc-check`. Hand over the film with title, description, tags, what was proved and what was not.
 
+## Desk film: a list on one stage
+
+The presenter stands behind a desk with a laptop, a beginner beside it. A hook shows two results. Then each point: the rule, a played example, what to do. A recap flies pictures of the film into a row, a question ends it. You only fill in a form with words. `tools/desk_film.py` decides stands, moves, cameras, graphics and sounds.
+
+**Use it for** a comparison or a numbered list: "3 habits", "why does this one work and this one not". **Not for** a test with a number, a story, or one single thing: steps 5 and 6 above.
+
+| Step | Do |
+|---|---|
+| 1 | One folder per film, `DIR`. Copy `examples/desk.form.json` to `DIR/form.json`. Add `"user"`: the presenter's Roblox name or number |
+| 2 | `python tools/desk_film.py kinds`: what a line can show. Write the lines, one picture each |
+| 3 | `python tools/desk_film.py check DIR/form.json` until it says `fine` |
+| 4 | `python tools/desk_film.py cut DIR/form.json DIR/cut.json`, then `voice_cut.py text DIR/cut.json`. The owner reads the script |
+| 5 | Voice: `voice_cut.py say DIR/cut.json own`, or files `DIR/voice/01.wav`, `02.wav` ... Then `voice_cut.py words DIR/cut.json` |
+| 6 | `python tools/desk_film.py build DIR/form.json DIR`: writes `DIR/scene.json` and puts shots, graphics and sounds into `DIR/cut.json` |
+| 7 | `python tools/rblx_scene.py check DIR/scene.json` |
+| 8 | `python tools/rblx_scene.py run DIR/scene.json DIR/scenes/main --preview`. Open **every** sheet |
+| 9 | `python tools/rblx_scene.py run DIR/scene.json DIR/scenes/main`, in the background. The folder must be `scenes/main`: the cut and the recap look there |
+| 10 | `voice_cut.py check DIR/cut.json`, `voice_cut.py make DIR/cut.json OUT.mp4`, then the review of step 10 above |
+
+The voice comes before the film: every camera is as long as its words. A new take or another word means 5, 6 and the filming again. `cut` writes the cut file new and empty: run `build` after it.
+
+| Form | |
+|---|---|
+| `names` | the points, 2 to 5, at most 16 letters each. The recap picture of a point comes when the first word of its name is said |
+| `look` | 0 to 3: the colours. `user`: the presenter |
+| `lines` | in order: `part` 0 (hook), 1, 2 ... , `"recap"` (may be left out), `"end"` |
+| `say`, `read`, `feel` | the sentence; how the voice should spell it; `calm`, `normal`, `hype`, `shock`, `dry`: voice and gestures |
+| `show`, `items` | one of `kinds`. An item comes on the word that names it, so say it |
+| `title` | the big key words, 2 to 24 letters. For `type` what is typed, up to 46. For `laptop` the name of the page |
+| `page`, `source` | the exact sentence and where it stands. Both together make the line a fact, else it counts as an opinion |
+| `clear` | `true`: the camera of this line stays wide and does not go near |
+
+Line 1 is acted out, and so is at least one line of every point. How it is staged and why: "Desk film" in `references/how-its-filmed.md`.
+
 ## Before the first film: ask once, in one message
 
 1. The Roblox name for the avatar, or the classic noob? Only the owner's own avatar, or one of a person who said yes.
@@ -87,20 +122,28 @@ Two or three hue families, one accent for one thing. A clear lightness change at
 | A 25 s explainer with a real avatar, 19 cameras, crowd, door, chest, 2026-12-26 | about 3 s a picture; Studio stopped answering once when the internet was gone for a moment, the missing cameras were filmed afterwards |
 | Race film with 8 cameras, 2026-12-23 | 1002 pictures, about one hour |
 | Back end in play mode, 2026-12-23 | 21 checks passed; walk and jump speeds measured with the owner's own character |
+| Desk film, 2026-12-28 | one whole film in real Studio: 38 s, 19 cameras, script by a local model, own voice, cut and reviewed. Filming takes about 25 minutes since the window is narrow and tall: two strips a picture, about 1.1 s each |
+| 16 reels of one more account, mid-November to December 2026 | small sample: last part of `references/what-gets-views.md` |
 | 278 videos of four accounts, 2026-12-26 | the topic and the first sentence carry a film, the cut keeps people: `references/what-gets-views.md` |
 
 ## Files
 
 - `tools/rblx_scene.py`: doctor, open, close, check, run, prove, clear, sketch.
+- `tools/desk_film.py`: the desk film from a form: kinds, check, cut, build.
 - `tools/anims.py`: emotes and gestures of the real avatar.
 - `tools/stage.py`: people, crowds, props, devices, effects and cameras, frame by frame. `studio_stage.luau`: draws them in Studio, with light and moods. `tiles.py`: sharp tall pictures from Studio's wide window. `mcp_studio.py`: the wire. `sketch_blender.py`: the draft.
 - `tools/stud_maps.py`, `backend.luau`, `backend_client.luau`: the world and its game logic. `tools/test_rblx.py`.
 - `references/what-gets-views.md`, `how-its-filmed.md`, `scene-plan.md`, `final-review.md`.
-- `examples/`: avatar, ladder, studio, a race with its cut, a test script for play mode, a broken plan.
+- `examples/`: avatar, ladder, studio, the form of a desk film, a race with its cut, a test script for play mode, a broken plan.
 
 ## Limits
 
 - Films were made on the baseplate and in one race. No record of a Studio run for filming on the other maps: preview first. Not run in Studio yet: `eyes` and `chase` in a finished film, the moods `night`, `storm` and `arcade`, `desk`, `podium`, `screen`. The camera check warns that some labels are cut off at the edge: open the sheets.
+- Desk film: previewed only, see the table above. It needs a real avatar as presenter: with the classic noob `hype` and `shock` lines ask for emotes, and the plan check says FAIL.
+- Desk film, lengths: lines are cut about every 1.9 s, into three shots at most. A `laptop` or `type` line up to 4 s stays one shot, and the last line always is one. Keep lines under about 20 words and the question under 8. `voice_cut.py check` warns over 3.2 s, and below 3.4 words a second: a calm desk film gets that warning.
+- Desk film, words: write no word with a hyphen in `say`, a cut on it is not found ("is not said"). Do not use "its" and "it's" in the same film.
+- Desk film, plan check: "no ground under the feet" for the presenter is expected: there is a step behind the desk. Labels cut off at the edge are only warnings: look at the sheets.
+- `floor` colours only maps with one big plate, and a wrong colour name is noticed only by `run`: see `references/scene-plan.md`.
 - A minimized Studio draws nothing. `run` brings the window back by itself, and stops when the picture stays empty. With `SPEEFE_HIDDEN=1` the window works outside of the screen (Windows). `SPEEFE_STRIPS=3` films faster, 4 is sharper.
 - `close` ends Studio only when the stud world is the one thing open in it. Work in other places is never closed.
 - The place file is a stage. It is never published and never one of the owner's games.

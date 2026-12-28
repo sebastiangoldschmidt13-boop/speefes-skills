@@ -137,7 +137,11 @@ Every `do` but `walk`, `jump`, `turn`, `look`, `oof` takes `take`: seconds it la
 
 ## Mood
 
-`"mood": "sunset"` in the plan: `day` (as without it), `sunset`, `night`, `studio` (soft and bright, hazed sky), `storm`, `arcade`. It sets the time (the plan's own `time` wins), ambient light, brightness, colour correction, bloom and air, under names starting `SpeefeMood`. The place's own Atmosphere waits in a folder; `clear` and the next build put everything back. The values are in `studio_stage.luau`. `sketch` does not show moods, fading or colour changes of light.
+`"mood": "sunset"` in the plan: `day` (as without it), `vivid` (clear early afternoon with strong colours and a light blue haze: the desk film uses it), `sunset`, `night`, `studio` (soft and bright, hazed sky), `storm`, `arcade`. It sets the time (the plan's own `time` wins), ambient light, brightness, colour correction, bloom and air, under names starting `SpeefeMood`. The place's own Atmosphere waits in a folder; `clear` and the next build put everything back. The values are in `studio_stage.luau`. `sketch` does not show moods, fading or colour changes of light.
+
+## Floor
+
+`"floor": "#a99bf2"` in the plan gives the ground plate of the map another colour: a name, `#rrggbb` or `[r, g, b]`. The next build or `clear` puts the old colour back. It works on `baseplate`, `arena`, `tycoon`, `town`, `defence` and `prison`. `obby`, `hub`, `disaster` and `swords` have no such plate: nothing happens. `check` does not look at it: a colour that does not exist stops `run`. `sketch` does not show it.
 
 A framed camera turns by itself when a wall is in the way, and says so.
 
@@ -152,6 +156,7 @@ A framed camera turns by itself when a wall is in the way, and says so.
 ## Good to know
 
 - Studio's view is wide and low and a Short is tall. One picture is taken as four strips, the camera only tipping up and down, and put together (`tools/tiles.py`). About 3.6 s a picture: a 16 s film with 8 cameras took one hour.
+- The strips overlap. Where they do, they are compared a little softened: thin hair and letters may differ by half a pixel, an old picture still stands out and is taken again.
 - `run --still` keeps every picture as a file, `prove --side Client` runs a test on the player's side.
 - Leave Studio's window alone while it films, and in front.
 - The stud look comes from one tile picture: a public Roblox asset (id 73956219029721), not part of this pack, keep to the terms of its uploader (`--stud ID` for another).

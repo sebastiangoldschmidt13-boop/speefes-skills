@@ -85,4 +85,51 @@ assert all(set(q) <= {'RightShoulder', 'LeftShoulder', 'RightElbow', 'LeftElbow'
 k = rs.pack(S, 10, np.array([0, 5., 20]), np.array([0, 3., 0])); assert 'run' in k['real'] and not any(n.startswith('run/') for n in k['at']) and any(n.startswith('hop/') for n in k['at'])
 Q['actions'].append({'who': 'hop', 't': 1, 'do': 'salute'}); assert any('only a real avatar' in x[2] for x in st.check(Q)[0])
 assert rs.lua(1543500001) == '1543500001' and rs.lua({'id': 10921255446}) == '{["id"]=10921255446}' and rs.lua(.5) == '0.5'          # long numbers stay whole
+# the desk film (desk_film.py). A real avatar presents: the hype and shock gestures of the presenter are emotes. Times of the words are made up, 2.7 words a second
+import contextlib, io, re, desk_film as df
+def spoken(form, rate=2.7):
+    """(words, lines) as words.json has them, every word as long as its letters."""
+    O, L, t = [], [], 0.
+    for i, x in enumerate(form['lines']):
+        Q = x['say'].split(); n = sum(len(w) + 2 for w in Q); d = len(Q) / rate; a = t
+        for w in Q: O.append((w, t, t + d * (len(w) + 2) / n, i)); t += d * (len(w) + 2) / n
+        L.append((a, t)); t += .07
+    return O, L
+def desk(form, look=0, rate=2.7): O, L = spoken(form, rate); return (*df.build('main', form, O, L, 1, look), O, L)
+def sound_plan(form, D):
+    """What must hold in every desk film: cuts without a gap inside their clips, short shots, everything inside the film."""
+    P, shots, G, snd, O, L = D; C = {c['name']: c for c in P['cameras']}; T = [C[s['clip'].split('/')[1]]['from'] + s['from'] for s in shots] + [P['length']]; own = [int(s['clip'].split('/')[1][1:3]) - 1 for s in shots]; flat = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+    assert T[0] == 0 and shots[0]['open'] and len(C) == len(shots) and L[-1][1] < P['length'] < L[-1][1] + 1
+    for i, s in enumerate(shots):
+        x = form['lines'][own[i]]; d = T[i + 1] - T[i]; c = C[s['clip'].split('/')[1]]; assert d > .8 and c['to'] >= T[i + 1] - .002, (s, d)
+        if x['part'] != 'end': assert d <= (4.01 if x['show'] in ('laptop', 'type') else 3.2), (s, d)          # a line on the laptop stays whole up to 4 s; the last line is one shot, as long as it is spoken
+        if i and not s['at'].startswith('line '): w, k = (s['at'].split('#') + ['1'])[:2]; t = [q[1] for q in O if flat(q[0]) == flat(w)][int(k) - 1]; assert abs(t - .08 - T[i]) < .01, s          # the cut lies on the word it names
+    assert all(0 <= g['at'] < g['until'] <= P['length'] and g['at'] < L[-1][1] for g in G) and all(0 <= q['at'] <= L[-1][1] for q in snd) and snd
+    N = df.points(form); assert [(g['now'], g['items']) for g in G if g['kind'] == 'chapters'] == [(i + 1, N) for i in range(len(N))]
+    for g in G:
+        if g['kind'] == 'recap': c = C[os.path.basename(g['file'])[:-4]]; assert 0 < g['from'] < c['to'] - c['from'] and form['lines'][int(c['name'][1:3]) - 1]['part'] == g['n'], g          # a picture of that point
+    assert P['mood'] == 'vivid' and all(st.col(c) for c in [P['floor']] + [p['color'] for p in P['props']])
+F = json.load(open(os.path.join(E, 'desk.form.json'), encoding='utf-8')); assert df.check(F) == [] and [g['n'] for g in desk(F)[2] if g['kind'] == 'recap'] == [1, 2, 3]
+def faulty(f, words): Q = copy.deepcopy(F); f(Q); B = df.check(Q); assert any(words in b for b in B), (words, B)
+line = lambda i, **k: lambda q: q['lines'][i].update(k)
+for f, words in ((lambda q: q.update(names=['One']), '2 to 5 points'), (lambda q: q['names'].__setitem__(0, 'a name of a point that is long'), '16 at most'), (lambda q: q.update(lines=[]), 'no lines'), (line(0, show='face', items=[]), 'line 1 must be acted'), (line(0, show='links'), 'line 1 must be acted'), (line(4, show='face'), 'point 1 is only told'),
+                 (lambda q: q['names'].append('Four'), 'point 4 has no line'), (lambda q: q['lines'].insert(2, q['lines'].pop(7)), 'not in order'), (lambda q: q['lines'].pop(), 'must be part "end"'), (line(1, show='juggle'), 'no show juggle'), (line(5, items=['one']), '2 to 2 items'), (line(1, items=['x']), 'takes no items'),
+                 (line(0, items=['much too long for a sign', 'good']), '16 at most'), (line(1, title='x'), '2 to 24 letters'), (line(3, title='x' * 47), '2 to 46 letters'), (line(2, page=''), 'sentence of the page'), (line(1, feel='angry'), 'feel is one of')): faulty(f, words)
+for rate in (2.2, 2.7, 3.3, 4.): sound_plan(F, desk(F, 0, rate))
+NAMES = dict(compare=['bad', 'good'], gate=['shut', 'open'], robots=['Ana', 'Ben', 'Cy'], levels=['one', 'two', 'three', 'four'], links=['core', 'file', 'tool', 'page', 'note', 'test'])
+say = lambda p, k, i: dict(part=p, say='Here are nine short words that somebody says now.', show=k, title='Key words', items=NAMES.get(k, []), feel=df.FEELS[i % 5])
+def bare(x): return {k: bare(v) for k, v in x.items() if k not in ('color', 'floor')} if isinstance(x, dict) else [bare(v) for v in x] if isinstance(x, (list, tuple)) else x
+seen = set()
+for look, first in enumerate((0, 5, 2, 7)):          # a hook and five points: every kind on several stands, every look
+    K = [df.ACTED[(first + i) % len(df.ACTED)] for i in range(6)]; seen |= set(K); Q = dict(names=['Alpha', 'Beta', 'Gamma', 'Delta', 'Omega'], lines=[say(p, k, p + look) for p, k in enumerate(K)] + [dict(part='recap', say='So alpha, beta, gamma, delta, omega.', show='face', title='', items=[], feel='hype'), say('end', 'face', look)])
+    assert df.check(Q) == [], df.check(Q); D = desk(Q, look); sound_plan(Q, D); bad = [x for x in st.check(D[0])[0] if x[0] == 'FAIL']; assert not bad, (K, bad)
+    assert all(bare(desk(Q, n)[:4]) == bare(D[:4]) for n in range(4))          # a look changes colours and nothing else, so what holds in one holds in all
+assert seen == set(df.ACTED) and len({p['floor'] for p in df.LOOKS}) == len(df.LOOKS) == 4
+assert not [x for x in st.check(desk(F)[0])[0] if x[0] == 'FAIL']
+with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):          # the commands: cut, words by hand, build
+    f, c = os.path.join(d, 'form.json'), os.path.join(d, 'cut.json'); json.dump({**F, 'user': 1}, open(f, 'w', encoding='utf-8')); assert df.main(['check', f]) == 0 and df.main(['cut', f, c]) == 0; C = json.load(open(c, encoding='utf-8')); assert [('fact' in x) for x in C['lines']] == [bool(x.get('page')) for x in F['lines']] and all(C['facts'][x['fact']]['source'] for x in C['lines'] if 'fact' in x)
+    O, L = spoken(F); json.dump(dict(words=O, lines=L), open(os.path.join(d, 'words.json'), 'w')); assert df.main(['build', f, d]) == 0; C = json.load(open(c, encoding='utf-8')); assert C['shots'] and C['graphics'] and C['sounds'] and st.load(os.path.join(d, 'scene.json'))['people'][0]['user'] == 1
+    json.dump({**F, 'names': ['One']}, open(f, 'w', encoding='utf-8')); assert df.main(['check', f]) == 1 and df.main(['build', f, d]) == 1
+# mood and floor: the names here and in Studio are the same
+assert not fails(mood='vivid', floor='#a99bf2') and set(re.findall(r'^\t(\w+) = \{ time', open(os.path.join(H, 'studio_stage.luau'), encoding='utf-8').read(), re.M)) == set(st.MOODS) - {'day'}
 print('rblx: all tests passed')

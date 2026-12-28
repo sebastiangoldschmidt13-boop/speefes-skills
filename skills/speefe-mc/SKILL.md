@@ -5,7 +5,7 @@ license: "Speefe Reel Style Pack Licence: all rights reserved, no changes, no sh
 metadata:
   category: explainer
   pack: reel-style-pack
-  updated: 2026-12-23
+  updated: 2026-12-28
 ---
 
 # Minecraft Shorts, explainer and story
@@ -67,6 +67,7 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 ## Rules
 
 - No number and no "always" or "never" without a fact that is written down with its proof. Film a control next to every test.
+- The picture shows what the voice names, and its end: alive, dead or gone. "Picture and voice" in `references/real-game.md`.
 - Preview small, open every sheet, then export once. Never use a full export to find out whether a camera works.
 - Fix every fault you know of before the owner sees anything.
 - Never copy another creator's script, set, skin, voice or title. No promise of views or money.

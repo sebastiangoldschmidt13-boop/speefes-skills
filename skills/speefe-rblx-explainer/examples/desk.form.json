@@ -1,0 +1,17 @@
+{
+ "names": ["Be specific", "Give a check", "Start fresh"],
+ "look": 0,
+ "lines": [
+  {"part": 0, "say": "Same AI, same game. Why does this one work, and this one break?", "show": "compare", "title": "Same AI", "items": ["vague prompt", "good prompt"], "feel": "shock"},
+  {"part": 0, "say": "The difference is three small habits.", "show": "face", "title": "3 small habits", "items": [], "feel": "normal"},
+  {"part": 1, "say": "One, be specific. Name the file and say what fixed looks like.", "show": "laptop", "title": "Write a specific prompt", "items": [], "feel": "normal", "page": "If you name the file, describe the symptom, and say what \"fixed\" looks like up front, you usually save yourself a round of corrections later.", "source": "https://code.claude.com/docs/en/best-practices.md"},
+  {"part": 1, "say": "So not fix my shop, but the buy button does nothing on phones.", "show": "type", "title": "The buy button does nothing on phones", "items": [], "feel": "calm"},
+  {"part": 1, "say": "Now it knows what to build.", "show": "build", "title": "Clear goal", "items": [], "feel": "hype"},
+  {"part": 2, "say": "Two, give it a check. Without one it says done, and it is not.", "show": "gate", "title": "Not done yet", "items": ["no check", "check passed"], "feel": "dry", "page": "Claude said it was done and it wasn't quite, usually because it had no way to check its own work.", "source": "https://code.claude.com/docs/en/best-practices.md"},
+  {"part": 2, "say": "A test, a screenshot, anything it can look at itself.", "show": "face", "title": "Let it look", "items": [], "feel": "normal"},
+  {"part": 3, "say": "Three, start fresh. Old failed tries pile up in the chat.", "show": "pile", "title": "Old tries", "items": [], "feel": "shock", "page": "a third correction mostly adds to a conversation that already contains two failed attempts for Claude to keep re-reading", "source": "https://code.claude.com/docs/en/best-practices.md"},
+  {"part": 3, "say": "So after two bad fixes, clear it and write one better prompt.", "show": "type", "title": "/clear", "items": [], "feel": "calm"},
+  {"part": "recap", "say": "So, be specific, give a check, start fresh.", "show": "face", "title": "", "items": [], "feel": "hype"},
+  {"part": "end", "say": "Which one do you always skip?", "show": "face", "title": "Which one?", "items": [], "feel": "normal"}
+ ]
+}

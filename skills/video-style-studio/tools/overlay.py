@@ -15,6 +15,11 @@ smooth = lambda k: clamp(k) ** 2 * (3 - 2 * clamp(k))
 even = lambda x: int(round(x / 2)) * 2
 
 
+def stickers():
+    """The kinds sticker and picture lie in their own file."""
+    import stickers as m; return m
+
+
 # ---------- pictures
 @functools.lru_cache(32)
 def source(V, f, w, h, mode, sec, fps):
@@ -72,10 +77,16 @@ def put(im, q, at, al=1.):
     s *= al / len(M); r = im[y0:y1, x0:x1]; r[:] = np.clip(r * (1 - s[..., 3:] / 255) + s[..., :3] + .5, 0, 255).astype(np.uint8)
 
 
-def text(V, s, h, col, font, wide):
-    q = V.letters(str(s), round(h), col, font)
+def hot(V, g): return V.COL.get(g.get('color', 'a'), V.COL['a'])
+def text(V, s, h, col, font, wide, rim=None):
+    q = V.letters(str(s), round(h), col, font) if rim is None else flat(str(s), round(h), col, font)
     if q.shape[1] > wide: q = cv2.resize(q, (int(wide), max(1, round(q.shape[0] * wide / q.shape[1]))), interpolation=cv2.INTER_AREA)
     return q
+
+
+def flat(s, h, col, font):
+    """Letters without a rim: on a panel or a coloured pill."""
+    f = ImageFont.truetype(font, max(8, round(h))) if isinstance(font, str) else font; a, b, c, d = f.getbbox(s); A, D = f.getmetrics(); im = Image.new('L', (max(1, c - a) + 4, max(1, d - b) + 4), 0); ImageDraw.Draw(im).text((2 - a, 2 - b), s, font=f, fill=255); m = np.array(im); o = np.zeros((*m.shape, 4), np.uint8); o[..., :3] = col; o[..., 3] = m; return o
 
 
 def blurred(im, w, h, dim=.55):
@@ -138,7 +149,7 @@ def sprite(V, P, g, font, u, sec, cache):
         ex, ey = chrome(g); w = even(min(W * g.get('wide', .7) * z, W - ex - 24)); F, E = source(V, V.rel(P, g['file']), w, even(T * .64 - ey), 'width', sec, P.get('fps', 30)); i = playing(F, E, u)
         if cache.get('i') != i: q = framed(V, g, F[i], font); cache.update(i=i, q=(premult(shadow(q)), (q.shape[1], q.shape[0])))
         return cache['q']
-    live = round(u * P.get('fps', 30)) if k == 'count' else 0
+    live = round(min(u, g.get('take', min(1.2, sec * .6)) + .1) * P.get('fps', 30)) if k in ('count', 'stat') else 0
     if cache.get('i') == live: return cache['q']
     col = V.COL.get(g.get('color', 'y'), V.COL['y'])
     if k == 'pill':
@@ -156,6 +167,31 @@ def sprite(V, P, g, font, u, sec, cache):
         q = np.zeros((max(r.shape[0] for r in R), sum(r.shape[1] for r in R) + 12 * (len(R) - 1), 4), np.uint8); x = 0
         for r in R: over(q, r, x, 0); x += r.shape[1] + 12
         if q.shape[1] > W * .94: q = cv2.resize(q, (int(W * .94), round(q.shape[0] * W * .94 / q.shape[1])), interpolation=cv2.INTER_AREA)
+    elif k == 'chapters':          # where are we in the list: a small line and a row of numbers, the current one opened with its name
+        now = int(g.get('now', 1)) - 1; R = []; lit = hot(V, g)
+        for i, s in enumerate(g['items']):
+            on = i == now; t = text(V, f'{i + 1}  {s}' if on else str(i + 1), 32 * z, (12, 16, 28) if on else (225, 230, 242) if i < now else (128, 136, 158), font, W * .5, rim=0); h = round(58 * z); p = V.box(t.shape[1] + round((44 if on else 32) * z), h, lit if on else (16, 18, 28), None, h // 2, 0, 255 if on else 0); over(p, t, (p.shape[1] - t.shape[1]) // 2, (h - t.shape[0]) // 2); R.append(p)
+        e = round(8 * z); w = sum(r.shape[1] for r in R) + e * (len(R) + 1); h = R[0].shape[0] + 2 * e; q = V.box(w, h, (16, 18, 28), None, h // 2, 0, 235); x = e
+        for r in R: over(q, r, x, e); x += r.shape[1] + e
+        if g.get('line'): q = V.stackpic([text(V, str(g['line']).upper(), 28 * z, V.COL['w'], font, W * .8), q], 0, lambda w, h: np.zeros((int(h), int(w), 4), np.uint8), gap=round(6 * z))
+        if q.shape[1] > W * .94: q = cv2.resize(q, (int(W * .94), round(q.shape[0] * W * .94 / q.shape[1])), interpolation=cv2.INTER_AREA)
+    elif k == 'big':          # one to four key words, the *starred* one in colour
+        R = []
+        for line in str(g['text']).split('\n'):
+            X = [text(V, w.strip('*'), 104 * z, col if w.startswith('*') else V.COL['w'], font, W * .9) for w in line.split()]; gap = round(26 * z); o = np.zeros((max(x.shape[0] for x in X), sum(x.shape[1] for x in X) + gap * (len(X) - 1), 4), np.uint8); x0 = 0
+            for x in X: over(o, x, x0, o.shape[0] - x.shape[0]); x0 += x.shape[1] + gap
+            R.append(o if o.shape[1] <= W * .88 else cv2.resize(o, (int(W * .88), round(o.shape[0] * W * .88 / o.shape[1])), interpolation=cv2.INTER_AREA))
+        q = V.stackpic(R, 0, lambda w, h: np.zeros((int(h), int(w), 4), np.uint8), gap=round(4 * z))
+    elif k == 'stat':          # a dark panel: what is counted, the number, a bar that fills
+        a, b = g.get('start', 0), g['end']; m = out(u / max(.05, g.get('take', min(1.2, sec * .6)))); v = a + (b - a) * m; w, h = round(W * g.get('wide', .82)), round(286 * z); q = V.box(w, h, (16, 18, 28), None, round(30 * z), 0, 236); x = round(38 * z)
+        over(q, text(V, str(g.get('text', '')).upper(), 28 * z, (176, 184, 206), font, w * .8, rim=0), x, round(24 * z)); n = text(V, f"{v:.{g.get('digits', 0)}f}{g.get('unit', '')}", 122 * z, col if m > .99 else V.COL['w'], font, w * .6); over(q, n, x, round(62 * z))
+        if 'of' in g: t = text(V, f"/ {g['of']}{g.get('unit', '')}", 58 * z, (150, 158, 180), font, w * .35, rim=0); over(q, t, x + n.shape[1] + round(18 * z), round(62 * z) + round(122 * z) - t.shape[0] - round(4 * z))
+        y = h - round(40 * z); e = w - 2 * x; f = clamp(v / g.get('of', max(a, b) or 1)); th = round(12 * z); cv2.line(q, (x, y), (x + e, y), (58, 64, 84, 255), th, cv2.LINE_AA); f > .01 and cv2.line(q, (x, y), (x + round(e * f), y), (*hot(V, g), 255), th, cv2.LINE_AA)
+    elif k == 'recap':          # a picture out of the film itself, as a small card with its number
+        w = round(W * .30 * z); h = round(w * 1.28); c = cv2.VideoCapture(V.rel(P, g['file'])); c.set(cv2.CAP_PROP_POS_MSEC, 1000 * g.get('from', .5)); ok, f = c.read(); c.release(); f = f[..., ::-1] if ok else np.zeros((1920, 1080, 3), np.uint8)
+        H0, W0 = f.shape[:2]; zz = g.get('zoom', 1.25); cw = W0 / zz; ch = cw * 1.28; x0 = int(clamp(g.get('cx', .5) * W0 - cw / 2, 0, W0 - cw)); y0 = int(clamp(g.get('cy', .5) * H0 - ch / 2, 0, H0 - ch)); f = cv2.resize(f[y0:int(y0 + ch), x0:int(x0 + cw)], (w, h), interpolation=cv2.INTER_AREA)
+        q = V.box(w + 12, h + 12, hot(V, g), None, 34, 0, 255); over(q, rounded(np.dstack([f, np.full(f.shape[:2], 255, np.uint8)]), 28), 6, 6); t = text(V, str(g.get('n', 1)), 46 * z, (12, 16, 28), font, w * .5, rim=0); p = V.box(round(66 * z), round(60 * z), hot(V, g), None, 18, 0, 255); over(p, t, (p.shape[1] - t.shape[1]) // 2, (p.shape[0] - t.shape[0]) // 2); over(q, p, 14, 14)
+        if g.get('text'): t = text(V, g['text'], 44 * z, V.COL['w'], font, w * .9); over(q, t, (q.shape[1] - t.shape[1]) // 2, q.shape[0] - t.shape[0] - 18)
     elif k == 'forbid':
         n = round(W * .4 * z); m = np.zeros((n * 2, n * 2), np.uint8); c = n; r = int(n * .86); cv2.circle(m, (c, c), r, 255, int(n * .22), cv2.LINE_AA); e = int(r * .7); cv2.line(m, (c - e, c - e), (c + e, c + e), 255, int(n * .22), cv2.LINE_AA); m = cv2.resize(m, (n, n), interpolation=cv2.INTER_AREA)
         big = cv2.dilate(m, np.ones((9, 9), np.uint8)); q = np.zeros((n, n, 4), np.uint8); q[..., :3] = 255; q[..., 3] = (big * .7).astype(np.uint8); red = np.zeros_like(q); red[..., :3] = RED; red[..., 3] = m; over(q, red, 0, 0); q[..., 3] = (q[..., 3] * .76).astype(np.uint8)
@@ -165,7 +201,7 @@ def sprite(V, P, g, font, u, sec, cache):
     cache.update(i=live, q=(premult(q if k == 'forbid' else shadow(q)), (q.shape[1], q.shape[0]))); return cache['q']
 
 
-PLACE = dict(image=(.5, .36), pill=(.22, .11), count=(.5, .3), forbid=(.5, .4), emoji=(.5, .3), steps=(.5, .07), point=(.5, .4), ringmark=(.5, .4))
+PLACE = dict(image=(.5, .36), pill=(.22, .11), count=(.5, .3), forbid=(.5, .4), emoji=(.5, .3), steps=(.5, .07), chapters=(.5, .085), big=(.5, .2), stat=(.5, .2), recap=(.5, .42), point=(.5, .4), ringmark=(.5, .4))
 def place(V, g): x, y = PLACE.get(g['kind'], (.5, .5)); return g.get('x', x) * V.W, g.get('y', y) * V.H_
 
 
@@ -173,6 +209,7 @@ def draw(V, P, im, g, u, sec, cache, font):
     """One graphic on the frame, u seconds after it came, sec long."""
     k = g['kind']; fps = P.get('fps', 30); left = sec - u
     if k == 'emoji' and not os.path.exists(EMOJI): return
+    if k in ('sticker', 'picture'): getattr(stickers(), k)(V, P, im, g, u, sec, cache, font); return
     if k == 'panel':
         side = g.get('side', 'bottom'); h = even(V.H_ * clamp(g.get('share', .5), .4, .6)); F, E = source(V, V.rel(P, g['file']), V.W, h, g.get('fit', 'cover'), sec, fps); i = playing(F, E, u)
         if cache.get('i') != i:
@@ -201,6 +238,12 @@ def draw(V, P, im, g, u, sec, cache, font):
         if leave == 'up': cy -= 700 * r * r
         elif leave == 'pop': s *= 1 + .14 * math.sin(math.pi * min(r, .5)) - 1.14 * clamp((r - .5) * 2) ** 2
         return cx, cy, s, a
+    if k == 'recap':          # comes up big in the middle, then flies into its place in the row
+        n, of = g.get('n', 1), g.get('of', 3); rest = g.get('hold', .55); s1 = min(1., .92 / (of * .315)) * .98; tx, ty = V.W * (.5 + (n - (of + 1) / 2) * .315 * s1), V.H_ * g.get('row', .2)
+        def fly(v): e = clamp((v - rest) / .28); e = e * e * (3 - 2 * e); p = back((v * fps + 1) / (.3 * fps)); return x + (tx - x) * e, y + (ty - y) * e - 60 * math.sin(math.pi * e), (.4 + .6 * p) * (1.32 + (s1 - 1.32) * e), 6 * (1 - p) - 7 * math.sin(math.pi * e)
+        put(im, q, [fly(u - s / fps) for s in (BLUR if 0 < u - rest < .28 or u * fps < 2 else (0,))], min(1., (u * fps + 1) / 3) * (1 - clamp((u - sec + .2) / .18))); return
+    if k == 'chapters': a = 1. if g.get('stay') else min(1., (u * fps + 1) / 5); put(im, q, [(x, y - 30 * (1 - a), 1., 0.)], a * (1 - clamp((u - sec + .1) / .1) * (not g.get('stays')))); return
+    if k == 'big': p = clamp((u * fps + 1) / 6); e = 1 - (1 - p) ** 3; put(im, q, [(x, y + 46 * (1 - e), .9 + .1 * e + .05 * math.sin(math.pi * p), 0.)], e * (1 - clamp((u - sec + .14) / .12))); return
     fi = int(u * fps + 1e-6); r = clamp((u - sec + .2) / .18); al = (min(1., (fi + 1) / 3) if enter != 'none' else 1.) * (1 - r if leave != 'pop' else 1.)
     if k == 'count': c = 1 + .12 * max(0., 1 - abs(u - g.get('take', min(1., sec * .6)) - .07) / .09); X, Y, s, a = at(u); put(im, q, [(X, Y, s * c, a)], al); return
     put(im, q, [at(u - s / fps) for s in (BLUR if fi < 2 and enter != 'none' else (0,))], al)
@@ -288,8 +331,11 @@ def sounds(V, P, O, A, end):
         k = g.get('kind')
         if k not in V.NEW or g.get('quiet') or k == 'emoji' and not os.path.exists(EMOJI): continue
         a, b = V.span(P, g, O, end); fly = k in ('panel', 'point') or k == 'image' and g.get('enter', 'pop') in ('drop', 'rise', 'left', 'right')
-        if k == 'count':
-            d = min(b - a, g.get('take', min(1., (b - a) * .6))); E += [(a + i * .1, 'tick', .55) for i in range(max(1, int(d / .1)))] if g.get('start', 0) != g.get('end', 10) else []
+        if k in ('sticker', 'picture'): E += stickers().sounds(V, g, a, b); continue
+        if k == 'chapters': E += [(a + .02, 'click', .5)] if not g.get('stay') else []; continue
+        if k == 'recap': E += [(a + .03, 'pop', .8), (a + g.get('hold', .55) + .06, 'whoosh', .5)]; continue
+        if k in ('count', 'stat'):
+            d = min(b - a, g.get('take', min(1.2, (b - a) * .6))); E += [(a + i * .1, 'tick', .55) for i in range(max(1, int(d / .1)))] if g.get('start', 0) != g.get('end', 10) else []
         elif not (k == 'image' and g.get('enter') == 'none'): E.append((a + (.1 if fly else .03), 'whoosh' if fly else 'pop', .8))
     return E
 
@@ -302,6 +348,8 @@ def area(V, P, g, sec, font):
     x, y = (None, None)
     if k == 'ringmark': x, y = place(V, g); rx, ry = g.get('rx', .18) * V.W, g.get('ry', .1) * V.W; return x - rx, y - ry, x + rx, y + ry
     if k == 'point': q, tip, _ = arrow(g.get('size', 1.), g.get('from', 45), g.get('curve')); x, y = place(V, g); x0, y0 = x - tip[0], y - tip[1]; return x0 + 36, y0 + 36, x0 + q.shape[1] - 36, y0 + q.shape[0] - 36
+    if k == 'recap': return None          # it moves
+    if k in ('sticker', 'picture'): return stickers().area(V, P, g, sec)
     if k in V.NEW: _, (w, h) = sprite(V, P, g, font, 9., .2 if k == 'image' else sec, {}); x, y = place(V, g)
     else:
         if k == 'text' and V.is_mc(P): q = V.mc_words(((str(g['text']), V.MC_COL['y']),), round(12 * g.get('size', 1.))); y = g.get('y', V.MC_TEXT_Y / V.H_) * V.H_
@@ -316,15 +364,17 @@ def check(V, P, O, S, A, end):
         k = g.get('kind'); n = f'graphic {i + 1}'
         if k not in V.NEW: continue
         def fail(m): add('FAIL', n, m); bad.add(i)
-        miss = [x for x in {'image': ('file',), 'panel': ('file',), 'pill': ('text',), 'emoji': ('text',), 'steps': ('items',), 'count': ('end',), 'point': ('x', 'y'), 'ringmark': ('x', 'y')}.get(k, ()) if x not in g]
+        if k in ('sticker', 'picture'): [fail(m) if l == 'FAIL' else add(l, n, m) for l, m in stickers().check(V, P, g)]; continue
+        miss = [x for x in {'image': ('file',), 'panel': ('file',), 'pill': ('text',), 'emoji': ('text',), 'steps': ('items',), 'chapters': ('items',), 'big': ('text',), 'stat': ('end',), 'recap': ('file',), 'count': ('end',), 'point': ('x', 'y'), 'ringmark': ('x', 'y')}.get(k, ()) if x not in g]
         if miss: fail(f'{k} needs ' + ', '.join(miss)); continue
-        if k in ('image', 'panel'):
+        if k in ('image', 'panel', 'recap'):
             f = V.rel(P, g['file'])
             if not os.path.isfile(f): fail(f"there is no file {g['file']}")
             elif not f.lower().endswith(STILL + MOVIE): fail('file: ' + ' '.join(STILL + MOVIE))
         for key, names in (('enter', ENTER), ('exit', EXIT), ('frame', FRAMES)) if k == 'image' else (('side', ('bottom', 'top')), ('fit', ('cover', 'contain'))) if k == 'panel' else (('icon', ICONS),) if k == 'pill' else ():
             if key in g and g[key] not in names: fail(f'{key}: ' + ' '.join(names))
         if k == 'panel' and not .4 <= g.get('share', .5) <= .6: add('WARN', n, 'share is 0.4 to 0.6')
+        if k == 'chapters' and not 0 <= g.get('now', 1) <= len(g['items']): fail('now counts from 1, 0 lights none')
         if k == 'steps' and not 1 <= g.get('now', 1) <= len(g['items']): fail('now counts from 1 up to the number of items')
         if k == 'emoji' and not os.path.exists(EMOJI): add('WARN', n, 'there is no colour emoji font here: it is left out')
         elif k == 'emoji' and '\u200d' in g['text']: add('WARN', n, 'joined emoji come apart here. Use a single one')

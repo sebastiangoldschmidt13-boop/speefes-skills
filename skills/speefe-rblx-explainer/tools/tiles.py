@@ -45,5 +45,6 @@ def stitch(caps, L, W=1080, H=1920, over=OVER):
     acc = np.zeros((H, W, 3), np.float32); parts = []
     for im, t in zip(caps, L):
         q = cv2.remap(im, t['mx'], t['my'], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); parts.append(q); y0, y1 = t['rows']; acc[y0:y1] += q * t['w']
-    worst = max((float(np.abs(a[-over:].astype(np.float32) - b[:over]).mean()) for a, b in zip(parts, parts[1:])), default=0.)
+    soft = lambda q: cv2.resize(q, (q.shape[1] // 6, max(1, q.shape[0] // 6)), interpolation=cv2.INTER_AREA).astype(np.float32)          # thin hair and letters differ by half a pixel between two strips, a stale capture differs as a whole
+    worst = max((float(np.abs(soft(a[-over:]) - soft(b[:over])).mean()) for a, b in zip(parts, parts[1:])), default=0.)
     return np.clip(acc + .5, 0, 255).astype(np.uint8), worst

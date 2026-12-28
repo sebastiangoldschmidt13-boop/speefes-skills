@@ -49,3 +49,41 @@ For developer topics: how-to films with a list or a number were saved 40 to 69 t
 6. Is every number proved?
 
 Two "no": another topic.
+
+## A second look: teaching films of one account
+
+16 reels of one account that teaches Roblox, mid-November to December 2026. **Read the limits first:** a small sample, one outlier at about 1.2 million views, the newest films too young to judge, and much of the difference is the topic, not the form. The form was measured on one film of 88 s. Hints, no proof.
+
+**What the strong ones share**
+
+- The first line is a question that compares two things that look the same, or a promise with a number. The picture proves it at once.
+- One stage that fills up: the set of every point stays standing behind the desk.
+- A beginner makes the mistake, the presenter helps.
+- The laptop shows the source with the sentence marked.
+- After each point one sentence: so do this.
+- Only key words as big text, the last one coloured. A row of chapters shows where one is.
+- The recap is pictures of the film. The end is a question or a dare.
+
+**Measured on the 88 s film**
+
+| What | Number |
+|---|---|
+| Speech | about 2.7 words a second |
+| Cuts | about every 2.9 s |
+| Something new on screen | every 1 to 1.5 s |
+| Voice | about -14 LUFS, no music |
+| Short sounds on graphics and gestures | about 70 a minute |
+
+Slower in speech and cuts than the short films above. The pictures still change as often, because things come and go inside a shot.
+
+**Topics in this account**
+
+| Strong | Weak |
+|---|---|
+| comparisons and countdowns | news about payment features |
+| reasons nobody tells | comparisons of tools |
+| own numbers | |
+
+Short animation clips of 41 to 42 s without words also did well, about 49,000 to 283,000 views.
+
+**Where the two samples differ.** Above: no summary, 3 to 4 words a second. Here: a recap, and calmer speech. Both can be right: a short test needs no recap, a list to keep does. How to build it: "Desk film" in `how-its-filmed.md`.

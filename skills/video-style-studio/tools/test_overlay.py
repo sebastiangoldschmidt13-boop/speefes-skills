@@ -33,6 +33,22 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
     for side, y in (('bottom', 960), ('top', 0)): im = paint({'kind': 'panel', 'file': 'two.png', 'side': side}, 1.); assert im[y + 100, 540, 0] > 200 and im[y + 860, 540, 2] > 200, side + ' is upside down'
     for g in ({'kind': 'pill', 'text': 'hint', 'icon': 'lock'}, {'kind': 'pill', 'text': 'hint', 'icon': 'star'}, {'kind': 'point', 'x': .5, 'y': .4, 'curve': True}, {'kind': 'ringmark', 'x': .5, 'y': .4}, {'kind': 'forbid'}, {'kind': 'count', 'end': 9, 'text': 'left'}, {'kind': 'steps', 'items': ['a', 'b'], 'now': 2}): assert changed(paint(g, 1.)).sum() > 1500, g
     if os.path.exists(o.EMOJI): im = paint({'kind': 'emoji', 'text': '\U0001F525'}, 1.); assert (im[..., 0].astype(int) - im[..., 2] > 100).sum() > 2000, 'colour emoji'
+    # the list film: chapters, key words, a number on a panel, pictures of the film itself
+    box = lambda m: (np.nonzero(m.any(1))[0][[0, -1]].tolist(), np.nonzero(m.any(0))[0][[0, -1]].tolist()); near = lambda im, c, tol=30: (np.abs(im.astype(int) - v.COL[c]).max(2) < tol)
+    ch = {'kind': 'chapters', 'items': ['Alpha', 'Beta', 'Gamma']}; lit = lambda **k: near(paint({**ch, **k}, 1.), k.get('color', 'a'))
+    (y0, y1), (x0, x1) = box(changed(paint(ch, 1.))); assert abs((y0 + y1) / 2 - .085 * v.T) < 25 and abs((x0 + x1) / 2 - v.W / 2) < 25
+    X = [np.nonzero(lit(now=n).any(0))[0].mean() for n in (1, 2, 3)]; assert X[0] < X[1] < X[2] and lit(now=0).sum() < 50 < 1500 < lit().sum() and lit(color='g').sum() > 1500          # the open pill moves on; 0 opens none
+    assert changed(paint({**ch, 'line': 'three habits'}, 1.)).sum() > changed(paint(ch, 1.)).sum() + 1500
+    dim = lambda g, u: np.abs(paint(g, u).astype(int) - 90).sum(); assert dim(ch, 0.) < dim(ch, 1.) * .5 < dim({**ch, 'stay': True}, 0.) and dim(ch, 1.96) < dim(ch, 1.) * .7 < dim({**ch, 'stays': True}, 1.96)          # stay: no entrance, stays: no way out
+    ky = lambda t, **k: paint({'kind': 'big', 'text': t, **k}, 1.); assert near(ky('three *habits*'), 'y').sum() > 1500 > 50 > near(ky('three habits'), 'y').sum() and near(ky('three *habits*', color='r'), 'r').sum() > 1500
+    (y0, y1), _ = box(changed(ky('one\ntwo'))); (a0, a1), _ = box(changed(ky('one'))); assert y1 - y0 > (a1 - a0) * 1.4 and abs((a0 + a1) / 2 - .2 * v.T) < 25
+    _, (x0, x1) = box(changed(ky('a very long row of key words that has no end'))); assert x0 > 0 and x1 < v.W - 1
+    sb = {'kind': 'stat', 'text': 'visits', 'end': 50, 'of': 100}; bar = lambda u, **k: near(paint({**sb, **k}, u), 'a').any(0).sum(); full = bar(1.6, end=100); assert bar(.1) < bar(1.6) and .4 < bar(1.6) / full < .6 and near(paint(sb, 1.6), 'y').sum() > 1500 > 50 > near(paint(sb, .1), 'y').sum()          # the bar fills to its share, the number is lit when it is there
+    _, (x0, x1) = box(changed(paint({**sb, 'wide': .5}, 1.6))); _, (a0, a1) = box(changed(paint(sb, 1.6))); assert x1 - x0 < (a1 - a0) * .75
+    rc = {'kind': 'recap', 'file': 'scenes/a/wide.mp4', 'text': 'Alpha', 'n': 1, 'of': 3}; mid = lambda g, u: [sum(q) / 2 for q in box(changed(paint(g, u)))]
+    assert abs(mid(rc, .5)[0] - .42 * v.T) < 40 and abs(mid(rc, .5)[1] - v.W / 2) < 25 and abs(mid(rc, 1.5)[0] - .2 * v.T) < 40; X = [mid({**rc, 'n': n}, 1.5)[1] for n in (1, 2, 3)]; assert X[0] < X[1] - 200 and X[1] < X[2] - 200 and abs(X[1] - v.W / 2) < 25          # big in the middle, then its own place in the row
+    assert abs(mid({**rc, 'hold': .1, 'row': .3}, .5)[0] - .3 * v.T) < 40 and (paint({**rc, 'from': .1}, .5) != paint({**rc, 'from': 2.}, .5)).any() and (paint(rc, .5) != paint({**rc, 'zoom': 2}, .5)).any()
+    _, (x0, x1) = box(np.any([changed(paint({**rc, 'n': n, 'of': 5}, 1.5)) for n in (1, 5)], 0)); assert x0 >= 0 and x1 < v.W - 1
     # an arrow in a spot shot stays bright
     s = {'spot': [.2, .8, .1]}; im = v.story().shot(grey(), s, 1., None); assert im[760, 540, 0] < 40; im = paint({'kind': 'point', 'x': .5, 'y': .4, 'from': 0}, 1., im=im); assert ((im[..., 0] > 220) & (im[..., 1] < 60)).sum() > 3000
     # framings
@@ -54,6 +70,8 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
     # sounds
     A = [{'_t': 0., '_e': 2., 'open': True}]; Q = {'graphics': [{'kind': 'image', 'at': .5, 'enter': 'drop'}, {'kind': 'pill', 'at': 1}, {'kind': 'count', 'at': 1, 'end': 5}, {'kind': 'panel', 'at': 1, 'quiet': True}, {'kind': 'image', 'at': 1, 'enter': 'none'}]}
     E = o.sounds(v, Q, [], A, 2.); assert [e[1] for e in E[:3]] == ['whoosh', 'whoosh', 'pop'] and {e[1] for e in E[3:]} == {'tick'}
+    Q = {'graphics': [{'kind': 'chapters', 'at': 0, 'items': ['a']}, {'kind': 'chapters', 'at': 0, 'items': ['a'], 'stay': True}, {'kind': 'big', 'at': .5, 'text': 'x'}, {'kind': 'recap', 'at': 1, 'dur': 1, 'file': 'x.mp4', 'hold': .4}, {'kind': 'big', 'at': 1, 'text': 'x', 'quiet': True}]}
+    assert [e[1] for e in o.sounds(v, Q, [], [], 2.)] == ['click', 'pop', 'pop', 'whoosh'] and {e[1] for e in o.sounds(v, {'graphics': [{'kind': 'stat', 'at': 0, 'end': 5}]}, [], [], 2.)} == {'tick'} and not o.sounds(v, {'graphics': [{'kind': 'stat', 'at': 0, 'start': 5, 'end': 5}]}, [], [], 2.)
     # check
     def check(G=(), shots=None):
         p = d + '/c.json'; json.dump({'font': ttf, 'lines': P['lines'], 'graphics': list(G), 'shots': shots or P['shots']}, open(p, 'w')); return v.check(v.load(p))
@@ -65,12 +83,15 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
     assert 'caption line' in warns([{**ok, 'y': .625}]) and 'caption line' not in warns([ok])
     assert 'lie over' in warns([ok, {'kind': 'pill', 'text': 'x', 'at': 0, 'x': .5, 'y': .25}]) and 'lie over' not in warns([ok, {'kind': 'point', 'at': 0, 'x': .5, 'y': .25}])
     assert 'lie over' in warns([ok, {'kind': 'card', 'text': 'x', 'at': 0, 'y': .25}])
+    four = [{'kind': 'chapters', 'items': ['a', 'b'], 'now': 2, 'at': 0}, {'kind': 'big', 'text': 'x', 'at': 0}, {'kind': 'stat', 'end': 5, 'at': 0}, {'kind': 'recap', 'file': 'scenes/a/wide.mp4', 'at': 0}]
+    for g, needs in zip(four, ('items', 'text', 'end', 'file')): assert not fails([g]), fails([g]); assert fails([{k: x for k, x in g.items() if k != needs}]), g['kind'] + ' without ' + needs
+    assert fails([{**four[0], 'now': 3}]) and not fails([{**four[0], 'now': 0}]) and fails([{**four[3], 'file': 'none.mp4'}]) and 'lie over' in warns([four[1], four[2]]) and 'lie over' not in warns([four[0], four[1]])
     two = lambda **k: [{'at': 0, 'clip': 'a/wide'}, {'at': 'stay', 'clip': 'a/wide', **k}]
     assert fails((), two(crop=[.5, .5, 2.5])) and fails((), two(blurfill='none.png')) and not fails((), two(blurfill='a.png')) and 'open is for' in warns((), two(open=True))
     assert fails((), [{'at': 0, 'clip': 'a/wide', 'glitch': True}, {'at': 'stay', 'clip': 'a/wide', 'glitch': True}])
     assert 'same moment' not in warns((), two(crop=[.5, .5, 1.4]))
     # a whole film with everything in it
-    json.dump({'game': 'roblox', 'font': ttf, 'lines': P['lines'], 'music': {'on': False}, 'captions': {'pop': True, 'box': True, 'sing': True}, 'shots': [{'at': 0, 'clip': 'a/wide', 'open': True, 'crop': [.4, .5, 1.3]}, {'at': 'stay', 'blurfill': 'a.png', 'dissolve': .2, 'glitch': True}], 'graphics': [ok, {'kind': 'count', 'at': 'here', 'end': 5, 'y': .3}]}, open(d + '/m.json', 'w'))
+    json.dump({'game': 'roblox', 'font': ttf, 'lines': P['lines'], 'music': {'on': False}, 'captions': {'pop': True, 'box': True, 'sing': True}, 'shots': [{'at': 0, 'clip': 'a/wide', 'open': True, 'crop': [.4, .5, 1.3]}, {'at': 'stay', 'blurfill': 'a.png', 'dissolve': .2, 'glitch': True}], 'graphics': [ok, {'kind': 'count', 'at': 'here', 'end': 5, 'y': .3}, {**four[0], 'until': 'stay'}, {'kind': 'recap', 'at': 'stay', 'dur': 1, 'file': 'scenes/a/wide.mp4'}]}, open(d + '/m.json', 'w'))
     assert v.make(v.load(d + '/m.json'), d + '/m.mp4') == 0 and os.path.getsize(d + '/m.mp4') > 50000
     if v.mc_sheet() is not None:       # a Minecraft film goes through the other mixer and the other captions
         json.dump({'game': 'minecraft', 'lines': P['lines'], 'music': {'on': False}, 'captions': {'pop': True, 'box': True, 'sing': True}, 'shots': [{'at': 0, 'clip': 'a/wide', 'open': True}, {'at': 'stay', 'clip': 'a/wide', 'from': 1, 'crop': [.5, .5, 1.5]}], 'graphics': [{'kind': 'image', 'file': 'a.png', 'at': 0, 'y': .3, 'enter': 'drop'}, {'kind': 'count', 'at': 'here', 'end': 5, 'y': .2}]}, open(d + '/n.json', 'w'))

@@ -44,6 +44,20 @@ A game window opens and acts alone. Leave it. It closes by itself.
 - An exported clip can carry the game's own sound: in one test 7 of 9 clips did, the two cameras looking straight down were silent (cause not known). Check each clip. `game:` sounds in the cut file add a single one on a word.
 - Recordings are bt709 without a label. `voice_cut.py` knows that. Other editors show the colours slightly wrong.
 
+## Picture and voice
+
+Seen in eight finished films, 2026-12-28. Go through it with the shot list and again with the cut.
+
+- Every mob and thing a line names is in the picture while the line is spoken. "Every cow died" over an empty floor proves nothing.
+- "Died": show the moment of dying, not the place afterwards. A dead mob lies there for about one second (20 ticks), then it is smoke. The log ends with its last heart. In two films the pictures showed the death 4 to 6 ticks later than the log: look, do not trust the tick.
+- "Still alive", "three are left": a tick after the last death, with all who are left in the picture.
+- A first line that tells the result shows the result, not the start. Frame 0 has the subject in it: no shoulder camera, no face, no wide shot.
+- The shoulder camera is for thinking and walking. While something happens the player hides it.
+- A fall: one still camera from the side, level with the middle, the whole height in the picture, with the striped tower behind it. Then close, for the landing.
+- Look for bodies in front of the lens. In a fight take the camera that sees most of the mobs, freely.
+- Captions stand below the subject, not on it. In a fixed set that is one number for the whole film (`captions.y`).
+- Every spoken line ends with a full stop, a question mark or an exclamation mark. Without it two lines become one caption.
+
 ## When it does not run
 
 | You see | Do |

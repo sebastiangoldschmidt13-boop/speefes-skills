@@ -17,7 +17,7 @@ JOINT = dict(Head=(0, 4, 0), RArm=(1.5, 3.5, 0), LArm=(-1.5, 3.5, 0), RLeg=(.5, 
 STILL = dict(RArm=(0, 0), LArm=(0, 0), RLeg=(0, 0), LLeg=(0, 0), Head=(0, 0), lean=0., drop=0., roll=0., side=0., back=0.)
 DOES = ('walk', 'jump', 'wave', 'point', 'cheer', 'dance', 'sit', 'hold', 'idle', 'punch', 'oof', 'turn', 'look', 'sleep', 'think', 'type', 'talk', 'present', 'shrug', 'cross', 'facepalm', 'shock', 'laugh', 'clap', 'explain', 'lookup', 'sway', 'float', 'spin', 'run')
 RUN = 28.0; SPIN = 540.; RESTS = ('idle', 'sway')
-MOODS = ('day', 'sunset', 'night', 'studio', 'storm', 'arcade')          # what each one looks like is in studio_stage.luau
+MOODS = ('day', 'vivid', 'sunset', 'night', 'studio', 'storm', 'arcade')          # what each one looks like is in studio_stage.luau
 SHIRTS = ('blue', 'red', 'orange', 'purple', 'pink', 'teal', 'cyan', 'green', 'white', 'black', 'grey', 'brown')
 EASE = lambda u: u * u * (3 - 2 * u)
 

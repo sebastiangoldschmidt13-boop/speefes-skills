@@ -11,6 +11,8 @@ Measured in nine films, first to last second. Take the devices, never anybody's 
 | Data stage | developer lessons, numbers | 11 cuts in 171 s, but something new every 1 to 3 s | one stage, camera nearly still, props and panels come and go |
 | Story | what happened, why | every 1.8 s | a real place for every beat: office, class room, street, over the shoulder at the PC |
 
+A fifth one has its own tool: the desk film, at the end of this page.
+
 ## Camera
 
 | Move | Numbers | Field |
@@ -77,3 +79,31 @@ About 90 small sounds a minute in the densest film: pop when a word or thing app
 ## End
 
 Stop on the last step, a dare or a question. No summary, no black, no outro. "Follow" at most as a small word over the last second and a half while the action goes on.
+
+## Desk film
+
+One stage that fills up. For lists, comparisons and countdowns. `tools/desk_film.py` builds it from a form, steps in `SKILL.md`. The devices come from films of one account (numbers and limits in `what-gets-views.md`), the staging is our own.
+
+| Mechanism | Why | What the tool does |
+|---|---|---|
+| One stage that fills up | one sees how far the list is | each point has its own stand behind the desk. Its things stay to the end, only its signs go with the line. A second acted line of the same point takes the place of the first |
+| Two results at once | the hook is proved before it is explained | line 1 is acted out: `compare` has the bad thing left, the good one right, and players run over |
+| A beginner makes the mistake, the presenter helps | nobody has to feel meant | a noob with a helmet stands beside the desk and reacts. In `pile`, `break` and `build` another one stands on the stand. The presenter speaks from the desk |
+| The source on the laptop | proof instead of claim | `laptop`: the camera looks at the screen, the exact sentence is there and gets a yellow mark |
+| What one types | can be copied | `type`: the line writes itself in 0.5 to 1.5 s, with key sounds |
+| One sentence "so do this" after each point | the point can be used | you write it, as the last line of the point |
+| Only key words are big | one reads while listening | graphic `big`, the last word that carries something in colour, small captions below |
+| A row of chapters at the top | where are we | graphic `chapters`, the current point open with its name |
+| Recap out of the film | one remembers pictures, not words | graphic `recap`: the best picture of each point comes up when its name is said and flies into a row |
+| A question or a dare at the end | somebody answers | the camera pulls back over all stands, a crowd cheers, the question is the last line |
+
+| Camera | When |
+|---|---|
+| wide, near, wide | an acted line of `compare`, `gate`, `build`, `chest`. The others stay wide: they need the room |
+| middle, close, both people | the presenter speaks. The order changes from line to line |
+| the laptop from the front | `laptop`, `type` |
+| fast pull back | the last line, one shot |
+
+Every camera moves slowly all the time. Cuts lie on a word, about every 1.9 s. Light is `vivid` with the sun in front, the floor has the light colour of the look.
+
+This form has a recap and the short films above have none: a list is worth repeating, a test is not. Keep the recap to one sentence with the names.
