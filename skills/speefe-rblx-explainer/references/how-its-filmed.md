@@ -95,11 +95,14 @@ One stage that fills up. For lists, comparisons and countdowns. `tools/desk_film
 | Only key words are big | one reads while listening | graphic `big`, the last word that carries something in colour, small captions below |
 | A row of chapters at the top | where are we | graphic `chapters`, the current point open with its name |
 | Recap out of the film | one remembers pictures, not words | graphic `recap`: the best picture of each point comes up when its name is said and flies into a row |
+| Game signs instead of a title | everybody knows them | `break` and `pile`: `hud_health`, the hearts fall at the hit. `build` and `chest`: `hud_toast` "Unlocked" when it works, only if it can stay a second. Never beside a big title |
+| A drawn change of picture opens each point | one feels: next one | two kinds a film, three at most: studs, a push, a page. On a cut that has no whip |
+| Player, cat and robot react in turns | not the same face in every film | three a film: at the turn, at the best tip, at the question |
 | A question or a dare at the end | somebody answers | the camera pulls back over all stands, a crowd cheers, the question is the last line |
 
 | Camera | When |
 |---|---|
-| wide, near, wide | an acted line of `compare`, `gate`, `build`, `chest`. The others stay wide: they need the room |
+| wide, near, wide | an acted line of `compare`, `gate`, `swap`, `build`, `chest`. The others stay wide: they need the room. |
 | middle, close, both people | the presenter speaks. The order changes from line to line |
 | the laptop from the front | `laptop`, `type` |
 | fast pull back | the last line, one shot |

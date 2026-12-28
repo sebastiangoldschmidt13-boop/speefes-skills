@@ -43,6 +43,7 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 | Voice, free and local | Piper: `voice_cut.py say CUT.json VOICE.onnx` | read the licence of the voice first: some are for non-commercial use only |
 | Voiceover | ElevenLabs MCP or vidIQ `vidiq_voiceover_generate` | **ask first**: credits |
 | Cut, captions, graphics, sound | `../video-style-studio/tools/voice_cut.py` with the skill `sound` | always |
+| The result as a game sign | `hud_versus` for two sides, `hud_health` for a herd or a wall, `hud_toast` for one: only with numbers counted in the game | the first picture after the result, one per test |
 | Is the topic wanted? | WebSearch, vidIQ MCP | vidIQ: **ask first**, credits |
 
 ## Steps

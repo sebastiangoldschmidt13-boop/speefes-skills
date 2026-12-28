@@ -9,13 +9,14 @@ import voice_cut as V, overlay as O, reactions as R
 P = {'fps': 30, '_dir': '.'}; blank = lambda: np.full((V.H_, V.W, 3), 90, np.uint8)
 
 # every loop: 0.6 to 1.5 s, own size for all frames, nothing cut off at the edge of the drawing, the end meets the start
-assert len(R.LOOPS) >= 14
+assert len(R.LOOPS) == 34
 small = {}
 for name, (f, sec, box, beat) in R.LOOPS.items():
     assert .6 <= sec <= 1.5 and 0 <= beat < 1, name
     k = 2.1; n = round(sec * R.RATE); F = []
     for i in range(n): p = R.Toon(box, k, False); f(p, i / n, R.PURPLE); q = p.done(); F.append(q.astype(np.float32)); a = q[..., 3]; assert max(a[0].max(), a[-1].max(), a[:, 0].max(), a[:, -1].max()) == 0, (name, i, 'touches the edge')
     step = [np.abs(F[i][..., :3] * (F[i][..., 3:] > 0) - F[i - 1][..., :3] * (F[i - 1][..., 3:] > 0)).mean() for i in range(n)]; assert max(step) > .3, (name, 'does not move'); assert step[0] <= max(step[1:]) * 1.1, (name, 'jumps at the seam', step[0], max(step[1:])); small[name] = np.mean(F, 0)
+    p = R.Toon(box, k, False); f(p, 1 - 1e-5, R.PURPLE); q = p.done().astype(np.float32); d = np.abs(q - F[0]).mean(); assert d < .25 * max(step) + .1 or name == 'loading', (name, 'the last moment is not the first one', d)          # not only no jump: the drawing really closes. loading moves in eight steps
 names = list(small)
 for i, a in enumerate(names):          # no two loops look alike
     for b in names[i + 1:]:
@@ -28,9 +29,17 @@ for w in 'the a you can this is it how why what see look next never good bad nic
 import stickers as S
 assert not [w for v in R.WORDS.values() for w in v.split() if S.find(w) and w not in R.LOOPS]          # a word belongs to a sticker or to a reaction, not to both
 
+# the second set: the same for its words, and the first set kept every word it had
+for w, n in dict(furious='rage', huh='wait_what', applause='slow_clap', nailed='mic_drop', scared='panic_run', drama='popcorn', respect='salute', clever='big_brain', judging='cat_stare', agreed='cat_nod', mischief='cat_cup', exhausted='cat_sleep', excited='cat_jump', computing='bot_think', hallucination='bot_error', adorable='bot_love', overload='bot_lift').items(): assert R.find(w) == n, w
+assert R.find('mic drop') == 'mic_drop' and R.find('keyboard cat') == 'cat_type' and R.find('big-brain') == 'big_brain' and R.find('heavy lifting') == 'bot_lift'
+for w, n in dict(panic='on_fire', chaos='on_fire', genius='mindblown', confusing='think', keyboard='typing', oops='facepalm', sleepy='sleep', awesome='thumbs_up', suspicious='side_eye', dumb='facepalm').items(): assert R.find(w) == n, w
+W = [R.flat(w) for v in R.WORDS.values() for w in set(map(R.flat, v.split()))]; assert len(W) == len(set(W)), 'a word belongs to one loop'
+for w in 'robot ai error exactly run running fast head cup push fall lift files pile gear eyes jump keyboardshortcut slow table'.split(): assert R.find(w) is None, w
+
 # colour and mirror
 def one(name, i, **k): return R.frames(name, .3, **k)[0][i]
 a, b = one('sleep', 8), one('sleep', 8, color=(20, 200, 90)); assert np.abs(a.astype(int) - b).max() > 60
+for n in ('cat_nod', 'bot_love', 'rage'): a, b = one(n, 3), one(n, 3, color=(20, 200, 90)); assert np.abs(a.astype(int) - b).max() > 60, n          # the colour reaches cat and robot too
 a, b = one('laugh', 0), one('laugh', 0, flip=True); h, w = np.minimum(a.shape[:2], b.shape[:2]); a, b = a[:h, :w], b[:h, :w]; assert np.abs(a.astype(int) - b[:, ::-1]).mean() < np.abs(a.astype(int) - b).mean()
 
 # on the frame: inside, gone at the end, still while nothing else moves

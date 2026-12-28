@@ -74,7 +74,7 @@ assert (M.reactions_in(40), M.effects_in(40)) == (4, 3)
 
 # voice_cut and overlay know every kind, and the ones for the whole picture are drawn before the words
 import overlay as O
-assert V.WHOLE == M.WHOLE and set(M.KINDS) | set(R.KINDS) <= set(V.NEW) and all(O.memes(k) is M for k in M.KINDS) and all(O.memes(k) is R for k in R.KINDS) and O.memes('sticker') is None
+assert set(M.WHOLE) <= set(V.WHOLE) and set(M.KINDS) | set(R.KINDS) <= set(V.NEW) and all(O.memes(k) is M for k in M.KINDS) and all(O.memes(k) is R for k in R.KINDS) and O.memes('sticker') is None
 
 # the rules name only what exists, and hand out nothing twice
 for r, (a, b) in M.RULES.items(): assert all(n in R.LOOPS for n in a) and all((n if isinstance(n, str) else n[0]) in M.KINDS for n in b), r

@@ -1,6 +1,6 @@
 """Tests for stickers.py (own icons, the kinds sticker and picture). Needs numpy, Pillow and cv2: python test_stickers.py"""
 # Copyright (c) 2026 Speefe. All rights reserved. No changes, no sharing: see LICENSE.
-import itertools, os, sys, tempfile
+import itertools, os, sys, tempfile, time
 sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from PIL import Image
@@ -21,11 +21,21 @@ for i, a, b in same:
     if i > .86: d = np.abs(s.draw(a)[..., :3].astype(int) - s.draw(b)[..., :3])[A[a] & A[b]].mean(); assert i < .92 and d > 45, (a, b, i, d)
 assert (s.draw('star', 160, (255, 0, 0)) != s.draw('star', 160)).any() and s.draw('robot', 300).shape[0] == 300
 
+# the second pack is there, and an icon is drawn in under 0.2 s at the size of a frame. Processor time, not the clock on the wall: other programs may be busy
+PACK2 = 'basepart luau remote_event spawn baseplate curve playtest player_count prompt_bubble text_token context_window skill_card rules chip robot_team toolbox tag table_view calendar pencil book sword pickaxe heart potion torch egg dynamite bucket armour gem island exclamation skull score_100 crown boom eyes broken_heart siren running_out arrow_up arrow_down map portal flag mesh video download gamepad palette image speaker microphone camera shop gift cursor branch bell'.split()
+assert len(PACK2) == len(set(PACK2)) == 60 and set(PACK2) <= set(N) and len(N) >= 111 and callable(s.curve) and callable(map)          # an icon function must not hide a helper
+import cv2; cv2.setNumThreads(1)          # else the time of all its threads is added up
+def seconds(k, n=2): t = time.process_time(); [s.draw.__wrapped__(k, s.SIZE) for _ in range(n)]; return (time.process_time() - t) / n
+slow = [k for k in N if seconds(k) >= .2]; slow = {k: b for k in slow if (b := min(seconds(k) for _ in range(6))) >= .2}; assert not slow, slow
+
 # words
 right = dict(AI='robot', agents='robot', Claude='robot', remembers='brain', memory='brain', message='chat', terminal='prompt', folders='folder', script='file', notes='note', links='link', database='database', password='key', locked='lock', unlocked='open_lock', safe='shield', bugs='bug', fixing='wrench', settings='gear', plugin='plug', server='server', upload='cloud', time='clock', waiting='hourglass', tokens='coin', cash='money', idea='bulb', win='trophy', winning='trophy', fastest=None, search='magnifier', deleted='trash', people='crowd', players='player', Roblox='blocks', stopped=None, explodes='bomb')
+right |= dict(Luau='luau', remotes='remote_event', respawns='spawn', baseplate='baseplate', tweening='curve', keyframes='curve', playtesting='playtest', CCU='player_count', instructions='prompt_bubble', tokenizer='text_token', skills='skill_card', guidelines='rules', GPU='chip', orchestrator='robot_team', toolbox='toolbox', tags='tag', spreadsheet='table_view', calendar='calendar', writing='pencil', wiki='book', swords='sword', mining='pickaxe', hearts='heart', potions='potion', torches='torch', hatched='egg', bucket='bucket', armor='armour', diamonds='gem', terrain='island', important='exclamation', dead='skull', flawless='score_100', king='crown', eyes='eyes', emergency='siren', upgrade='arrow_up', nerfed='arrow_down', teleport='portal', checkpoint='flag', MeshPart='mesh', clips='video', downloading='download', controller='gamepad', colors='palette', screenshots='image', volume='speaker', voiceover='microphone', camera='camera', gamepass='shop', giveaway='gift', clicked='cursor', commits='branch', notifications='bell')
+right |= dict(table='table_view', MCP='plug', deadline='running_out', explosion='boom', boom='boom', blast='boom', TNT='dynamite', portal='portal', map='map', eye='eye', block='blocks', datastore='database', subagent='robot', context='brain')          # the first nine (and eyes, in the line above) moved here from an older icon, the last five stayed
+right |= {'CLAUDE.md': 'rules', 'context window': 'context_window', 'player count': 'player_count', 'running out': 'running_out', 'broken heart': 'broken_heart', 'data store': 'database'}
 right['open lock'] = 'open_lock'; right["Claude's"] = 'robot'; right['errors!'] = 'warning'
 for w, k in right.items(): assert s.find(w) == k, (w, s.find(w), k)
-for w in 'the a an is it this that these said does do has was were been being and or but if of to in on at by as with for from so then than they he she we you i one ones there here his hers us use used can will would still just like very more most some all any not no off out up down into also when where which who what why how see look say next never true false bad because really thing things 5 100 $5'.split() + ['', ' ', '...']: assert s.find(w) is None, (w, s.find(w))
+for w in 'the a an is it this that these said does do has was were been being and or but if of to in on at by as with for from so then than they he she we you i one ones there here his hers us use used can will would still just like very more most some all any not no off out up down into also when where which who what why how see look say next never true false bad because really thing things 5 100 $5 right back part parts base based count rule ruled ruling mine present light sound sounds art window windows save saved free feel point sheet date order lives max hundred hundreds tree trees request'.split() + ['', ' ', '...']: assert s.find(w) is None, (w, s.find(w))
 L = [w for x in s.WORDS.values() for w in x.split()]; assert len(L) == len(set(L)), [w for w in L if L.count(w) > 1]; assert set(s.WORDS) == set(N) and all(s.find(k) == k and s.find(k.replace('_', ' ')) == k for k in N)
 
 # both kinds on a frame

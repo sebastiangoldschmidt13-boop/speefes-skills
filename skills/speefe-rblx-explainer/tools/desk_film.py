@@ -20,6 +20,7 @@ KINDS = {
     'type': 'the laptop from the front, "title" is typed letter by letter: a command, a prompt, a file name',
     'compare': 'two stands, players run from the bad one to the good one: items are [bad, good]',
     'gate': 'a red gate stops players, then it turns green and they run through: items are [the trouble, on the red gate; what is GOOD afterwards, on the green gate], never two bad things',
+    'swap': 'the same place twice: first grey, crooked and sad, then in a blink whole and colourful. For one thing done badly and then well: items are [before, after]',
     'pile': 'sheets pile up on the head of the beginner until everything falls down: too much of something',
     'break': 'a finished house blows up: something goes wrong',
     'build': 'a house builds itself: something works',
@@ -28,10 +29,11 @@ KINDS = {
     'levels': '2 to 4 steps, each higher than the one before, one item each',
     'links': 'a net of 3 to 6 linked balls, each a thing with a name (a file, a tool, a page), the first item is the middle one',
     'crowd': 'a crowd of players reacts'}
-MANY = dict(face=(0, 0), laptop=(0, 0), type=(0, 0), compare=(2, 2), gate=(2, 2), pile=(0, 0), chest=(0, 0), robots=(2, 3), levels=(2, 4), links=(3, 6), crowd=(0, 0), **{'break': (0, 0), 'build': (0, 0)})
-LETTERS = dict(compare=16, gate=16, robots=12, levels=11, links=13); TITLE = 24; TYPED = 46; NAME = 16
+MANY = dict(face=(0, 0), laptop=(0, 0), type=(0, 0), compare=(2, 2), gate=(2, 2), swap=(2, 2), pile=(0, 0), chest=(0, 0), robots=(2, 3), levels=(2, 4), links=(3, 6), crowd=(0, 0), **{'break': (0, 0), 'build': (0, 0)})
+LETTERS = dict(compare=16, gate=16, swap=16, robots=12, levels=11, links=13); TITLE = 24; TYPED = 46; NAME = 16
 WORSE = set('loses lose lost loss broken breaks break fail fails failed error errors wild slow messy mess wrong stuck hidden bad crash crashes crashed lag laggy dead ban banned blocked denied missing forgets empty late'.split())          # never on the green side
-ACTED = ('compare', 'gate', 'pile', 'break', 'build', 'chest', 'robots', 'levels', 'links', 'crowd')
+ACTED = ('compare', 'gate', 'swap', 'pile', 'break', 'build', 'chest', 'robots', 'levels', 'links', 'crowd')
+FALLS_ = ('break', 'pile')
 FEELS = ('calm', 'normal', 'hype', 'shock', 'dry')
 LOOKS = [dict(a='#22c7de', key='a', b='#ff8a3d', floor='#a99bf2', wall='#5b4bd6', pad='#ffd34d'), dict(a='#ffb52e', key='y', b='#3d7bff', floor='#7fd9c0', wall='#167a68', pad='#ff8fb8'),
          dict(a='#ff9a3d', key='o', b='#6a5bff', floor='#9ec9ff', wall='#2456c4', pad='#8be98b'), dict(a='#59d96a', key='g', b='#ff5fa2', floor='#ffc9a3', wall='#b3502c', pad='#7fd4ff')]
@@ -77,7 +79,7 @@ def check(form):
         if not lo <= len(I) <= hi: o.append(f'line {i}: {k} takes {lo} to {hi} items, not {len(I)}' if hi else f'line {i}: {k} takes no items')
         for y in I:
             if len(y) > LETTERS.get(k, 99): o.append(f'line {i}: "{y}" has {len(y)} letters, {k} takes {LETTERS[k]} at most')
-        if k in ('gate', 'compare') and len(I) == 2 and WORSE & set(words(I[1])) and not {'no', 'not', 'never', 'less', 'fixed'} & set(words(I[1])): o.append(f'line {i}: "{I[1]}" stands on the green side where players cheer, so it must be the good result; the trouble is item 1')
+        if k in ('gate', 'compare', 'swap') and len(I) == 2 and WORSE & set(words(I[1])) and not {'no', 'not', 'never', 'less', 'fixed'} & set(words(I[1])): o.append(f'line {i}: "{I[1]}" stands on the green side where players cheer, so it must be the good result; the trouble is item 1')
         if x['part'] != 'recap' and not 2 <= len(t) <= (TYPED if k == 'type' else TITLE): o.append(f'line {i}: the title of {k} needs 2 to {TYPED if k == "type" else TITLE} letters, it has {len(t)}')
         if k == 'laptop' and len(x.get('page', '').split()) < 4: o.append(f'line {i}: laptop needs the sentence of the page')
         if x.get('feel', 'normal') not in FEELS: o.append(f'line {i}: feel is one of ' + ', '.join(FEELS))
@@ -134,6 +136,12 @@ def play(S, i, L, t, b, end, when, at, near=None):
             if not j: S.act(p + 'n0', t + .3, 'run', to=[x, 0, z - 1.3], speed=14); S.act(p + 'n0', min(t + .75, q - .1), 'shrug', to=[x, 0, z - 30])
             S.act(f'{p}n{j}', q + .12 + .1 * j, 'run', to=[round(x + (0, 1.6, -1.6, .8, -.8)[j], 2), 0, round(z + (1.6, 2.6, 2.6, 3.8, 3.8)[j], 2)], speed=22); S.act(f'{p}n{j}', q + 1. + .1 * j, 'cheer', to=[x, 0, z - 30])
         S.sound(t + .7, 'wrong', -8); S.sound(q, 'correct', -4); S.sound(q + .15, 'airlow', -8); return [q]
+    if k == 'swap':          # one place, one camera, one thing changed
+        q = min(max(when(1, 2), t + max(.95, d * .36)), b - .8); B = house(c, x, z); G_ = ('#8b90a3', '#777c90', '#9a9fb1'); S.pad(p + 'p0', x, z, 4.8, '#8f94a8', t); S.block(p + 'p1', (x, .1, z), (.5, 9.6, 9.6), c['pad'], q, 'none', None, 'Cylinder', turn=[0, 0, 90])
+        for j, (m, size, col) in enumerate(B):
+            lean = (0, 9, -7, 5, -8, 0, 11, -13, 17)[j % 9] if j else 0; S.block(f'{p}a{j}', (m[0] + .35 * math.sin(2.1 * j) * bool(j), m[1] * (.9 if j else 1), m[2]), size, G_[j % 3], t, 'pop', q, turn=[0, lean / 2, lean]); S.block(f'{p}b{j}', m, size, col, q, 'none', end)
+        for j, (u, w) in enumerate(((4.1, -1.4), (-4.1, -1.6))): S.noob(f'{p}n{j}', (x + u, 0, z + w), 180, None if t <= 0 else t, 'idle'); S.act(f'{p}n{j}', t + .1, ('shrug', 'facepalm')[j], to=[x, 0, z - 30]); S.act(f'{p}n{j}', q + .06 + .12 * j, 'cheer', to=[x, 0, z - 30])
+        S.text(p + 't0', I[0], (x, 8.3, z - .6), 6.6, 1.5, '#ff7676', t + .05, q); S.text(p + 't1', I[1], (x, 8.3, z - .6), 6.6, 1.5, '#7dffb0', q, off); S.fx(p + 'f', 'sparks', (x, 5., z - 2.4), q, reach=6); S.sound(t + .15, 'wrong', -9); S.sound(q - .16, 'airfast', -5); S.sound(q, 'chime', -4); return [q]
     if k == 'pile':
         q = t + d * .72; m = 13; S.pad(p + 'p', x, z, 4.2, c['pad'], t); S.noob(p + 'n', (x, 0, z), 0, None if t <= 0 else t, 'hold', 'blue', 'yellow'); S.act(p + 'n', t + .05, 'cheer'); S.act(p + 'n', t + d * .4, 'shock'); S.act(p + 'n', q + .06, 'oof')
         for j in range(m):
@@ -223,6 +231,7 @@ def camera(kind, n, a, b, at, dx=0., hit=None):
     if kind == 'laptop': return dict(keys=[dict(t=round(a - .1, 3), pos=[.5, 7.6, -13.6], look=[0, 4.8, -.5], fov=50), dict(t=round(a + .02, 3), pos=[.5, 7.55, -13.4], look=[0, 4.8, -.5], fov=50), dict(t=round(a + .42, 3), pos=[.22, 7.05, -9.75], look=[0, 4.25, -1.35], fov=57), dict(t=round(b + .4, 3), pos=[.05, 6.85, -9.75 + min(1., .35 * (b - a))], look=[0, 4.2, -1.35], fov=56)])          # a dive into the screen
     if kind == 'laptop-': return move(a, b, (.25, 7.1, -9.7), (.1, 6.95, -9.2), (0, 4.25, -1.35), (0, 4.2, -1.35), 57, 56)
     if kind == 'out': h = min(.75, (b - a) * .35); return dict(keys=[dict(t=round(a - .05, 3), pos=[.6, 5.9, -8.6], look=[0, 5.3, 0], fov=46), dict(t=round(a + h, 3), pos=[.5, 5.85, -8.2], look=[0, 5.3, 0], fov=46), dict(t=round(a + h + .95, 3), pos=[.8, 8.6, -19.], look=[0, 4.6, 2], fov=54), dict(t=round(b + .4, 3), pos=[.4, 9.2, -20.6], look=[0, 4.8, 4], fov=54)])          # close first, then back until everybody is in it
+    if kind == 'nose': s = 1 if n < 0 else -1; return move(a, b, (x + dx + .9 * s, 4.9, z - 5.3), (x + dx + .6 * s, 4.8, z - 4.7), (x + dx, 4.5, z), (x + dx, 4.5, z), 42, 41)          # one face, half as wide as the picture. n below 0: from the other side, past the one who stands in front
     if kind == 'near': s = (-1, 1)[n % 2]; return move(a, b, (x + dx + 2.4 * s, 5., z - 14.2), (x + dx + 1.5 * s, 5.2, z - 13.2), (x + dx, 4.3, z), (x + dx, 4.4, z), 54, 53)
     p, q = (((1.9, 7.4, -19.4), (.9, 7., -17.9)), ((-2.4, 9.4, -18.8), (-1.2, 8.4, -17.9)), ((2.8, 5.2, -19.), (1.6, 5.6, -17.9)))[n % 3]; return move(a, b, (x + p[0], p[1], z + p[2]), (x + q[0], q[1], z + q[2]), (x, 4.4, z), (x, 4.4, z), 58 + 5 * bool(dx), 56 + 5 * bool(dx))          # two things side by side need more room
 
@@ -235,6 +244,17 @@ def cuts(a, b, mine, W, every=1.9):
         if not L: continue
         w = min(L, key=lambda w: abs(w[1] - a - (b - a) * j / k)); same = [x for x in W if bare(x[0]) == bare(w[0])]; o.append((w[1] - .08, ' '.join(words(w[0])) + (f'#{same.index(w) + 1}' if same.index(w) else '')))
     return o
+
+
+NOSE = dict(compare=(.95, .5, 0), gate=(2.6, -4.8, -1), swap=(4.1, -1.4, -1), pile=(0, 0, 0), chest=(3.4, -1.6, -1), crowd=(0, -3.4, 0), **{k: (3.3, -3., -1) for k in ('break', 'build')})          # exactly one player with nobody and nothing in front (x and z on the stand), and the side to look from. It was aimed between them once: one saw shoulders and a block (2026-12-28)
+def soon(a, b, mine, W, C):
+    """The first line shows a second picture within its first second, a face very close: films that beat their own account did it after 0.3 to 0.9 s (2026-12-28). C: the cuts as they were. None: no word fits."""
+    bare = lambda t: re.sub(r'[^a-z0-9]', '', t.lower()); ok = [w for w in mine[1:] if words(w[0]) == [bare(w[0])]]; name = lambda w: (w[1] - .08, ' '.join(words(w[0])) + (f'#{[x for x in W if bare(x[0]) == bare(w[0])].index(w) + 1}' if [x for x in W if bare(x[0]) == bare(w[0])].index(w) else ''))
+    e = next((w for w in sorted(ok, key=lambda w: abs(w[1] - .95)) if .6 <= w[1] - .08 - a <= 1.25), None)
+    if not e: return None
+    u = e[1] - .08; rest = [c for c in C if c[0] - u > .82][:2] or [name(w) for w in ok if w[1] - .08 - u > .82 and b - w[1] > .85][:1]
+    if rest and len(rest) < 2 and b - rest[-1][0] > 3: rest += sorted((name(w) for w in ok if w[1] - .08 - rest[-1][0] > .9 and b - w[1] > .85), key=lambda c: abs(c[0] - (rest[-1][0] + b) / 2))[:1]          # no picture longer than three seconds
+    return [name(e), *rest] if rest else None
 
 
 def icon():
@@ -257,19 +277,35 @@ def stuck(L, W, start, stop):
     return [{k: v for k, v in g.items() if k != 'line'} for g in G]
 
 
-def felt(L, start, stop, G):
-    """Our own drawn figure feels with the viewer: thinks at the turn, thumbs up at the best tip, looks sideways at the question. Three a film at most, each once, where an icon would stand. Speed lines in the first second. Without the reactions next door nothing is added."""
+FEEL = dict(turn=('think', 'bot_think', 'wait_what', 'cat_stare'), tip=('thumbs_up', 'cat_nod', 'big_brain', 'salute', 'cat_jump'), ask=('side_eye', 'popcorn', 'cat_stare', 'wait_what'))          # they take turns from film to film
+def felt(L, start, stop, G, look=0):
+    """Our own drawn figure feels with the viewer: thinks at the turn, is happy at the best tip, waits at the question: player, cat or robot. Three a film at most, each once, where an icon would stand. Speed lines in the first second. Without the reactions next door nothing is added."""
     icon()
     try: import reactions, memefx
     except ImportError: return G
     face = [i for i, x in enumerate(L) if x['show'] == 'face' and x['part'] != 'recap']; tips = [i for i in face if isinstance(L[i]['part'], int) and L[i]['part'] and i and L[i - 1]['show'] in ACTED]
-    plan = {i: 'think' for i in face if L[i]['part'] == 0 and i} | ({tips[-1]: 'thumbs_up'} if tips else {}) | {i: 'side_eye' for i in face if L[i]['part'] == 'end'}; used = set(); O = []
+    have = lambda k: [q for q in FEEL[k] if q in reactions.LOOPS] or ['think']; one = lambda k: have(k)[look % len(have(k))]; plan = {i: one('turn') for i in face if L[i]['part'] == 0 and i} | ({tips[-1]: one('tip')} if tips else {}) | {i: one('ask') for i in face if L[i]['part'] == 'end'}; used = set(); O = []
     for i, name in sorted(plan.items()):
         a, b = start[i] + .2, stop[i] - .1
         if name in used or b - a < .8: continue
         used.add(name); O.append(dict(kind='reaction', at=round(a, 3), until=round(min(b, a + 1.9), 3), name=name, x=(.83, .17)[len(O) % 2], y=.4, size=.62))
     near = lambda g: any(g['at'] < o['until'] + .1 and g['until'] > o['at'] - .1 for o in O)
     return [g for g in G if not near(g)] + O + ([dict(kind='speedlines', at=.05, until=.8, x=.5, y=.5, quiet=True)] if L[0]['show'] in ACTED else [])
+
+
+def game(L, start, stop, G, hits, look, shots, own):
+    """What a game shows: hearts fall when something breaks, a note slides in when something works, and a drawn change of picture opens each point. hits: the second of the event of each acted line. own: the line of every shot."""
+    icon()
+    try: import hud, vfx_more, stickers
+    except ImportError: return G
+    G = list(G)
+    for i, x in enumerate(L):
+        big = next((g for g in G if g['kind'] == 'big' and start[i] <= g['at'] < stop[i]), None); t = ' '.join(w[:1].upper() + w[1:] if w.isalpha() and w == w.lower() else w for w in x.get('title', '').split()); q = hits.get(i)
+        if not i or not big or q is None or not t: continue
+        if x['show'] in FALLS_ and q - start[i] > .45 and stop[i] - q > .7: G[G.index(big)] = dict(kind='hud_health', at=round(start[i] + .05, 3), until=round(stop[i] - .03, 3), **{'from': 4}, to=0 if x['show'] == 'break' else 1, of=4, wait=round(max(.2, q - start[i] - .05), 2), text=' '.join(broken(tint(t)).replace('*', '').split()), y=.2)
+        elif x['show'] in ('build', 'chest') and stop[i] - q > 1.15: G[G.index(big)] = dict(kind='hud_toast', at=round(q, 3), until=round(stop[i] - .03, 3), title='Unlocked', text=' '.join(broken(tint(t)).replace('*', '').split()), icon=next((n for n in map(stickers.find, words(t)) if n), 'trophy'), y=.2)
+    new = [next((k for k, i in enumerate(own) if L[i]['part'] == p), None) for p in sorted({x['part'] for x in L if isinstance(x['part'], int) and x['part']})]; kinds = (('shape_wipe', 'slide_push'), ('page_peel', 'shape_wipe'), ('zoom_through', 'shape_wipe'))[look % 3]
+    return G + [dict(kind=kinds[j % 2], at=shots[k]['at'], **({'shape': 'stud'} if kinds[j % 2] == 'shape_wipe' else {})) for j, k in enumerate(new[:3]) if k]
 
 
 def build(name, form, W, spans, user=None, look=0, scenes='scenes'):
@@ -280,33 +316,34 @@ def build(name, form, W, spans, user=None, look=0, scenes='scenes'):
     S.people.append(dict(id='me', at=[0, RISE, .9], yaw=0, pose='idle', **(dict(user=user) if user else dict(look=dict(skin='yellow', shirt='blue', pants='lime')))))
     S.people.append(dict(id='kid', at=[-4.7, 0, -.6], yaw=-25, pose='sway', look=dict(skin='yellow', shirt='orange', pants='blue'))); S.block('helmet', (0, 5.15, 0), (2.3, 1.1, 2.1), c['a'], shape='Ball', follow='kid'); S.block('brim', (0, 4.95, 0), (.18, 2.7, 2.6), c['a'], shape='Cylinder', turn=[0, 0, 90], follow='kid')
     def turn(d, k): seen[k] = seen.get(k, -1) + 1; return d[seen[k] % len(d)]
-    acted = [i for i in range(n) if L[i]['show'] in ACTED]; last = [-9.]
+    acted = [i for i in range(n) if L[i]['show'] in ACTED]; last = [-9.]; said_at = {}; seq_ = []
     def punched(i, j, u, v, hit):          # a jump in on the key word, not more than one in six seconds
         ok = hit is not None and u + .65 < hit < v - .45 and hit - last[0] > 6; last[0] = hit if ok else last[0]; return ok
     for i, x in enumerate(L):
         a, b = start[i], stop[i]; mine = [w for w in W if w[3] == i]; k = x['show']; part = x['part']; it = [y for y in x.get('items', []) if y.strip()]; at = STAND.get(part, STAND[0]) if isinstance(part, int) else STAND[0]; feel = x.get('feel', 'normal'); title = x.get('title', '').strip(); title = title if k == 'type' else ' '.join(w[:1].upper() + w[1:] if w.isalpha() and w == w.lower() else w for w in title.split(' ')); T_ = [w for w in words(title) if len(w) > 2 and w not in ('the', 'and', 'your', 'for')]; keyed = [w[1] for w in mine if set(words(w[0])) & set(T_)]; hit = keyed[-1] if keyed else None; first = next((t for t in keyed if t > a + .1), None)
         def when(j, m, a=a, b=b, mine=mine, it=it):          # on the word that names it, else spread over the first two thirds
             q = [w for w in words(it[j]) if len(w) > 2]; hit = next((w[1] for w in mine if (words(w[0]) or [''])[0] in q), None); even = a + .1 + (b - a) * .6 * j / max(1, m); return 0. if not i and not j else round(min(max(a + .05, hit - .1) if hit is not None else even, b - .4, *([a + .25] if not j else [])), 3)
-        parts = [(a if i else 0., (f'line {i + 1}-{early[i] - .08:.2f}' if early[i] > .085 else f'line {i + 1}') if i else 0)] + (cuts(a, b, mine, W) if k not in ('laptop', 'type') or b - a > 4 else []); parts = [(p[0], parts[j + 1][0] if j + 1 < len(parts) else b, p[1]) for j, p in enumerate(parts)]
+        parts = [(a if i else 0., (f'line {i + 1}-{early[i] - .08:.2f}' if early[i] > .085 else f'line {i + 1}') if i else 0)] + (cuts(a, b, mine, W) if k not in ('laptop', 'type') or b - a > 4 else []); face = soon(a, b, mine, W, parts[1:]) if not i and k in NOSE else None; parts = parts[:1] + face if face else parts; parts = [(p[0], parts[j + 1][0] if j + 1 < len(parts) else b, p[1]) for j, p in enumerate(parts)]
         if k in ACTED:
-            end = next((start[j] for j in acted if j > i and L[j]['part'] == part), None); hits = play(S, i, x, 0. if not i else a + .02, b, end, when, at, parts[1][0] if len(parts) > 1 else None); kinds = ['wide', 'near', 'wide'] if k in ('compare', 'gate', 'build', 'chest') and not x.get('clear') else ['wide'] * 3
+            end = next((start[j] for j in acted if j > i and L[j]['part'] == part), None); hits = play(S, i, x, 0. if not i else a + .02, b, end, when, at, parts[1 + bool(face)][0] if len(parts) > 1 else None); [S.act(q['id'], parts[1][0] - .1, 'shock', to=[at[0], 0, at[1] - 30]) for q in S.people if face and k in ('compare', 'gate', 'pile', 'crowd') and hits[0] > parts[1][0] + .5 and q['id'].startswith(f'd{i}n')]; kinds = ['wide', 'nose', 'near', 'wide'] if face else ['wide', 'near', 'wide'] if k in ('compare', 'gate', 'swap', 'build', 'chest') and not x.get('clear') else ['wide'] * 3
         elif k in ('laptop', 'type'): e = parts[0][1]; gone.append((round(a, 3), round(e, 3))); hits = screen(S, i, x, round(a, 3), round(e, 3)); kinds = ['laptop', 'close', 'mid']
         elif part == 'end':
             kinds = ['out'] * 3; hits = [a + .1]; parts = [(a, b, parts[0][2])]
             for j, (u, w) in enumerate(((5.6, -1), (6.8, 1.8), (-6.4, 1.6), (4.6, 4.2), (-4.8, 4.4), (1.8, 6), (-1.9, 6.2), (7.6, 4.6), (-8, 4.2))): S.noob(f'fan{j}', (u, 0, w), 0, a + .12 + .05 * j, 'cheer')
         else: kinds = turn((['mid', 'close', 'mid'], ['duo', 'close', 'mid'], ['close', 'mid', 'close']), 'order'); hits = [a + .1]
+        if k in ACTED: said_at[i] = hits[0]
         for j, (u, v, word) in enumerate(parts):
-            q = kinds[j]; desk = q in ('mid', 'close', 'duo', 'out')
+            seq_.append(i); q = kinds[j]; desk = q in ('mid', 'close', 'duo', 'out')
             if desk:
                 m = (v - u) / 2 if v - u > 1.7 else 0; [S.act('me', t, meant(mine, t, t + (m or v - u), user) or turn(talk[feel], 't' + feel), to=[0, 0, -30]) for t in ([u, u + m] if m else [u])]; S.act('kid', u, 'cheer' if q == 'out' else KID[feel], to=[-1.5, 0, -30])
             else: S.act('me', u, 'type' if k == 'type' else 'talk', to=[0, 0, -30])
-            count[q] = count.get(q, -1) + 1; name_ = f's{i + 1:02}{"abcd"[j]}'; f0 = max(0, round(u - .1, 3)); cams.append(dict(name=name_, **{'from': f0, 'to': round(min(length, v + .22), 3)}, **({'who': 'me'} if desk and q != 'out' else {}), **camera(q, 0 if x.get('clear') else count[q], u, v, at, -2.7 if k == 'compare' else 0, hit if desk and punched(i, j, u, v, hit) else None)))
+            count[q] = count.get(q, -1) + 1; name_ = f's{i + 1:02}{"abcd"[j]}'; f0 = max(0, round(u - .1, 3)); cams.append(dict(name=name_, **{'from': f0, 'to': round(min(length, v + .22), 3)}, **({'who': 'me'} if desk and q != 'out' else {}), **camera(q, NOSE[k][2] if q == 'nose' else 0 if x.get('clear') else count[q], u, v, (at[0], at[1] + NOSE[k][1]) if q == 'nose' else at, NOSE[k][0] if q == 'nose' else -2.7 if k == 'compare' else 0, hit if desk and punched(i, j, u, v, hit) else None)))
             shots.append(dict(at=word, clip=f'{name}/{name_}', **{'from': round(u - f0, 3)}, **({'open': True} if not shots else {}), **({'shake': [round(hits[0] - u, 2)]} if k in ('break', 'pile') and u <= hits[0] < v - .1 else {})))
             if k in ACTED and isinstance(part, int) and part and (part not in best or q == 'near'): best[part] = (name_, round(max(.2, (v - f0) - .35), 2))
         if part == 'recap': continue
-        free = parts[1][0] if k in ('compare', 'gate') and len(parts) > 1 else 0 if k in ('levels', 'robots', 'links') else b          # signs on the stand and the big title never share a place
-        if k not in ('laptop', 'type') and title and free - a > .9: S.gfx.append(dict(kind='big', at=round((max(a + .05, first - .07) if first and first < free - .9 else a + .12) if i else 0., 3), until=round(free - .02, 3), text=broken(tint(title)), y=.205, color='r' if k in ('break', 'pile') else c['key'], quiet=bool(i == 0)))
-    table(S, gone); S.gfx += felt(L, start, stop, stuck(L, W, start, stop))
+        free = parts[1 + bool(face)][0] if k in ('compare', 'gate', 'swap') and len(parts) > 1 else 0 if k in ('levels', 'robots', 'links') else b          # signs on the stand and the big title never share a place
+        if k not in ('laptop', 'type') and title and free - a > .9 and not (k in ('gate', 'swap') and '\n' in broken(tint(title))): S.gfx.append(dict(kind='big', at=round((max(a + .05, first - .07) if first and first < free - .9 else a + .12) if i else 0., 3), until=round(free - .02, 3), text=broken(tint(title)), y=.205, color='r' if k in ('break', 'pile') else c['key'], quiet=bool(i == 0)))
+    table(S, gone); S.gfx += felt(L, start, stop, stuck(L, W, start, stop), look); S.gfx = game(L, start, stop, S.gfx, said_at, look, shots, seq_)
     for p in range(1, len(N) + 1):          # the row at the top: which point are we at
         X = [i for i in range(n) if L[i]['part'] == p]
         if X: S.gfx.append(dict(kind='chapters', at=round(start[X[0]], 3), until=round(stop[X[-1]], 3), items=N, now=p, color=c['key'], y=.082))

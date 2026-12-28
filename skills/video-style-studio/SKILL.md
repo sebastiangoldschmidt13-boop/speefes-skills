@@ -91,6 +91,7 @@ No song is included or downloaded. The owner brings a licensed file, or adds the
 
 - `tools/make_film.py`: check, sheet, render, sound, checks, small copy.
 - `references/pack-rules.md`: colour, comparing, sound, rights, saving tokens.
+- `tools/hud.py` (14 game signs), `vfx_more.py` (8 effects, 6 transitions), `stickers.py` (111 icons), `reactions.py` (34 loops), `memefx.py`: all drawn here, no download. Tables in `references/cut-format.md`.
 - `tools/voice_cut.py`: cuts filmed game scenes to a voice: script check, word times, captions, graphics, sound (`references/cut-format.md`). Used by both game explainers. `references/explainer-method.md`: their method.
 - `tools/style_compare.py`: list, pick, sheet, score.
 - `tools/styles.json`: the list.

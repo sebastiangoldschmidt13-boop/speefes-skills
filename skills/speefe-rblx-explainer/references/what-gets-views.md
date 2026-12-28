@@ -87,3 +87,60 @@ Slower in speech and cuts than the short films above. The pictures still change 
 Short animation clips of 41 to 42 s without words also did well, about 49,000 to 283,000 views.
 
 **Where the two samples differ.** Above: no summary, 3 to 4 words a second. Here: a recap, and calmer speech. Both can be right: a short test needs no recap, a list to keep does. How to build it: "Desk film" in `how-its-filmed.md`.
+
+## A third look: films that beat their own account
+
+27 Shorts from 24 accounts, end of June to end of December 2026, each about five times or more what its account usually gets. Eight were taken apart, one per account. **Read the limits first:** only hits were taken apart, so what they share is no proof. Many accounts are tiny, and there a big multiple comes easily. Weak films of the same accounts were compared by title and length, not by picture. Nobody listened: music and sounds are read from the sound curve. Hints, no proof.
+
+**What did not explain the hits**
+
+| Idea | What the same accounts show |
+|---|---|
+| Short is better | in two accounts the weak films were just as short |
+| A number in the title | no better in three tip accounts, lower in two of them |
+| A day count in the title | lower than the other films in two accounts |
+| A against B | much better in two accounts, no difference in a third |
+| Loudness | -5 to -18 LUFS, no pattern |
+
+**What the strong ones do**
+
+- Tips: something is really done in Studio. The button is lit, the rest is dark, the key is named, the result stands there a second later. Viewers say thanks for one single key.
+- Tips: the title names a mistake or a result. Titles that forbid something did better than neutral ones in one account with enough films to compare.
+- Effects made with AI: the whole place changes, sky and floor too. Single strikes stayed small in the same account, but so did one large one. The strong ones also named a brand-new model, so it may be the news.
+- Progress: one new thing one can see, large. The day count alone carries nothing.
+- Stories: each stands alone. In one account second and third parts got a small share of the views.
+- An advert dressed as the last tip makes people angry. A doubtful tip gets taken apart in the comments.
+
+**Measured**
+
+| Kind | Films | Length | Shot | First new picture | Voice |
+|---|---|---|---|---|---|
+| Tips | 2 | 35 to 38 s | 1.8 to 2.3 s | 0.8 s, or a title that builds at once | 2.7 to 3.6 words a second |
+| Fact about the viewer | 1 | 38 s | 1.9 s, a new figure every 1.2 s | 0.3 s | 4.1 |
+| Skit | 1 | 54 s | 1.3 s | 0.9 s | 4.0 |
+| Effect, two results | 2 | 15 to 20 s | one scene or two halves | effect by 1.0 s | none |
+| Progress | 1 | 18 s | 5.9 s | 5.5 s | 2.9 |
+| Shared small pain | 1 | 9 s | one shot | none, the second half of the sentence is the joke | none |
+
+None of the eight had a recap. Music: four clearly, one music or designed sound, one unsure, two none.
+
+**What to do with it, strongest first**
+
+| Change | How | How sure |
+|---|---|---|
+| Do it in Studio | own capture of 3 to 5 s: before, button lit (`spot`), key (`key`), result within a second. One key or menu path per film that works today | medium |
+| One-result film | 10 to 20 s, no list. Empty floor, change by 1.0 s, whole place changes, 1 to 1.5 s black and silent, one burst, empty floor again so it loops. Say how it was made | topic medium, form low |
+| Same place twice | one after the other, same camera and pose. Bad version a third of the time, change hidden in a flash, title changes colour. Then say the one thing that was different: that is what people ask | low to medium |
+| Two pictures in the first second | start inside the oddest moment, cut to a face at 0.8 to 1.0 s, then wide. Or from far to close in 0.5 s | medium |
+| Skit | 45 to 55 s, first person, days as steps, 4 to 6 places, a prop per noun, a new face on nearly every line, light turns at 60 %, twist at two thirds, a joke that returns | low to medium, players more than developers |
+| Standing title | films without voice: whole topic in at most seven words, 15 to 31 % from the top, to the end. Seen in 8 of 10 such films, four of them only as a first picture. Tips, facts and stories did not have it in frame 0 | medium without voice, low with |
+| Invitation at the end | the best answer gets a place in the next film. Only if you really do it | low, costs nothing |
+| Number over the thing | red, turns green on the click. Only numbers you measured yourself | low to medium |
+| New figure per noun | another hat or suit hidden behind the cut, floor stays empty | low |
+| No hidden advert | name the tool in the first line or not at all. Try every tip before you film it | medium for trust, low for views |
+
+**Leave as it is:** cuts about every 1.9 s, captions of 1 to 4 words at 62 to 66 %, line 1 acted out. The strong tips cut at 1.8 to 2.3 s, and three of four captioned films had the words at 63 to 67 %.
+
+**Worth a test, no proof:** a list under 30 s without recap. A very quiet music bed under the voice.
+
+**Not there yet:** the Studio capture, and the number over the thing are ideas for new scene kinds. `tools/desk_film.py` does not have them. The same place twice is there as `swap`.

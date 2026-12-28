@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 EMOJI = 'C:/Windows/Fonts/seguiemj.ttf'
 ENTER = ('drop', 'pop', 'rise', 'left', 'right', 'none'); EXIT = ('pop', 'fade', 'up'); FRAMES = ('plain', 'card', 'browser', 'phone'); ICONS = ('dot', 'tick', 'lock', 'star')
 BLUR = tuple(i / 14 for i in range(11))                        # the shutter is open for two thirds of a frame
-STILL = ('.png', '.jpg', '.jpeg', '.webp', '.gif'); MOVIE = ('.mp4', '.webm'); MARKS = ('point', 'ringmark', 'forbid'); RED = (232, 34, 34)
+STILL = ('.png', '.jpg', '.jpeg', '.webp', '.gif'); MOVIE = ('.mp4', '.webm'); MARKS = ('point', 'ringmark', 'forbid', 'hud_damage', 'hud_target', 'hud_arrow', 'hud_cursor'); RED = (232, 34, 34)
 clamp = lambda x, a=0., b=1.: min(b, max(a, x))
 out = lambda k: 1 - (1 - clamp(k)) ** 3
 back = lambda k, c=1.4: 1 + (c + 1) * (clamp(k) - 1) ** 3 + c * (clamp(k) - 1) ** 2      # past the place and back
@@ -21,8 +21,14 @@ def stickers():
 
 
 def memes(k):
-    """The kinds reaction and gif lie in reactions.py, the effects of one moment in memefx.py."""
-    import reactions as r, memefx as m; return r if k in r.KINDS else m if k in m.KINDS else None
+    """The kinds reaction and gif lie in reactions.py, the effects of one moment in memefx.py and vfx_more.py, the game HUD in hud.py."""
+    return next((m for m in packs() if k in m.KINDS), None)
+
+
+@functools.lru_cache(1)
+def packs():
+    """Every file next door that brings own kinds."""
+    import importlib; return [importlib.import_module(n) for n in ('reactions', 'memefx', 'vfx_more', 'hud') if os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), n + '.py'))]
 
 
 # ---------- pictures
@@ -407,7 +413,7 @@ def check(V, P, O, S, A, end):
             if s['_t'] - last < 1: add('FAIL', n, 'two glitches within a second')
             last = s['_t']
     if not any(g.get('kind') in V.NEW for g in G): return o
-    import memefx; o += memefx.film(V, P, O, A, end)
+    import memefx, vfx_more, hud; o += memefx.film(V, P, O, A, end) + vfx_more.film(V, P, O, A, end) + hud.film(V, P, O, A, end)
     try: font = V.font_file(P)
     except OSError: return o
     R = []

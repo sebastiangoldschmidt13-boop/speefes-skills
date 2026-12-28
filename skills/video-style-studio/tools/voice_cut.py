@@ -21,6 +21,7 @@ GRAPHICS = (*GRAPHICS, 'label', 'inset', 'no', 'item', 'tooltip', 'ruler', 'leve
 sys.path.insert(0, H); import sfx_more; SOUNDS = (*SOUNDS, *sfx_more.MORE)
 STORY = ('impact', 'freeze', 'slide', 'fringe', 'dim', 'puff', 'confetti', 'lines', 'spot', 'gray')      # what story.py does to a shot
 NEW = ('image', 'panel', 'pill', 'point', 'ringmark', 'forbid', 'count', 'emoji', 'steps', 'chapters', 'big', 'stat', 'recap', 'sticker', 'picture', 'reaction', 'gif', 'letters_shake', 'tier'); WHOLE = ('punch', 'freeze_grey', 'speedlines', 'spotlight', 'alarm', 'crt', 'rewind', 'shockring', 'confetti'); NEW = (*NEW, *WHOLE); GRAPHICS = (*GRAPHICS, *NEW); SHOT_NEW = {'crop', 'crop_to', 'open', 'dissolve', 'glitch', 'blurfill'}      # what overlay.py does
+MORE_FX = ('impact', 'lightning', 'smoke_poof', 'sparks', 'glow_outline', 'hologram', 'zoom_blur', 'magnify', 'slide_push', 'zoom_through', 'shape_wipe', 'glitch_cut', 'page_peel', 'pixel_melt'); HUD = tuple('hud_' + k for k in 'health xp toast quest timer versus counter combo alert selection damage target arrow cursor'.split()); WHOLE = (*WHOLE, *MORE_FX); NEW = (*NEW, *MORE_FX, *HUD); GRAPHICS = (*GRAPHICS, *MORE_FX, *HUD)      # vfx_more.py and hud.py
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 words_of = lambda s: [w for w in s.split() if norm(w)]
 
@@ -463,6 +464,7 @@ def stackpic(rows, pad, back, gap=14, left=False):
 
 
 def span(P, g, O, end):
+    if g.get('kind') in MORE_FX: import vfx_more; return vfx_more.span(sys.modules[__name__], P, g, O, end)
     mc = is_mc(P) and g.get('kind') == 'text'      # the game's big words: on the word itself, two seconds unless said otherwise
     a = max(0., moment(P, g['at'], O) - (0 if mc else .06)); b = moment(P, g['until'], O) - (GAP + .01 if mc else .05) if 'until' in g else a + g.get('dur', 2. if mc else 1.2); return a, min(b, end)
 

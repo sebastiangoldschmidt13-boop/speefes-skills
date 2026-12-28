@@ -124,8 +124,8 @@ For a list film (`desk_film.py` of `speefe-rblx-explainer` places them by itself
 `check`: FAIL for a missing file or an unknown `enter`, `exit`, `frame` name. WARN when one of these covers the caption line, or lies over another graphic for more than 0.3 s (`point`, `ringmark`, `forbid` may lie on things). `recap` moves, so nothing warns when it covers something. A `from` behind the end of the clip gives a black card, also without a warning. Keep important things out of the lowest 18 % and the right 12 % below the middle.
 
 ### Names
-`sticker`: robot brain chat prompt folder file note link graph database key lock open_lock shield bug wrench gear plug server cloud laptop phone clock stopwatch hourglass coin money chart_up chart_down warning check cross question bulb star trophy fire bolt rocket bomb magnifier eye trash box blocks chest gate player crowd arrow target.
-`reaction`: laugh cry facepalm mindblown sweat sleep shock side_eye thumbs_up dance money_rain think typing party on_fire loading.
+`sticker`: robot brain chat prompt folder file note link graph database key lock open_lock shield bug wrench gear plug server cloud laptop phone clock stopwatch hourglass coin money chart_up chart_down warning check cross question bulb star trophy fire bolt rocket bomb magnifier eye trash box blocks chest gate player crowd arrow target basepart luau remote_event spawn baseplate curve playtest player_count mesh shop prompt_bubble text_token context_window skill_card rules chip robot_team toolbox branch tag table_view calendar pencil book sword pickaxe heart potion torch egg dynamite bucket armour gem island portal map flag gamepad exclamation skull score_100 crown boom eyes broken_heart siren running_out arrow_up arrow_down gift bell video image camera palette speaker microphone cursor download.
+`reaction`: laugh cry facepalm mindblown sweat sleep shock side_eye thumbs_up dance money_rain think typing party on_fire loading rage wait_what slow_clap mic_drop panic_run popcorn salute big_brain; a block cat: cat_stare cat_nod cat_cup cat_type cat_sleep cat_jump; a robot: bot_think bot_error bot_love bot_lift.
 `stickers.find(word)` is for things, `reactions.find(word)` for feelings. Both know `think` and `loading`; the `kind` decides.
 
 ### Effects of one moment
@@ -165,6 +165,98 @@ When to take what (`python tools/memefx.py` prints it, `memefx.suggest(role, use
 At most 4 reactions and 3 effects in 40 s, the effects of the shots counted in; no reaction twice. Never together: two figures; two whole-picture effects; two big words (`tier`, `letters_shake`, `stamp`, `big`); `freeze_grey` and a figure; `alarm`, `crt` or `rewind` and `letters_shake`; `punch`, `shockring` or `freeze_grey` and a `point`, `ringmark` or `forbid`; `confetti` and `alarm` or `freeze_grey`. `check` gives a WARN for each, and a FAIL for more than three changes of light in a second.
 
 A `point` in a `spot` shot is not darkened: graphics lie over the shot's effects.
+
+### More effects of one moment, and drawn transitions
+Same `at`, `dur`, `until`, `quiet`. They change the picture itself; captions and graphics lie over them and stay clean. The kind `impact` is a drawn star at one place. The shot field `impact` is something else and stays as it is.
+
+| Kind | What | Fields and what they are without you |
+|---|---|---|
+| `impact` | a drawn star bursts at the place of the hit, splinters fall. 0.6 s | `x` 0.5, `y` 0.45, `size` 1 (0.4 to 2), `color` (o) |
+| `lightning` | a bolt from the upper edge into a point. 0.6 s | `x` 0.5, `y` 0.5, `size` 1 (0.4 to 2.5), `color` (a), `from` in degrees (it comes from the outer side) |
+| `smoke_poof` | a drawn cloud jumps up and is eaten by holes. 0.75 s. It covers from 0.05 to 0.15 s: put the swap there | `x` 0.5, `y` 0.45, `size` 1 (0.4 to 1.6), `color` (#eef0f6) |
+| `sparks` | hot splinters fly up and fall. 0.9 s | `x` 0.5, `y` 0.45, `size` 1 (0.4 to 2.5), `way` 90 (degrees, 90 is up), `spread` 150 (20 to 360) |
+| `glow_outline` | a line of light runs round the thing in a circle and stays on it. 1.1 s. Finds nothing: the circle glows | `x` 0.5, `y` 0.45, `radius` 0.22 of the width (0.08 to 0.45), `pick` bright, dark or colour (bright): what sets the thing apart, `color` (a) |
+| `hologram` | a box of blue scan light opens over a part of the picture. 1.1 s | `box` `[x0, y0, x1, y1]` [0.18, 0.28, 0.82, 0.62], `color` (a) |
+| `zoom_blur` | the picture rushes at a point and is sharp again. 0.5 s | `x` 0.5, `y` 0.45, `size` 1 (0.4 to 2.5) |
+| `magnify` | a lens stands on a point and shows it bigger. 1.15 s, to read something take `until` | `x` 0.5, `y` 0.45, `radius` 0.25 of the width (0.08 to 0.45), `zoom` 2 (1.3 to 5), `color` (y) of the rim |
+
+**Transitions.** `at` is the same `at` as that of the shot they lead to. Half of the frames lie before the cut, half after it. No `dur` and no `until`: `frames` is 6, 8, 10, 12 or 14, counted at 30 a second.
+
+| Kind | What | Fields and what they are without you |
+|---|---|---|
+| `slide_push` | the new picture pushes the old one out | `frames` 10, `way` left, right, up or down (left) |
+| `zoom_through` | into a point of the old picture, the new one opens there | `frames` 10, `x` 0.5, `y` 0.45 |
+| `shape_wipe` | studs or blocks cover all, the cut lies under them | `frames` 14 (10 or more), `shape` stud or block (stud), `way` left, right, up or down (up), `color` (a for stud, g for block; white is made darker) |
+| `glitch_cut` | strips slip and the colours part, strips of the new picture come through | `frames` 8 |
+| `page_peel` | the old picture is a sheet that is pulled off by its corner | `frames` 14 (12 or more), `way` left or right (left) |
+| `pixel_melt` | the old picture turns to big pixels and runs down | `frames` 14 (10 or more) |
+
+When to take what (`python tools/vfx_more.py` prints it, `vfx_more.suggest(role, used)` gives effect, transition, why and what may not lie beside it):
+
+| Line | Effect | Transition |
+|---|---|---|
+| hook | impact, zoom_blur | none |
+| question | magnify, hologram | none |
+| mistake | smoke_poof, impact | glitch_cut, pixel_melt |
+| danger | lightning, impact | glitch_cut |
+| twist | lightning, zoom_blur, smoke_poof | zoom_through, glitch_cut |
+| the same again | none | pixel_melt, slide_push |
+| proof | magnify, glow_outline | zoom_through |
+| result | sparks, glow_outline, impact | shape_wipe |
+| money | sparks, glow_outline | none |
+| work, waiting | sparks, hologram; hologram | slide_push; pixel_melt |
+| joke | smoke_poof, impact | slide_push |
+| a new chapter | none | shape_wipe, page_peel, slide_push |
+| a step that is explained | none | none |
+
+At most 3 effects in 40 s, those of `memefx` and of the shots counted in, and 3 transitions of at most two kinds. Never together: a transition and any effect; `magnify`, `glow_outline`, `hologram` with each other, with `point`, `ringmark`, `forbid` or `spotlight`, or with anything that moves the picture; `impact` and `lightning`; `zoom_blur` and another whole-picture effect; `lightning` and `alarm`, `flash`, `died` or `spotlight`; `hologram` and `alarm` or `freeze_grey`. `check` gives a WARN for each. It gives a FAIL for a transition without a cut, on a cut with `whip`, `dissolve`, `glitch`, `open`, `zoom`, `flash` or `burst`, beside a shot shorter than half of it, for two transitions on one cut, and for more than three changes of light in a second.
+
+### Game HUD: health, level, timer, combo (`tools/hud.py`)
+
+Own design, no copy of a real game. `at`, `dur`, `until` and `quiet` as everywhere. Every kind also takes `x`, `y` (0 to 1, the middle of the plate or the point meant), `size` (0.5 to 2, [1]) and, where the table says so, `color` (a letter such as `y` or `#rrggbb`, at least 4.5:1 on the dark plate). Without `x` and `y` a plate stands in the upper part, under the chapter pill, clear of the captions and of the right 12 %. Seconds inside a graphic (`done`, `hits`, `values`, `wait`, `take`) count from its start. `from` and `to` may also be written `start` and `end`. Bold = needed, [ ] = what you get without it.
+
+Give them time, the usual 1.2 s is too short for some. Shortest: `hud_quest` 1.5 s, `hud_xp` and `hud_versus` 1.4 s, `hud_health` `hud_toast` `hud_timer` `hud_counter` `hud_selection` 1.2 s, `hud_combo` 1 s, the others 0.6 to 0.9 s.
+
+| Kind | What | Fields and what they are without you |
+|---|---|---|
+| `hud_health` | Hearts or a bar. The lost part flashes white once, shakes and drops off. Below 30 % the heart beats. With `to` above `from` it heals | **`to`**, `from` [full], `of` [5 hearts, 100 for the bar], `style` `hearts` or `bar` [hearts], `wait` [0.4], `text` (line above), `color` |
+| `hud_xp` | The bar fills. If it reaches `of`, LEVEL UP jumps out and the level goes up by one | **`to`**, `from` [0], `of` [100], `level` [none: a star], `text` [LEVEL UP], `take` [up to 1 s], `color` [a] |
+| `hud_toast` | An achievement slides in: icon and two lines | **`text`**, `title` [Achievement], `icon` [trophy], `enter` `top` or `left` [top], `color` [y] |
+| `hud_quest` | Small list of 1 to 5, items are ticked and struck through | **`items`**, `done` [none]: one second for each item, `null` for one that stays open, `title` [Quest], `color` [y] |
+| `hud_timer` | Counts down or up, the last seconds red. From 60 on as 1:30 | `from` [10], `to` [0], `take` [until half a second before the end], `red` [3], `digits` [0], `text`, `color` [w] |
+| `hud_versus` | Two names, two bars, live values | **`items`** (two names), **`values`**: `[left, right]` or `[[second, left, right], ...]`, `of` [100, or the largest value], `colors` [`["a", "o"]`], `digits` [0], `take`, `win` [false]: a trophy for the higher one |
+| `hud_counter` | Digits roll like a slot machine and stop from left to right | **`to`**, `from` [0], `take` [up to 1.2 s], `digits` [0], `unit`, `icon`, `text` (line above), `color` [y] |
+| `hud_combo` | x2, x3, x4: every step hits harder | **`to`**, `from` [2], `every` [0.45, at least 0.34] or `hits`: a second for each step, the first is 0, `text` [COMBO], `color` |
+| `hud_alert` | Warning strip with running stripes | `title` [Warning], `text` (line below), `enter` `left` or `top` [left], `color` [y] |
+| `hud_selection` | A row of 2 to 7 slots. The light runs to one, it jumps up | **`items`** (icon names, `null` = empty slot), **`now`** (from 1), `from` [1], `text`, `color` [y] |
+| `hud_damage` | Numbers fly off a point. The last one hangs until the end | **`x`**, **`y`**, **`hits`**: `[12, 8]` or `[[second, number, true], ...]`, `true` = critical, words up to 8 letters too, `every` [0.4], `color` (normal ones) |
+| `hud_target` | Brackets lock onto a point, thin line, label | **`x`**, **`y`**, `text`, `radius` [0.11 of the width], `color` [r] |
+| `hud_arrow` | Bouncing arrow at a point | **`x`**, **`y`**, `side` it stands on: `top` `bottom` `left` `right` [top], `text`, `color` [y] |
+| `hud_cursor` | A mouse pointer moves to a point and clicks | **`x`**, **`y`**, `from` `[x, y]` [a quarter of the width away], `take` [0.6], `clicks` 0 to 3 [1], `color` of the click [y] |
+
+```json
+{"kind": "hud_health", "at": "crashed", "dur": 2, "from": 5, "to": 2, "text": "your focus"}
+{"kind": "hud_quest", "at": "first", "dur": 4, "items": ["Fork the work", "Return summary"], "done": [1.2, 3]}
+{"kind": "hud_damage", "at": "costs", "dur": 2, "x": 0.5, "y": 0.5, "hits": [12, 8, [0.9, 45, true]]}
+```
+
+| Line | Take |
+|---|---|
+| hook | `hud_alert`, `hud_counter`, `hud_target` |
+| question, choice | `hud_selection`, `hud_timer` |
+| mistake, loss | `hud_health`, `hud_damage` |
+| danger, deadline | `hud_alert`, `hud_timer`, `hud_health` |
+| twist | `hud_target`, `hud_counter` |
+| again, streak | `hud_combo`, `hud_damage` |
+| proof, number, money | `hud_counter`, `hud_versus`, `hud_target`, `hud_damage` |
+| compare | `hud_versus` |
+| result | `hud_xp`, `hud_toast`, `hud_counter` |
+| work, step, list | `hud_quest`, `hud_xp`, `hud_cursor`, `hud_selection` |
+| wait | `hud_timer` |
+| joke | `hud_toast`, `hud_combo` |
+| point, click | `hud_arrow`, `hud_target`, `hud_cursor` |
+
+At most one for each 8 seconds of film (5 in 40 s), `hud_alert` once, never `hud_target` and `hud_arrow` together. `check` stops more than three hits in a second and warns when a graphic is too short to read, lies in the caption band (y .62 to .84) or in the right 12 %, or when a text has to be cut off to keep 34 px letters.
 
 ## sounds
 `sound`: whoosh, cut, pop, click, tick, key, chime, boom, stamp, riser, swell, place, step, dig, pass, cards, shutter; `game:block.slime_block.fall` plays the sound from the owner's Minecraft; or a file. `gain`, `after`, `len`. Shots and graphics bring their own sounds.

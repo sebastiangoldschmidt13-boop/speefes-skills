@@ -87,6 +87,7 @@ Q['actions'].append({'who': 'hop', 't': 1, 'do': 'salute'}); assert any('only a 
 assert rs.lua(1543500001) == '1543500001' and rs.lua({'id': 10921255446}) == '{["id"]=10921255446}' and rs.lua(.5) == '0.5'          # long numbers stay whole
 # the desk film (desk_film.py). A real avatar presents: the hype and shock gestures of the presenter are emotes. Times of the words are made up, 2.7 words a second
 import contextlib, io, re, desk_film as df
+WIPES = ('shape_wipe', 'slide_push', 'page_peel', 'zoom_through')
 def spoken(form, rate=2.7):
     """(words, lines) as words.json has them, every word as long as its letters."""
     O, L, t = [], [], 0.
@@ -101,9 +102,11 @@ def sound_plan(form, D):
     P, shots, G, snd, O, L = D; C = {c['name']: c for c in P['cameras']}; T = [C[s['clip'].split('/')[1]]['from'] + s['from'] for s in shots] + [P['length']]; own = [int(s['clip'].split('/')[1][1:3]) - 1 for s in shots]; flat = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
     assert T[0] == 0 and shots[0]['open'] and len(C) == len(shots) and L[-1][1] < P['length'] < L[-1][1] + 1
     for i, s in enumerate(shots):
-        x = form['lines'][own[i]]; d = T[i + 1] - T[i]; c = C[s['clip'].split('/')[1]]; assert d > .8 and c['to'] >= T[i + 1] - .002, (s, d)
+        x = form['lines'][own[i]]; d = T[i + 1] - T[i]; c = C[s['clip'].split('/')[1]]; assert d > (.8 if i else .6) and c['to'] >= T[i + 1] - .002, (s, d)
         if x['part'] != 'end': assert d <= (4.01 if x['show'] in ('laptop', 'type') else 3.2), (s, d)          # a line on the laptop stays whole up to 4 s; the last line is one shot, as long as it is spoken
         if i and not s['at'].startswith('line '): w, k = (s['at'].split('#') + ['1'])[:2]; t = [q[1] for q in O if flat(q[0]) == flat(w)][int(k) - 1]; assert abs(t - .08 - T[i]) < .01, s          # the cut lies on the word it names
+    cuts = [g for g in G if g['kind'] in WIPES]; G = [g for g in G if g['kind'] not in WIPES]; assert len(cuts) <= 3 and all(any(s['at'] == g['at'] and not s.get('whip') and not s.get('open') for s in shots) for g in cuts), cuts          # a drawn change of picture lies on a cut, and never on one that moves by itself
+    assert sum(g['kind'].startswith('hud_') for g in G) <= 6 and not [g for g in G if g['kind'].startswith('hud_') for b in G if b['kind'] == 'big' and b['at'] < g['until'] and g['at'] < b['until']], 'a game sign over a title'
     assert all(0 <= g['at'] < g['until'] <= P['length'] and g['at'] < L[-1][1] for g in G) and all(0 <= q['at'] <= L[-1][1] for q in snd) and snd
     N = df.points(form); assert [(g['now'], g['items']) for g in G if g['kind'] == 'chapters'] == [(i + 1, N) for i in range(len(N))]
     for g in G:
@@ -116,14 +119,14 @@ for f, words in ((lambda q: q.update(names=['One']), '2 to 5 points'), (lambda q
                  (lambda q: q['names'].append('Four'), 'point 4 has no line'), (lambda q: q['lines'].insert(2, q['lines'].pop(7)), 'not in order'), (lambda q: q['lines'].pop(), 'must be part "end"'), (line(1, show='juggle'), 'no show juggle'), (line(5, items=['one']), '2 to 2 items'), (line(1, items=['x']), 'takes no items'),
                  (line(0, items=['much too long for a sign', 'good']), '16 at most'), (line(1, title='x'), '2 to 24 letters'), (line(3, title='x' * 47), '2 to 46 letters'), (line(2, page=''), 'sentence of the page'), (line(1, feel='angry'), 'feel is one of')): faulty(f, words)
 for rate in (2.2, 2.7, 3.3, 4.): sound_plan(F, desk(F, 0, rate))
-NAMES = dict(compare=['bad', 'good'], gate=['shut', 'open'], robots=['Ana', 'Ben', 'Cy'], levels=['one', 'two', 'three', 'four'], links=['core', 'file', 'tool', 'page', 'note', 'test'])
+NAMES = dict(compare=['bad', 'good'], gate=['shut', 'open'], swap=['before', 'after'], robots=['Ana', 'Ben', 'Cy'], levels=['one', 'two', 'three', 'four'], links=['core', 'file', 'tool', 'page', 'note', 'test'])
 say = lambda p, k, i: dict(part=p, say='Here are nine short words that somebody says now.', show=k, title='Key words', items=NAMES.get(k, []), feel=df.FEELS[i % 5])
-def bare(x): return {k: bare(v) for k, v in x.items() if k not in ('color', 'floor')} if isinstance(x, dict) else [bare(v) for v in x] if isinstance(x, (list, tuple)) else x
+def bare(x): return {k: bare(v) if k != 'kind' or v not in WIPES else 'wipe' for k, v in x.items() if k not in ('color', 'floor', 'shape') and not (k == 'name' and x.get('kind') == 'reaction')} if isinstance(x, dict) else [bare(v) for v in x] if isinstance(x, (list, tuple)) else x
 seen = set()
 for look, first in enumerate((0, 5, 2, 7)):          # a hook and five points: every kind on several stands, every look
     K = [df.ACTED[(first + i) % len(df.ACTED)] for i in range(6)]; seen |= set(K); Q = dict(names=['Alpha', 'Beta', 'Gamma', 'Delta', 'Omega'], lines=[say(p, k, p + look) for p, k in enumerate(K)] + [dict(part='recap', say='So alpha, beta, gamma, delta, omega.', show='face', title='', items=[], feel='hype'), say('end', 'face', look)])
     assert df.check(Q) == [], df.check(Q); D = desk(Q, look); sound_plan(Q, D); bad = [x for x in st.check(D[0])[0] if x[0] == 'FAIL']; assert not bad, (K, bad)
-    assert all(bare(desk(Q, n)[:4]) == bare(D[:4]) for n in range(4))          # a look changes colours and nothing else, so what holds in one holds in all
+    assert all(bare(desk(Q, n)[:4]) == bare(D[:4]) for n in range(4))          # a look changes colours, the face that reacts and the kind of the wipe, so what holds in one holds in all
 assert seen == set(df.ACTED) and len({p['floor'] for p in df.LOOKS}) == len(df.LOOKS) == 4
 assert not [x for x in st.check(desk(F)[0])[0] if x[0] == 'FAIL']
 with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):          # the commands: cut, words by hand, build
@@ -151,4 +154,8 @@ def _at(q):
 _T = [_at(q['at']) for q in _S]
 for _q, _a, _b in zip(_S, _T, _T[1:]):
     if None not in (_a, _b): _c3 = _c2[_q['clip'].split('/')[-1]]; assert _c3['to'] - _c3['from'] >= _b - _a + _q.get('from', 0) - .02, (_q, _a, _b)
+# the first line shows a second picture, a face, after about a second
+import desk_film as DF_
+said = 'same move same keyframes why does one look stiff and one look alive'.split(); W0 = [(w, .1 + .3 * j, .36 + .3 * j, 0) for j, w in enumerate(said)]; got = DF_.soon(0., 4.1, W0, W0, [])
+assert got and .6 <= got[0][0] <= 1.25 and got[1][0] - got[0][0] > .8 and DF_.soon(0., 1.2, W0[:3], W0[:3], []) is None
 print('rblx: all tests passed')
