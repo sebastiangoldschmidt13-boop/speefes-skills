@@ -19,7 +19,7 @@ KINDS = {
     'laptop': 'the real page on the laptop with its sentence marked, "title" is the name of the page. Only for a line with "page"',
     'type': 'the laptop from the front, "title" is typed letter by letter: a command, a prompt, a file name',
     'compare': 'two stands, players run from the bad one to the good one: items are [bad, good]',
-    'gate': 'a red gate stops players, then it turns green and they run through: items are [sign while shut, sign when open]',
+    'gate': 'a red gate stops players, then it turns green and they run through: items are [the trouble, on the red gate; what is GOOD afterwards, on the green gate], never two bad things',
     'pile': 'sheets pile up on the head of the beginner until everything falls down: too much of something',
     'break': 'a finished house blows up: something goes wrong',
     'build': 'a house builds itself: something works',
@@ -30,6 +30,7 @@ KINDS = {
     'crowd': 'a crowd of players reacts'}
 MANY = dict(face=(0, 0), laptop=(0, 0), type=(0, 0), compare=(2, 2), gate=(2, 2), pile=(0, 0), chest=(0, 0), robots=(2, 3), levels=(2, 4), links=(3, 6), crowd=(0, 0), **{'break': (0, 0), 'build': (0, 0)})
 LETTERS = dict(compare=16, gate=16, robots=12, levels=11, links=13); TITLE = 24; TYPED = 46; NAME = 16
+WORSE = set('loses lose lost loss broken breaks break fail fails failed error errors wild slow messy mess wrong stuck hidden bad crash crashes crashed lag laggy dead ban banned blocked denied missing forgets empty late'.split())          # never on the green side
 ACTED = ('compare', 'gate', 'pile', 'break', 'build', 'chest', 'robots', 'levels', 'links', 'crowd')
 FEELS = ('calm', 'normal', 'hype', 'shock', 'dry')
 LOOKS = [dict(a='#22c7de', key='a', b='#ff8a3d', floor='#a99bf2', wall='#5b4bd6', pad='#ffd34d'), dict(a='#ffb52e', key='y', b='#3d7bff', floor='#7fd9c0', wall='#167a68', pad='#ff8fb8'),
@@ -76,6 +77,7 @@ def check(form):
         if not lo <= len(I) <= hi: o.append(f'line {i}: {k} takes {lo} to {hi} items, not {len(I)}' if hi else f'line {i}: {k} takes no items')
         for y in I:
             if len(y) > LETTERS.get(k, 99): o.append(f'line {i}: "{y}" has {len(y)} letters, {k} takes {LETTERS[k]} at most')
+        if k in ('gate', 'compare') and len(I) == 2 and WORSE & set(words(I[1])) and not {'no', 'not', 'never', 'less', 'fixed'} & set(words(I[1])): o.append(f'line {i}: "{I[1]}" stands on the green side where players cheer, so it must be the good result; the trouble is item 1')
         if x['part'] != 'recap' and not 2 <= len(t) <= (TYPED if k == 'type' else TITLE): o.append(f'line {i}: the title of {k} needs 2 to {TYPED if k == "type" else TITLE} letters, it has {len(t)}')
         if k == 'laptop' and len(x.get('page', '').split()) < 4: o.append(f'line {i}: laptop needs the sentence of the page')
         if x.get('feel', 'normal') not in FEELS: o.append(f'line {i}: feel is one of ' + ', '.join(FEELS))
@@ -272,6 +274,7 @@ def felt(L, start, stop, G):
 
 def build(name, form, W, spans, user=None, look=0, scenes='scenes'):
     """W: (word, from, to, line). spans: (from, to) of each line. Returns the scene plan, and shots, graphics and sounds for the cut."""
+    said = [[w for w in W if w[3] == i] for i in range(len(spans))]; spans = [(w[0][1], max(w[-1][2], a[1])) if w else tuple(a) for w, a in zip(said, spans)]          # a line begins with its first word, as the editor counts it: half a second of silence before it made a clip too short (2026-12-28)
     talk = {k: tuple(v if user else dict(celebrate='cheer', reveal='present', nope='shrug').get(v, v) for v in V) for k, V in TALK.items()}          # some moves only a real avatar has
     c = LOOKS[look % len(LOOKS)]; S = Stage(c, user); L = form['lines']; N = points(form); n = len(L); early = [0.] + [.08 + min(.12, max(0., (spans[i][0] - spans[i - 1][1] - .08) * .6)) for i in range(1, n)]; start = [0.] + [max(0, spans[i][0] - early[i]) for i in range(1, n)]; length = round(spans[-1][1] + .8, 3); stop = start[1:] + [length]; cams, shots, count, seen, best, gone = [], [], {}, {}, {}, []
     S.people.append(dict(id='me', at=[0, RISE, .9], yaw=0, pose='idle', **(dict(user=user) if user else dict(look=dict(skin='yellow', shirt='blue', pants='lime')))))
@@ -281,7 +284,7 @@ def build(name, form, W, spans, user=None, look=0, scenes='scenes'):
     def punched(i, j, u, v, hit):          # a jump in on the key word, not more than one in six seconds
         ok = hit is not None and u + .65 < hit < v - .45 and hit - last[0] > 6; last[0] = hit if ok else last[0]; return ok
     for i, x in enumerate(L):
-        a, b = start[i], stop[i]; mine = [w for w in W if w[3] == i]; k = x['show']; part = x['part']; it = [y for y in x.get('items', []) if y.strip()]; at = STAND.get(part, STAND[0]) if isinstance(part, int) else STAND[0]; feel = x.get('feel', 'normal'); title = x.get('title', '').strip(); T_ = [w for w in words(title) if len(w) > 2 and w not in ('the', 'and', 'your', 'for')]; keyed = [w[1] for w in mine if set(words(w[0])) & set(T_)]; hit = keyed[-1] if keyed else None; first = next((t for t in keyed if t > a + .1), None)
+        a, b = start[i], stop[i]; mine = [w for w in W if w[3] == i]; k = x['show']; part = x['part']; it = [y for y in x.get('items', []) if y.strip()]; at = STAND.get(part, STAND[0]) if isinstance(part, int) else STAND[0]; feel = x.get('feel', 'normal'); title = x.get('title', '').strip(); title = title if k == 'type' else ' '.join(w[:1].upper() + w[1:] if w.isalpha() and w == w.lower() else w for w in title.split(' ')); T_ = [w for w in words(title) if len(w) > 2 and w not in ('the', 'and', 'your', 'for')]; keyed = [w[1] for w in mine if set(words(w[0])) & set(T_)]; hit = keyed[-1] if keyed else None; first = next((t for t in keyed if t > a + .1), None)
         def when(j, m, a=a, b=b, mine=mine, it=it):          # on the word that names it, else spread over the first two thirds
             q = [w for w in words(it[j]) if len(w) > 2]; hit = next((w[1] for w in mine if (words(w[0]) or [''])[0] in q), None); even = a + .1 + (b - a) * .6 * j / max(1, m); return 0. if not i and not j else round(min(max(a + .05, hit - .1) if hit is not None else even, b - .4, *([a + .25] if not j else [])), 3)
         parts = [(a if i else 0., (f'line {i + 1}-{early[i] - .08:.2f}' if early[i] > .085 else f'line {i + 1}') if i else 0)] + (cuts(a, b, mine, W) if k not in ('laptop', 'type') or b - a > 4 else []); parts = [(p[0], parts[j + 1][0] if j + 1 < len(parts) else b, p[1]) for j, p in enumerate(parts)]

@@ -136,4 +136,19 @@ import tempfile as _t, rblx_scene as _r  # Studio's old pictures go, but only ou
 _d = _t.mkdtemp(); _n = __import__('time').time()
 for _f, _m in (('wob-1', 300), ('wob-2', 5), ('wob-3', 9000), ('other', 300)): _p = os.path.join(_d, _f); open(_p, 'w').close(); os.utime(_p, (_n - _m,) * 2)
 assert _r.sweep(_n - 1000, 60, _d) == 1 and sorted(os.listdir(_d)) == ['other', 'wob-2', 'wob-3']
+import desk_film as _k, copy as _c  # the green side is the good one
+_f = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'examples', 'desk.form.json'), encoding='utf-8')); _x = next(x for x in _f['lines'] if x['show'] in _k.ACTED); _x.update(show='gate', items=['script wild', 'game loses']); assert any('green side' in y for y in _k.check(_f)); _x['items'] = ['script wild', 'slow and safe']; assert any('green side' in y for y in _k.check(_f)); _x['items'] = ['script wild', 'no lag']; assert not any('green side' in y for y in _k.check(_f))
+_f = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'examples', 'desk.form.json'), encoding='utf-8')); _W, _L, _t0 = [], [], 0.  # silence before a line: every clip still covers its shot
+for _i, _x in enumerate(_f['lines']):
+    _a = _t0; _t0 += .5 * (_i % 3 == 1)
+    for _w in _x['say'].split(): _W.append((_w, _t0, _t0 + .24, _i)); _t0 += .26
+    _L.append((_a, _t0)); _t0 += .07
+_P, _S = _k.build('main', _f, _W, _L)[:2]; _c2 = {c['name']: c for c in _P['cameras']}
+def _at(q):
+    if not isinstance(q, str): return float(q)
+    _m = __import__('re').match(r'line (\d+)([+-][\d.]+)?$', q)
+    return next(w[1] for w in _W if w[3] == int(_m[1]) - 1) + float(_m[2] or 0) if _m else None
+_T = [_at(q['at']) for q in _S]
+for _q, _a, _b in zip(_S, _T, _T[1:]):
+    if None not in (_a, _b): _c3 = _c2[_q['clip'].split('/')[-1]]; assert _c3['to'] - _c3['from'] >= _b - _a + _q.get('from', 0) - .02, (_q, _a, _b)
 print('rblx: all tests passed')
