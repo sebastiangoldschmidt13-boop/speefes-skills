@@ -120,12 +120,14 @@ class Camera:
         if not s.size: s.lua({'do': 'frame', **at, **cam(eye, look, {'pitch': 0, 'fov': 40})}); time.sleep(.5); s.capture()   # the first capture after a build can be an old one
         s.strips = s.strips or next((n for n in range(2, tl.N) if min(t['density'] for t in tl.layout(50., s.size[1], s.size[0], s.W, s.H, n=n, over=tl.OVER)) >= .95), tl.N)          # as few strips as a sharp picture needs
         L = tl.layout(float(fov), s.size[1], s.size[0], s.W, s.H, n=s.strips, over=tl.OVER)
+        tries = []
         for turn in range(4):
             caps = []
             for i, t in enumerate(L): s.lua({'do': 'frame' if not i else 'camera', **(at if not i else {}), **cam(eye, look, t)}); caps.append(s.capture())
             q, worst = tl.stitch(caps, L, s.W, s.H)
             if worst < SEAM: return q, worst, min(t['density'] for t in L)
-            s.again += 1; time.sleep(.4)
+            tries.append(worst); s.again += 1; time.sleep(.4)
+        if max(tries) - min(tries) < 1 and worst < 1.6 * SEAM: return q, worst, min(t['density'] for t in L)          # four times the same small difference is the scene itself (two faces in one plane), no stale capture: the film goes on
         raise OSError(f'the strips of a picture do not fit together (difference {worst:.1f}). Something moved in Studio: leave its window alone and run again')
 
 

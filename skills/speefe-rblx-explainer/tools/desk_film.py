@@ -175,7 +175,7 @@ def play(S, i, L, t, b, end, when, at, near=None):
     if k == 'levels':
         Q = []; S.pad(p + 'p', x, z, 5.2, c['pad'], t)
         for j, y in enumerate(I):
-            q = when(j, n); u = x + (n - 1) * 1.25 - 2.5 * j; h = 1. + 4.4 * j / max(1, n - 1); S.block(f'{p}r{j}', (u, h / 2 + .2, z), (2.4, h, 2.4), (GOOD, '#ffd23f', '#ff8a3d', BAD)[round(3 * j / max(1, n - 1))], q, 'grow', end); S.text(f'{p}t{j}', y, (u, h + 1.1 + (5.4 if j == n - 1 else 0), z - 1.3), 2.9, 1.5, '#ffffff', q + .1, off); Q.append(q); S.sound(q, 'ding', -7)
+            q = when(j, n); u = x + (n - 1) * 1.25 - 2.5 * j; h = 1. + 4.4 * j / max(1, n - 1); S.block(f'{p}r{j}', (u, h / 2 + .2, z), (2.4, h, 2.4), (GOOD, '#ffd23f', '#ff8a3d', BAD)[round(3 * j / max(1, n - 1))], q, 'grow', end); S.text(f'{p}t{j}', y, (u, h + 1.1 if j < n - 1 or n == 1 else h * .5 if n > 2 else h - 1., z - 1.5), 2.9, 1.5, '#ffffff', q + .1, off); Q.append(q); S.sound(q, 'ding', -7)
         S.noob(p + 'n', (x - (n - 1) * 1.25, 5.6 if n > 1 else 1.2, z), 0, Q[-1] + .25, 'idle', 'blue', 'yellow'); S.act(p + 'n', Q[-1] + .5, 'cheer'); return Q
     if k == 'links':
         P = [(x, 4.4)] + [(x + 3.5 * math.cos(a), 4.6 + 2.9 * math.sin(a)) for a in (math.pi / 2 - 2 * math.pi * j / max(1, n - 1) for j in range(n - 1))]; Q = []; S.pad(p + 'p', x, z, 4.6, c['pad'], t)
@@ -183,7 +183,8 @@ def play(S, i, L, t, b, end, when, at, near=None):
             q = when(j, n); r = 1.7 if not j else 1.2; S.block(f'{p}b{j}', (*P[j], z), (r,) * 3, c['a'] if not j else c['b'], q, 'pop', end, 'Ball', material='Neon'); S.text(f'{p}t{j}', y, (P[j][0], P[j][1] - r * .5 - .6, z - .9), 3.3, 1., '#ffffff', q + .05, off); Q.append(q); S.sound(q, 'pop')
             if j: S.bar(f'{p}l{j}', P[0], P[j], z + .3, .16, '#eef1ff', q, end)
         return Q
-    for j in range(13): S.noob(f'{p}n{j}', (x + 3.6 - 1.8 * (j % 5) + .5 * (j // 5 % 2), 0, z - 3.4 + 2.2 * (j // 5)), 0, t + .03 * j if t > 0 else None, {'shock': 'shock', 'dry': 'cross', 'calm': 'clap'}.get(L.get('feel'), 'cheer'))
+    for j, (u, w) in enumerate((u, 2.3 * r + .6 * (m % 2)) for r, Q in enumerate(((1.3, -1.3, 3.9, -3.9), (0, 2.6, -2.6), (1.3, -1.3, 3.9, -3.9))) for m, u in enumerate(Q)): S.noob(f'{p}n{j}', (x + u, 0, z - 3.6 + w), 0,          # room for the arms: side by side they lay in one plane and flickered, and hid the faces (2026-12-28)
+        t + .03 * j if t > 0 else None, {'shock': 'shock', 'dry': 'cross', 'calm': 'clap'}.get(L.get('feel'), 'cheer'))
     S.pad(p + 'p', x, z, 5.6, c['pad'], t); return [t + .1]
 
 
@@ -231,7 +232,7 @@ def camera(kind, n, a, b, at, dx=0., hit=None):
     if kind == 'laptop': return dict(keys=[dict(t=round(a - .1, 3), pos=[.5, 7.6, -13.6], look=[0, 4.8, -.5], fov=50), dict(t=round(a + .02, 3), pos=[.5, 7.55, -13.4], look=[0, 4.8, -.5], fov=50), dict(t=round(a + .42, 3), pos=[.22, 7.05, -9.75], look=[0, 4.25, -1.35], fov=57), dict(t=round(b + .4, 3), pos=[.05, 6.85, -9.75 + min(1., .35 * (b - a))], look=[0, 4.2, -1.35], fov=56)])          # a dive into the screen
     if kind == 'laptop-': return move(a, b, (.25, 7.1, -9.7), (.1, 6.95, -9.2), (0, 4.25, -1.35), (0, 4.2, -1.35), 57, 56)
     if kind == 'out': h = min(.75, (b - a) * .35); return dict(keys=[dict(t=round(a - .05, 3), pos=[.6, 5.9, -8.6], look=[0, 5.3, 0], fov=46), dict(t=round(a + h, 3), pos=[.5, 5.85, -8.2], look=[0, 5.3, 0], fov=46), dict(t=round(a + h + .95, 3), pos=[.8, 8.6, -19.], look=[0, 4.6, 2], fov=54), dict(t=round(b + .4, 3), pos=[.4, 9.2, -20.6], look=[0, 4.8, 4], fov=54)])          # close first, then back until everybody is in it
-    if kind == 'nose': s = 1 if n < 0 else -1; return move(a, b, (x + dx + .9 * s, 4.9, z - 5.3), (x + dx + .6 * s, 4.8, z - 4.7), (x + dx, 4.5, z), (x + dx, 4.5, z), 42, 41)          # one face, half as wide as the picture. n below 0: from the other side, past the one who stands in front
+    if kind == 'nose': s = 1 if n < 0 else -1; return move(a, b, (x + dx + .9 * s, 4.9, z - 5.3), (x + dx + .6 * s, 4.8, z - 4.7), (x + dx, 4.3, z), (x + dx, 4.3, z), 42, 41)          # one face, half as wide as the picture. n below 0: from the other side, past the one who stands in front
     if kind == 'near': s = (-1, 1)[n % 2]; return move(a, b, (x + dx + 2.4 * s, 5., z - 14.2), (x + dx + 1.5 * s, 5.2, z - 13.2), (x + dx, 4.3, z), (x + dx, 4.4, z), 54, 53)
     p, q = (((1.9, 7.4, -19.4), (.9, 7., -17.9)), ((-2.4, 9.4, -18.8), (-1.2, 8.4, -17.9)), ((2.8, 5.2, -19.), (1.6, 5.6, -17.9)))[n % 3]; return move(a, b, (x + p[0], p[1], z + p[2]), (x + q[0], q[1], z + q[2]), (x, 4.4, z), (x, 4.4, z), 58 + 5 * bool(dx), 56 + 5 * bool(dx))          # two things side by side need more room
 
@@ -246,7 +247,7 @@ def cuts(a, b, mine, W, every=1.9):
     return o
 
 
-NOSE = dict(compare=(.95, .5, 0), gate=(2.6, -4.8, -1), swap=(4.1, -1.4, -1), pile=(0, 0, 0), chest=(3.4, -1.6, -1), crowd=(0, -3.4, 0), **{k: (3.3, -3., -1) for k in ('break', 'build')})          # exactly one player with nobody and nothing in front (x and z on the stand), and the side to look from. It was aimed between them once: one saw shoulders and a block (2026-12-28)
+NOSE = dict(compare=(.95, .5, 0), gate=(2.6, -4.8, -1), swap=(4.1, -1.4, -1), pile=(0, 0, 0), chest=(3.4, -1.6, -1), crowd=(1.3, -3.6, -1), **{k: (3.3, -3., -1) for k in ('break', 'build')})          # exactly one player with nobody and nothing in front (x and z on the stand), and the side to look from. It was aimed between them once: one saw shoulders and a block (2026-12-28)
 def soon(a, b, mine, W, C):
     """The first line shows a second picture within its first second, a face very close: films that beat their own account did it after 0.3 to 0.9 s (2026-12-28). C: the cuts as they were. None: no word fits."""
     bare = lambda t: re.sub(r'[^a-z0-9]', '', t.lower()); ok = [w for w in mine[1:] if words(w[0]) == [bare(w[0])]]; name = lambda w: (w[1] - .08, ' '.join(words(w[0])) + (f'#{[x for x in W if bare(x[0]) == bare(w[0])].index(w) + 1}' if [x for x in W if bare(x[0]) == bare(w[0])].index(w) else ''))
