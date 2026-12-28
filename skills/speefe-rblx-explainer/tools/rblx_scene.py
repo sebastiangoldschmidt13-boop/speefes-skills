@@ -210,6 +210,15 @@ def sheet(files, out, w=270):
     O.save(out, quality=90)
 
 
+def sweep(since, age=60, folder=None):
+    """Studio keeps every captured picture on the disk until it closes: 3.3 GB after one hour, and C: was full (2026-12-28). Takes away the ones made since our start that are older than age seconds. Older files belong to somebody else and stay."""
+    d = folder or os.path.join(os.environ.get('LOCALAPPDATA') or '', 'Roblox', 'tmp-capture-storage'); k = 0
+    if not os.path.isdir(d): return 0
+    for f in os.scandir(d):
+        try:
+            if f.name.startswith('wob-') and f.is_file() and since <= f.stat().st_mtime < time.time() - age: os.unlink(f.path); k += 1
+        except OSError: pass
+    return k
 def run(P, out, a):
     from PIL import Image
     r, S = st.check(P); [print(*x, sep=' | ') for x in r]
@@ -231,7 +240,7 @@ def run(P, out, a):
                     enc.stdin.write(q.tobytes())
                     if k % 30 == 29: print(f"  {c['name']} {k + 1}/{len(V)}, {(time.time() - t0) / n:.1f} s a frame", flush=True)
             if enc: enc.stdin.close(); assert enc.wait() == 0, 'ffmpeg could not write ' + F
-            sheet(pics, os.path.join(out, c['name'] + '_sheet.jpg')); print(f"{c['name']}: {len(idx)} frames, at least {min(dens):.2f} captured pixels per film pixel", flush=True)
+            sheet(pics, os.path.join(out, c['name'] + '_sheet.jpg')); print(f"{c['name']}: {len(idx)} frames, at least {min(dens):.2f} captured pixels per film pixel", flush=True); sweep(t0)
     finally:
         try: X.tool('execute_luau', 60, code=code({'do': 'clear'}), datamodel_type='Edit', studio_id=X.id)
         except Exception as e: print('WARN | stage | was not taken down:', e)

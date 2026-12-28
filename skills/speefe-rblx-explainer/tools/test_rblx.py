@@ -132,4 +132,8 @@ with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO(
     json.dump({**F, 'names': ['One']}, open(f, 'w', encoding='utf-8')); assert df.main(['check', f]) == 1 and df.main(['build', f, d]) == 1
 # mood and floor: the names here and in Studio are the same
 assert not fails(mood='vivid', floor='#a99bf2') and set(re.findall(r'^\t(\w+) = \{ time', open(os.path.join(H, 'studio_stage.luau'), encoding='utf-8').read(), re.M)) == set(st.MOODS) - {'day'}
+import tempfile as _t, rblx_scene as _r  # Studio's old pictures go, but only our own
+_d = _t.mkdtemp(); _n = __import__('time').time()
+for _f, _m in (('wob-1', 300), ('wob-2', 5), ('wob-3', 9000), ('other', 300)): _p = os.path.join(_d, _f); open(_p, 'w').close(); os.utime(_p, (_n - _m,) * 2)
+assert _r.sweep(_n - 1000, 60, _d) == 1 and sorted(os.listdir(_d)) == ['other', 'wob-2', 'wob-3']
 print('rblx: all tests passed')
