@@ -106,6 +106,10 @@ Same `at`, `dur`, `until`, `x`, `y`, `size`, `quiet` as above. Every picture and
 | `forbid` | red see-through no-sign at `x`, `y`; `size` |
 | `count` | counts from `start` (0) to `end`, `unit` behind the number, `digits`, `take` seconds, `text` on a dark pill under it, `color` |
 | `emoji` | `text`: an emoji, drawn with the Segoe UI Emoji font of this PC; without the font a WARN and nothing. Joined emoji come apart |
+| `sticker` | an icon drawn by our own code, white edge, pops in. **`name`**: an icon or a word for it (list below). `x` 0.5, `y` 0.3, `size` 1 (230 px; 0.4 to 3), `color`: letter or `#rrggbb`. `count` 1 to 8 beside each other. `swap`: a second icon it turns into, `swap_at` in seconds (halfway) |
+| `picture` | a still of your own as a card that slides in and drifts. **`file`**: png, jpg, webp, gif. `x` 0.5, `y` 0.36, `width` 0.7 (0.1 to 0.95), `tilt` -2.5 (at most 15 either way), `enter`: `up` (default), `left`, `right`. `zoom`: 1 to 2, or `[x, y, zoom]`. `mark`: `[x0, y0, x1, y1]` draws a box, `[x, y]` an arrow; or `{"rect": [...], "at": 0.8, "color": "r"}`, `{"arrow": [x, y], "from": 45}`. All as shares of the picture |
+| `reaction` | our own block player acts a feeling in a loop. **`name`**: a loop or a word for it (list below). `x` 0.5, `y` 0.3, `size` 1 (0.4 to 2.5), `color` of the shirt, `flip`, `tilt`, `speed` 1 (0.25 to 4) |
+| `gif` | an animated file of your own (GIF, APNG, WebP), looped with the times in the file. **`file`**. `own`: true says that you made it, without it a WARN. `width` 0.5 (0.08 to 0.92), `x` 0.5, `y` 0.3, `frame`: `plain` (cut out, default) or `card`, `flip`, `tilt`, `speed` |
 | `steps` | `items`, `now` (counted from 1): a row of pills at the top, the current one lit |
 
 For a list film (`desk_film.py` of `speefe-rblx-explainer` places them by itself, except `stat`). Fields in bold are needed. All take `x`, `y` (middle), `size` (1), `quiet`, and stay 1.2 s without `dur` or `until`.
@@ -119,22 +123,79 @@ For a list film (`desk_film.py` of `speefe-rblx-explainer` places them by itself
 
 `check`: FAIL for a missing file or an unknown `enter`, `exit`, `frame` name. WARN when one of these covers the caption line, or lies over another graphic for more than 0.3 s (`point`, `ringmark`, `forbid` may lie on things). `recap` moves, so nothing warns when it covers something. A `from` behind the end of the clip gives a black card, also without a warning. Keep important things out of the lowest 18 % and the right 12 % below the middle.
 
+### Names
+`sticker`: robot brain chat prompt folder file note link graph database key lock open_lock shield bug wrench gear plug server cloud laptop phone clock stopwatch hourglass coin money chart_up chart_down warning check cross question bulb star trophy fire bolt rocket bomb magnifier eye trash box blocks chest gate player crowd arrow target.
+`reaction`: laugh cry facepalm mindblown sweat sleep shock side_eye thumbs_up dance money_rain think typing party on_fire loading.
+`stickers.find(word)` is for things, `reactions.find(word)` for feelings. Both know `think` and `loading`; the `kind` decides.
+
+### Effects of one moment
+Same `at`, `dur`, `until`, `quiet`. The first nine change the whole picture; captions and graphics lie over them and stay clean. They are graphics, tied to a word. The shot fields `punch`, `confetti`, `lines`, `spot`, `freeze` and `gray` are something else and stay as they are.
+
+| Kind | What | Fields and what they are without you |
+|---|---|---|
+| `punch` | sudden zoom on a point, 2 px shake, hard stop | `x` 0.5, `y` 0.45, `zoom` 1.35 (1.05 to 2) |
+| `freeze_grey` | the picture stops and turns grey, a pen marks one thing | `ring` `[x, y, radius]` (its inside keeps the colour) or `arrow` `[x, y]` with `from` in degrees; `color` (y) of the pen. No cut while it stands: FAIL |
+| `speedlines` | rays from the edge to a point | `x` 0.5, `y` 0.45 |
+| `spotlight` | all dark but one round place | `x` 0.5, `y` 0.45, `radius` 0.24 of the width (0.08 to 0.6) |
+| `alarm` | red edge that pulses | `rate` 1.7 a second, at most 2 |
+| `crt` | short old-screen look | none |
+| `rewind` | tape look with two arrows. The clip does not really run back | `x` 0.5, `y` 0.42: the arrows |
+| `shockring` | a ring that bends the picture runs outward | `x` 0.5, `y` 0.45 |
+| `confetti` | paper from both sides, or from one point | `x`, `y` (none) |
+| `letters_shake` | ONE word that trembles | **`text`**, `color` (r), `size` 1 (0.4 to 2), `x` 0.5, `y` 0.3 |
+| `tier` | a badge slams in: W, FIXED, LEGIT green; L, NOPE, FAIL red with cracks; other words gold | **`text`** up to 8 letters, `color`, `size` 1 (0.4 to 2), `tilt` 6, `x` 0.5, `y` 0.3 |
+
+When to take what (`python tools/memefx.py` prints it, `memefx.suggest(role, used)` picks one):
+
+| Line | Reaction | Effect |
+|---|---|---|
+| hook | shock, side_eye, mindblown | punch, letters_shake, speedlines |
+| question | think, side_eye | spotlight |
+| mistake | facepalm, sweat, on_fire, cry | freeze_grey, tier NOPE, alarm |
+| danger | sweat, on_fire, shock | alarm, freeze_grey |
+| twist | mindblown, shock | shockring, punch, crt |
+| the same again | facepalm, side_eye | rewind |
+| proof | none | spotlight, freeze_grey, punch |
+| result | thumbs_up, party, dance | tier W, confetti, shockring |
+| money | money_rain | punch |
+| work, waiting | typing; loading, sleep | speedlines; crt |
+| joke | laugh, dance | punch |
+| a step that is explained | none | none |
+
+At most 4 reactions and 3 effects in 40 s, the effects of the shots counted in; no reaction twice. Never together: two figures; two whole-picture effects; two big words (`tier`, `letters_shake`, `stamp`, `big`); `freeze_grey` and a figure; `alarm`, `crt` or `rewind` and `letters_shake`; `punch`, `shockring` or `freeze_grey` and a `point`, `ringmark` or `forbid`; `confetti` and `alarm` or `freeze_grey`. `check` gives a WARN for each, and a FAIL for more than three changes of light in a second.
+
 A `point` in a `spot` shot is not darkened: graphics lie over the shot's effects.
 
 ## sounds
-`sound`: whoosh, cut, pop, click, tick, key, chime, boom, stamp, riser, swell, place, step, dig, pass, cards, shutter; `game:block.slime_block.fall` plays the sound from the owner's Minecraft; or a file. `gain`, `after`. Shots and graphics bring their own sounds.
+`sound`: whoosh, cut, pop, click, tick, key, chime, boom, stamp, riser, swell, place, step, dig, pass, cards, shutter; `game:block.slime_block.fall` plays the sound from the owner's Minecraft; or a file. `gain`, `after`, `len`. Shots and graphics bring their own sounds.
 
 New since 2026-12-25: `suck` (air before a hit, ends on its moment), `drop` (the floor falls away: once a film), `heart`, `ding` (one step higher each time), `rumble`, `halt` (a tape stops: at the problem), `sparkle`.
 
+`len`: length in seconds, for `whoosh`, `suck`, `riser`, `rumble`, `motor`, `typing`, `risehit`, `reverse`, `airsoft`, `airfast`, `airlow`, `slip`, `ooh`, `cheer`. All others have their own length. `{"at": "writes", "sound": "typing", "len": 1.4}`.
+
+| New since 2026-12-28 | When |
+|---|---|
+| `deepboom`, `subdrop` | the absurd reveal, at most twice a film; the one biggest moment |
+| `thud`, `door` | a verdict or heavy word lands; something is final |
+| `heartbeat`, `countdown` | the answer is still open; every step of a number |
+| `risehit`, `reverse` | leads into a big picture; pulls into a cut and stops on it |
+| `airsoft`, `airfast`, `airlow` | a calm glide; a quick cut or small thing; a big thing moves |
+| `tapestop`, `scratch`, `glitch` | "but there is one problem"; "wait, what?"; a crash |
+| `correct`, `wrong`, `register` | right; wrong; money |
+| `ping`, `camera`, `mouse`, `typing` | a message; a proof or screenshot; a click; text is written |
+| `flip`, `slip` | the next page or point; a note or source slides in |
+| `spring`, `plop`, `glass`, `glint` | silly; a label appears; a tiny accent; something shines |
+| `ooh`, `cheer` | an audience: listen first |
+
 `"sound_design": true` places them by itself: every impact gets `suck` before it, a short hole in the game's own sound and a hit after it, the last impact also `drop`; levels climb with `ding`; a number that falls ticks faster; a bar that falls to a quarter or less brings `heart`; `freeze` brings `halt`; `spot` brings `swell`. Leave `auto_sounds` off then. A graphic with `quiet` stays silent. Shot field `hush: 0.4` makes the hole at that second without an impact.
 
-Picture graphics and `open` bring their own sounds: whoosh for what flies in (`panel`, `point`, `image` with drop, rise, left, right), pop for the rest, ticks while a `count` or `stat` runs, a click for `chapters`, a pop for `key` (with the sound of a key press), a pop and a whoosh for `recap`. `quiet` and `enter: none` stay silent. `sparkle` is never placed by itself.
+Picture graphics and `open` bring their own sounds: whoosh for what flies in (`panel`, `point`, `image` with drop, rise, left, right), pop for the rest, ticks while a `count` or `stat` runs, a click for `chapters`, a pop for `key` (with the sound of a key press), a pop and a whoosh for `recap`. `quiet` and `enter: none` stay silent. `confetti` and the `party` reaction bring `sparkle`.
 
 ## Words
 With whisper.cpp on the computer (`WHISPER_CLI`, `WHISPER_MODEL`, or found by itself) each word is timed from the real voice. Without it the time is shared out by the length of the words: fine for cuts, rough for a hit on one word.
 
 ## captions
-`size`, `y` (middle of the line, 0 to 1), `words` (3), `keys` (word to colour), `caps`: true for capitals as in a Minecraft film, `on`: false. A shot's `caption_y` wins over `y`.
+`size`, `y` (0 to 1, for the whole film: the middle of the line, 0.625 without it), `words` (3), `keys` (word to colour), `caps`: true for capitals as in a Minecraft film, `on`: false. A shot's `caption_y` wins over `y`.
 
 | Field | Meaning |
 |---|---|

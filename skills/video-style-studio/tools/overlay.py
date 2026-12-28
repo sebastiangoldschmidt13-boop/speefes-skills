@@ -20,6 +20,11 @@ def stickers():
     import stickers as m; return m
 
 
+def memes(k):
+    """The kinds reaction and gif lie in reactions.py, the effects of one moment in memefx.py."""
+    import reactions as r, memefx as m; return r if k in r.KINDS else m if k in m.KINDS else None
+
+
 # ---------- pictures
 @functools.lru_cache(32)
 def source(V, f, w, h, mode, sec, fps):
@@ -210,6 +215,7 @@ def draw(V, P, im, g, u, sec, cache, font):
     k = g['kind']; fps = P.get('fps', 30); left = sec - u
     if k == 'emoji' and not os.path.exists(EMOJI): return
     if k in ('sticker', 'picture'): getattr(stickers(), k)(V, P, im, g, u, sec, cache, font); return
+    if memes(k): memes(k).draw(V, P, im, g, u, sec, cache, font); return
     if k == 'panel':
         side = g.get('side', 'bottom'); h = even(V.H_ * clamp(g.get('share', .5), .4, .6)); F, E = source(V, V.rel(P, g['file']), V.W, h, g.get('fit', 'cover'), sec, fps); i = playing(F, E, u)
         if cache.get('i') != i:
@@ -332,6 +338,7 @@ def sounds(V, P, O, A, end):
         if k not in V.NEW or g.get('quiet') or k == 'emoji' and not os.path.exists(EMOJI): continue
         a, b = V.span(P, g, O, end); fly = k in ('panel', 'point') or k == 'image' and g.get('enter', 'pop') in ('drop', 'rise', 'left', 'right')
         if k in ('sticker', 'picture'): E += stickers().sounds(V, g, a, b); continue
+        if memes(k): E += memes(k).sounds(V, g, a, b); continue
         if k == 'chapters': E += [(a + .02, 'click', .5)] if not g.get('stay') else []; continue
         if k == 'recap': E += [(a + .03, 'pop', .8), (a + g.get('hold', .55) + .06, 'whoosh', .5)]; continue
         if k in ('count', 'stat'):
@@ -350,6 +357,7 @@ def area(V, P, g, sec, font):
     if k == 'point': q, tip, _ = arrow(g.get('size', 1.), g.get('from', 45), g.get('curve')); x, y = place(V, g); x0, y0 = x - tip[0], y - tip[1]; return x0 + 36, y0 + 36, x0 + q.shape[1] - 36, y0 + q.shape[0] - 36
     if k == 'recap': return None          # it moves
     if k in ('sticker', 'picture'): return stickers().area(V, P, g, sec)
+    if memes(k): return memes(k).area(V, P, g, sec, font)
     if k in V.NEW: _, (w, h) = sprite(V, P, g, font, 9., .2 if k == 'image' else sec, {}); x, y = place(V, g)
     else:
         if k == 'text' and V.is_mc(P): q = V.mc_words(((str(g['text']), V.MC_COL['y']),), round(12 * g.get('size', 1.))); y = g.get('y', V.MC_TEXT_Y / V.H_) * V.H_
@@ -365,6 +373,7 @@ def check(V, P, O, S, A, end):
         if k not in V.NEW: continue
         def fail(m): add('FAIL', n, m); bad.add(i)
         if k in ('sticker', 'picture'): [fail(m) if l == 'FAIL' else add(l, n, m) for l, m in stickers().check(V, P, g)]; continue
+        if memes(k): [fail(m) if l == 'FAIL' else add(l, n, m) for l, m in memes(k).check(V, P, g)]; continue
         miss = [x for x in {'image': ('file',), 'panel': ('file',), 'pill': ('text',), 'emoji': ('text',), 'steps': ('items',), 'chapters': ('items',), 'big': ('text',), 'stat': ('end',), 'recap': ('file',), 'count': ('end',), 'point': ('x', 'y'), 'ringmark': ('x', 'y')}.get(k, ()) if x not in g]
         if miss: fail(f'{k} needs ' + ', '.join(miss)); continue
         if k in ('image', 'panel', 'recap'):
@@ -398,6 +407,7 @@ def check(V, P, O, S, A, end):
             if s['_t'] - last < 1: add('FAIL', n, 'two glitches within a second')
             last = s['_t']
     if not any(g.get('kind') in V.NEW for g in G): return o
+    import memefx; o += memefx.film(V, P, O, A, end)
     try: font = V.font_file(P)
     except OSError: return o
     R = []

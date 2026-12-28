@@ -20,7 +20,7 @@ GRAPHICS = ('text', 'card', 'key', 'timer', 'chat', 'toast', 'bar', 'stamp', 'ma
 GRAPHICS = (*GRAPHICS, 'label', 'inset', 'no', 'item', 'tooltip', 'ruler', 'level', 'note', 'versus'); SOUNDS = (*SOUNDS, 'suck', 'drop', 'heart', 'ding', 'rumble', 'halt', 'sparkle')
 sys.path.insert(0, H); import sfx_more; SOUNDS = (*SOUNDS, *sfx_more.MORE)
 STORY = ('impact', 'freeze', 'slide', 'fringe', 'dim', 'puff', 'confetti', 'lines', 'spot', 'gray')      # what story.py does to a shot
-NEW = ('image', 'panel', 'pill', 'point', 'ringmark', 'forbid', 'count', 'emoji', 'steps', 'chapters', 'big', 'stat', 'recap', 'sticker', 'picture'); GRAPHICS = (*GRAPHICS, *NEW); SHOT_NEW = {'crop', 'crop_to', 'open', 'dissolve', 'glitch', 'blurfill'}      # what overlay.py does
+NEW = ('image', 'panel', 'pill', 'point', 'ringmark', 'forbid', 'count', 'emoji', 'steps', 'chapters', 'big', 'stat', 'recap', 'sticker', 'picture', 'reaction', 'gif', 'letters_shake', 'tier'); WHOLE = ('punch', 'freeze_grey', 'speedlines', 'spotlight', 'alarm', 'crt', 'rewind', 'shockring', 'confetti'); NEW = (*NEW, *WHOLE); GRAPHICS = (*GRAPHICS, *NEW); SHOT_NEW = {'crop', 'crop_to', 'open', 'dissolve', 'glitch', 'blurfill'}      # what overlay.py does
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 words_of = lambda s: [w for w in s.split() if norm(w)]
 
@@ -502,6 +502,8 @@ def graphic(P, g, u, sec, font):
 
 
 def paint(P, im, t, G, C, font):
+    for a, b, g, cache in G:                                 # what changes the whole picture comes first: words and graphics stay clean
+        if g['kind'] in WHOLE and a <= t < b: overlay().draw(sys.modules[__name__], P, im, g, t - a, b - a, cache, font)
     mc = is_mc(P) and mc_sheet() is not None; y0 = P.get('captions', {}).get('y', .625) * T
     own = next((y for a, b, y in P.get('_capy', []) if a <= t < b), None)      # a shot with its own caption height
     if own is not None: y0 = own * T
@@ -516,6 +518,7 @@ def paint(P, im, t, G, C, font):
     for a, b, g, cache in G:
         if not a <= t < b: continue
         u = t - a; k = g['kind']
+        if k in WHOLE: continue
         if k in NEW: overlay().draw(sys.modules[__name__], P, im, g, u, b - a, cache, font); continue
         if k == 'flash': f = max(0, 1 - u / max(.05, b - a)) * g.get('strength', .85); im[:] = (im * (1 - f) + 255 * f).astype(np.uint8); continue
         if k == 'iris':
@@ -675,6 +678,7 @@ def make(P, out):
         if q.returncode: raise OSError(q.stderr[-300:])
     if mc: lu, tp = measure(out)
     fx = [[round(s['_t'] - .15, 3), round(s['_t'] + .15, 3), 'whip' if s.get('whip') else 'cut'] for s in A[1:]] + [[round(s['_t'] + h, 3), round(s['_t'] + h + .9, 3), 'shake'] for s in A for h in s.get('shake', [])] + [[round(s['_t'], 3), round(s['_t'] + .3, 3), 'open'] for s in A if s.get('open')]
+    fx += [[round(a, 3), round(b, 3), g['kind']] for g in P.get('graphics', []) if g['kind'] in WHOLE for a, b in [span(P, g, O, end)]]
     json.dump({'skip': fx}, open(os.path.splitext(out)[0] + '_fx.json', 'w'))       # what check_smooth.py of the Scene Engine must not take for faults
     from PIL import Image
     n = 8; h, w = first[0].shape[:2]; I = np.zeros((h * -(-len(first) // n), w * n, 3), np.uint8)

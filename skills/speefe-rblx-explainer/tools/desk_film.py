@@ -255,6 +255,21 @@ def stuck(L, W, start, stop):
     return [{k: v for k, v in g.items() if k != 'line'} for g in G]
 
 
+def felt(L, start, stop, G):
+    """Our own drawn figure feels with the viewer: thinks at the turn, thumbs up at the best tip, looks sideways at the question. Three a film at most, each once, where an icon would stand. Speed lines in the first second. Without the reactions next door nothing is added."""
+    icon()
+    try: import reactions, memefx
+    except ImportError: return G
+    face = [i for i, x in enumerate(L) if x['show'] == 'face' and x['part'] != 'recap']; tips = [i for i in face if isinstance(L[i]['part'], int) and L[i]['part'] and i and L[i - 1]['show'] in ACTED]
+    plan = {i: 'think' for i in face if L[i]['part'] == 0 and i} | ({tips[-1]: 'thumbs_up'} if tips else {}) | {i: 'side_eye' for i in face if L[i]['part'] == 'end'}; used = set(); O = []
+    for i, name in sorted(plan.items()):
+        a, b = start[i] + .2, stop[i] - .1
+        if name in used or b - a < .8: continue
+        used.add(name); O.append(dict(kind='reaction', at=round(a, 3), until=round(min(b, a + 1.9), 3), name=name, x=(.83, .17)[len(O) % 2], y=.4, size=.62))
+    near = lambda g: any(g['at'] < o['until'] + .1 and g['until'] > o['at'] - .1 for o in O)
+    return [g for g in G if not near(g)] + O + ([dict(kind='speedlines', at=.05, until=.8, x=.5, y=.5, quiet=True)] if L[0]['show'] in ACTED else [])
+
+
 def build(name, form, W, spans, user=None, look=0, scenes='scenes'):
     """W: (word, from, to, line). spans: (from, to) of each line. Returns the scene plan, and shots, graphics and sounds for the cut."""
     talk = {k: tuple(v if user else dict(celebrate='cheer', reveal='present', nope='shrug').get(v, v) for v in V) for k, V in TALK.items()}          # some moves only a real avatar has
@@ -288,7 +303,7 @@ def build(name, form, W, spans, user=None, look=0, scenes='scenes'):
         if part == 'recap': continue
         free = parts[1][0] if k in ('compare', 'gate') and len(parts) > 1 else 0 if k in ('levels', 'robots', 'links') else b          # signs on the stand and the big title never share a place
         if k not in ('laptop', 'type') and title and free - a > .9: S.gfx.append(dict(kind='big', at=round((max(a + .05, first - .07) if first and first < free - .9 else a + .12) if i else 0., 3), until=round(free - .02, 3), text=broken(tint(title)), y=.205, color='r' if k in ('break', 'pile') else c['key'], quiet=bool(i == 0)))
-    table(S, gone); S.gfx += stuck(L, W, start, stop)
+    table(S, gone); S.gfx += felt(L, start, stop, stuck(L, W, start, stop))
     for p in range(1, len(N) + 1):          # the row at the top: which point are we at
         X = [i for i in range(n) if L[i]['part'] == p]
         if X: S.gfx.append(dict(kind='chapters', at=round(start[X[0]], 3), until=round(stop[X[-1]], 3), items=N, now=p, color=c['key'], y=.082))
