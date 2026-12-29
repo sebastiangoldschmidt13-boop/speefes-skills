@@ -74,7 +74,8 @@ def add(d, takes, place, about, used=(), graphic=True, first=()):
     if said + s > LONGEST: return None
     n = len(C['lines']) + 1; F = fillers(d, C, s + float(C.get('tail', .4)) + .2, first); shutil.copy(wav, os.path.join(V, f'{n:02}.wav'))
     C['lines'].append(dict(say=a['say'], feel='normal', opinion=True, ask=a['id'])); t = -.01
-    for c, x, take in F: C['shots'].append({'at': f'line {n}{t:+.2f}', 'clip': c, 'from': x, 'ask': True}); t += take
+    lit = {s['clip']: s['grade'] for s in C['shots'] if s.get('grade') and s.get('clip')}      # a clip that was made brighter in the film stays as bright here
+    for c, x, take in F: C['shots'].append({'at': f'line {n}{t:+.2f}', 'clip': c, 'from': x, **({'grade': lit[c]} if c in lit else {}), 'ask': True}); t += take
     K = C.setdefault('captions', {}).setdefault('keys', {}); more = {w: c for w, c in COLOR.items() if w not in K and re.search(rf'\b{w}\b', a['say'].lower())}; K.update(more); C['lines'][-1]['keys'] = list(more)
     if graphic and 'hud_ask' in open(os.path.join(H, 'hud2.py'), encoding='utf-8').read(): C.setdefault('graphics', []).append(dict(kind='hud_ask', at=f'line {n}', dur=round(s + .2, 2), do=a['do'], ask=True, **({'y': .66} if float(C.get('captions', {}).get('y') or 0) > .72 else {})))   # captions low: the button on the chest, never on the face
     keep(f, C); return a['id']
