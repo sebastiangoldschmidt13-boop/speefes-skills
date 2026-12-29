@@ -62,7 +62,7 @@ One title for the whole film, no voice: what I am making, and three arrows. The 
 - "My friend", "this guy": a second person makes a test a story.
 - Say the trick openly: "I turned collisions off". It makes the rest believable.
 - One time in the film the owner is wrong.
-- The request to subscribe is a thing in the world, one sentence, and only with a true number. Leave it out rather than stop the story.
+- A request to subscribe inside the story is a thing in the world, one sentence, and only with a true number. Leave it out rather than stop the story. The short one behind the ending comes from `asks.py` in `video-style-studio`.
 - No fake counts, no "watch till the end".
 
 Part of the skill `speefe-mc`.

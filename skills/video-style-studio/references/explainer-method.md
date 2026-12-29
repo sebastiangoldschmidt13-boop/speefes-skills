@@ -34,7 +34,7 @@ Search first. If a big video tells it the same way, bring another angle or drop 
 - Never "might", "maybe" or "probably". Prove it or cut it.
 - Every five or six seconds something new: a turn, a number, a bigger version.
 - Two lines never start with the same word. "But", "so" and "now" sparingly.
-- The end is the twist, the joke or the way back to line one. No outro, no "follow for more".
+- The end is the twist, the joke, the question or the way back to line one. Behind it stands at most one short request, 12 words or fewer: like and subscribe on YouTube, like and follow on TikTok and Instagram. `tools/asks.py` holds 33 of them, takes another one for every film and says it over the first picture again, so the end runs into the beginning. Never in the first ten seconds, never in the middle of a proof, no made-up numbers, no promised part two.
 
 Proofread aloud once: would a friend say it like this? Then run the script check. The owner sees the words before anything is filmed.
 

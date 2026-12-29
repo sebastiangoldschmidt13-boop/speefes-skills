@@ -76,6 +76,12 @@
    "beats": [["claim", 15, "What it does that people do not expect."], ["parts", 35, "Three things of the game stand for three parts, one at a time."], ["mistake", 25, "Where it goes wrong, seen in the machine."], ["so", 25, "What that means for the viewer."]],
    "shape": ["This villager guesses the next word.", "Every chest is ___.", "He never knows. He guesses.", "So when it ___, that is why."],
    "picture": "The machine really runs with redstone, items or villagers.", "devices": ["item", "note", "level"], "sound": "game sounds of the machine, ding per part",
-   "careful": "Two good sources for the real thing, in facts.md. At most one a day."}
+   "careful": "Two good sources for the real thing, in facts.md. At most one a day."},
+  "scale": {
+   "in_a_line": "One sum grows from my hand to the whole world.",
+   "seen": [], "weight": 1, "words": [110, 150], "ending": "top", "turn": true, "steps": 4,
+   "beats": [["bet", 10, "The bet or the question, with the first tiny act."], ["near", 20, "Steps one can see from the ground: me, a class."], ["far", 25, "Steps that need a map: a stadium, a country, everybody."], ["wrong", 15, "The biggest step is still far too small. I lose."], ["change", 20, "One rule changes, and it works after all, with the real time."], ["end", 10, "What it would take me alone."]],
+   "shape": ["I bet ___ could ___.", "One ___ each.", "Now ___ : there goes ___.", "All of us together are too small to see.", "So I lose, unless ___.", "Without the rest, you would need ___."],
+   "picture": "One camera that only ever goes further away.", "devices": ["a counter that stays", "a pin on the first block", "the first frame again at the end"], "sound": "place for the first blocks, whoosh at each step, one low hit when it closes"}
  }
 }

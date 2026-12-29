@@ -91,14 +91,15 @@ No song is included or downloaded. The owner brings a licensed file, or adds the
 
 - `tools/make_film.py`: check, sheet, render, sound, checks, small copy.
 - `references/pack-rules.md`: colour, comparing, sound, rights, saving tokens.
-- `tools/hud.py` (14 game signs), `hud2.py` (comment cards and wall, crafting, tiers, film gauge, podium, ability titles), `vfx_more.py` (8 effects, 6 transitions), `stickers.py` (111 icons), `reactions.py` (34 loops), `memefx.py`: all drawn here, no download. Tables in `references/cut-format.md`.
+- `tools/hud.py` (14 game signs), `hud2.py` (comment cards and wall, crafting, tiers, film gauge, podium, ability titles, like, subscribe and follow buttons), `vfx_more.py` (8 effects, 6 transitions), `stickers.py` (111 icons), `reactions.py` (34 loops), `memefx.py`: all drawn here, no download. Tables in `references/cut-format.md`.
 - `tools/voice_cut.py`: cuts filmed game scenes to a voice: script check, word times, captions, graphics, sound (`references/cut-format.md`). Used by both game explainers. `references/explainer-method.md`: their method.
 - `tools/style_compare.py`: list, pick, sheet, score.
 - `tools/styles.json`: the list.
 - `tools/reel_sound.py`: cues, make, check, mux; nine voices, one per kind of style. For Minecraft films it also plays the real sounds of the owner's installed game (`"game_sounds": false` turns that off).
+- `tools/asks.py`, `references/asks.json`: one short like, subscribe or follow line behind the ending, another one for every film: list, record, add, strip.
 - `tools/topic_search.py`: asks YouTube whether somebody has told an idea already (needs `yt-dlp`).
 - `tools/own_voice.py`: speaks lines in the owner's own voice, on this computer. `tools/feeling.py`: more melody for a spoken line. `tools/voice_mix.py`: clear voice in front, everything else under it.
-- Tests: `tools/test_style_compare.py`, `test_reel_sound.py`, `test_make_film.py`, `test_voice_cut.py`, `test_topic_search.py`, `test_own_voice.py`, `test_voice_mix.py`.
+- Tests: `tools/test_style_compare.py`, `test_reel_sound.py`, `test_make_film.py`, `test_voice_cut.py`, `test_topic_search.py`, `test_own_voice.py`, `test_voice_mix.py`, `test_asks.py`.
 - `examples/`: two briefs, one clear and one too vague.
 - `tools/story.py`, `story_fx.py`, `mc_host.py`, `test_story.py`: story style for `voice_cut.py`: host from a Minecraft skin, dark room, impact frames, cards. Fields: `../speefe-mc/references/story-format.md`.
 

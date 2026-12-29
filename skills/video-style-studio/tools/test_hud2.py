@@ -15,8 +15,9 @@ CASES = [dict(kind='comment_card', dur=3.4, text='Can you build a whole city in 
          dict(kind='hud_tier', dur=4.4, steps=[[0, 'Wood', 512, '8 x 64'], [1.4, 'Stone', 4096, '8 x 512'], [2.8, 'Diamond', 262144, '64 x 4096']]), dict(kind='hud_tier', dur=2., name='Gold', to=99.5, digits=1, number=3), dict(kind='hud_tier', dur=2., name='Gold', to=4096, sum='8 x 512', color='g'),
          dict(kind='hud_gauge', dur=3., values=[[0, 5], [1, 3.5], [2, 4]], text='Hp'), dict(kind='hud_gauge', dur=3., style='percent', values=[[0, 9], [1, 64], [2, 100]]), dict(kind='hud_gauge', dur=3., style='ticks', values=[[0, 6], [1, 7], [2, 5]]), dict(kind='hud_gauge', dur=3., way='across', x=.5, y=.17, values=[[0, 5], [1, 2.5]]), dict(kind='hud_gauge', dur=3., style='percent', way='across', x=.5, y=.17, values=[[0, 5], [1, 73]]), dict(kind='hud_gauge', dur=3., style='ticks', way='across', x=.5, y=.17, values=[[0, 6], [1, 7]]),
          dict(kind='hud_place', dur=4., items=[['Ocean base', 98], ['Sky tower', 91], ['Mud hut', 47]], unit='%'), dict(kind='hud_place', dur=3., items=[['Fox', 1200], ['Hen', 800]], hits=[0, .8]),
-         dict(kind='ability_title', dur=4.2, items=[[0, 'Fire dash'], [1.4, 'Ice wall'], [2.8, 'Thunder strike']], icons=['fire', None, 'bolt']), dict(kind='ability_title', dur=1.8, items=[[0, 'Grapple']], title='Tool', count=False)]
-FIRST = {g['kind']: g for g in reversed(CASES)}; assert set(FIRST) == set(H.KINDS) and len(H.KINDS) == 7 and not set(H.KINDS) & set(H1.KINDS)
+         dict(kind='ability_title', dur=4.2, items=[[0, 'Fire dash'], [1.4, 'Ice wall'], [2.8, 'Thunder strike']], icons=['fire', None, 'bolt']), dict(kind='ability_title', dur=1.8, items=[[0, 'Grapple']], title='Tool', count=False),
+         dict(kind='hud_ask', dur=2.6, do=['like', 'subscribe']), dict(kind='hud_ask', dur=3., do=['like', 'subscribe', 'follow'], style='game', press=[1.4, .5, 1.9]), dict(kind='hud_ask', dur=1.6, do=['comment', 'share', 'save'], color='a')]
+FIRST = {g['kind']: g for g in reversed(CASES)}; assert set(FIRST) == set(H.KINDS) and len(H.KINDS) == 8 and not set(H.KINDS) & set(H1.KINDS)
 name = lambda g: f"{g['kind']} {[v for k, v in g.items() if k != 'kind']}"; frames = lambda g: round(g['dur'] * 30)
 
 def one(g, i, c, ground=BLACK, font=FONT, P=P): im = ground.copy(); assert H.draw(V, P, im, g, i / P['fps'], g['dur'], c, font) is None and im.dtype == np.uint8 and im.shape == ground.shape; return im
@@ -140,6 +141,32 @@ assert bad('comment_card', words=[1, 2]) and bad('comment_wall', items=ASK[:5]) 
 assert bad('hud_gauge', values=[[0, 6]]) and bad('hud_gauge', values=[[0, 3.3]]) and bad('hud_gauge', style='ticks', values=[[0, 2.5]]) and bad('hud_gauge', of=30) and bad('hud_gauge', values=[[0, 1], [0, 2]]) and bad('hud_place', items=[['a', 1]]) and bad('hud_place', hits=[0, 1]) and bad('ability_title', items=[[1, 'late']]) and bad('ability_title', items=[[0, 'a'], [9, 'b']]) and bad('hud_craft', color='#202040') and not bad('hud_craft', color='#ffd0ff') and bad('ability_title', items=[[0, 'a']], icons=['fire', 'bolt'])
 assert warn('hud_craft', 'caption band', y=.7) and warn('comment_card', 'too short', dur=1.0, words=[.1] * 9) and warn('hud_place', 'wears out', dur=9.) and warn('hud_craft', 'no field', txet='a') and warn('ability_title', 'needs 0.9 s', items=[[0, 'a'], [.5, 'b']], icons=[None]) and not has(H.check(V, P, dict(FIRST['hud_gauge'], dur=60.)), 'wears out')
 
+# hud_ask: big letters, inside the safe middle, there within a quarter of a second, never a number, pressed on the word
+from itertools import permutations
+ALL_DO = [list(q) for n in (1, 2, 3) for q in permutations(H.ASKS, n) if n < 3 or list(q) == sorted(q)]
+for game, font in [('roblox', FONT), *([('minecraft', None)] if None in FONTS else [])]:
+    PG = dict(P, game=game); tall = lambda h: np.ptp(np.nonzero(real('H', h, (255, 255, 255), font)[..., :3].min(2).max(1) > 128)[0]) + 1; assert tall(H.ASK_LOW) >= 39 + (font is None), tall(H.ASK_LOW)
+    for do in ALL_DO:
+        for z in (.6, 1., 1.4):
+            for at in ({}, dict(x=1, y=1), dict(x=0, y=0)):
+                g = dict(kind='hud_ask', dur=2.6, do=do, size=z, **at); K, w, h, _, _, x, y = H.make(V, PG, g, font, 2.6); assert not K.cuts and x - w / 2 >= 5 and x + w / 2 <= V.W - 150 and y + h / 2 <= V.H_ - 420, (do, z, at, x - w / 2, x + w / 2)
+                assert all(key[1] >= 40 for key in K.words), K.words.keys()
+                if not at: assert y - h / 2 > V.MC_TEXT_Y + 100 and y + h / 2 + 30 < V.MC_TOP - 15          # between the big words and the captions, sparks counted in
+    for do in (['like', 'subscribe', 'follow'], ['like', 'follow'], ['comment', 'share', 'save']):
+        for st in ('game', 'clean'):
+            g = dict(kind='hud_ask', dur=2.6, do=do, style=st); c = {}; spy(True); I = [one(g, i, c, font=font, P=PG) for i in range(78)]; said = {key[0] for key, *_ in words if key}; grounds = [(key, r) for key, *_, r in words]; spy(False)
+            assert said == {t for d in do if d in H.SAID for t in H.SAID[d]} and all(r is not None and H.contrast(key[2], r) >= 4.5 for key, r in grounds), (said, grounds)
+            full = cover(I[7], one(g, 7, c, WHITE, font=font, P=PG)); A = H.area(V, PG, g, 2.6, font); b = box(full, .9); assert b[2] - b[0] > .95 * (A[2] - A[0]), (do, st, b, A)
+            for i, t in enumerate(H.ask_times(g, 2.6)): f = round(t * 30); assert (I[f - 4] != I[f + 5]).any(-1).sum() > 2500, (do, st, i)          # to be seen
+    assert (one(dict(kind='hud_ask', dur=2., do=['like']), 30, {}, font=font, P=PG) == one(dict(kind='hud_ask', dur=2., do=['like'], style='game' if font is None else 'clean'), 30, {}, font=font, P=PG)).all()
+    for g in (dict(do=['subscribe', 'follow', 'like']), dict(do=['like', 'subscribe', 'follow'], x=1, y=1), dict(do=['like'], x=1, y=1)):          # drawn pixels, not the box: the entrance swings over, a like throws sparks
+        g = dict(kind='hud_ask', dur=2., **g); a, b = {}, {}; p = [round(t * 30) for t in H.ask_times(g, 2.)][g['do'].index('like')]
+        for i in [*range(8), *range(p, p + 11), *range(51, 60)]: Y, X = np.nonzero((one(g, i, b, WHITE, font=font, P=PG).astype(int) - one(g, i, a, BLACK, font=font, P=PG)).mean(-1) < 128); assert not len(X) or X.max() < V.W - 150 and Y.max() < V.H_ - 420, (game, g, i, X.max(), Y.max())
+assert all(H.contrast(H.PEN, q) >= 4.5 and H.contrast(q, H.UPPER) >= 4.5 for q in V.COL.values()) and H.check(V, P, dict(kind='hud_ask', dur=2., do=['like'], color='r', ask=True)) == []          # every letter for "color"; "ask" is the mark of asks.py
+assert H.contrast((255, 84, 104), H.UPPER) >= 4.5 and [round(t, 2) for t in H.ask_times(dict(kind='hud_ask', do=['like', 'save', 'share']), 2.)] == [.5, 1., 1.5]
+s = H.sounds(V, dict(kind='hud_ask', do=['like', 'save', 'share']), 5., 7.); assert [n for _, n, _ in s] == ['pop', 'click', 'click'] and all(v <= .4 for *_, v in s)
+assert bad('hud_ask', do=[]) and bad('hud_ask', do=['like', 'like']) and bad('hud_ask', do=['bell']) and bad('hud_ask', do=[*H.ASKS[:4]]) and bad('hud_ask', press=[.5]) and bad('hud_ask', press=[.5, .5]) and bad('hud_ask', press=[.5, 9.]) and bad('hud_ask', style='neon') and not bad('hud_ask', press=[1.4, .6]) and warn('hud_ask', 'anybody has seen', press=[.1, 1.]) and warn('hud_ask', 'no field', likes=900)
+
 # small pictures as items
 here = os.path.dirname(os.path.abspath(__file__)); f = os.path.join(here, '_hud2_test.png'); cv2.imwrite(f, np.dstack([np.full((16, 16), v, np.uint8) for v in (40, 200, 250, 255)]))
 try: g = dict(kind='hud_craft', dur=2.4, items=['_hud2_test.png'], result='_hud2_test.png'); P2 = {**P, '_dir': here}; assert H.check(V, P2, g) == [] and (one(g, 45, {}, P=P2) == (250, 200, 40)).all(2).sum() > 5000
@@ -166,6 +193,7 @@ g = dict(kind='comment_card', at='Can you build', text='Can you build a city in 
 try: sp(dict(kind='comment_card', at=1., text='nobody says these words here', spoken=True, dur=3.)); raise SystemExit('must not pass')
 except ValueError as e: assert 'is not said' in str(e)
 g = dict(kind='ability_title', at='I lost', items=[[0, 'Heal'], ['ice wall', 'Ice wall']], until=9.); a, b = sp(g); assert abs(a + g['_t'][1] - at('ice')) < .1
+g = dict(kind='hud_ask', at='ice wall', do=['subscribe', 'like'], press=['boom', 'comes'], dur=2.6); a, b = sp(g); assert all(abs(a + t - at(w)) < .05 for t, w in zip(g['_t'], ('boom', 'comes'))) and H.check(V, P, g) == []
 g = dict(kind='comment_wall', at=1., text='Hi', items=ASK[:6], hit='boom'); a, b = sp(g); assert abs(a + g['_t'][0] - at('boom')) < .1 and abs(b - at('boom') - H.GONE) < .1 and H.times(g, b - a) == [] or b - a > H.LONGEST['comment_wall'], (a, b, g['_t'], H.times(g, b - a))
 for k in H.KINDS:          # a plan that is wrong is a ValueError, nothing else
     for f in (*H.FIELDS[k], 'at', 'dur'):

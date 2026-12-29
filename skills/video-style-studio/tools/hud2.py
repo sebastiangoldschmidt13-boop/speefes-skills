@@ -1,4 +1,4 @@
-"""More game HUD graphics: comments, crafting, tiers, a gauge for the whole film, places, ability titles. Own design, everything is drawn here. V is voice_cut.
+"""More game HUD graphics: comments, crafting, tiers, a gauge for the whole film, places, ability titles, buttons that ask for a like. Own design, everything is drawn here. V is voice_cut.
 
 comment_card   a viewer's comment. The name is never shown, there is only a soft bar
 comment_wall   the first card, then 6 to 20 more until they cover the person, blown away by one hit
@@ -7,6 +7,7 @@ hud_tier       a badge with a name, a value that counts up and the sum behind it
 hud_gauge      hearts, percent of a world or "7 of 10", for the whole film
 hud_place      3rd, 2nd, 1st place with their values
 ability_title  "SKILL 1" and its name, changing cleanly
+hud_ask        one to three buttons that are pressed while the voice asks: like, subscribe, follow, comment, share, save
 Called like hud.py: draw, area, sounds, check, film, suggest, and span for the seconds. Plates, letters and icons are those of hud.py and stickers.py.
 Every second in a plan may also be words that are said: "five hearts". They count from the start of the graphic, in hud_gauge from the start of the film.
 Text is never cut off: it wraps, then gets smaller down to 34 px, and what does not fit then is a FAIL.
@@ -19,10 +20,10 @@ from PIL import Image, ImageDraw
 import overlay as O, stickers as S, hud as H
 from hud import INK, UPPER, SLOT, LINE, WHITE, SOFT, GREEN, PAD, LOW, WIDE, BAND, RIGHT, clamp, back, out, smooth, num, plain, mix, on, put, cut, burst, heart, contrast, leaving
 
-KINDS = ('comment_card', 'comment_wall', 'hud_craft', 'hud_tier', 'hud_gauge', 'hud_place', 'ability_title')
-PLACE = dict(comment_card=(.5, .3), comment_wall=(.45, .363), hud_craft=(.5, .3), hud_tier=(.5, .2), hud_gauge=(.07, .33), hud_place=(.5, .4), ability_title=(.5, .186))
-LEAST = dict(comment_card=1.4, comment_wall=2.6, hud_craft=1.8, hud_tier=1.4, hud_gauge=1.5, hud_place=2.2, ability_title=1.2)          # seconds, below that nobody can read it
-LONGEST = dict(comment_card=7., comment_wall=8., hud_craft=6., hud_tier=12., hud_gauge=9e9, hud_place=7., ability_title=9e9)
+KINDS = ('comment_card', 'comment_wall', 'hud_craft', 'hud_tier', 'hud_gauge', 'hud_place', 'ability_title', 'hud_ask')
+PLACE = dict(comment_card=(.5, .3), comment_wall=(.45, .363), hud_craft=(.5, .3), hud_tier=(.5, .2), hud_gauge=(.07, .33), hud_place=(.5, .4), ability_title=(.5, .186), hud_ask=(.5, .53))
+LEAST = dict(comment_card=1.4, comment_wall=2.6, hud_craft=1.8, hud_tier=1.4, hud_gauge=1.5, hud_place=2.2, ability_title=1.2, hud_ask=1.4)          # seconds, below that nobody can read it
+LONGEST = dict(comment_card=7., comment_wall=8., hud_craft=6., hud_tier=12., hud_gauge=9e9, hud_place=7., ability_title=9e9, hud_ask=5.)
 PAPER = (250, 247, 238); PEN = (22, 24, 36); MARK = (255, 222, 92); GOLD, SILVER, BRONZE = (255, 200, 56), (196, 208, 226), (226, 146, 86)
 LADDER = ((214, 158, 104), (186, 196, 214), (255, 206, 66), (92, 226, 132), (84, 226, 240), (206, 142, 255), (255, 128, 128))          # tier 1 to 7
 WALL = (28, 214, 944, 1166)          # x0 y0 x1 y1 that the wall of comments covers: under the chapter pill, over the captions, left of the buttons
@@ -134,6 +135,7 @@ def raw(g):
     if k == 'comment_card': return list(g.get('words') or [])
     if k == 'comment_wall': return [g['hit']] if 'hit' in g else []
     if k in ('hud_craft', 'hud_place'): return list(g.get('hits') or [])
+    if k == 'hud_ask': return list(g.get('press') or [])
     return [q[0] for q in g.get({'hud_tier': 'steps', 'hud_gauge': 'values', 'ability_title': 'items'}[k]) or []]
 def seconds(g):
     if '_t' in g: return list(g['_t'])
@@ -473,10 +475,81 @@ def tint(t, col):
     q, y = t; h = np.nonzero(q[..., :3].min(2).max(1) > 200)[0]; k = np.clip((np.arange(len(q)) - (h[0] + h[-1]) / 2) / max(1, (h[-1] - h[0]) / 2), 0, 1)[:, None, None]; o = q.astype(np.float32); o[..., :3] *= 1 - k * (1 - np.array(col, np.float32) / 255); return o.round().astype(np.uint8), y
 
 
+# ---------- asking for a like. Own shapes, no sign of any app, and never a number: how many did it is not known
+ASKS = ('like', 'subscribe', 'follow', 'comment', 'share', 'save'); SAID = dict(subscribe=('Subscribe', 'Subscribed'), follow=('Follow', 'Following')); ASK_LOW = 40; ASK_ROOM = (930, 1500)          # smallest capital letter, and the right and lower end: the buttons of the app stand behind them
+BLOCKS = dict(          # the signs of the blocky style, # is the shape, o a mark in it
+    like='......##.....|......###....|......###....|.....####....|....#########|##.##########|##.##########|##.#########.|##.##########|##.#########.|##.#########.|##..#######..',
+    comment='.###########.|#############|#############|##oo#ooo#oo##|##oo#ooo#oo##|#############|#############|.###########.|...####......|...###.......|...##........',
+    share='.......#.....|.......##....|.......###...|..#########..|.###########.|.############|.###########.|.##########..|.###...###...|.###...##....|.###...#.....|.###.........',
+    save='.#########.|.#########.|.#########.|.#########.|.#########.|.#########.|.#########.|.#########.|.####.####.|.###...###.|.##.....##.|.#.......#.',
+    tick='.......##|......###|##...###.|###.###..|.#####...|..###....|...#.....', plus='...###...|...###...|...###...|#########|#########|#########|...###...|...###...|...###...')
+@functools.lru_cache(64)
+def ask_sign(name, n, blocky, body, line, mark):
+    """A sign n wide: body in one colour, its edge in another, the marks in it in a third. Premultiplied."""
+    if blocky: q = np.array([list(r) for r in BLOCKS[name].split('|')]); k = max(2, round(n / (13 if q.shape[1] > 9 else 9))); m, d = q != '.', q == 'o'; i = cv2.erode(np.pad(m, 1).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_CROSS, (3, 3)))[1:-1, 1:-1] > 0
+    else:
+        k = 4; im, dots = (Image.new('L', (n * k, n * k), 0) for _ in range(2)); p, p2 = ImageDraw.Draw(im), ImageDraw.Draw(dots); z = n * k / 100; xy = lambda *Q: [(x * z, y * z) for x, y in Q]
+        if name == 'like': p.polygon([(x * z + 50 * z, y * z + 50 * z) for x, y in heart(50)], 255)
+        elif name == 'comment': p.rounded_rectangle((3 * z, 9 * z, 97 * z, 75 * z), 28 * z, 255); p.polygon(xy((20, 60), (20, 99), (56, 70)), 255); [p2.ellipse(((x - 6.5) * z, 35.5 * z, (x + 6.5) * z, 48.5 * z), 255) for x in (28, 50, 72)]
+        elif name == 'share': p.polygon(xy((6, 94), (6, 50), (12, 36), (26, 30), (50, 30), (50, 4), (98, 46), (50, 88), (50, 62), (36, 62), (36, 94)), 255)
+        elif name == 'save': p.polygon(xy((18, 2), (82, 2), (82, 98), (50, 72), (18, 98)), 255)
+        elif name == 'tick': p.line(xy((12, 54), (39, 81), (88, 24)), 255, round(22 * z), 'curve'); [p.ellipse(((x - 11) * z, (y - 11) * z, (x + 11) * z, (y + 11) * z), 255) for x, y in ((12, 54), (88, 24))]
+        else: p.rounded_rectangle((39 * z, 8 * z, 61 * z, 92 * z), 9 * z, 255); p.rounded_rectangle((8 * z, 39 * z, 92 * z, 61 * z), 9 * z, 255)
+        m = cv2.GaussianBlur(np.pad(np.array(im), 4 * k), (0, 0), max(1., 3 * z)) > 127; d = np.pad(np.array(dots), 4 * k) > 127; i = cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5) > max(3., n * .085) * k          # the blur makes all corners round
+    o = np.zeros((*m.shape, 4), np.uint8); o[m] = (*line, 255); o[i] = (*body, 255); o[d] = (*mark, 255); o = np.kron(o, np.ones((k, k, 1), np.uint8)) if blocky else cv2.resize(o, (o.shape[1] // k, o.shape[0] // k), interpolation=cv2.INTER_AREA); o.setflags(write=False); return o
+def ask_key(w, h, blocky, body, edge):
+    """An empty button with its shadow: dark edge, body, a thick lower lip. All opaque, so what stands on it is read on any ground."""
+    if blocky: u = 6; q = np.zeros((h, w, 4), np.uint8); q[u:h - u] = q[:, u:w - u] = (*INK, 255); q[u:h - u, u:w - u] = (*mix(edge, INK, .35), 255); q[u:h - 3 * u, u:w - u] = (*mix(edge, WHITE, .45), 255); q[2 * u:h - 3 * u, 2 * u:w - 2 * u] = (*body, 255)
+    else: q = pil(w, h, lambda p, k: [p.rounded_rectangle((a * k, a * k, (w - a) * k - 1, (h - a - b) * k - 1), (h / 2 - a) * k, (*c, 255)) for a, b, c in ((0, 0, INK), (6, 0, mix(edge, INK, .35)), (6, 9, mix(edge, WHITE, .45)), (11, 9, body))])
+    o = np.zeros((h + 2 * PAD, w + 2 * PAD, 4), np.uint8); on(o, shade(q), PAD - 24, PAD - 14); on(o, q, PAD, PAD); return o
+def ask_blocky(K): return K.g.get('style', 'game' if K.mc else 'clean') == 'game'
+def ask_times(g, sec):
+    """The second at which each button is pressed. Without "press" evenly over the time it stands."""
+    n = len(g['do']); return seconds(g) or [sec * (i + 1) / (n + 1) for i in range(n)]
+def hud_ask(K):
+    g = K.g; do = g['do']; T = ask_times(g, K.sec); B = ask_blocky(K); acc = K.col('y'); red = (255, 84, 104)
+    def widths(z): h = max(96, round(124 * z)); t = max(ASK_LOW, round(46 * z)); s = max(34, round(42 * z)); p = max(13, round(30 * z)); return h, t, s, p, max(10, round(20 * z)), [2 * p + s + 6 + max(K.wide(w, t) for w in SAID[d]) if d in SAID else h for d in do]
+    for room, z in [(r, z) for r in (2 * ASK_ROOM[0] - K.V.W, ASK_ROOM[0] - MARGIN) for z in np.arange(K.z, .55, -.04)]:          # in the middle of the picture if it can be, else a little to the left
+        h, t, s, p, gap, L = widths(z); w = sum(L) + gap * (len(L) - 1)
+        if w <= room: break
+    else: K.cuts.append(' '.join(do))
+    X = [sum(L[:i]) + gap * i + q / 2 for i, q in enumerate(L)]; Y = (h - (18 if B else 9)) / 2 + (6 if B else 1); E = 30; base = np.zeros((h + 2 * (PAD + E), w + 2 * (PAD + E), 4), np.uint8); Q = []
+    for d, q in zip(do, L):          # each button before and after it is pressed
+        if d in SAID:
+            R = []
+            for word, body, edge, sign, col, rim, ink in ((SAID[d][0], acc, acc, 'plus', PEN, mix(acc, WHITE, .55), PEN), (SAID[d][1], UPPER, acc, 'tick', WHITE, None, acc)):
+                o = ask_key(q, h, B, body, edge); i = ask_sign(sign, s, B, ink, ink, ink); x = (q - s - 6 - K.wide(word, t)) / 2; K.mid(o, i, x + s / 2, Y); K.say(o, K.word(word, t, col, rim), x + s + 6, Y); R.append(o)
+        else:
+            n = round(h * .62 if B else h * .56); c = red if d == 'like' and not B else acc; R = [ask_key(q, h, B, UPPER, e) for e in (LINE, c)]; K.mid(R[0], ask_sign(d, n, B, SLOT, WHITE, WHITE), q / 2, Y); K.mid(R[1], ask_sign(d, n, B, c, WHITE, PEN), q / 2, Y)
+        Q.append(R)
+    cy = E + h / 2
+    def live(o, u):
+        now = next((i for i, a in enumerate(T) if u < a), None)
+        for i, (d, x, a) in enumerate(zip(do, X, T)):          # a like throws a few sparks: they lie below the buttons
+            v = u - a
+            if d == 'like' and 0 <= v < .36:
+                e = out(v / .3); k = 1 - clamp((v - .1) / .26)
+                for j in range(12):
+                    c, q = math.cos(j * math.pi / 6 + .26), math.sin(j * math.pi / 6 + .26); f = max(abs(c), abs(q)) if B else 1; c, q = c / f, q / f; tip = x + c * (h * .5 + 26)
+                    if tip - 10 < -K.free[0] or tip + 10 > w + K.free[1]: continue          # no spark behind the edge
+                    r1 = h * .5 - 8 + 34 * e; r0 = r1 - 22 * k; at = lambda r: (round((PAD + E + x + c * r) * 16), round((PAD + cy + q * r) * 16)); col = (acc, WHITE)[j % 2]
+                    for f, m in ((INK, 9), (col, 4)): M = max(1, round(m * k + 1)); xy, xz = at(r0), at(r1); cv2.rectangle(o, (round(xz[0] / 16) - M, round(xz[1] / 16) - M), (round(xz[0] / 16) + M, round(xz[1] / 16) + M), (*f, 255), -1) if B else cv2.line(o, xy, xz, (*f, 255), 2 * M, cv2.LINE_AA, 4)
+        for i, (d, x, a) in enumerate(zip(do, X, T)):
+            v = u - a; q = Q[i][v >= 0]; k = K.bump(v, -.12) if v >= 0 else 1 - .12 * clamp(1 + v / .08) + (.03 * (.5 - .5 * math.cos(8 * u)) if i == now and v < -.08 else 0.)
+            if v >= 0 and d not in SAID and v * K.fps < 4: m = round(PAD + h * (1 - (v * K.fps + 1) / 5)); q = np.concatenate([Q[i][0][:m], q[m:]])          # the colour fills it from below
+            K.mid(o, q, E + x, cy, min(k, 1 + min(K.free) / L[i]))
+        return 0, 3 * math.sin(2.2 * u), 1.
+    return w, h, base, live
+
+
 # ---------- what overlay.py asks
-MADE = dict(comment_card=comment_card, hud_craft=hud_craft, hud_tier=hud_tier, hud_gauge=hud_gauge, hud_place=hud_place, ability_title=ability_title)
+MADE = dict(comment_card=comment_card, hud_craft=hud_craft, hud_tier=hud_tier, hud_gauge=hud_gauge, hud_place=hud_place, ability_title=ability_title, hud_ask=hud_ask)
 def make_kit(K, f):
-    V, g, k = K.V, K.g, K.g['kind']; w, h, base, live = f(K); e = 6 if k == 'hud_gauge' else MARGIN; fit = lambda v, full, s: clamp(v, s / 2 + e, full - s / 2 - e) if s + 2 * e < full else full / 2; x, y = PLACE[k]; return w, h, base, live, fit(g.get('x', x) * V.W, V.W, w), fit(g.get('y', y) * V.H_, V.H_, h)
+    V, g, k = K.V, K.g, K.g['kind']; w, h, base, live = f(K); e = 6 if k == 'hud_gauge' else MARGIN; fit = lambda v, full, s: clamp(v, s / 2 + e, full - s / 2 - e) if s + 2 * e < full else full / 2; x, y = PLACE[k]
+    if k == 'hud_ask':          # with room for the sparks of a like, and for the little too much of the entrance
+        do = g['do']; far = lambda d: min(42 if d == 'like' else 14, (ASK_ROOM[0] - w) / 2); x = clamp(g.get('x', x) * V.W, w / 2 + far(do[0]), ASK_ROOM[0] - w / 2 - far(do[-1])); K.free = x - w / 2, ASK_ROOM[0] - x - w / 2
+        return w, h, base, live, x, clamp(g.get('y', y) * V.H_, h / 2 + 42, ASK_ROOM[1] - h / 2 - (42 if 'like' in do else 14))
+    return w, h, base, live, fit(g.get('x', x) * V.W, V.W, w), fit(g.get('y', y) * V.H_, V.H_, h)
 def make(V, P, g, font, sec): K = Kit(V, P, g, font, sec); return K, *make_kit(K, MADE[g['kind']])
 
 
@@ -489,7 +562,7 @@ def draw(V, P, im, g, u, sec, cache, font=None):
     K, w, h, base, live, x, y = cache['made']; o = base.copy(); dx, dy, s, turn = (*(live(o, u) or (0, 0, 1.)), 0.)[:4]; f = u * K.fps; r = leaving(K, u); q = clamp((r - .2) / .8); al = 1.; H0, W0 = o.shape[:2]; X, Y = x + dx, y + dy
     if k in ('comment_card', 'hud_gauge'): q = clamp(r / .9)          # nearly out of the picture with the last frame
     if k == 'comment_card': e = 1 - back((f + 1) / (K.n + 2), 1.25); Y -= (y + h / 2 + PAD) * (e + 1.05 * q * q * q - .02 * math.sin(math.pi * clamp(r / .35))); turn += -8 * e + 5 * q * q
-    elif k in ('hud_craft', 'hud_tier'): p = clamp((f + 1) / K.n); al = min(1., (f + 1) / 3) * (1 - clamp((r - .25) / .75) ** 1.5); s *= (.45 + .55 * back(p, 1.6)) * (1 + .06 * math.sin(math.pi * clamp(r / .35))) * (1 - .55 * q * q)
+    elif k in ('hud_craft', 'hud_tier', 'hud_ask'): p = clamp((f + 1) / K.n); al = min(1., (f + 1) / 3) * (1 - clamp((r - .25) / .75) ** 1.5); s *= (.45 + .55 * back(p, 1.6)) * (1 + .06 * math.sin(math.pi * clamp(r / .35))) * (1 - .55 * q * q); s = min(s, 1 + min(K.free) / w) if k == 'hud_ask' else s
     elif k == 'hud_gauge': e = 1 - back((f + 1) / K.n, 1.3) + q * q; up = K.g.get('way', 'up') == 'up'; X += (-(x + w / 2) if x < V.W / 2 else V.W - x + w / 2) * e * up; al = 1. if up else min(1., (f + 1) / 3); Y -= (y + h / 2) * e * (not up)
     if abs(s - 1) < .002 and abs(turn) < .05: on(im, o, X - W0 / 2, Y - H0 / 2, al)
     else: put(im, o, [(X, Y, s, turn)], al)
@@ -509,10 +582,11 @@ def lights(g, sec):
     if k == 'hud_tier': return [q[0] for q in tier_steps(g, sec)][1:]
     if k == 'hud_gauge': Q = gauge_keys(g); return [b[0] for a, b in zip(Q, Q[1:]) if a[1] != b[1]]
     if k == 'hud_place': return place_times(g, sec)
+    if k == 'hud_ask': return ask_times(g, sec)
     return [0.]
 def marks(g, sec):
     """Every second at which something happens: they have to lie inside the graphic."""
-    k = g['kind']; return seconds(g) if k in ('comment_card', 'ability_title', 'hud_gauge') else [wall_times(g, sec)[2]] if k == 'comment_wall' else [*craft_times(g, sec)[0], craft_times(g, sec)[1]] if k == 'hud_craft' else [q[0] for q in tier_steps(g, sec)] if k == 'hud_tier' else place_times(g, sec)
+    k = g['kind']; return seconds(g) if k in ('comment_card', 'ability_title', 'hud_gauge') else [wall_times(g, sec)[2]] if k == 'comment_wall' else [*craft_times(g, sec)[0], craft_times(g, sec)[1]] if k == 'hud_craft' else [q[0] for q in tier_steps(g, sec)] if k == 'hud_tier' else ask_times(g, sec) if k == 'hud_ask' else place_times(g, sec)
 
 
 def sounds(V, g, a, b):
@@ -525,6 +599,7 @@ def sounds(V, g, a, b):
         Q = tier_steps(g, sec); E = [(.03, 'plop', .5)] + [(t + i * .1, 'tick', .35) for t, d in tier_run(g, sec) for i in range(1, int(d / .1))] + [(q[0], 'thud', .7) for q in Q[1:]] + [(t + d, 'ding', .6) for t, d in tier_run(g, sec)]
     elif k == 'hud_gauge': Q = gauge_keys(g); E = [(y[0], 'thud' if y[1] < x[1] else 'correct', .6) for x, y in zip(Q, Q[1:]) if x[1] != y[1]]
     elif k == 'hud_place': T = place_times(g, sec); E = [(t + .2, 'thud', .5 + .1 * i) for i, t in enumerate(T)] + [(T[-1] + .32, 'chime', .9), (T[-1] + .4, 'sparkle', .7)]
+    elif k == 'hud_ask': E = [(t, 'pop' if d == 'like' else 'click', .35) for d, t in zip(g['do'], ask_times(g, sec))]
     else: E = [(t + .04, 'airfast', .6) for t in seconds(g)] + [(t + .16, 'click', .5) for t in seconds(g)]
     return [(a + t, n, v) for t, n, v in E if 0 <= t < sec and n in V.SOUNDS]
 
@@ -541,9 +616,10 @@ FIELDS = dict(          # field: (test, what it is). x, y and size are in ALL
     hud_tier={'name': W(16), 'to': BIG, 'from': BIG, 'sum': W(20), 'steps': LIST(1, 7, lambda q: isinstance(q, (list, tuple)) and len(q) in (3, 4) and WHEN(q[0]) and SAY(16)(q[1]) and num(q[2]) and 0 <= q[2] <= 1e9 and (len(q) == 3 or q[3] is None or SAY(20)(q[3])), 'is a list of 1 to 7 tiers, each [second, name, value] or [second, name, value, sum]'), 'number': N(1, 90, True), 'take': N(.1, 5), 'digits': N(0, 2, True)},
     hud_gauge={'values': LIST(1, 40, lambda q: isinstance(q, (list, tuple)) and len(q) == 2 and WHEN(q[0]) and num(q[1]) and 0 <= q[1] <= 1e6, 'is a list of [second of the film, value]'), 'style': ONE('hearts', 'percent', 'ticks'), 'of': N(1, 1e6), 'text': W(14), 'way': ONE('up', 'across')},
     hud_place={'items': LIST(2, 3, lambda q: isinstance(q, (list, tuple)) and len(q) == 2 and SAY(24)(q[0]) and num(q[1]) and 0 <= q[1] <= 1e9, 'is a list of 2 or 3 [name, value], the winner first'), 'hits': LIST(2, 3, WHEN, 'is a list with a second for each place, the last place first'), 'unit': W(3), 'digits': N(0, 2, True), 'icon': ICON},
-    ability_title={'items': LIST(1, 9, lambda q: isinstance(q, (list, tuple)) and len(q) == 2 and WHEN(q[0]) and SAY(24)(q[1]), 'is a list of 1 to 9 [second, name]'), 'title': W(12), 'number': N(1, 90, True), 'count': YES, 'icons': LIST(1, 9, lambda q: q is None or ICON[0](q), 'is a list of icon names, null for none')})
+    ability_title={'items': LIST(1, 9, lambda q: isinstance(q, (list, tuple)) and len(q) == 2 and WHEN(q[0]) and SAY(24)(q[1]), 'is a list of 1 to 9 [second, name]'), 'title': W(12), 'number': N(1, 90, True), 'count': YES, 'icons': LIST(1, 9, lambda q: q is None or ICON[0](q), 'is a list of icon names, null for none')},
+    hud_ask={'do': (lambda v: LIST(1, 3, lambda q: isinstance(q, str) and q in ASKS, '')[0](v) and len(set(v)) == len(v), 'is a list of 1 to 3 different ones of ' + ' '.join(ASKS)), 'press': LIST(1, 3, WHEN, 'is a list with a second, or words that are said, for each button'), 'style': ONE('game', 'clean')})
 SIZE = N(.6, 1.4); ALL = {'x': N(0, 1), 'y': N(0, 1), 'size': SIZE}; FREE = H.FREE
-NEED = dict(comment_card=('text',), comment_wall=('text', 'items'), hud_craft=('items', 'result'), hud_tier=(), hud_gauge=('values',), hud_place=('items',), ability_title=('items',))
+NEED = dict(comment_card=('text',), comment_wall=('text', 'items'), hud_craft=('items', 'result'), hud_tier=(), hud_gauge=('values',), hud_place=('items',), ability_title=('items',), hud_ask=('do',))
 
 
 def times(g, sec):
@@ -558,6 +634,7 @@ def times(g, sec):
         if e < .04 or last > hit - .1: o.append(('FAIL', f'{len(g["items"])} cards do not land before the blow at {hit:.2f} s: more seconds, a smaller "every" or fewer cards'))
         if sec - hit > GONE + .1: o.append(('WARN', f'the blow is over {sec - hit - GONE:.1f} s before the end: nothing is to be seen then'))
         elif sec - hit < GONE - .05: o.append(('FAIL', f'the blow at {hit:.2f} s needs {GONE} s and the graphic ends at {sec:.2f} s'))
+    if k == 'hud_ask' and min(T) < .3: o.append(('WARN', f'a button is pressed at {min(T):.2f} s, before anybody has seen it. If the word was said earlier in the film too, name the right one: "like#2"'))
     if k == 'ability_title':
         for a, b in zip(T, [*T[1:], sec]):
             if b - a < .9: o.append(('WARN', f'the name from {a:.2f} s on stands only {b - a:.2f} s. A name needs 0.9 s'))
@@ -577,7 +654,7 @@ def check(V, P, g):
         if f in F:
             if not F[f][0](v): fail(f'{f} {F[f][1]}')
         elif f == 'name' and k.startswith('comment'): o.append(('WARN', 'the name of a viewer is never shown. Take it out of the file: "seed" changes the round picture and the bar'))
-        elif f not in FREE and not str(f).startswith('_'): o.append(('WARN', f'{k} has no field {f}. It has ' + ' '.join(F)))
+        elif f not in FREE and not str(f).startswith('_') and (k, f) != ('hud_ask', 'ask'): o.append(('WARN', f'{k} has no field {f}. It has ' + ' '.join(F)))
     if g.get('color') is not None:
         q = S.colour(V, g['color']) if isinstance(g['color'], str) else None
         if q is None: fail('color is one of ' + ' '.join(V.COL) + ' or #rrggbb')
@@ -586,7 +663,9 @@ def check(V, P, g):
     if any(l == 'FAIL' for l, _ in o): return o
     try: T = seconds(g)
     except ValueError as e: fail(str(e)); return o
-    if T != sorted(T) or len(set(T)) < len(T) and k != 'comment_card': fail('the seconds go up, each later than the one before')
+    if k == 'hud_ask' and T and len(T) != len(g['do']): fail(f'press needs {len(g["do"])} seconds, one for each button')
+    if k == 'hud_ask' and len(set(T)) < len(T): fail('two buttons are pressed in the same moment: give each its own second or word')
+    elif k != 'hud_ask' and (T != sorted(T) or len(set(T)) < len(T) and k != 'comment_card'): fail('the seconds go up, each later than the one before')
     if k == 'comment_card' and 'words' in g and len(g['words']) != len(g['text'].split()): fail(f'words needs a second for each of the {len(g["text"].split())} words')
     if k == 'hud_craft':
         n = sum(t is not None for t in g['items'])
@@ -624,8 +703,8 @@ def check(V, P, g):
 use = {
     'comment_card': 'A film that answers one viewer: his question is the hook.', 'comment_wall': 'Everybody asked for the same thing. Once, at the start.', 'hud_craft': 'Parts become one thing: ingredients, files, steps.',
     'hud_tier': 'The same thing in bigger and bigger steps, each with its value.', 'hud_gauge': 'One number that carries the whole film: lives, how much of the world is done, 7 of 10.', 'hud_place': 'The ending of a comparison: who came third, second, first.',
-    'ability_title': 'Several abilities or tools are shown one after the other.'}
-RULES = {'hook': ('comment_card', 'comment_wall', 'ability_title'), 'question': ('comment_card',), 'again': ('comment_wall',), 'work': ('hud_craft',), 'step': ('hud_craft', 'ability_title'), 'list': ('ability_title', 'hud_craft'), 'number': ('hud_tier',), 'result': ('hud_place', 'hud_craft'), 'compare': ('hud_place', 'hud_tier'), 'proof': ('hud_tier',), 'ending': ('hud_place',), 'loss': ('hud_gauge',), 'streak': ('hud_gauge',), 'joke': ('comment_wall',)}
+    'ability_title': 'Several abilities or tools are shown one after the other.', 'hud_ask': 'The voice asks for a like, to subscribe or to follow. Once, on the word.'}
+RULES = {'hook': ('comment_card', 'comment_wall', 'ability_title'), 'question': ('comment_card',), 'again': ('comment_wall',), 'work': ('hud_craft',), 'step': ('hud_craft', 'ability_title'), 'list': ('ability_title', 'hud_craft'), 'number': ('hud_tier',), 'result': ('hud_place', 'hud_craft'), 'compare': ('hud_place', 'hud_tier'), 'proof': ('hud_tier',), 'ending': ('hud_place',), 'loss': ('hud_gauge',), 'streak': ('hud_gauge',), 'joke': ('comment_wall',), 'ask': ('hud_ask',)}
 
 
 def suggest(role, used=(), nth=0):
@@ -651,7 +730,7 @@ def film(V, P, O_, A, end):
             T += [(a + t, own) for t in L]
         except Exception: continue          # check has said what is wrong with it
     if not mine: return o
-    for k in ('comment_wall', 'hud_gauge', 'hud_place'):
+    for k in ('comment_wall', 'hud_gauge', 'hud_place', 'hud_ask'):
         if sum(g['kind'] == k for _, _, g, _ in mine) > 1: add('WARN', 'hud', f'{k} comes more than once. Once in a film is enough')
     for a, b, g, n in mine:
         if g['kind'] != 'hud_gauge':

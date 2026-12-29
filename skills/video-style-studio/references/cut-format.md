@@ -271,6 +271,7 @@ Same rules as the game HUD above: `at`, `dur`, `until`, `quiet`, `x`, `y`, `colo
 | `hud_gauge` | One gauge for the whole film: hearts, percent of a world, or 7 of 10. It flashes when the value changes and does not care about cuts | **`values`**: `[[second of the film, value], ...]`, `style` `hearts` `percent` `ticks` [hearts], `of` [5, 100, 10], `way` `up` (left edge) or `across` [up], `text` (up: about 5 letters), `color`. No `at` and `dur`: from 0 to the end |
 | `hud_place` | 3rd, 2nd and 1st place rise, their values count up, a crown for the winner | **`items`**: 2 or 3 `[name, value]`, the winner first, `hits`: a second for each, the last place first, `unit` (up to 3 letters), `digits` [0], `icon` [crown], `color` of the winner [gold] |
 | `ability_title` | SKILL 1 and its name at the top, a bar shows how long it still stands. The old name leaves before the new one comes | **`items`**: `[[second, name], ...]`, up to 9, the first at 0, `title` [Skill], `number` of the first [1], `count` [true], `icons` (`null` = none), `color` [one for each] |
+| `hud_ask` | One row of buttons for the moment the voice asks: the thumb or heart fills with a few sparks, Subscribe turns into Subscribed with a tick, comment, share and save light up | **`do`**: 1 to 3 of `like` `subscribe` `follow` `comment` `share` `save`, in the order shown, `press`: a second or a said word for each button, in any order [evenly spread], `style` `game` (blocky, thumb) or `clean` (round, heart) [`game` in a Minecraft film, else `clean`], `y` [.53, above the captions], `color` [y] |
 
 ```json
 {"kind": "comment_card", "at": "somebody asked", "dur": 3.5, "text": "Can you build a city in one day?", "words": [0.4, 0.6, 0.8, 1, 1.1, 1.4, 1.6, 1.8], "likes": 1204}
@@ -291,6 +292,8 @@ Same rules as the game HUD above: `at`, `dur`, `until`, `quiet`, `x`, `y`, `colo
 | loss, streak | `hud_gauge` |
 
 Shortest: `comment_wall` 2.6 s, `hud_place` 2.2 s, `hud_craft` 1.8 s, `hud_gauge` 1.5 s, `comment_card` and `hud_tier` 1.4 s, `ability_title` 1.2 s. A name in `ability_title` stands at least 0.9 s, a tier 0.7 s. **A comment card shows a comment that somebody really wrote, `likes` is its real number or left out. Never make up a viewer. Numbers in `hud_place`, `hud_tier` and `hud_gauge` are measured or worked out.** `comment_wall`, `hud_gauge` and `hud_place` once in a film, one plate at a time, only the gauge stands beside others. `comment_wall` covers y .11 to .61: captions at .625 lie under it, give the shot a `caption_y` of .7 or more.
+
+`hud_ask` for the line that asks (role `ask`): once in a film, 1.4 to 5 s, on the word itself (`{"kind": "hud_ask", "at": "leave a like", "dur": 2.6, "do": ["like", "subscribe"], "press": ["like", "subscribe"]}`, a word said before in the film is `"like#2"`), only the buttons the app really has, never a number of likes or followers. It never reaches into the right 150 px or the lowest 420 px.
 
 ## sounds
 `sound`: whoosh, cut, pop, click, tick, key, chime, boom, stamp, riser, swell, place, step, dig, pass, cards, shutter; `game:block.slime_block.fall` plays the sound from the owner's Minecraft; or a file. `gain`, `after`, `len`. Shots and graphics bring their own sounds.

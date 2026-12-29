@@ -115,11 +115,12 @@ def house(c, x, z):
     return [((x + a, y, z), size, col) for (a, y), size, col in B]
 
 
-def play(S, i, L, t, b, end, when, at, near=None):
+def play(S, i, L, t, b, end, when, at, near=None, hold=None):
     """One acted line on its stand. t to b: the line. end: when the stand is needed for something else. when(k, n): second at which item k of n is named."""
     k, c, p = L['show'], S.c, f'd{i}'; I = [y.strip() for y in L.get('items', []) if y.strip()]; n = len(I); x, z = at; d = b - t; key = lambda v: round(v, 3); off = min(end or 9e9, b + .15)          # signs go with their line, things stay
+    after = lambda q, room: max(q, min(hold + .04, b - room)) if hold else q          # a face shot opens the film: nothing bursts, falls or runs into the lens before it ends (2026-12-28)
     if k == 'compare':
-        q = max(when(1, 2), t + .5)
+        q = max(when(1, 2), t + .5); go = max(q, hold - .1) if hold else q          # hold: the face shot ends. Nobody runs past the lens before
         for j, (u, col) in enumerate(((x + 2.7, '#8f94a8'), (x - 2.7, c['pad']))):
             s0 = t if not j else min(q, t + .15) if t <= 0 else t + .12; S.pad(f'{p}p{j}', u, z, 2.5, col, s0); S.text(f'{p}t{j}', I[j], (u, 7.6, z - .6), 4.9, 1.4, '#ffffff', s0 if not j else q, off if j or not near or near < q + .3 else near)
         for j, (y, a, w) in enumerate(((.8, 0, 1.6), (2.2, 9, 1.4), (3.4, -14, 1.2))): S.block(f'{p}b{j}', (x + 2.7 + .2 * (-1) ** j, y * .85, z - 1.3), (w, 1.2 if j < 2 else .9, 1.3), ('#6d7286', '#7c8196', '#8f94a8')[j], t, 'drop', end, turn=[12 * j, 0, a])
@@ -127,11 +128,11 @@ def play(S, i, L, t, b, end, when, at, near=None):
         S.block(p + 's', (x - 2.7, 4.75, z - 1.3), (.8,) * 3, '#fff2a8', q + .2, 'pop', end, 'Ball', material='Neon', idle='bob')
         for j in range(6):
             u = x + 2.7 + (-1.75, .1, 1.75, -1., 1., 2.)[j]; w = z + (.5 if j != 1 and j < 3 else 1.4 if j == 1 else 2.6); S.noob(f'{p}n{j}', (u, 0, w), 180 if j % 2 else 150, t + .05 * j if t > 0 else None, 'sway')
-            if j != 1: S.act(f'{p}n{j}', q + .1 + .09 * j, 'run', to=[round(x - 2.7 + (-1.75, 0, 1.75, -1., 1., 0)[j], 2), 0, round(w, 2)], speed=20); S.act(f'{p}n{j}', q + .75 + .09 * j, 'cheer', to=[x, 0, z - 30])
-            else: S.act(f'{p}n{j}', q + .4, 'shrug', to=[x, 0, z - 30])
-        S.mark(p + 'x', False, x + 2.7, 3.2, z - 2.3, .95, q + .35, end); S.sound(t + .1, 'slip'); S.sound(q, 'airfast'); S.sound(q + .38, 'wrong', -7); return [q]
+            if j != 1: S.act(f'{p}n{j}', go + .1 + .09 * j, 'run', to=[round(x - 2.7 + (-1.75, 0, 1.75, -1., 1., 0)[j], 2), 0, round(w, 2)], speed=20); S.act(f'{p}n{j}', go + .75 + .09 * j, 'cheer', to=[x, 0, z - 30])
+            else: S.act(f'{p}n{j}', go + .4, 'shrug', to=[x, 0, z - 30])
+        S.mark(p + 'x', False, x + 2.7, 3.2, z - 2.3, .95, go + .35, end); S.sound(t + .1, 'slip'); S.sound(go, 'airfast'); S.sound(go + .38, 'wrong', -7); return [q]
     if k == 'gate':
-        q = max(when(1, 2), t + .9); S.pad(p + 'p', x, z, 4.6, c['pad'], t); S.block(p + 'red', (x, 3.1, z), (5, 6.2, .3), BAD, t, 'pop', q, material='Neon', alpha=.15)
+        q = after(max(when(1, 2), t + .9), 1.); S.pad(p + 'p', x, z, 4.6, c['pad'], t); S.block(p + 'red', (x, 3.1, z), (5, 6.2, .3), BAD, t, 'pop', q, material='Neon', alpha=.15)
         for col, u, v in (('#f4f6ff', t, q), (GOOD, q, end)): [S.block(f'{p}{col[1:3]}{m}', (x + dx, y, z), size, col, u, 'pop' if u == t else 'none', v, **(dict(material='Neon') if u == q else {})) for m, (dx, y, size) in enumerate(((2.95, 3.1, (.9, 6.2, 1.1)), (-2.95, 3.1, (.9, 6.2, 1.1)), (0, 6.6, (6.8, .9, 1.1))))]
         S.text(p + 't0', I[0], (x, 8.2, z - .6), 6.2, 1.5, '#ff7676', t + .05, q); S.text(p + 't1', I[1], (x, 8.2, z - .6), 6.2, 1.5, '#7dffb0', q, off)
         for j in range(5):
@@ -146,7 +147,7 @@ def play(S, i, L, t, b, end, when, at, near=None):
         for j, (u, w) in enumerate(((4.1, -1.4), (-4.1, -1.6))): S.noob(f'{p}n{j}', (x + u, 0, z + w), 180, None if t <= 0 else t, 'idle'); S.act(f'{p}n{j}', t + .1, ('shrug', 'facepalm')[j], to=[x, 0, z - 30]); S.act(f'{p}n{j}', q + .06 + .12 * j, 'cheer', to=[x, 0, z - 30])
         S.text(p + 't0', I[0], (x, 8.3, z - .6), 6.6, 1.5, '#ff7676', t + .05, q); S.text(p + 't1', I[1], (x, 8.3, z - .6), 6.6, 1.5, '#7dffb0', q, off); S.fx(p + 'f', 'sparks', (x, 5., z - 2.4), q, reach=6); S.sound(t + .15, 'wrong', -9); S.sound(q - .16, 'airfast', -5); S.sound(q, 'chime', -4); return [q]
     if k == 'pile':
-        q = t + d * .72; m = 13; S.pad(p + 'p', x, z, 4.2, c['pad'], t); S.noob(p + 'n', (x, 0, z), 0, None if t <= 0 else t, 'hold', 'blue', 'yellow'); S.act(p + 'n', t + .05, 'cheer'); S.act(p + 'n', t + d * .4, 'shock'); S.act(p + 'n', q + .06, 'oof')
+        q = after(t + d * .72, .7); m = 13; S.pad(p + 'p', x, z, 4.2, c['pad'], t); S.noob(p + 'n', (x, 0, z), 0, None if t <= 0 else t, 'hold', 'blue', 'yellow'); S.act(p + 'n', t + .05, 'cheer'); S.act(p + 'n', t + d * .4, 'shock'); S.act(p + 'n', q + .06, 'oof')
         for j in range(m):
             s0 = max(0, t - .5 if t <= 0 else t) + (q - t - .25) * (j / m) ** .8; side = (-1) ** j; y = 5.35 + .42 * j; fall = [dict(t=key(q - s0), move=[0, 0, 0], turn=[0, 0, 0]), dict(t=key(q - s0 + .22 + .02 * j), move=[side * (1. + .23 * (j % 5)), -y * .45, -.6], turn=[40 * side, 30, 70 * side]), dict(t=key(q - s0 + .5 + .02 * j), move=[side * (1.8 + .42 * (j % 5)), .2 - y, -1. - .3 * (j % 3)], turn=[90 * side, 0, 0])]
             S.block(f'{p}b{j}', (x + .16 * side, y, z), (3.5, .34, 2.6), ('#ffffff', c['a'], '#dfe5f7')[j % 3], s0, 'drop' if s0 > 0 else 'none', end, keys=fall)
@@ -157,7 +158,7 @@ def play(S, i, L, t, b, end, when, at, near=None):
         if k == 'build':
             e = min(.15, d * .5 / len(B)); q = t + .1 + e * len(B); [S.block(f'{p}b{j}', m, size, col, t + .1 + e * j, 'drop', end) for j, (m, size, col) in enumerate(B)]; [S.sound(t + .4 + e * j, ('place', 'plop'), -9) for j in range(0, len(B), 2)]
             S.act(p + 'n', t + .05, 'lookup', to=[x, 0, z]); S.act(p + 'n', q + .2, 'cheer', to=[x, 0, z - 30]); S.mark(p + 'x', True, x, 8.1, z - .8, 1.1, q + .25, end); S.fx(p + 'f', 'sparks', (x, 7.2, z - 2), q + .3); S.sound(q + .25, 'correct', -5); return [q]
-        q = t + max(.75, d * .42)
+        q = after(t + max(.75, d * .42), 1.)
         for j, (m, size, col) in enumerate(B):
             w = 2 * math.pi * j / len(B) + .4; far = 4.2 + 1.3 * (j % 3); s0 = max(0, t); K = [dict(t=key(q - s0), move=[0, 0, 0], turn=[0, 0, 0]), dict(t=key(q - s0 + .32), move=[round(math.cos(w) * far * .6, 2), 3.2 + (j % 3), round(math.sin(w) * far * .35 - 1.2, 2)], turn=[80 * (-1) ** j, 60, 90]), dict(t=key(q - s0 + .78), move=[round(math.cos(w) * far, 2), round(size[1] / 2 - m[1] + .1, 2), round(math.sin(w) * far * .6 - 2, 2)], turn=[150 * (-1) ** j, 0, 180])]; S.block(f'{p}b{j}', m, size, col, t, 'pop', end, keys=K)
         S.act(p + 'n', t + .05, 'present', to=[x, 0, z - 30]); S.act(p + 'n', q + .05, 'shock', to=[x, 0, z]); S.act(p + 'n', q + .9, 'facepalm', to=[x, 0, z - 30]); S.fx(p + 'f', 'boom', (x, 3.4, z - .6), q, size=1.3); S.sound(q, 'deepboom', -5); S.sound(q + .9, 'door', -9); return [q]
@@ -329,7 +330,7 @@ def build(name, form, W, spans, user=None, look=0, scenes='scenes'):
             q = [w for w in words(it[j]) if len(w) > 2]; hit = next((w[1] for w in mine if (words(w[0]) or [''])[0] in q), None); even = a + .1 + (b - a) * .6 * j / max(1, m); return 0. if not i and not j else round(min(max(a + .05, hit - .1) if hit is not None else even, b - .4, *([a + .25] if not j else [])), 3)
         parts = [(a if i else 0., (f'line {i + 1}-{early[i] - .08:.2f}' if early[i] > .085 else f'line {i + 1}') if i else 0)] + (cuts(a, b, mine, W) if k not in ('laptop', 'type') or b - a > 4 else []); face = soon(a, b, mine, W, parts[1:]) if not i and k in NOSE else None; parts = parts[:1] + face if face else parts; parts = [(p[0], parts[j + 1][0] if j + 1 < len(parts) else b, p[1]) for j, p in enumerate(parts)]
         if k in ACTED:
-            end = next((start[j] for j in acted if j > i and L[j]['part'] == part), None); hits = play(S, i, x, 0. if not i else a + .02, b, end, when, at, parts[1 + bool(face)][0] if len(parts) > 1 else None); [S.act(q['id'], parts[1][0] - .1, 'shock', to=[at[0], 0, at[1] - 30]) for q in S.people if face and k in ('compare', 'gate', 'pile', 'crowd') and hits[0] > parts[1][0] + .5 and q['id'].startswith(f'd{i}n')]; kinds = ['wide', 'nose', 'near', 'wide'] if face else ['wide', 'near', 'wide'] if k in ('compare', 'gate', 'swap', 'build', 'chest') and not x.get('clear') else ['wide'] * 3
+            end = next((start[j] for j in acted if j > i and L[j]['part'] == part), None); hits = play(S, i, x, 0. if not i else a + .02, b, end, when, at, parts[1 + bool(face)][0] if len(parts) > 1 else None, parts[1][1] if face and len(parts) > 1 else None); [S.act(q['id'], parts[1][0] - .1, 'shock', to=[at[0], 0, at[1] - 30]) for q in S.people if face and k in ('compare', 'gate', 'pile', 'crowd') and hits[0] > parts[1][0] + .5 and q['id'].startswith(f'd{i}n')]; kinds = ['wide', 'nose', *(('wide', 'near') if k == 'break' else ('near', 'wide'))] if face else ['wide', 'near', 'wide'] if k in ('compare', 'gate', 'swap', 'build', 'chest') and not x.get('clear') else ['wide'] * 3
         elif k in ('laptop', 'type'): e = parts[0][1]; gone.append((round(a, 3), round(e, 3))); hits = screen(S, i, x, round(a, 3), round(e, 3)); kinds = ['laptop', 'close', 'mid']
         elif part == 'end':
             kinds = ['out'] * 3; hits = [a + .1]; parts = [(a, b, parts[0][2])]
