@@ -29,7 +29,7 @@ Search first. If a big video tells it the same way, bring another angle or drop 
 ## 3. Script
 
 - Sentence one is the promise or the shock, 12 words or fewer. No greeting, no "in this video".
-- One idea a sentence, up to 16 words. About 3.8 to 4 words a second. 30 to 60 s is 115 to 230 words.
+- One idea a sentence, up to 16 words. About 3.8 to 4 words a second. The length comes from the kind of script (`speefe-mc/tools/script_types.py show TYPE`): most need 60 to 150 words.
 - Written for the ear: numbers as words, no brackets, no colons, no roman numerals, no shortcuts a voice trips over.
 - Never "might", "maybe" or "probably". Prove it or cut it.
 - Every five or six seconds something new: a turn, a number, a bigger version.

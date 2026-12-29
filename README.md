@@ -265,7 +265,7 @@ Some skills name other skills that are not in this pack. They are optional: with
 
 <details><summary>Names of these skills</summary>
 
-`animation-principles`, `beat-sync-editing`, `brand-guidelines`, `business-motion-film`, `color-motion`, `delivery-check`, `demo-video`, `explainer-video`, `founder-video`, `full-page-screenshot`, `hook-writer`, `human-grip`, `mc-explainer`, `minecraft-commands-scripting`, `minecraft-datapack`, `minecraft-modding`, `minecraft-particles`, `minecraft-redstone-builds`, `minecraft-shaderpack`, `minecraft-worldedit-ops`, `pacing-check`, `product-launch-motion`, `product-video`, `rbx-thumbnails`, `rea-video`, `remotion-captions`, `remove-background`, `roblox-luau`, `saas-motion-video`, `spritecook-generate-sprites`, `title-sequence-3d`, `video-colour-check`, `video-edit-master`, `video-qc-check`, `vox-explainer`
+`animation-principles`, `beat-sync-editing`, `blender-pro-workflow`, `brand-guidelines`, `business-motion-film`, `color-motion`, `cut-mistakes`, `cut-silences`, `delivery-check`, `demo-video`, `explainer-video`, `founder-video`, `full-page-screenshot`, `hook-writer`, `human-grip`, `mc-explainer`, `minecraft-commands-scripting`, `minecraft-datapack`, `minecraft-modding`, `minecraft-particles`, `minecraft-redstone-builds`, `minecraft-shaderpack`, `minecraft-worldedit-ops`, `pacing-check`, `product-launch-motion`, `product-video`, `rbx-thumbnails`, `rea-video`, `remotion-captions`, `remove-background`, `roblox-luau`, `saas-motion-video`, `spritecook-generate-sprites`, `title-sequence-3d`, `video-colour-check`, `video-edit-master`, `video-qc-check`, `vox-explainer`
 
 </details>
 

@@ -90,7 +90,7 @@ Only free licences, own recordings, written permission or a publisher's video po
 - `tools/edit_sound.py`: effects, song, own track, loudness; `list` names the game sounds.
 - `tools/test_game_beat_edit.py`.
 - `references/plan-format.md`: every field and how to build the plan.
-- `examples/plan.good.json` with `song.json`: the owner's edit. `plan.bad.json`: typical mistakes.
+- `examples/plan.good.json` with `song.json`: the owner's edit. Its clips are not included: `check` names each missing one until yours are in `examples/clips`. `plan.bad.json`: typical mistakes.
 
 ## Limits
 

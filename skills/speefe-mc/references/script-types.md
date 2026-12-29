@@ -1,4 +1,4 @@
-# Twelve kinds of script
+# Thirteen kinds of script
 
 Tool: `python tools/script_types.py list | show TYPE | pick DAILY_FOLDER | new TYPE CUT.json | check CUT.json`. The kinds are in `script-types.json`.
 

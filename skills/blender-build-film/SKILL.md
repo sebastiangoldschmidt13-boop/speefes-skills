@@ -28,7 +28,7 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 |---|---|---|
 | Plan, map, check, preview, film | `tools/montage.py` (Blender 5 in the background, free) | always |
 | Copy of the scene that is open in Blender | Blender MCP, `execute_blender_code`: `bpy.ops.wm.save_as_mainfile(filepath=COPY, copy=True)` | the owner says "this scene". Then work with the copy |
-| Better sounds, other cues | skill `sound`, change `tools/montage_sound.py` | the owner wants another feel |
+| Sound of the film | skill `sound` (its `scripts/dsp.py`, in `~/.claude/skills/sound`; not part of this pack) with `tools/montage_sound.py` | always: without it no montage can be made, `make` says so at once |
 | Hook line and caption | skill `viral-video-script` | the film is posted |
 | Look at the finished film | skill `video-qc-check` | before hand-over |
 | Parts one by one with a pointer | `tools/build_film.py`, the older mode, `references/plan-format.md` | only when the owner asks for it |
@@ -85,7 +85,7 @@ The input file is only read. Copies and pictures lie in `~/speefe-work/blender-b
 - `tools/test_montage.py`, `tools/test_montage_sound.py`.
 - `tools/example_observatory.py`: makes a hollow building to try a flight through a place.
 - `references/montage.md`: stages, every field, flight rules.
-- `examples/montage-observatory.json`: a place. `examples/montage-car.json`: a car from outside.
+- `examples/montage-observatory.json`: a place. `examples/montage-car.json`: a car from outside. The models are not included: put the path of your own into `model`, then `montage.py plan MODEL PLAN.json` writes a first plan.
 - Older mode with a pointer: `tools/build_film.py`, `build_plan.py`, `build_3d.py`, `build_look.py`, `build_sound.py`, `test_blender_build_film.py`, `references/plan-format.md`, `examples/plan.good.json`, `plan.bad.json`. The montage uses their reading, checking and mixing parts.
 
 ## Limits

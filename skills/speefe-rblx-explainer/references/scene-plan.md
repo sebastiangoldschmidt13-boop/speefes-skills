@@ -59,7 +59,7 @@ Seconds and studs. `at` names a mark: all numbers count from there. y = 0 is the
 | `walk` | `to`, `speed` (16 is the game's own), `id` |
 | `jump` | `power`, `up` (lands that much higher). 7.2 studs, as in the game |
 | `point`, `punch`, `turn`, `look` | `to`: a place or a person |
-| `wave`, `cheer`, `dance`, `sit`, `sleep`, `hold`, `think`, `type`, `idle` | |
+| `wave`, `present`, `cheer`, `dance`, `sit`, `sleep`, `hold`, `think`, `type`, `idle` | |
 | `oof` | falls apart |
 | `shrug`, `cross`, `facepalm`, `laugh`, `clap` | arms crossed is `cross`. They settle in with a small overshoot |
 | `shock` | jumps back, arms up |
@@ -155,7 +155,7 @@ A framed camera turns by itself when a wall is in the way, and says so.
 
 ## Good to know
 
-- Studio's view is wide and low and a Short is tall. One picture is taken as four strips, the camera only tipping up and down, and put together (`tools/tiles.py`). About 3.6 s a picture: a 16 s film with 8 cameras took one hour.
+- Studio's view is wide and low and a Short is tall. One picture is taken as two to four strips (`SPEEFE_STRIPS`, 4 without it; two do when Studio's window is narrow and tall), the camera only tipping up and down, and put together (`tools/tiles.py`). About 3.6 s a picture: a 16 s film with 8 cameras took one hour.
 - The strips overlap. Where they do, they are compared a little softened: thin hair and letters may differ by half a pixel, an old picture still stands out and is taken again.
 - `run --still` keeps every picture as a file, `prove --side Client` runs a test on the player's side.
 - Leave Studio's window alone while it films, and in front.

@@ -10,7 +10,7 @@ Do this yourself, on the finished film, before anybody else sees it. Every row c
 | Letters | Search lines, signs and captions for single capitals in a row | "M C P" instead of "MCP" | the voice reads the spelled form (`read`), the picture shows the word (`say`) |
 | Light | Middle brightness of the film; 140 to 150 looked good, 93 was too dark for a black avatar | a dark avatar in evening light | mood `day` or `studio` |
 | Facts | Each line and also the text under the film, against the source page | a claim, a warning or a number the page does not have | write it new, never bend the page |
-| Stillness, length, loudness | `video-qc-check` | nothing moves for more than 2.5 s, not 15 to 60 s, not near -14 LUFS | cut again |
+| Stillness, length, loudness | `video-qc-check` | nothing moves for more than 2.5 s, not 15 to 60 s, not near -13 LUFS (what `voice_cut.py` makes) | cut again |
 
 A picture model that gets the owner's picture and the film side by side says "the same" to anybody: it did so for a stranger with red hair and a cap. Ask it only what it sees and compare yourself.
 

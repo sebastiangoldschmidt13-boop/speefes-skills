@@ -53,11 +53,11 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 2. `python tools/mc_scene.py doctor`. Something missing: `references/real-game.md`. Then ask the owner the three things below.
 3. Topic: pitch five, the owner picks. `../video-style-studio/references/explainer-method.md`, part 1.
 4. Facts: list every claim. For each number write a small scene, `python tools/mc_scene.py run TEST.json SCENES --record`, then `prove SCENES/<name> health@land health@end`. Always with a control. What the game does not confirm is not said.
-5. Kind first: `python tools/script_types.py pick`, then `new TYPE CUT.json`. Script into `lines` of the cut file (example `examples/real.cut.json`, fields in `../video-style-studio/references/cut-format.md`). `python tools/script_types.py check CUT.json` and `python ../video-style-studio/tools/voice_cut.py text CUT.json` until there is no FAIL. The owner reads it before you film.
+5. Kind first: `python tools/script_types.py pick`, then `new TYPE CUT.json`. Script into `lines` of the cut file (`examples/real.cut.json` shows the fields only: it is a 38 word test and fails the script check; fields in `../video-style-studio/references/cut-format.md`). `python tools/script_types.py check CUT.json` and `python ../video-style-studio/tools/voice_cut.py text CUT.json` until there is no FAIL. The owner reads it before you film.
 6. Shot list: one row per sentence, what is seen, what is built, which scene. Then one scene plan per place (copy `examples/real.scene.json`, notes in `references/real-game.md`). `python tools/mc_scene.py check PLAN.json`.
 7. `python tools/mc_scene.py run PLAN.json SCENES --preview`. Open every sheet. Fix, repeat. A changed scene is filmed again by itself.
-8. Voice and shots first, then `python tools/mc_scene.py run PLAN.json SCENES --export --cut CUT.json`, in the background, once: it films only the cameras and moments the cut shows. Without `--cut` it films everything.
-9. Voice: `voice_cut.py say`, or the owner's files. Then `voice_cut.py check CUT.json` and `voice_cut.py make CUT.json OUT.mp4`. Every cut, caption, graphic and sound hangs on a spoken word.
+8. Voice: `voice_cut.py say CUT.json ...`, or the owner's files. Write `shots` into the cut file: which clip starts on which spoken word (`cut-format.md`). Then `python tools/mc_scene.py run PLAN.json SCENES --export --cut CUT.json`, in the background, once: it films only the cameras and moments the cut shows. Without `--cut` it films everything.
+9. `voice_cut.py check CUT.json` and `voice_cut.py make CUT.json OUT.mp4`. Every cut, caption, graphic and sound hangs on a spoken word.
 10. Review: part 7 of the method. Look at frame 0, at `OUT_cuts.jpg` and at each WARN second. Then `video-qc-check`. Hand over the film with title, description, tags, what was proved and what was not.
 
 ## Before the first film: ask once, in one message
@@ -112,6 +112,7 @@ Details on colour, comparing, sound, rights and saving tokens: `../video-style-s
 
 - Needs Minecraft Java Edition, the Scene Engine, Java 25 and a graphics card. Tested on Windows 11 only.
 - The Scene Engine is free for own videos. Its terms forbid selling it and passing it on, changed or not, anywhere but GitHub: never pack it into this skill.
+- Blender mode (`explainer.py`) and its test need the skill `block-world-song-film` beside this one.
 - One player and one world on this computer. No servers, no Bedrock.
 - Exported clips can carry the game's sound (7 of 9 in one test, the two top-down cameras were silent). Check each clip; other sounds are placed in the cut.
 - Minecraft's name, textures and worlds have their own rules. Read the current usage guidelines before advertising with a film.

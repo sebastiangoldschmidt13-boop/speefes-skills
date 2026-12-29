@@ -23,7 +23,7 @@ Colour is part of the edit, not a filter at the end. This skill plans it per sce
 
 ## Apps, tools and MCPs
 
-Free and local: use without asking. **ask first**: it spends credits, sends files out or publishes. Before: skills `viral-video-script`, `motion-colour`. After: `video-qc-check`, `delivery-check`.
+Free and local: use without asking. **ask first**: it spends credits, sends files out or publishes. Before: skill `viral-video-script`. After: `video-qc-check`, `delivery-check`.
 
 | Job | Use | When |
 |---|---|---|

@@ -84,7 +84,7 @@ Details on colour, comparing, sound, rights and saving tokens: `../video-style-s
 ## Related
 
 - `ui-depth-explainer`: the same lesson without a person.
-- `cut-silences`, `cut-mistakes`: clean the recording first.
+- `cut-silences`, `cut-mistakes` (not in this pack, optional): clean the recording first.
 
 ## Licence
 

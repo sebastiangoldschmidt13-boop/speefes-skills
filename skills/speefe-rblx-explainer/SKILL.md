@@ -52,7 +52,7 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 6. One scene plan per place (copy `examples/avatar.scene.json`, `ladder.scene.json` or `studio.scene.json`, fields in `references/scene-plan.md`). `python tools/rblx_scene.py check PLAN.json`.
 7. `python tools/rblx_scene.py run PLAN.json SCENES/<name> --preview`. Open every sheet. **Is it the right avatar?** Is the face seen, is every text whole, does something move in the first picture? Fix, repeat.
 8. `python tools/rblx_scene.py run PLAN.json SCENES/<name>`, in the background, once per scene. A missing camera alone: `--camera a,b`.
-9. Voice: `voice_cut.py say`, or the owner's files. Then `voice_cut.py check CUT.json` and `voice_cut.py make CUT.json OUT.mp4`. First shot `"open": true`, captions `"pop": true`, `"music": {"on": false}`. Pictures, panels, arrows and counters only where they show something.
+9. Voice: `voice_cut.py say`, or the owner's files. Write `shots` into the cut file: which clip starts on which spoken word (`cut-format.md`; the desk and the race film write theirs with `build`). Then `voice_cut.py check CUT.json` and `voice_cut.py make CUT.json OUT.mp4`. First shot `"open": true`, captions `"pop": true`, `"music": {"on": false}`. Pictures, panels, arrows and counters only where they show something.
 10. Review your own film with `references/final-review.md`: avatar, every sign, letters, light, facts. Repair and look again, twice at most, then hold it. Also frame 0, `OUT_cuts.jpg` and each WARN second. Then `video-qc-check`. Hand over the film with title, description, tags, what was proved and what was not.
 
 ## Desk film: a list on one stage
@@ -95,10 +95,10 @@ Two runners, the same distance, two to four kinds of ground, one clear result ea
 
 | Step | Do |
 |---|---|
-| 1 | Write the question and the control. Measure in play mode: a test script for `python tools/rblx_scene.py prove TEST.luau RESULT.json` that returns seconds and way of each runner |
-| 2 | `python tools/race_film.py rounds RESULT.json flat ramp water` prints the `rounds` for the form. Copy `examples/race.form.json` for the rest, its numbers are made up |
+| 1 | Write the question and the control. Measure in play mode: copy `examples/race.prove.luau`, change it, `python tools/rblx_scene.py prove TEST.luau RESULT.json`. It returns a list, one entry a run: `{course, hop, time, there, path}`. `hop`: does this runner jump. `there`: did it arrive. `path`: `[x, y]` every 0.1 s |
+| 2 | `python tools/race_film.py rounds RESULT.json flat ramp water` prints the `rounds` for the form. Copy `examples/race.form.json` for the rest, its numbers are made up. `role` of a line: hook, who, guess, go, result, why, end |
 | 3 | `python tools/race_film.py check FORM.json`, then `cut FORM.json DIR/cut.json`. Voice and words as in the desk film |
-| 4 | `python tools/race_film.py build FORM.json DIR`, film `DIR/scene.json`, cut |
+| 4 | `python tools/race_film.py build FORM.json DIR`, film with `run DIR/scene.json DIR/scenes/main` (`--preview` first), cut |
 
 A race is never made faster or slower, and a tie is called a tie. What the parts of the film do: "Test film" in `references/how-its-filmed.md`.
 
@@ -154,7 +154,7 @@ Two or three hue families, one accent for one thing. A clear lightness change at
 
 - The test film (`race_film.py`): one whole film made in real Studio on 2026-12-28 (flat, ramp and water, 16 cameras, 23 minutes of filming, 28 s long). The courses ice, stairs and blocks were measured, not filmed.
 - Films were made on the baseplate and in one race. No record of a Studio run for filming on the other maps: preview first. Not run in Studio yet: `eyes` and `chase` in a finished film, the moods `night`, `storm` and `arcade`, `desk`, `podium`, `screen`. The camera check warns that some labels are cut off at the edge: open the sheets.
-- Desk film: previewed only, see the table above. It needs a real avatar as presenter: with the classic noob `hype` and `shock` lines ask for emotes, and the plan check says FAIL.
+- Desk film: it needs a real avatar as presenter: with the classic noob `hype` and `shock` lines ask for emotes, and the plan check says FAIL.
 - Desk film, lengths: lines are cut about every 1.9 s, into three shots at most. A `laptop` or `type` line up to 4 s stays one shot, and the last line always is one. Keep lines under about 20 words and the question under 8. `voice_cut.py check` warns over 3.2 s, and below 3.4 words a second: a calm desk film gets that warning.
 - Desk film, words: write no word with a hyphen in `say`, a cut on it is not found ("is not said"). Do not use "its" and "it's" in the same film.
 - Desk film, plan check: "no ground under the feet" for the presenter is expected: there is a step behind the desk. Labels cut off at the edge are only warnings: look at the sheets.

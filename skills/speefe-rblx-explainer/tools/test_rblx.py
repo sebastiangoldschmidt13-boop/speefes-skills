@@ -158,4 +158,7 @@ for _q, _a, _b in zip(_S, _T, _T[1:]):
 import desk_film as DF_
 said = 'same move same keyframes why does one look stiff and one look alive'.split(); W0 = [(w, .1 + .3 * j, .36 + .3 * j, 0) for j, w in enumerate(said)]; got = DF_.soon(0., 4.1, W0, W0, [])
 assert got and .6 <= got[0][0] <= 1.25 and got[1][0] - got[0][0] > .8 and DF_.soon(0., 1.2, W0[:3], W0[:3], []) is None
+long_ = 'If a client fires events faster than the limit, the server processes the excess events later instead of dropping them, and they keep their order.'; q_ = _k.shown(long_, 'Too many events are handled later')  # the laptop shows a piece that can be read in time
+assert len(q_.replace('...', '').split()) <= 12 and 'excess events later' in q_ and _k.shown('Six short words stay as they are', 'x') == 'Six short words stay as they are'
+assert 'not' in _k.shown('Rules with paths do not load at launch, they load when Claude opens a file that fits to the paths in them', 'Rules with paths load later').split()
 print('rblx: all tests passed')

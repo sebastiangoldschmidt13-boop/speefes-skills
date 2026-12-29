@@ -101,6 +101,8 @@ def make(a):
     P = load(a.plan); a.out = os.path.abspath(a.out)
     if os.path.normcase(a.out).startswith(os.path.normcase(PACK)): raise ValueError('films and pictures do not belong in the skills folder: choose another OUT')
     if F.report(M.check(P)): return 1
+    if not os.path.exists(P['model']): raise ValueError(f"the model {P['model']} is not there")
+    if a.go or a.draft: import montage_sound; montage_sound.dsp()  # no sound skill: say so now, not after the pictures
     I, d = F.scan(P['model'], P.get('split', 'no'), P.get('blocks', 18))
     M.mark(P, I['parts'])
     if F.report(M.check(P, I['parts'])): return 1
@@ -117,7 +119,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest='c', required=True); q = s.add_parser('plan'); q.add_argument('model'); q.add_argument('plan'); q.add_argument('--title'); q.add_argument('--start', default='1 CUBE'); q.add_argument('--seconds', type=float, default=28); q.add_argument('--bpm', type=float, default=120); q.add_argument('--kind', choices=M.KINDS, default='object'); q.add_argument('--stones', type=int, default=1600); q = s.add_parser('check'); q.add_argument('plan'); q = s.add_parser('map'); q.add_argument('plan'); q.add_argument('out'); q = s.add_parser('make'); q.add_argument('plan'); q.add_argument('out'); q.add_argument('--go', action='store_true'); q.add_argument('--draft', action='store_true'); q.add_argument('--keep', action='store_true', help='keep the single pictures'); q.add_argument('--at'); q.add_argument('--size', choices=list(SIZES), default='hd'); q.add_argument('--jobs', type=int, default=2); q.add_argument('--samples', type=int); a = p.parse_args(argv)
     try:
         if a.c == 'plan': I, _ = F.scan(a.model, 'no'); L = I['parts']; core = M.heart(L) if a.kind == 'place' else None; core and M.mark(dict(core=core), L); P = M.draft(L, os.path.abspath(a.model).replace('\\', '/'), a.seconds, a.bpm, a.title, a.stones, a.kind, a.start); core and P.update(core=core); json.dump(P, open(a.plan, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); core and print('core', core, 'backdrop parts:', sum(bool(x.get('back')) for x in L)); st = [x['name'] for x in L if x.get('stage') and not x.get('back')]; print(f"wrote {a.plan}: {len(L)} parts" + (f', floor: {", ".join(st)}' if st else ', gets a round plinth')); return int(F.report(M.check(P, L)) > 0)
-        if a.c == 'check': return int(F.report(M.check(load(a.plan))) > 0)
+        if a.c == 'check': q = load(a.plan); os.path.exists(q['model']) or print('NOTE only the plan is checked, the model is not there:', q['model']); return int(F.report(M.check(q)) > 0)
         return map_(a) if a.c == 'map' else make(a)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as e: print('stopped:', type(e).__name__, e, file=sys.stderr); return 2
 

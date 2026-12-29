@@ -416,6 +416,7 @@ def rounds(result, courses):
 
 
 def main(a):
+    if any(x in ('-h', '--help') for x in a): print(__doc__); return 0
     if not a or a[0] == 'courses': [print(f'{k:8}{v["about"]}') for k, v in COURSES.items()]; return 0
     if a[0] == 'rounds': print(json.dumps(rounds(json.load(open(a[1], encoding='utf-8')), a[2:]))); return 0
     form = json.load(open(a[1], encoding='utf-8')); B = check(form); [print('FAIL |', b) for b in B]

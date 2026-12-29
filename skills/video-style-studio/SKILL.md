@@ -41,7 +41,7 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 1. Ask for the goal, the platform and what exists (song, photos, screens, world, presenter). One question is often enough.
 2. `python tools/style_compare.py pick "your brief"`. Show the best two with one line each and recommend one.
 3. Load that style's skill and write its plan.
-4. `python tools/make_film.py STYLE plan.json OUT`, look at `OUT/sheet.jpg`, improve, then the same with `--go` in the background. `--ref REEL.mp4` prints the gaps to a reference.
+4. `python tools/make_film.py STYLE plan.json OUT`, look at `OUT/sheet.jpg`, improve, then the same with `--go` in the background. `--ref REEL.mp4` prints the gaps to a reference. Not for `speefe-rblx-explainer`: it films in Studio, follow its own steps.
 5. Fix the two biggest gaps. At most three rounds, then show the owner (house).
 
 ## Styles

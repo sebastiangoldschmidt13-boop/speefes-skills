@@ -91,6 +91,7 @@ def make(a):
     if not a.go:
         at = a.at or ','.join(map(str, times(P))); run([py, film, 'sheet', plan, O('sheet.png'), '--at', at] + (['--scale', 35] + work + ff if block else [])); w, h = small(O('sheet.png'), O('sheet.jpg')); os.remove(O('sheet.png'))
         print(f'sheet  {O("sheet.jpg")} ({w}x{h}, at {at})\nnext   look at it, fix the plan, then the same command with --go'); return 0
+    if not (a.mute or a.sound or st == 'storyboard-breakdown') and not any(os.path.exists(os.path.join(q, 'dsp.py')) for q in (os.path.expanduser('~/.claude/skills/sound/scripts'), os.path.join(PACK, 'sound', 'scripts'))): raise Stop(2, 'the skill "sound" (scripts/dsp.py, not part of this pack) is not there. Nothing was drawn yet: name your own song with --sound FILE, or take --mute')
     state = O('state.json'); old = json.load(open(state)) if os.path.exists(state) else {}; key = mark(st, a.plan, json.load(open(a.plan, encoding='utf-8')) if not pixel else P, [a.cards] if pixel else []); pic = O('picture.mp4')
     if a.again or old.get('picture') != key or not os.path.exists(pic):
         t0 = time.time(); raw = O('raw.mp4') if mc else pic; run([py, film, 'render', plan, raw] + ff + (['--scale', 75 if mc else 100] + work + j(a.jobs or 3) if block else j(a.jobs or 6))); print(f'render {time.time() - t0:.0f} s')

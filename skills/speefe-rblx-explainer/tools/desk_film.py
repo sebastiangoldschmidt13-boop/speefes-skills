@@ -201,13 +201,26 @@ def table(S, gone):
         t = b
 
 
+KEEP = re.compile(r"\b(no|not|never|without|only|unless|don't|doesn't|cannot|can't)\b", re.I)
+LOOSE = set('a an the to of or and that with for your its is are as in on it from by at be can will so if when which'.split())
+def shown(page, about, most=12):
+    """What the laptop shows of a long sentence: the piece with the most words of the spoken line, at most 12 words. Nobody reads 25 words in three seconds. The form keeps the whole sentence as proof. A "not" or "only" always stays."""
+    W = page.split(); stem = lambda t: {w[:5] for w in re.findall(r'[a-z]{4,}', t.lower())} - {'this', 'that', 'with', 'your', 'when', 'then', 'from', 'them', 'they', 'into', 'what', 'will', 'have', 'does', 'every', 'each', 'just', 'also', 'only', 'like', 'main'}; K = stem(about); best = None
+    if len(W) <= most: return ' '.join(W)
+    edge = lambda i: i in (0, len(W)) or W[i - 1][-1] in ',;:.'
+    for i in range(len(W)):
+        for j in range(i + 5, min(len(W), i + most) + 1):
+            s = ' '.join(W[i:j]); hit = len(K & stem(s))
+            if hit and (edge(j) or W[j - 1].lower() not in LOOSE) and not {m.lower() for m in KEEP.findall(page)} - {m.lower() for m in KEEP.findall(s)} and (best is None or (hit, edge(i) + edge(j), j - i) > best[0]): best = ((hit, edge(i) + edge(j), j - i), i, j)
+    if not best: return ' '.join(W[:26]) + (' ...' if len(W) > 26 else '')
+    _, i, j = best; return ('... ' if i else '') + ' '.join(W[i:j]).rstrip(',;:') + ('' if j == len(W) else ' ...')
 def screen(S, i, L, a, b):
     """The laptop from the viewer's side: a page with its sentence marked, or a line that types itself."""
     c, p, z, w, h = S.c, f'l{i}', -1.35, 4.7, 2.5; y = DESK + .1 + h / 2; T = L['title'].strip(); f = z - .1; kw = dict(anim='none', end=b); B = lambda n, at, size, col, t=a, **k: S.block(p + n, at, size, col, t, **{**kw, **k})
     B('lid', (0, y, z), (w + .2, h + .2, .12), '#7f8ab0'); B('scr', (0, y, z - .07), (w, h, .04), '#0f1220'); B('base', (0, DESK + .06, z - 1.75), (w + .2, .12, 3.4), '#7f8ab0'); B('keys', (0, DESK + .13, z - 1.2), (w - .4, .03, 1.7), '#1c2236'); B('pad', (0, DESK + .13, z - 2.75), (1.7, .03, .95), '#6c77a0')
     B('bar', (0, y + h / 2 - .17, f), (w, .34, .04), '#e3e8f6'); [B(f'o{j}', (w / 2 - .22 - .2 * j, y + h / 2 - .17, f - .04), (.13,) * 3, q, shape='Ball') for j, q in enumerate(('#ff5f57', '#febc2e', '#28c840'))]
     if L['show'] == 'laptop':
-        S.text(p + 'u', T, (-.25, y + h / 2 - .17, f - .05), 3.4, .25, '#1b2140', a, b, 'none'); Q = ' '.join(L['page'].split()); W = Q.split(); Q = Q if len(W) <= 26 else ' '.join(W[:26]) + ' ...'; q = a + min(.45, (b - a) * .25); hh = min(1.72, .5 + .36 * math.ceil(len(Q) / 30))
+        S.text(p + 'u', T, (-.25, y + h / 2 - .17, f - .05), 3.4, .25, '#1b2140', a, b, 'none'); Q = shown(L['page'], L['say'] + ' ' + T); q = a + min(.45, (b - a) * .25); hh = min(1.72, .5 + .36 * math.ceil(len(Q) / 30))
         B('m', (0, y - .12, f), (w - .35, hh, .03), '#ffe14d', q, anim='pop'); S.text(p + 'x0', Q, (0, y - .12, f - .06), w - .6, hh - .2, '#f3f6ff', a, q, 'none'); S.text(p + 'x1', Q, (0, y - .12, f - .06), w - .6, hh - .2, '#14182a', q, b, 'none'); S.sound(a, 'mouse', -8); S.sound(q, 'slip', -6); return [q]
     m = min(10, max(3, len(T) // 3)); e = min(1.5, max(.5, (b - a) * .55)) / m
     for j in range(m): u = a + .12 + e * j; S.text(f'{p}x{j}', '> ' + T[:math.ceil(len(T) * (j + 1) / m)] + ('_' if j < m - 1 else ''), (0, y - .1, f - .06), w - .5, 1.5 if len(T) > 18 else .8, '#7dffb0', u, u + e if j < m - 1 else b, 'none', 'RobotoMono')
@@ -371,6 +384,7 @@ def cutfile(form):
 
 
 def main(a):
+    if any(x in ('-h', '--help') for x in a): print(__doc__); return 0
     if not a or a[0] == 'kinds': [print(f'{k:9}{v}') for k, v in KINDS.items()]; return 0
     form = json.load(open(a[1], encoding='utf-8')); B = check(form); [print('FAIL |', b) for b in B]
     if B or a[0] == 'check': print(f'{len(form["lines"])} lines, {len(points(form))} points, {sum(len(x["say"].split()) for x in form["lines"])} words,', 'fine' if not B else f'{len(B)} faults'); return bool(B)

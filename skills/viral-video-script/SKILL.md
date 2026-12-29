@@ -22,7 +22,7 @@ A script here is a table a renderer can follow: time, words, picture, move, colo
 
 ## Apps, tools and MCPs
 
-Free and local: use without asking. **ask first**: it spends credits, sends files out or publishes. Before: skills `viral-video-script`, `motion-colour`. After: `video-qc-check`, `delivery-check`.
+Free and local: use without asking. **ask first**: it spends credits, sends files out or publishes. Before: skill `motion-colour`. After: `video-qc-check`, `delivery-check`.
 
 | Job | Use | When |
 |---|---|---|

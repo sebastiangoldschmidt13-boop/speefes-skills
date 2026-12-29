@@ -68,7 +68,7 @@ def climb(S):
 def check(P):
     o = []; add = lambda *a: o.append(a); k = P.get('type')
     if k not in T: return [('FAIL', 'type', 'name one: ' + ', '.join(T))]
-    t = T[k]; S = [l['say'].strip() for l in P.get('lines', [])]; W = [words(s) for s in S]; n = sum(map(len, W))
+    t = T[k]; S = [l['say'].strip() for l in P.get('lines', []) if not l.get('ask')]; W = [words(s) for s in S]; n = sum(map(len, W))
     if not n or not all(S): return [('FAIL', 'lines', 'there is an empty line')]
     lo, hi = t['words']
     if n < lo * .8 or n > hi * 1.2: add('FAIL', 'length', f'{n} words, a {k} needs {lo} to {hi}')
