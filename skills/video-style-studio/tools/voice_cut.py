@@ -117,7 +117,9 @@ def align(ws, a, b, hear, even=False):
         if out[i] is None:
             j = i
             while j < len(out) and out[j] is None: j += 1
-            x = out[i - 1][2] if i else a; y = out[j][1] if j < len(out) else b; y = max(y, x + .05 * (j - i)); out[i:j] = [(w, x + (y - x) * k / (j - i), x + (y - x) * (k + 1) / (j - i)) for k, w in enumerate(ws[i:j])] if even else spread(ws[i:j], x, y)
+            x = out[i - 1][2] if i else a; y = out[j][1] if j < len(out) else b
+            if j - i > 1 and y - x < .1 * (j - i): return base      # several words in no time: a whole sentence was not heard, and the times around it are wrong too (2026-12-29)
+            y = max(y, x + .05 * (j - i)); out[i:j] = [(w, x + (y - x) * k / (j - i), x + (y - x) * (k + 1) / (j - i)) for k, w in enumerate(ws[i:j])] if even else spread(ws[i:j], x, y)
         i += 1
     return out
 

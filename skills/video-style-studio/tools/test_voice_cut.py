@@ -70,4 +70,8 @@ with tempfile.TemporaryDirectory() as d:      # pictures keep their brightness t
     rgb = next(iter(v.frames(d + '/c.mp4', 0, 1, 30)))
     out = g('-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-i', '-', '-vf', f'scale=out_color_matrix={v.matrix(d + "/c.mp4")}:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p', input=rgb.tobytes())
     assert abs(out.mean() - g('-i', d + '/c.mp4').mean()) < .4
+# the first sentence was not heard at all: the words must still come one after the other, over the whole line
+ws = 'These are five copies of me. Not even lava can hurt them.'.split(); R = v.align(ws, 6.3, 9.4, [('Not', .09, .42), ('even', .42, .86), ('lava', .86, 1.34), ('can', 1.34, 1.75), ('hurt', 1.75, 2.19), ('them.', 2.19, 3.08)], True)
+assert all(p[2] <= q[1] + .001 for p, q in zip(R, R[1:])) and 7.6 < R[6][1] < 8.2, R
+R = v.align(['Red', 'around', 'the', 'lock?'], 0, 2, [('Red', 0, .4), ('the', .9, 1.1), ('lock?', 1.1, 2)]); assert R[1][1:] == (.4, .9), R      # one word that was heard differently is filled in as before
 print('voice_cut: all tests passed')

@@ -15,4 +15,12 @@ assert m.value(G, 'health@land-2') == (8, 20.) and m.value(G, 'health@30') == (3
 for q in ('mana@land', 'health@never', 'health'):
     try: m.value(G, q); assert False, q
     except ValueError: pass
+# a camera in the player's head is exported last, wherever it stands in the plan
+import tempfile, types
+with tempfile.TemporaryDirectory() as D:
+    Q = copy.deepcopy(P); Q['cameras'].insert(0, {'name': 'eyes', 'from': 0, 'to': 40, 'pov': True, 'guiScale': 4}); f = os.path.join(D, 'p.json'); json.dump(Q, open(f, 'w', encoding='utf-8')); seen = []; old = m.engine, m.call, m.fetch
+    os.makedirs(os.path.join(D, 'out', Q['name'])); m.engine = lambda: D; m.fetch = lambda *a: (D, 0); m.call = lambda *a, **k: seen.append(a) or types.SimpleNamespace(returncode=0)
+    try: assert m.main(['run', f, D, '--preview']) == 0
+    finally: m.engine, m.call, m.fetch = old
+    c = [x['name'] for x in json.load(open(seen[-1][1], encoding='utf-8'))['cameras']]; assert c[-1] == 'eyes' and len(c) == len(Q['cameras']), c
 print('mc_scene: all tests passed')

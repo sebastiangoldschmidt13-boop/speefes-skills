@@ -167,6 +167,8 @@ def main(argv=None):
             if call('run', os.path.abspath(a.plan), '--record').returncode: print('ERROR the game did not finish this scene, see above'); return 2
             json.dump(core, open(mark, 'w', encoding='utf-8'))
         plan = os.path.abspath(a.plan)
+        eyes_last = sorted(P.get('cameras', []), key=lambda c: bool(c.get('pov')))      # after a camera in the player's head every later one stays in it (2026-12-29)
+        if eyes_last != P.get('cameras', []): P['cameras'] = eyes_last; plan = os.path.splitext(plan)[0] + '.order.json'; json.dump(P, open(plan, 'w', encoding='utf-8'))
         if a.export and a.cut:
             fetch(P, a.scenes, False)          # the log of the recording that is there now: a scene filmed a moment ago has none in SCENES yet
             P = trim(P, a.cut, a.scenes); plan = os.path.splitext(plan)[0] + '.trim.json'; json.dump(P, open(plan, 'w', encoding='utf-8'))
