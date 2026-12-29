@@ -1,0 +1,130 @@
+{
+ "note": "MADE-UP numbers, only to show the form. Measure in Studio before you film: race_film.py rounds RESULT.json COURSE ... writes \"rounds\"",
+ "form": "race",
+ "made_up": true,
+ "names": [
+  "Jumping",
+  "Walking"
+ ],
+ "hop": [
+  true,
+  false
+ ],
+ "look": 1,
+ "rounds": [
+  {
+   "course": "ice",
+   "title": "Ice",
+   "runs": [
+    {
+     "seconds": 3.0,
+     "there": true
+    },
+    {
+     "seconds": 3.0,
+     "there": true
+    }
+   ]
+  },
+  {
+   "course": "stairs",
+   "title": "Stairs",
+   "runs": [
+    {
+     "seconds": 3.1,
+     "there": true
+    },
+    {
+     "seconds": 3.6,
+     "there": true
+    }
+   ]
+  },
+  {
+   "course": "blocks",
+   "title": "Blocks",
+   "runs": [
+    {
+     "seconds": 3.4,
+     "there": true
+    },
+    {
+     "seconds": 6.0,
+     "there": false
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "role": "hook",
+   "round": 0,
+   "say": "One of these two never gets past the first block.",
+   "title": "One gets stuck",
+   "feel": "hype"
+  },
+  {
+   "role": "who",
+   "round": 0,
+   "say": "I jump the whole way, he only walks. Three courses, same distance.",
+   "title": "Jump or walk?",
+   "feel": "normal"
+  },
+  {
+   "role": "go",
+   "round": 1,
+   "say": "Ice first, and both of us start at full speed.",
+   "title": "",
+   "feel": "normal"
+  },
+  {
+   "role": "result",
+   "round": 1,
+   "say": "Same time on ice, nobody wins.",
+   "title": "Ice: a tie",
+   "feel": "dry"
+  },
+  {
+   "role": "go",
+   "round": 2,
+   "say": "Now stairs, one stud up with every step.",
+   "title": "",
+   "feel": "normal"
+  },
+  {
+   "role": "result",
+   "round": 2,
+   "say": "I am half a second faster up here.",
+   "title": "Stairs",
+   "feel": "hype"
+  },
+  {
+   "role": "go",
+   "round": 3,
+   "say": "Last one is blocks, each four studs higher.",
+   "title": "",
+   "feel": "normal"
+  },
+  {
+   "role": "result",
+   "round": 3,
+   "say": "I am at the top and he stands at the first block.",
+   "title": "Blocks",
+   "feel": "shock"
+  },
+  {
+   "role": "why",
+   "round": 3,
+   "say": "A walker climbs a step, he does not climb a wall.",
+   "title": "Too high to walk",
+   "feel": "normal"
+  },
+  {
+   "role": "end",
+   "round": 0,
+   "say": "Which course should I test next?",
+   "title": "What next?",
+   "feel": "normal"
+  }
+ ]
+}

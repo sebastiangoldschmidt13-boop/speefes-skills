@@ -144,3 +144,20 @@ None of the eight had a recap. Music: four clearly, one music or designed sound,
 **Worth a test, no proof:** a list under 30 s without recap. A very quiet music bed under the voice.
 
 **Not there yet:** the Studio capture, and the number over the thing are ideas for new scene kinds. `tools/desk_film.py` does not have them. The same place twice is there as `swap`.
+
+## A fourth look: tests, answers and abilities (2026-12-28)
+
+Base: 51 test films of about 42 channels, read by title, length and views only, and two reels seen shot by shot (5,300 and 19,600 likes). "x" is views against the usual of the same channel. Flops are missing, because the films were found by searching for tests.
+
+| What | Seen | How sure |
+|---|---|---|
+| A test about the viewer's own body: how high, how heavy, how fast | 4.1x against 2.0x for loose parts and physics | 60 %, 21 against 8 films |
+| A quarrel players already have, settled | 5x to 22x | 60 %, 5 films |
+| A good topic alone | the same question went from 0.5x to 17x | 80 %, 5 films |
+| Length from 12 to 35 s | no difference; longer did worse | 40 % |
+
+**Answer the comments.** One card with a viewer's words falls in on the first word, then more, until they cover the person: 2 to 3 s, then one hit clears the picture. The name is always covered. Then do what they asked for, or show that they were right. After that the avatar reacts with the whole body between the cards: leans in at "mistake", turns away, gets hit. A counter on a bell for "again and again". Ends on the shortest possible sentence, face close.
+Use real comments under your own films only. Never make one up.
+
+**Show an ability.** Empty grey floor, bright sky, a plain test rig with its sides named. Title of two lines at the top, it stays while the ability runs: number, then name. Each ability first alone, then on dummies: one, then a ring of six. One sentence for what it does, one for when it is good. Camera behind the player for aimed ones, in front for the ring, from below for flying. The biggest one last, with 0.3 s of nothing before the burst. 9 to 14 s each, 60 s all together.
+Only your own abilities and effects. A character from a film or a comic is somebody else's.

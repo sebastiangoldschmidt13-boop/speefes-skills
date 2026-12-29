@@ -34,6 +34,7 @@ Free and local: use without asking. **ask first**: it spends credits, sends file
 | Prove a number, film a scene | `tools/mc_scene.py` run, events, prove (real Minecraft with Flashback, Iris, Sodium, Complementary) | always |
 | What the mods can do (actions, stand-ins, cameras) and their licences | `references/mods.md` | before you write a scene plan |
 | Story style: script order, host, impact, cards | `references/story-format.md` | story |
+| Bet, scale, ladder on one spot, growing machine, repair, tour: how the strong ones are built | `references/bets-and-scale.md` | before the script |
 | Ideas people send on | `references/why-it-spreads.md` | story, before the pitch |
 | Add one own thing to the game | `tools/mc_pack.py`, `references/add-to-the-game.md`; bigger things: skills `minecraft-datapack`, `minecraft-modding` | story |
 | Thumbnail | skill `mc-thumbnail` | when a cover is needed |
@@ -102,7 +103,7 @@ Details on colour, comparing, sound, rights and saving tokens: `../video-style-s
 - `tools/mc_scene.py`: doctor, setup, check, run, events, prove, stop, status. `tools/test_mc_scene.py`.
 - `tools/script_types.py`, `test_script_types.py`, `references/script-types.md`, `script-types.json`: the kinds of script.
 - `tools/mc_pack.py`: folder with commands to a small mod. `tools/test_mc_pack.py`.
-- `references/story-format.md`, `why-it-spreads.md`, `add-to-the-game.md`, `examples/hold-it-in/`: story style.
+- `references/story-format.md`, `bets-and-scale.md`, `why-it-spreads.md`, `add-to-the-game.md`, `examples/hold-it-in/`: story style.
 - `references/real-game.md`: what must be installed, one scene from start to end, faults. `references/mods.md`: what the mods can do, who made them, their terms.
 - `examples/real.scene.json`, `real.cut.json`: the fall test above.
 - `tools/explainer.py`, `test_explainer.py`, `references/short-format.md`, `examples/short.good.json`, `short.bad.json`: Blender mode.

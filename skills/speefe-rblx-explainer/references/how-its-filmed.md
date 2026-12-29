@@ -110,3 +110,27 @@ One stage that fills up. For lists, comparisons and countdowns. `tools/desk_film
 Every camera moves slowly all the time. Cuts lie on a word, about every 1.9 s. Light is `vivid` with the sun in front, the floor has the light colour of the look.
 
 This form has a recap and the short films above have none: a list is worth repeating, a test is not. Keep the recap to one sentence with the names.
+
+## Test film
+
+Two runners, the same distance, 2 to 4 courses, real times. `tools/race_film.py` builds it from a form (`examples/race.form.json`, its numbers are made up). Measure first, with a test script in play mode: `race_film.py rounds RESULT.json flat ramp water` turns what it returned into the `rounds` of the form. Then `check`, `cut`, the voice, `build`, as in the desk film.
+
+| Mechanism | What the tool does |
+|---|---|
+| The film opens in the middle of a race | the round with the biggest difference, both already running, names over them. A second picture after 0.6 to 1.25 s: one runner close |
+| It can answer a viewer | `comment` in the form: the words, never the name. A `comment_card` lies over the upper third for the first 2 to 3 seconds and the runners stay below it. Without that graphic in the editor the title stands there |
+| They run as measured | way and height every 0.1 s, the jumps as Roblox flies them. Who got stuck runs against the wall |
+| A race keeps its real length | the winner comes in just after the cut to the result line. When the words before are shorter than the race, the clock starts later in the race, it never runs faster |
+| Each round has its own strip | `flat`, `ice`, `ramp`, `stairs`, `blocks`, `water`. A new course is one line in `COURSES`: ground, height, parts |
+| Start, clock, result | 3, 2, 1 when there is time, else only GO, or the race is already on. `hud_timer`, then a `board` with both times. Up to 0.05 s apart is a tie |
+| Reactions | the winner cheers, the other one shrugs, at a tie they look at each other |
+| Question at the end | both on their steps, the one with more rounds higher, a few fans behind |
+
+| Camera | When |
+|---|---|
+| line, near | before the start |
+| chase, side, front, near | during the race, never the same twice in a row |
+| low at the finish | the result line |
+| near, both, over, from the side at the wall | after it |
+
+The tool tries every side for each picture and takes the nearest one in which nobody is hidden. Say only what was measured: the course, the body, the distance. "Why" only when the path shows it.

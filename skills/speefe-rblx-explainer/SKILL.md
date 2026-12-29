@@ -89,6 +89,19 @@ The voice comes before the film: every camera is as long as its words. A new tak
 
 Line 1 is acted out, and so is at least one line of every point. How it is staged and why: "Desk film" in `references/how-its-filmed.md`.
 
+## Test film: a race with real times
+
+Two runners, the same distance, two to four kinds of ground, one clear result each. Use it when a question can be answered by watching: is jumping faster, does ice slow you down, who gets stuck. It may open with the words of a viewer.
+
+| Step | Do |
+|---|---|
+| 1 | Write the question and the control. Measure in play mode: a test script for `python tools/rblx_scene.py prove TEST.luau RESULT.json` that returns seconds and way of each runner |
+| 2 | `python tools/race_film.py rounds RESULT.json flat ramp water` prints the `rounds` for the form. Copy `examples/race.form.json` for the rest, its numbers are made up |
+| 3 | `python tools/race_film.py check FORM.json`, then `cut FORM.json DIR/cut.json`. Voice and words as in the desk film |
+| 4 | `python tools/race_film.py build FORM.json DIR`, film `DIR/scene.json`, cut |
+
+A race is never made faster or slower, and a tie is called a tie. What the parts of the film do: "Test film" in `references/how-its-filmed.md`.
+
 ## Before the first film: ask once, in one message
 
 1. The Roblox name for the avatar, or the classic noob? Only the owner's own avatar, or one of a person who said yes.
@@ -130,6 +143,7 @@ Two or three hue families, one accent for one thing. A clear lightness change at
 
 - `tools/rblx_scene.py`: doctor, open, close, check, run, prove, clear, sketch.
 - `tools/desk_film.py`: the desk film from a form: kinds, check, cut, build.
+- `tools/race_film.py`, `test_race.py`, `examples/race.form.json`: the test film from a form and a measurement: courses, rounds, check, cut, build.
 - `tools/anims.py`: emotes and gestures of the real avatar.
 - `tools/stage.py`: people, crowds, props, devices, effects and cameras, frame by frame. `studio_stage.luau`: draws them in Studio, with light and moods. `tiles.py`: sharp tall pictures from Studio's wide window. `mcp_studio.py`: the wire. `sketch_blender.py`: the draft.
 - `tools/stud_maps.py`, `backend.luau`, `backend_client.luau`: the world and its game logic. `tools/test_rblx.py`.
@@ -138,6 +152,7 @@ Two or three hue families, one accent for one thing. A clear lightness change at
 
 ## Limits
 
+- The test film (`race_film.py`) was checked by its tests and in Blender sketches on 2026-12-28. Its measurement is real, the first film of it in Studio was still being made.
 - Films were made on the baseplate and in one race. No record of a Studio run for filming on the other maps: preview first. Not run in Studio yet: `eyes` and `chase` in a finished film, the moods `night`, `storm` and `arcade`, `desk`, `podium`, `screen`. The camera check warns that some labels are cut off at the edge: open the sheets.
 - Desk film: previewed only, see the table above. It needs a real avatar as presenter: with the classic noob `hype` and `shock` lines ask for emotes, and the plan check says FAIL.
 - Desk film, lengths: lines are cut about every 1.9 s, into three shots at most. A `laptop` or `type` line up to 4 s stays one shot, and the last line always is one. Keep lines under about 20 words and the question under 8. `voice_cut.py check` warns over 3.2 s, and below 3.4 words a second: a calm desk film gets that warning.
