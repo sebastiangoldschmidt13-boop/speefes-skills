@@ -69,6 +69,9 @@ def check(form):
         X = [x for x in L if x['part'] == p]
         if not X: o.append(f'point {p} has no line')
         elif not any(x['show'] in ACTED for x in X): o.append(f'point {p} is only told: one of its lines must be acted out')
+    for i, x in enumerate(L):  # the played pictures have the colours of the look: a colour that is said and not seen is a fault
+        hue = re.search(r'\b(red|green|blue|yellow|orange|purple|pink)\b', x['say'].lower())
+        if hue and x['show'] in ACTED: o.append(f'line {i + 1} says "{hue[0]}", but "{x["show"]}" is not painted {hue[0]}: say it without a colour, or show the face')
     seq = [{'recap': 90, 'end': 91}.get(x['part'], x['part']) for x in L]
     if seq != sorted(seq): o.append('the parts are not in order')
     if L[-1]['part'] != 'end': o.append('the last line must be part "end"')

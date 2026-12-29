@@ -152,7 +152,7 @@ Two or three hue families, one accent for one thing. A clear lightness change at
 
 ## Limits
 
-- The test film (`race_film.py`) was checked by its tests and in Blender sketches on 2026-12-28. Its measurement is real, the first film of it in Studio was still being made.
+- The test film (`race_film.py`): one whole film made in real Studio on 2026-12-28 (flat, ramp and water, 16 cameras, 23 minutes of filming, 28 s long). The courses ice, stairs and blocks were measured, not filmed.
 - Films were made on the baseplate and in one race. No record of a Studio run for filming on the other maps: preview first. Not run in Studio yet: `eyes` and `chase` in a finished film, the moods `night`, `storm` and `arcade`, `desk`, `podium`, `screen`. The camera check warns that some labels are cut off at the edge: open the sheets.
 - Desk film: previewed only, see the table above. It needs a real avatar as presenter: with the classic noob `hype` and `shock` lines ask for emotes, and the plan check says FAIL.
 - Desk film, lengths: lines are cut about every 1.9 s, into three shots at most. A `laptop` or `type` line up to 4 s stays one shot, and the last line always is one. Keep lines under about 20 words and the question under 8. `voice_cut.py check` warns over 3.2 s, and below 3.4 words a second: a calm desk film gets that warning.

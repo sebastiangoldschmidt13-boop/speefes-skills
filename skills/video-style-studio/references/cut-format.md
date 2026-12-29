@@ -258,6 +258,40 @@ Give them time, the usual 1.2 s is too short for some. Shortest: `hud_quest` 1.5
 
 At most one for each 8 seconds of film (5 in 40 s), `hud_alert` once, never `hud_target` and `hud_arrow` together. `check` stops more than three hits in a second and warns when a graphic is too short to read, lies in the caption band (y .62 to .84) or in the right 12 %, or when a text has to be cut off to keep 34 px letters.
 
+### Comments, crafting, tiers, a gauge for the film, places, abilities (`tools/hud2.py`)
+
+Same rules as the game HUD above: `at`, `dur`, `until`, `quiet`, `x`, `y`, `color`, and `size` from 0.6 to 1.4 [1]. Every second inside these graphics may also be words that are said (`"two hearts"`). Seconds count from the start of the graphic, in `hud_gauge` from the start of the film. Text is never cut off: it wraps, gets smaller down to 34 px, and what does not fit then is a FAIL. The usual 1.2 s is too short: without `dur` and `until` they stand 3 s.
+
+| Kind | What | Fields and what they are without you |
+|---|---|---|
+| `comment_card` | A viewer's comment drops in: drawn round picture, a soft bar where the name would be, text, reply line, heart | **`text`** (up to 120 letters, 5 lines), `look` `paper` or `dark` [paper], `reply` [My answer], `likes` [none], `seed` [0]: another picture and bar, `words`: a second for every word, or `spoken` `true`: every word comes when it is said, `color` [a]. A `name` is never drawn |
+| `comment_wall` | The first card, then 6 to 20 more until they cover the person, blown away by one hit | **`text`** (first card), **`items`**: 6 to 20 texts of up to 60 letters, `hit` [the blow ends with the graphic]: second or words, `wait` [up to 1.2 s] before the first one falls, `every` [up to 0.3 s], `look` `reply` `likes` `seed` as above |
+| `hud_craft` | 3 x 3 slots fill one by one, the arrow runs, the result flashes | **`items`**: up to 9 slots row by row, an icon name, a `.png` beside the cut file, or `null`, **`result`**, `text` (its name), `count` [1], `title` [Recipe], `hits`: a second for each filled slot and one for the result, `color` [y] |
+| `hud_tier` | Badge, name, a value that counts up, the sum behind it. A new tier comes with a punch | **`name`** and **`to`**, `from` [0], `sum` (`"8 x 512"`), or **`steps`**: `[[second, name, value, sum], ...]`, up to 7, the first at 0, `number` of the first [1], `take` [0.7], `digits` [0], `color` [one for each tier] |
+| `hud_gauge` | One gauge for the whole film: hearts, percent of a world, or 7 of 10. It flashes when the value changes and does not care about cuts | **`values`**: `[[second of the film, value], ...]`, `style` `hearts` `percent` `ticks` [hearts], `of` [5, 100, 10], `way` `up` (left edge) or `across` [up], `text` (up: about 5 letters), `color`. No `at` and `dur`: from 0 to the end |
+| `hud_place` | 3rd, 2nd and 1st place rise, their values count up, a crown for the winner | **`items`**: 2 or 3 `[name, value]`, the winner first, `hits`: a second for each, the last place first, `unit` (up to 3 letters), `digits` [0], `icon` [crown], `color` of the winner [gold] |
+| `ability_title` | SKILL 1 and its name at the top, a bar shows how long it still stands. The old name leaves before the new one comes | **`items`**: `[[second, name], ...]`, up to 9, the first at 0, `title` [Skill], `number` of the first [1], `count` [true], `icons` (`null` = none), `color` [one for each] |
+
+```json
+{"kind": "comment_card", "at": "somebody asked", "dur": 3.5, "text": "Can you build a city in one day?", "words": [0.4, 0.6, 0.8, 1, 1.1, 1.4, 1.6, 1.8], "likes": 1204}
+{"kind": "hud_gauge", "values": [[0, 5], ["lost a heart", 4], [21.5, 2.5]]}
+{"kind": "hud_tier", "at": "first", "dur": 6, "steps": [[0, "Wood", 512, "8 x 64"], ["then stone", "Stone", 4096, "8 x 512"]]}
+{"kind": "hud_place", "at": "third place", "dur": 5, "items": [["Ocean base", 98], ["Sky tower", 91], ["Mud hut", 47]], "unit": "%"}
+```
+
+| Line | Take |
+|---|---|
+| hook | `comment_card`, `comment_wall`, `ability_title` |
+| question | `comment_card` |
+| again, joke | `comment_wall` |
+| work, step | `hud_craft` |
+| list | `ability_title`, `hud_craft` |
+| number, proof | `hud_tier` |
+| result, compare, ending | `hud_place` |
+| loss, streak | `hud_gauge` |
+
+Shortest: `comment_wall` 2.6 s, `hud_place` 2.2 s, `hud_craft` 1.8 s, `hud_gauge` 1.5 s, `comment_card` and `hud_tier` 1.4 s, `ability_title` 1.2 s. A name in `ability_title` stands at least 0.9 s, a tier 0.7 s. **A comment card shows a comment that somebody really wrote, `likes` is its real number or left out. Never make up a viewer. Numbers in `hud_place`, `hud_tier` and `hud_gauge` are measured or worked out.** `comment_wall`, `hud_gauge` and `hud_place` once in a film, one plate at a time, only the gauge stands beside others. `comment_wall` covers y .11 to .61: captions at .625 lie under it, give the shot a `caption_y` of .7 or more.
+
 ## sounds
 `sound`: whoosh, cut, pop, click, tick, key, chime, boom, stamp, riser, swell, place, step, dig, pass, cards, shutter; `game:block.slime_block.fall` plays the sound from the owner's Minecraft; or a file. `gain`, `after`, `len`. Shots and graphics bring their own sounds.
 

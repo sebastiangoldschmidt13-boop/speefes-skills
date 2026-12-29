@@ -28,7 +28,7 @@ def memes(k):
 @functools.lru_cache(1)
 def packs():
     """Every file next door that brings own kinds."""
-    import importlib; return [importlib.import_module(n) for n in ('reactions', 'memefx', 'vfx_more', 'hud') if os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), n + '.py'))]
+    import importlib; return [importlib.import_module(n) for n in ('reactions', 'memefx', 'vfx_more', 'hud', 'hud2') if os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), n + '.py'))]
 
 
 # ---------- pictures
@@ -413,7 +413,7 @@ def check(V, P, O, S, A, end):
             if s['_t'] - last < 1: add('FAIL', n, 'two glitches within a second')
             last = s['_t']
     if not any(g.get('kind') in V.NEW for g in G): return o
-    import memefx, vfx_more, hud; o += memefx.film(V, P, O, A, end) + vfx_more.film(V, P, O, A, end) + hud.film(V, P, O, A, end)
+    import memefx, vfx_more, hud, hud2; o += memefx.film(V, P, O, A, end) + vfx_more.film(V, P, O, A, end) + hud.film(V, P, O, A, end) + hud2.film(V, P, O, A, end)
     try: font = V.font_file(P)
     except OSError: return o
     R = []
