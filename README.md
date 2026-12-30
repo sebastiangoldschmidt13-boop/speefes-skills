@@ -258,6 +258,7 @@ By hand: download the repository and copy **all** folders inside `skills/` to `~
 | 3D films, thumbnails, some 3D scenes | [Blender](https://www.blender.org) 5 and a graphics card |
 | Films from the real Minecraft | Minecraft Java Edition and the [Scene Engine by Tenax](https://github.com/tenaxtime/claude-mc-shorts), installed from its author |
 | Films from Roblox Studio | Roblox Studio with its own MCP server |
+| Unreal pack | Unreal Engine with the Unreal MCP plugin, which Epic calls experimental. See [unreal/](unreal/README.md) |
 
 Made and tested on Windows 11. Paths for macOS and Linux are in the tools, but nobody has tested them there.
 
