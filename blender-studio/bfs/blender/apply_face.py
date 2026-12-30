@@ -4,7 +4,7 @@ blender -b --factory-startup --python apply_face.py -- --blend <character.blend>
         --out <PILOT_SC01_SH010_anim_v005.blend> [--start-frame 1] [--gaze-scale 1.0] [--mouth-scale 1.0]
         [--clip <clip.json>[@start_frame]]... [--clip-minimal 1.0] [--report <report.json>]
 
---clip        a bs.anim-clip.v1 body clip (data\animations\), keyed into the SAME action as the face, so the face and the
+--clip        a bs.anim-clip.v1 body clip (data\animations\\), keyed into the SAME action as the face, so the face and the
               body play together. Repeat it for more clips. "@n" starts the clip n frames after --start-frame. Keys past
               the end of the shot are not written. Same maths as apply_clip.py (bfs.clips.bone_plan). apply_clip.py cannot
               be run on this file afterwards: it replaces the action.

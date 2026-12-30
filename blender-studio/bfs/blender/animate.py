@@ -59,7 +59,7 @@ def prop_file(name):
     found = sorted(folder.glob(f"OBJ-???_{name}_v???.blend"), key=lambda p: p.stem.rsplit("_v", 1)[1])
     if not found:
         have = sorted({p.name.split("_")[1] for p in folder.glob("OBJ-???_*_v???.blend")})
-        raise SystemExit(f"no prop {name!r} in library\props; have {', '.join(have)}")
+        raise SystemExit(f"no prop {name!r} in library\\props; have {', '.join(have)}")
     return found[-1]
 
 

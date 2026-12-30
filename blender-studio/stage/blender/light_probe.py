@@ -6,7 +6,7 @@ and to calibrate the exposure rule against Blender's own light units.
 cases.json is a list of {"energy_w", "distance_m", "size_m", "albedo" (default 1.0), "azimuth_deg" (default 0),
 "elevation_deg" (default 0), "exposure_ev" (default 0)}. For each case it renders a 2 m card (normal toward -Y, at the origin) lit by one
 square area light aimed at the card centre, with a black world and the Standard view transform at exposure 0, as an
-8-bit PNG. Writes a JSON list of {"case", "file"}; stage\probe.py (system Python) reads the PNGs and decodes
+8-bit PNG. Writes a JSON list of {"case", "file"}; stage\\probe.py (system Python) reads the PNGs and decodes
 the centre pixels from sRGB to scene-linear. Frames go to a scratch folder (--work, default next to --out) and
 are deleted by the caller. Never saves a .blend.
 """

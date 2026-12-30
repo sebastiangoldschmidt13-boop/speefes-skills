@@ -223,7 +223,7 @@ def main():
     if opts["sheet"]:
         picture = Path(opts["sheet"]).resolve()
         if (paths.repo_root() / "renders" / "_checks").resolve() not in picture.parents or picture.exists():
-            raise SystemExit("--sheet is a new .png under renders\_checks")
+            raise SystemExit("--sheet is a new .png under renders\\_checks")
     made, files = [], []
     for kind in kinds:
         old = existing(folder, kind)
