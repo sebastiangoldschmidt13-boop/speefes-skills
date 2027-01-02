@@ -26,6 +26,17 @@ def test_feeling():
     x = sing(); f, m = F.melody(x, 24000); y, k = F.lift(x, 24000, 1.6); g, n = F.melody(y, 24000); assert 100 < m < 120 and .5 < F.move(f, m) < 1.1, (m, F.move(f, m)); assert len(y) == len(x) and k > 1.5 and F.move(g, n) > 1.4 * F.move(f, m) and abs(12 * np.log2(n / m)) < 1.5, (k, F.move(g, n), n, m); assert F.lift(x, 24000, .3)[1] == 1.
 
 
+def test_keeps_notes():
+    """One new line at the start: the notes of the old lines behind it stay in the report."""
+    import json, pathlib, tempfile
+    d = pathlib.Path(tempfile.mkdtemp()); (d / 'report.json').write_text(json.dumps([dict(line=x, wrong_words=0) for x in 'abc'])); [(d / f'{i:02}.wav').write_bytes(b'') for i in (1, 2, 3)]
+    if V.sf is None: print('skipped: notes need soundfile, run this with the Python of the voice'); return
+    import types; m = types.SimpleNamespace(sr=24000, prepare_conditionals=lambda *a, **k: None); old = V.sf.read, V.pitch; V.sf.read = lambda *a, **k: (0, 0); V.pitch = lambda *a: 1
+    try: V.make(['a', 'b', 'c'], str(d), m=m)
+    finally: V.sf.read, V.pitch = old
+    assert [x['line'] for x in json.loads((d / 'report.json').read_text())] == ['a', 'b', 'c']
+
+
 def test_feel_names(): assert set(V.FEEL) == {'calm', 'normal', 'hype', 'shock', 'dry'} and all(len(s) == 4 and 1 < w < 4 for s, w in V.FEEL.values())
 
 

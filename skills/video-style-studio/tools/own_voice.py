@@ -170,9 +170,10 @@ def make(lines, out, takes=4, m=None):
     AND moves like you. Its melody is then stretched to the movement of the feeling (feeling.py)."""
     from feeling import melody, move
     m = m or load(); ref = sf.read(HERE + '/refAB.wav', dtype='float32'); L = HERE + '/refL.wav'; m.prepare_conditionals(L if os.path.exists(L) else HERE + '/refAB.wav', exaggeration=1.); os.makedirs(out, exist_ok=True); R = []; own = pitch(*ref); done = json.load(open(out + '/report.json', encoding='utf-8')) if os.path.exists(out + '/report.json') else []
+    keep = lambda R: json.dump(R, open(out + '/report.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)  # also after a line that is reused: one new line in the middle cut the report off behind it
     for i, l in enumerate(lines, 1):
         text, feel = (l, 'normal') if isinstance(l, str) else (l['say'], l.get('feel', 'normal')); S, want = FEEL[feel]; T = []
-        if i <= len(done) and done[i - 1]['line'] == text and os.path.exists(f'{out}/{i:02}.wav') and len(R) == i - 1: R.append(done[i - 1]); continue      # goes on after a stop
+        if i <= len(done) and done[i - 1]['line'] == text and os.path.exists(f'{out}/{i:02}.wav') and len(R) == i - 1: R.append(done[i - 1]); keep(R); continue      # goes on after a stop
         for k in range(takes + 4):
             if k >= takes and any(t[0] == 0 for t in T): break
             if k >= 2 and any(good(t, want) for t in T): break          # two takes heard, one of them needs nothing: no third and fourth
@@ -180,7 +181,7 @@ def make(lines, out, takes=4, m=None):
             if not len(a): continue
             w = w[max(0, a[0] - m.sr // 20):a[-1] + m.sr // 8]; g = heard(w, m.sr); n = len(text) / (len(w) / m.sr); f, p = melody(w, m.sr); q = move(f, p) if p else 0.; al = alike(m, w, m.sr, ref); T.append((misses(text, g), -al + .3 * abs(np.log2(max(p, 40) / own)) + .3 * max(0, np.log2(14 / n)) + (.1 if n > 23 else 0) + .07 * max(0, want - q), k, w, g, round(p), round(n, 1), round(q, 2), al))
         b = min(T, key=lambda t: t[:2]); y, g2 = stretch(b[3], m.sr, want, text, b[0], b[4]); f, p = melody(y, m.sr)
-        sf.write(f'{out}/{i:02}.wav', y, m.sr); sf.write(f'{out}/{i:02}_plain.wav', b[3], m.sr); R.append(dict(line=text, feel=feel, heard=g2, wrong_words=misses(text, g2), like_you=round(alike(m, y.astype(np.float32), m.sr, ref), 3), pitch=b[5], moves=[b[7], round(move(f, p), 2) if p else 0], letters_per_second=b[6], take=b[2], takes=len(T), seconds=round(len(y) / m.sr, 2))); print(f'{i:02}', R[-1], flush=True); json.dump(R, open(out + '/report.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        sf.write(f'{out}/{i:02}.wav', y, m.sr); sf.write(f'{out}/{i:02}_plain.wav', b[3], m.sr); R.append(dict(line=text, feel=feel, heard=g2, wrong_words=misses(text, g2), like_you=round(alike(m, y.astype(np.float32), m.sr, ref), 3), pitch=b[5], moves=[b[7], round(move(f, p), 2) if p else 0], letters_per_second=b[6], take=b[2], takes=len(T), seconds=round(len(y) / m.sr, 2))); print(f'{i:02}', R[-1], flush=True); keep(R)
     print('your own pitch', round(own)); return R
 
 

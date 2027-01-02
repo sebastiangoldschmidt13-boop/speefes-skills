@@ -1,0 +1,106 @@
+{
+ "note": "speed in blocks per tick, angle in degrees, start point x y z; tower and wall are optional. skin: path of a 64x64 PNG, or leave it out",
+ "rounds": [
+  {
+   "name": "steep",
+   "speed": 1.1,
+   "angle": 64,
+   "start": [
+    -4.2,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "name": "flat",
+   "speed": 1.1,
+   "angle": 9,
+   "start": [
+    -5.2,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "name": "tower",
+   "speed": 0.7,
+   "angle": 0,
+   "start": [
+    -4.2,
+    11.5,
+    0.0
+   ],
+   "tower": 10
+  },
+  {
+   "name": "wall",
+   "speed": 1.0,
+   "angle": 47,
+   "start": [
+    -6.2,
+    1.5,
+    0.0
+   ],
+   "wall": [
+    0,
+    5
+   ]
+  }
+ ],
+ "hold": [
+  94,
+  90,
+  90,
+  200
+ ],
+ "shots": [
+  [
+   1,
+   "side",
+   "t_draw",
+   0
+  ],
+  [
+   1,
+   "land",
+   "t_land",
+   -12
+  ],
+  [
+   2,
+   "side",
+   "t_draw",
+   -2
+  ],
+  [
+   2,
+   "land",
+   "t_land",
+   -6
+  ],
+  [
+   3,
+   "side",
+   "t_launch",
+   -45
+  ],
+  [
+   4,
+   "side",
+   "t_launch",
+   -50
+  ],
+  [
+   4,
+   "land",
+   "t_land",
+   4
+  ],
+  [
+   4,
+   "top",
+   "t_land",
+   30
+  ]
+ ]
+}

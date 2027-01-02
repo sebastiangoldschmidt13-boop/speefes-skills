@@ -6,7 +6,7 @@ Skills for [Claude Code](https://code.claude.com) that make videos, thumbnails a
 
 | Pack | What you make | Where |
 |---|---|---|
-| **Video** (22 skills) | Shorts, lyric edits, explainers, promos, thumbnails | [the list below](#game-videos) |
+| **Video** (23 skills) | Shorts, lyric edits, explainers, promos, thumbnails | [the list below](#game-videos) |
 | **Blender Studio** (116 skills) | scenes, characters, animation, rigs, textures, 3D films, game exports | [blender-studio/](blender-studio/README.md) |
 | **Unreal** (4 skills) | MCP setup, work in the live editor, new editor tools | [unreal/](unreal/README.md) |
 
@@ -54,6 +54,14 @@ Films a finished Minecraft Short in the real game, either a fact with its proof 
 <img src="results/speefe-mc.webp" width="260" alt="Result of speefe-mc">
 
 > Make a Minecraft Short about why slime blocks save you from a fall. Prove it in the game.
+
+### [speefe-mc-predict](skills/speefe-mc-predict/SKILL.md)
+
+Calculates where an arrow will fly, draws the line into the real game, then shoots and measures the miss.
+
+<img src="results/speefe-mc-predict.jpg" width="560" alt="Result of speefe-mc-predict">
+
+> Make a Minecraft Short where I draw the arrow's path before I shoot it.
 
 ### [speefe-rblx-explainer](skills/speefe-rblx-explainer/SKILL.md)
 

@@ -1,10 +1,10 @@
 # All commands
 
-142 skills. After installing, type the command in Claude Code, or just say what you want and Claude picks the skill.
+143 skills. After installing, type the command in Claude Code, or just say what you want and Claude picks the skill.
 
-[Video (22)](#video-22) · [Blender Studio (116)](#blender-studio-116) · [Unreal (4)](#unreal-4) · [Back to the start page](README.md)
+[Video (23)](#video-23) · [Blender Studio (116)](#blender-studio-116) · [Unreal (4)](#unreal-4) · [Back to the start page](README.md)
 
-## Video (22)
+## Video (23)
 
 | Command | What it does |
 |---|---|
@@ -23,6 +23,7 @@
 | `/speefes-skills:red-collage-reel` | Make a bold red, black and grey collage reel with cut-outs, tiny print and one giant word. |
 | `/speefes-skills:saas-launch-film` | Make a software launch film: noise turns into a working prompt, results, a fixed error, a promise and the logo. |
 | `/speefes-skills:speefe-mc` | Make a finished Minecraft Short in the real game, in two styles: explainer (a fact, tip, myth, proved by the game's log) and story (one own change... |
+| `/speefes-skills:speefe-mc-predict` | Make a Minecraft Short that calculates something first, draws the answer into the world, and then lets the real game try it: the flight of an... |
 | `/speefes-skills:speefe-rblx-explainer` | Make a finished Roblox explainer Short in the real Roblox Studio: opens Studio with a stud world of ten classic map types and a working back end,... |
 | `/speefes-skills:storyboard-breakdown` | Turn a finished video into a breakdown: pencil storyboard on the left, film on the right, cutting together. |
 | `/speefes-skills:synthwave-lyric-edit` | Make a neon 80s edit for a song or for any game: researches free gameplay clips, takes the game's colours, moments and screen layout, and cuts... |
